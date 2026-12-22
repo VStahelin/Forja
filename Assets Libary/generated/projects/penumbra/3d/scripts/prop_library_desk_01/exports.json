@@ -1,0 +1,11 @@
+{
+  "targets": [
+    {
+      "id": "default",
+      "format": "glb",
+      "output": "engine/SM_Prop_LibraryDesk_01.glb",
+      "runtime_role": "default"
+    }
+  ]
+}
+

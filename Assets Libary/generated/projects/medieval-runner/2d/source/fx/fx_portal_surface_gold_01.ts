@@ -1,0 +1,17 @@
+/**
+ * Superfície do portal, variação dourada (rampa portal_ouro).
+ * Final: T_FX_PortalSurface_Gold_01.png (64 × 64, tileável na vertical).
+ * Alpha parcial: sem `antialiasing: 'none'` (que forçaria alpha 0/255).
+ */
+import { defineAsset } from '@core';
+import { RAMPS, RULES } from '../_theme';
+import { desenharPortal } from './_portal';
+
+export default defineAsset({
+  width: RULES.portal,
+  height: RULES.portal,
+  scale: 1,
+  render({ ctx }) {
+    desenharPortal(RAMPS.portal_ouro).render(ctx);
+  },
+});

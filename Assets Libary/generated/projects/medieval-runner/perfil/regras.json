@@ -1,0 +1,742 @@
+{
+  "projeto": "medieval-runner",
+  "versao": "3",
+  "fonte": "C:/Users/Dicks/projects/Medieval Runner Battle/docs/arte/direcao-de-arte.md",
+  "unidade": "1 unidade = 1 m",
+  "tipos": {
+    "edificio": {
+      "formatos": ["glb"],
+      "pivo": "centro",
+      "_nota": "Construção completa de porte variável, fora do kit da estrada. Registrar dimensões, triângulos, materiais e custo em cena por modelo, sem teto fixo."
+    },
+    "personagem": {
+      "altura_m": [
+        1.6,
+        1.85
+      ],
+      "formatos": [
+        "glb"
+      ],
+      "_nota": "Herói angular, custo medido em cena. Controle de movimento por papel no gate v3."
+    },
+    "inimigo": {
+      "triangulos": [
+        100,
+        1200
+      ],
+      "altura_m": [
+        0.5,
+        2.3
+      ],
+      "formatos": [
+        "glb"
+      ],
+      "_nota": "mesmos nós do herói + Eye_L, Eye_R"
+    },
+    "chefe": {
+      "triangulos": [
+        300,
+        3000
+      ],
+      "altura_m": [
+        2.3,
+        5.0
+      ],
+      "formatos": [
+        "glb"
+      ]
+    },
+    "cenario": {
+      "triangulos": [
+        2,
+        600
+      ],
+      "grade_m": 2,
+      "pivo": "centro",
+      "formatos": [
+        "glb"
+      ],
+      "_nota": "kit da estrada, pivô na base, grade de 2 m"
+    },
+    "prop": {
+      "triangulos": [
+        12,
+        800
+      ],
+      "formatos": [
+        "glb"
+      ]
+    },
+    "prop_grande": {
+      "triangulos": [
+        12,
+        1500
+      ],
+      "formatos": [
+        "glb"
+      ],
+      "_nota": "poste, moldura do portal: pivô na base"
+    },
+    "arma": {
+      "triangulos": [
+        12,
+        400
+      ],
+      "formatos": [
+        "glb"
+      ],
+      "_nota": "projétil que gira: pivô no centro"
+    },
+    "textura": {
+      "formatos": [
+        "png"
+      ]
+    },
+    "sprite": {
+      "formatos": [
+        "png"
+      ],
+      "_nota": "tufos, sombra, chamas: fundo transparente"
+    },
+    "icone": {
+      "formatos": [
+        "png"
+      ]
+    },
+    "conceito": {
+      "formatos": [
+        "png",
+        "jpg",
+        "jpeg",
+        "webp"
+      ],
+      "textura_livre": true
+    },
+    "cena": {
+      "formatos": [
+        "png"
+      ],
+      "textura_livre": true
+    },
+    "hud": {
+      "formatos": [
+        "png"
+      ]
+    }
+  },
+  "paleta": [
+    {
+      "hex": "#070c0e",
+      "papel": "breu"
+    },
+    {
+      "hex": "#0b1418",
+      "papel": "breu"
+    },
+    {
+      "hex": "#0d181e",
+      "papel": "nevoa"
+    },
+    {
+      "hex": "#12232c",
+      "papel": "nevoa"
+    },
+    {
+      "hex": "#12242e",
+      "papel": "nevoa"
+    },
+    {
+      "hex": "#3a4950",
+      "papel": "nevoa"
+    },
+    {
+      "hex": "#121312",
+      "papel": "pedra_fria"
+    },
+    {
+      "hex": "#191b1b",
+      "papel": "pedra_fria"
+    },
+    {
+      "hex": "#222323",
+      "papel": "pedra_fria"
+    },
+    {
+      "hex": "#2e302e",
+      "papel": "pedra_fria"
+    },
+    {
+      "hex": "#3e403c",
+      "papel": "pedra_fria"
+    },
+    {
+      "hex": "#1e1b17",
+      "papel": "pedra_quente"
+    },
+    {
+      "hex": "#2c261e",
+      "papel": "pedra_quente"
+    },
+    {
+      "hex": "#352f28",
+      "papel": "pedra_quente"
+    },
+    {
+      "hex": "#453a2f",
+      "papel": "pedra_quente"
+    },
+    {
+      "hex": "#685645",
+      "papel": "pedra_quente"
+    },
+    {
+      "hex": "#886e54",
+      "papel": "pedra_quente"
+    },
+    {
+      "hex": "#191b1a",
+      "papel": "metal"
+    },
+    {
+      "hex": "#2c2f2f",
+      "papel": "metal"
+    },
+    {
+      "hex": "#474b4b",
+      "papel": "metal"
+    },
+    {
+      "hex": "#6c706d",
+      "papel": "metal"
+    },
+    {
+      "hex": "#9a9b94",
+      "papel": "metal"
+    },
+    {
+      "hex": "#362a1f",
+      "papel": "couro"
+    },
+    {
+      "hex": "#45382c",
+      "papel": "couro"
+    },
+    {
+      "hex": "#59412b",
+      "papel": "couro"
+    },
+    {
+      "hex": "#6b5037",
+      "papel": "couro"
+    },
+    {
+      "hex": "#9c764a",
+      "papel": "couro"
+    },
+    {
+      "hex": "#1c1713",
+      "papel": "tecido"
+    },
+    {
+      "hex": "#2a231c",
+      "papel": "tecido"
+    },
+    {
+      "hex": "#3a3027",
+      "papel": "tecido"
+    },
+    {
+      "hex": "#4e4236",
+      "papel": "tecido"
+    },
+    {
+      "hex": "#2a1c12",
+      "papel": "madeira"
+    },
+    {
+      "hex": "#3f2a1a",
+      "papel": "madeira"
+    },
+    {
+      "hex": "#59402a",
+      "papel": "madeira"
+    },
+    {
+      "hex": "#7a5a3a",
+      "papel": "madeira"
+    },
+    {
+      "hex": "#4a3326",
+      "papel": "pele"
+    },
+    {
+      "hex": "#6b4a35",
+      "papel": "pele"
+    },
+    {
+      "hex": "#8c6448",
+      "papel": "pele"
+    },
+    {
+      "hex": "#1a2214",
+      "papel": "pele_goblin"
+    },
+    {
+      "hex": "#2a361f",
+      "papel": "pele_goblin"
+    },
+    {
+      "hex": "#3d4c2b",
+      "papel": "pele_goblin"
+    },
+    {
+      "hex": "#57683b",
+      "papel": "pele_goblin"
+    },
+    {
+      "hex": "#2a2620",
+      "papel": "osso"
+    },
+    {
+      "hex": "#4f483c",
+      "papel": "osso"
+    },
+    {
+      "hex": "#7a705e",
+      "papel": "osso"
+    },
+    {
+      "hex": "#a69a80",
+      "papel": "osso"
+    },
+    {
+      "hex": "#c9bd9f",
+      "papel": "osso"
+    },
+    {
+      "hex": "#2a140c",
+      "papel": "ferrugem"
+    },
+    {
+      "hex": "#4a2412",
+      "papel": "ferrugem"
+    },
+    {
+      "hex": "#73391b",
+      "papel": "ferrugem"
+    },
+    {
+      "hex": "#9c5426",
+      "papel": "ferrugem"
+    },
+    {
+      "hex": "#4a4226",
+      "papel": "palha"
+    },
+    {
+      "hex": "#6e6136",
+      "papel": "palha"
+    },
+    {
+      "hex": "#9a874a",
+      "papel": "palha"
+    },
+    {
+      "hex": "#c2ad66",
+      "papel": "palha"
+    },
+    {
+      "hex": "#6e2a0c",
+      "papel": "fogo"
+    },
+    {
+      "hex": "#d4651c",
+      "papel": "fogo"
+    },
+    {
+      "hex": "#e0a04e",
+      "papel": "fogo"
+    },
+    {
+      "hex": "#ffe3a0",
+      "papel": "fogo"
+    },
+    {
+      "hex": "#5a3a08",
+      "papel": "portal_ouro"
+    },
+    {
+      "hex": "#a8741a",
+      "papel": "portal_ouro"
+    },
+    {
+      "hex": "#e8b23a",
+      "papel": "portal_ouro"
+    },
+    {
+      "hex": "#ffe08a",
+      "papel": "portal_ouro"
+    },
+    {
+      "hex": "#4a0a0c",
+      "papel": "portal_sangue"
+    },
+    {
+      "hex": "#8c1418",
+      "papel": "portal_sangue"
+    },
+    {
+      "hex": "#d42a24",
+      "papel": "portal_sangue"
+    },
+    {
+      "hex": "#ff7a5a",
+      "papel": "portal_sangue"
+    },
+    {
+      "hex": "#ff2a1a",
+      "papel": "olho"
+    },
+    {
+      "hex": "#ff8a6a",
+      "papel": "olho"
+    },
+    {
+      "hex": "#b9332b",
+      "papel": "hud"
+    },
+    {
+      "hex": "#84201b",
+      "papel": "hud"
+    },
+    {
+      "hex": "#551618",
+      "papel": "hud"
+    },
+    {
+      "hex": "#ede9de",
+      "papel": "hud"
+    },
+    {
+      "hex": "#bba577",
+      "papel": "hud"
+    },
+    {
+      "hex": "#252629",
+      "papel": "hud"
+    },
+    {
+      "hex": "#5e5d5d",
+      "papel": "hud"
+    },
+    {
+      "papel": "hud",
+      "hex": "#d6d5cd"
+    },
+    {
+      "hex": "#2c1c3a",
+      "papel": "maldicao"
+    },
+    {
+      "hex": "#4a2f5e",
+      "papel": "maldicao"
+    },
+    {
+      "hex": "#6e4a86",
+      "papel": "maldicao"
+    },
+    {
+      "hex": "#9a70d6",
+      "papel": "maldicao"
+    },
+    {
+      "hex": "#c9a6f2",
+      "papel": "maldicao"
+    },
+    {
+      "hex": "#2f4a1c",
+      "papel": "veneno"
+    },
+    {
+      "hex": "#5c8a2e",
+      "papel": "veneno"
+    },
+    {
+      "hex": "#7ebe3e",
+      "papel": "veneno"
+    },
+    {
+      "hex": "#b4e06a",
+      "papel": "veneno"
+    },
+    {
+      "hex": "#1f4a5c",
+      "papel": "runa"
+    },
+    {
+      "hex": "#3f8aa6",
+      "papel": "runa"
+    },
+    {
+      "hex": "#78dcf0",
+      "papel": "runa"
+    },
+    {
+      "hex": "#c4f2fa",
+      "papel": "runa"
+    },
+    {
+      "hex": "#5e6470",
+      "papel": "aco"
+    },
+    {
+      "hex": "#85898a",
+      "papel": "aco"
+    },
+    {
+      "hex": "#9aa0a0",
+      "papel": "aco"
+    },
+    {
+      "hex": "#b4bac4",
+      "papel": "aco"
+    }
+  ],
+  "regras": [
+    {
+      "id": "FO-01",
+      "checa": "formato",
+      "permitidos": [
+        "glb",
+        "png"
+      ]
+    },
+    {
+      "id": "NO-01",
+      "checa": "nome",
+      "regex": "^(SM|SK|FX|T|M|P|AN|UI|ICO)_(Env|Prop|Char|Weapon|Light|Decal|FX|UI|Icon)_[A-Z][A-Za-z0-9]*(_[A-Za-z0-9]+)*\\.(glb|png)$",
+      "exemplo": "SK_Char_Warrior_01.glb",
+      "exceto_tipos": [
+        "conceito",
+        "cena"
+      ]
+    },
+    {
+      "id": "GE-01",
+      "checa": "triangulos",
+      "exceto_tipos": [
+        "personagem", "edificio"
+      ]
+    },
+    {
+      "id": "ES-01",
+      "checa": "altura"
+    },
+    {
+      "id": "GR-01",
+      "checa": "grade",
+      "tolerancia_m": 0.07,
+      "so_tipos": [
+        "cenario"
+      ]
+    },
+    {
+      "id": "PV-01",
+      "checa": "pivo_base",
+      "tolerancia_m": 0.02,
+      "exceto_tipos": [
+        "arma"
+      ]
+    },
+    {
+      "id": "PV-02",
+      "checa": "pivo_centro",
+      "tolerancia_frac": 0.15,
+      "tolerancia_m": 0.06,
+      "exceto_tipos": [
+        "arma",
+        "prop_grande"
+      ]
+    },
+    {
+      "id": "MA-01",
+      "checa": "roughness",
+      "min": 0.8
+    },
+    {
+      "id": "MA-02",
+      "checa": "metallic",
+      "max": 0.1
+    },
+    {
+      "id": "MA-03",
+      "checa": "emissivo_so_em",
+      "nomes": [
+        "eye",
+        "olho",
+        "flame",
+        "chama",
+        "fogo",
+        "fire",
+        "glow",
+        "portal",
+        "emis"
+      ]
+    },
+    {
+      "id": "MA-04",
+      "checa": "sem_normal_map"
+    },
+    {
+      "id": "TX-01",
+      "checa": "tamanho_textura",
+      "max": 512,
+      "potencia_de_2": true,
+      "exceto_tipos": [
+        "conceito",
+        "cena",
+        "hud"
+      ]
+    },
+    {
+      "id": "CO-01",
+      "checa": "paleta",
+      "tolerancia": 30,
+      "fracao_min": 0.8,
+      "exceto_tipos": [
+        "conceito",
+        "cena"
+      ]
+    },
+    {
+      "id": "CO-02",
+      "checa": "fracao_escura",
+      "luminancia_max": 0.09,
+      "min": 0.5,
+      "so_tipos": [
+        "cena"
+      ]
+    }
+  ],
+  "densidade": {
+    "px_por_metro": 32,
+    "gerador3d_px_por_unidade": 2,
+    "gerador3d_unidades_por_metro": 16,
+    "excecoes": [
+      "Via e calçada 20 px/m na fonte",
+      "Muros e encostas 16 px/m",
+      "HUD por tamanho de tela"
+    ]
+  },
+  "paleta_regras": {
+    "proibidas": [
+      "#000000",
+      "#ffffff"
+    ],
+    "restritas": {
+      "fogo": "só em chama, brasa e clarão (2D no Godot); nunca pintado no modelo",
+      "olho": "só nos olhos dos inimigos (peças Eye_L/Eye_R)",
+      "portal_ouro": "só na superfície do portal bom e em moedas",
+      "portal_sangue": "só na superfície do portal ruim e em sangue",
+      "vida": "Rubro exclusivo para a vida na interface"
+    }
+  },
+  "gate": {
+    "edificio": {"tipo": "edificio", "px_m": 16, "visual": ["V1", "V2", "V6"]},
+    "cavaleiro": {
+      "tipo": "personagem",
+      "px_m": 32,
+      "visual": [
+        "V1",
+        "V2",
+        "V5",
+        "V6"
+      ]
+    },
+    "heroi": {
+      "tipo": "personagem",
+      "px_m": 32,
+      "visual": [
+        "V1",
+        "V2",
+        "V5",
+        "V6"
+      ]
+    },
+    "inimigo": {
+      "tipo": "inimigo",
+      "px_m": 32,
+      "visual": [
+        "V1",
+        "V2",
+        "V5",
+        "V6"
+      ]
+    },
+    "prop": {
+      "tipo": "prop",
+      "px_m": 32,
+      "visual": [
+        "V1",
+        "V2",
+        "V6"
+      ]
+    },
+    "arma": {
+      "tipo": "arma",
+      "px_m": 32,
+      "visual": [
+        "V1",
+        "V2",
+        "V6"
+      ]
+    },
+    "piso": {
+      "tipo": "cenario",
+      "px_m": 20,
+      "visual": [
+        "V2",
+        "V3",
+        "V6"
+      ]
+    },
+    "muro": {
+      "tipo": "cenario",
+      "px_m": 16,
+      "visual": [
+        "V2",
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    "encosta": {
+      "tipo": "cenario",
+      "px_m": 16,
+      "visual": [
+        "V2",
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    "hud": {
+      "tipo": "hud",
+      "px_m": null,
+      "visual": [
+        "V6",
+        "V7"
+      ]
+    },
+    "poste": {
+      "px_m": 32,
+      "visual": [
+        "V1",
+        "V2",
+        "V4",
+        "V6"
+      ],
+      "tipo": "prop_grande"
+    }
+  }
+}

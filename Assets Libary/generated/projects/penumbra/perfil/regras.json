@@ -1,0 +1,577 @@
+{
+  "projeto": "penumbra",
+  "versao": "2",
+  "fonte": "C:/Users/Dicks/projects/Penumbra/docs/arte/guia-de-estilo.md (v2, 07/12/2026; direção de arte do Cleaners)",
+  "unidade": "1 unidade = 1 m",
+  "tipos": {
+    "personagem": {
+      "triangulos": [
+        1500,
+        3000
+      ],
+      "altura_m": [
+        1.6,
+        1.8
+      ],
+      "formatos": [
+        "glb"
+      ]
+    },
+    "inimigo": {
+      "triangulos": [
+        800,
+        2500
+      ],
+      "altura_m": [
+        0.5,
+        2.3
+      ],
+      "formatos": [
+        "glb"
+      ]
+    },
+    "brutamontes": {
+      "triangulos": [
+        2000,
+        4500
+      ],
+      "altura_m": [
+        2.3,
+        3.2
+      ],
+      "formatos": [
+        "glb"
+      ],
+      "_nota": "também chefes"
+    },
+    "enxame": {
+      "triangulos": [
+        150,
+        600
+      ],
+      "altura_m": [
+        0.1,
+        0.6
+      ],
+      "formatos": [
+        "glb"
+      ]
+    },
+    "arma": {
+      "triangulos": [
+        150,
+        600
+      ],
+      "formatos": [
+        "glb"
+      ],
+      "_nota": "pivô na pegada da mão, cano para +Z"
+    },
+    "cenario": {
+      "triangulos": [
+        2,
+        300
+      ],
+      "grade_m": 2,
+      "pivo": "centro",
+      "formatos": [
+        "glb"
+      ],
+      "_nota": "kit de pedra: 2 por face plana, até 200 com recorte; normal map + AO permitidos"
+    },
+    "prop": {
+      "triangulos": [
+        20,
+        800
+      ],
+      "formatos": [
+        "glb"
+      ]
+    },
+    "vfx": {
+      "triangulos": [
+        0,
+        800
+      ],
+      "formatos": [
+        "glb",
+        "png"
+      ]
+    },
+    "textura": {
+      "formatos": [
+        "png"
+      ]
+    },
+    "conceito": {
+      "formatos": [
+        "png",
+        "jpg",
+        "jpeg",
+        "webp"
+      ],
+      "textura_livre": true
+    },
+    "cena": {
+      "formatos": [
+        "png"
+      ],
+      "textura_livre": true
+    },
+    "prop_grande": {
+      "triangulos": [
+        60,
+        1500
+      ],
+      "formatos": [
+        "glb"
+      ]
+    },
+    "objeto_mao": {
+      "triangulos": [
+        20,
+        800
+      ],
+      "formatos": [
+        "glb"
+      ],
+      "_nota": "objeto segurado (vela de mão, lampião): pivô na pegada da mão"
+    }
+  },
+  "paleta": [
+    {
+      "hex": "#07080c",
+      "papel": "abismo"
+    },
+    {
+      "hex": "#0d1018",
+      "papel": "abismo"
+    },
+    {
+      "hex": "#1a202b",
+      "papel": "pedra"
+    },
+    {
+      "hex": "#283041",
+      "papel": "pedra"
+    },
+    {
+      "hex": "#3b4558",
+      "papel": "pedra"
+    },
+    {
+      "hex": "#5a6577",
+      "papel": "pedra"
+    },
+    {
+      "hex": "#8590a0",
+      "papel": "pedra"
+    },
+    {
+      "hex": "#13211f",
+      "papel": "pedra_verde"
+    },
+    {
+      "hex": "#1e3532",
+      "papel": "pedra_verde"
+    },
+    {
+      "hex": "#2f504b",
+      "papel": "pedra_verde"
+    },
+    {
+      "hex": "#4a7268",
+      "papel": "pedra_verde"
+    },
+    {
+      "hex": "#6f9a8c",
+      "papel": "pedra_verde"
+    },
+    {
+      "hex": "#16181d",
+      "papel": "ferro"
+    },
+    {
+      "hex": "#262a31",
+      "papel": "ferro"
+    },
+    {
+      "hex": "#3c414b",
+      "papel": "ferro"
+    },
+    {
+      "hex": "#5e6470",
+      "papel": "ferro"
+    },
+    {
+      "hex": "#9aa1ad",
+      "papel": "ferro"
+    },
+    {
+      "hex": "#18240f",
+      "papel": "musgo"
+    },
+    {
+      "hex": "#263a18",
+      "papel": "musgo"
+    },
+    {
+      "hex": "#3a5424",
+      "papel": "musgo"
+    },
+    {
+      "hex": "#577434",
+      "papel": "musgo"
+    },
+    {
+      "hex": "#7f9a4a",
+      "papel": "musgo"
+    },
+    {
+      "hex": "#090b18",
+      "papel": "noite"
+    },
+    {
+      "hex": "#121730",
+      "papel": "noite"
+    },
+    {
+      "hex": "#1e2648",
+      "papel": "noite"
+    },
+    {
+      "hex": "#2f3a66",
+      "papel": "noite"
+    },
+    {
+      "hex": "#4a5788",
+      "papel": "noite"
+    },
+    {
+      "hex": "#1e140f",
+      "papel": "madeira"
+    },
+    {
+      "hex": "#33221a",
+      "papel": "madeira"
+    },
+    {
+      "hex": "#4f3524",
+      "papel": "madeira"
+    },
+    {
+      "hex": "#734d31",
+      "papel": "madeira"
+    },
+    {
+      "hex": "#9a6c44",
+      "papel": "madeira"
+    },
+    {
+      "hex": "#3d362e",
+      "papel": "osso"
+    },
+    {
+      "hex": "#615647",
+      "papel": "osso"
+    },
+    {
+      "hex": "#8f826b",
+      "papel": "osso"
+    },
+    {
+      "hex": "#b9ab8f",
+      "papel": "osso"
+    },
+    {
+      "hex": "#e3d9c0",
+      "papel": "osso"
+    },
+    {
+      "hex": "#22181a",
+      "papel": "couro_tecido"
+    },
+    {
+      "hex": "#3a2828",
+      "papel": "couro_tecido"
+    },
+    {
+      "hex": "#563c37",
+      "papel": "couro_tecido"
+    },
+    {
+      "hex": "#7a5a4c",
+      "papel": "couro_tecido"
+    },
+    {
+      "hex": "#a08068",
+      "papel": "couro_tecido"
+    },
+    {
+      "hex": "#2a140c",
+      "papel": "ferrugem"
+    },
+    {
+      "hex": "#4a2412",
+      "papel": "ferrugem"
+    },
+    {
+      "hex": "#73391b",
+      "papel": "ferrugem"
+    },
+    {
+      "hex": "#9c5426",
+      "papel": "ferrugem"
+    },
+    {
+      "hex": "#2a1f10",
+      "papel": "latao"
+    },
+    {
+      "hex": "#4a3819",
+      "papel": "latao"
+    },
+    {
+      "hex": "#74592a",
+      "papel": "latao"
+    },
+    {
+      "hex": "#a3823f",
+      "papel": "latao"
+    },
+    {
+      "hex": "#d8bb7a",
+      "papel": "latao"
+    },
+    {
+      "hex": "#1f1218",
+      "papel": "carne_morta"
+    },
+    {
+      "hex": "#341d27",
+      "papel": "carne_morta"
+    },
+    {
+      "hex": "#4d2b38",
+      "papel": "carne_morta"
+    },
+    {
+      "hex": "#6b3d4b",
+      "papel": "carne_morta"
+    },
+    {
+      "hex": "#8c5560",
+      "papel": "carne_morta"
+    },
+    {
+      "hex": "#6e2a0c",
+      "papel": "fogo"
+    },
+    {
+      "hex": "#d4651c",
+      "papel": "fogo"
+    },
+    {
+      "hex": "#f5a63a",
+      "papel": "fogo"
+    },
+    {
+      "hex": "#ffe3a0",
+      "papel": "fogo"
+    },
+    {
+      "hex": "#0b2a2e",
+      "papel": "abissal"
+    },
+    {
+      "hex": "#1f6f70",
+      "papel": "abissal"
+    },
+    {
+      "hex": "#48ecee",
+      "papel": "abissal"
+    },
+    {
+      "hex": "#c8fbf6",
+      "papel": "abissal"
+    },
+    {
+      "hex": "#2e4a3e",
+      "papel": "gas"
+    },
+    {
+      "hex": "#7fae94",
+      "papel": "gas"
+    },
+    {
+      "hex": "#c4e3c8",
+      "papel": "gas"
+    },
+    {
+      "hex": "#eef7e4",
+      "papel": "gas"
+    },
+    {
+      "hex": "#33070c",
+      "papel": "sangue"
+    },
+    {
+      "hex": "#6e1018",
+      "papel": "sangue"
+    },
+    {
+      "hex": "#9c1f24",
+      "papel": "sangue"
+    }
+  ],
+  "regras": [
+    {
+      "id": "FO-01",
+      "checa": "formato",
+      "permitidos": [
+        "glb",
+        "png"
+      ]
+    },
+    {
+      "id": "NO-01",
+      "checa": "nome",
+      "regex": "^(SM|SK|FX|T|M|P|AN)_(Env|Prop|Char|Weapon|Light|Decal|FX|UI)_[A-Z][A-Za-z0-9]*(_[A-Za-z0-9]+)*\\.(glb|png)$",
+      "exemplo": "SK_Char_Velador_01.glb",
+      "exceto_tipos": [
+        "conceito",
+        "cena"
+      ]
+    },
+    {
+      "id": "GE-01",
+      "checa": "triangulos"
+    },
+    {
+      "id": "ES-01",
+      "checa": "altura"
+    },
+    {
+      "id": "GR-01",
+      "checa": "grade",
+      "tolerancia_m": 0.03
+    },
+    {
+      "id": "PV-01",
+      "checa": "pivo_base",
+      "tolerancia_m": 0.02,
+      "exceto_tipos": [
+        "arma",
+        "objeto_mao"
+      ]
+    },
+    {
+      "id": "PV-02",
+      "checa": "pivo_centro",
+      "tolerancia_frac": 0.12,
+      "tolerancia_m": 0.03,
+      "exceto_tipos": [
+        "arma",
+        "objeto_mao"
+      ]
+    },
+    {
+      "id": "MA-01",
+      "checa": "roughness",
+      "min": 0.8
+    },
+    {
+      "id": "MA-02",
+      "checa": "metallic",
+      "max": 0.1
+    },
+    {
+      "id": "MA-03",
+      "checa": "emissivo_so_em",
+      "nomes": [
+        "olho",
+        "eye",
+        "chama",
+        "flame",
+        "fogo",
+        "fire",
+        "bala",
+        "bullet",
+        "orb",
+        "projetil",
+        "clarao",
+        "flash",
+        "glow",
+        "abissal",
+        "emis"
+      ]
+    },
+    {
+      "id": "MA-04",
+      "checa": "sem_normal_map",
+      "exceto_tipos": [
+        "cenario"
+      ]
+    },
+    {
+      "id": "TX-01",
+      "checa": "tamanho_textura",
+      "max": 1024,
+      "potencia_de_2": true,
+      "exceto_tipos": [
+        "conceito",
+        "cena"
+      ]
+    },
+    {
+      "id": "CO-01",
+      "checa": "paleta",
+      "tolerancia": 30,
+      "fracao_min": 0.85,
+      "exceto_tipos": [
+        "conceito",
+        "cena"
+      ]
+    },
+    {
+      "id": "CO-02",
+      "checa": "fracao_escura",
+      "luminancia_max": 0.09,
+      "min": 0.55,
+      "so_tipos": [
+        "cena"
+      ]
+    }
+  ],
+  "densidade": {
+    "px_por_metro": 128,
+    "gerador3d_px_por_unidade": 8,
+    "gerador3d_unidades_por_metro": 16,
+    "excecoes": [
+      "interface 2D (HUD, cartas, telas): densidade livre, mesma paleta"
+    ]
+  },
+  "paleta_regras": {
+    "cores_por_asset": [
+      8,
+      16
+    ],
+    "proibidas": [
+      "#000000",
+      "#ffffff"
+    ],
+    "restritas": {
+      "fogo": "só em chama da Ordem e clarão do tiro",
+      "abissal": "só em olho, projétil, runa e órgão de inimigo",
+      "gas": "só em lampião a gás",
+      "sangue": "só em ferida e decal; vida no HUD"
+    },
+    "novas_na_v2": [
+      "abissal",
+      "carne_morta",
+      "gas",
+      "latao",
+      "noite"
+    ]
+  }
+}

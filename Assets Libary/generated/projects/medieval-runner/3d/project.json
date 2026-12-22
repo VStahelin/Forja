@@ -1,0 +1,2025 @@
+{
+  "schema": 1,
+  "id": "medieval-runner",
+  "name": "medieval-runner",
+  "assets": {
+    "char_warrior_01": {
+      "name": "char_warrior_01",
+      "model": "assets/char_warrior_01/model.bbmodel",
+      "scripts": "scripts/char_warrior_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_warrior_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "prop_barrel_01": {
+      "name": "prop_barrel_01",
+      "model": "assets/prop_barrel_01/model.bbmodel",
+      "scripts": "scripts/prop_barrel_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_barrel_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "char_goblin_raider_01": {
+      "name": "char_goblin_raider_01",
+      "model": "assets/char_goblin_raider_01/model.bbmodel",
+      "scripts": "scripts/char_goblin_raider_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_goblin_raider_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "char_skeleton_block_01": {
+      "name": "char_skeleton_block_01",
+      "model": "assets/char_skeleton_block_01/model.bbmodel",
+      "scripts": "scripts/char_skeleton_block_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_skeleton_block_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "char_orc_shield_01": {
+      "name": "char_orc_shield_01",
+      "model": "assets/char_orc_shield_01/model.bbmodel",
+      "scripts": "scripts/char_orc_shield_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_orc_shield_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_road_cobble_2x2_01": {
+      "name": "env_road_cobble_2x2_01",
+      "model": "assets/env_road_cobble_2x2_01/model.bbmodel",
+      "scripts": "scripts/env_road_cobble_2x2_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_road_cobble_2x2_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_road_cobble_2x2_02": {
+      "name": "env_road_cobble_2x2_02",
+      "model": "assets/env_road_cobble_2x2_02/model.bbmodel",
+      "scripts": "scripts/env_road_cobble_2x2_02",
+      "variants": {
+        "default": {
+          "path": "assets/env_road_cobble_2x2_02/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_road_cobble_2x2_03": {
+      "name": "env_road_cobble_2x2_03",
+      "model": "assets/env_road_cobble_2x2_03/model.bbmodel",
+      "scripts": "scripts/env_road_cobble_2x2_03",
+      "variants": {
+        "default": {
+          "path": "assets/env_road_cobble_2x2_03/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_curb_2m": {
+      "name": "env_curb_2m",
+      "model": "assets/env_curb_2m/model.bbmodel",
+      "scripts": "scripts/env_curb_2m",
+      "variants": {
+        "default": {
+          "path": "assets/env_curb_2m/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_sidewalk_2x2": {
+      "name": "env_sidewalk_2x2",
+      "model": "assets/env_sidewalk_2x2/model.bbmodel",
+      "scripts": "scripts/env_sidewalk_2x2",
+      "variants": {
+        "default": {
+          "path": "assets/env_sidewalk_2x2/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_ruin_wall_2m_h1": {
+      "name": "env_ruin_wall_2m_h1",
+      "model": "assets/env_ruin_wall_2m_h1/model.bbmodel",
+      "scripts": "scripts/env_ruin_wall_2m_h1",
+      "variants": {
+        "default": {
+          "path": "assets/env_ruin_wall_2m_h1/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_ruin_wall_2m_h2": {
+      "name": "env_ruin_wall_2m_h2",
+      "model": "assets/env_ruin_wall_2m_h2/model.bbmodel",
+      "scripts": "scripts/env_ruin_wall_2m_h2",
+      "variants": {
+        "default": {
+          "path": "assets/env_ruin_wall_2m_h2/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_ruin_wall_2m_h3": {
+      "name": "env_ruin_wall_2m_h3",
+      "model": "assets/env_ruin_wall_2m_h3/model.bbmodel",
+      "scripts": "scripts/env_ruin_wall_2m_h3",
+      "variants": {
+        "default": {
+          "path": "assets/env_ruin_wall_2m_h3/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "prop_lamp_post_01": {
+      "name": "prop_lamp_post_01",
+      "model": "assets/prop_lamp_post_01/model.bbmodel",
+      "scripts": "scripts/prop_lamp_post_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_lamp_post_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "prop_gate_frame_01": {
+      "name": "prop_gate_frame_01",
+      "model": "assets/prop_gate_frame_01/model.bbmodel",
+      "scripts": "scripts/prop_gate_frame_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_gate_frame_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "prop_throwing_axe_01": {
+      "name": "prop_throwing_axe_01",
+      "model": "assets/prop_throwing_axe_01/model.bbmodel",
+      "scripts": "scripts/prop_throwing_axe_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_throwing_axe_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "char_warrior_square": {
+      "name": "char_warrior_square",
+      "model": "assets/char_warrior_square/model.bbmodel",
+      "scripts": "scripts/char_warrior_square",
+      "variants": {
+        "default": {
+          "path": "assets/char_warrior_square/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_stonepass_road_2x2_01": {
+      "name": "env_stonepass_road_2x2_01",
+      "model": "assets/env_stonepass_road_2x2_01/model.bbmodel",
+      "scripts": "scripts/env_stonepass_road_2x2_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_stonepass_road_2x2_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_stonepass_road_2x2_02": {
+      "name": "env_stonepass_road_2x2_02",
+      "model": "assets/env_stonepass_road_2x2_02/model.bbmodel",
+      "scripts": "scripts/env_stonepass_road_2x2_02",
+      "variants": {
+        "default": {
+          "path": "assets/env_stonepass_road_2x2_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_stonepass_road_2x2_03": {
+      "name": "env_stonepass_road_2x2_03",
+      "model": "assets/env_stonepass_road_2x2_03/model.bbmodel",
+      "scripts": "scripts/env_stonepass_road_2x2_03",
+      "variants": {
+        "default": {
+          "path": "assets/env_stonepass_road_2x2_03/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_stonepass_slab_2x2_01": {
+      "name": "env_stonepass_slab_2x2_01",
+      "model": "assets/env_stonepass_slab_2x2_01/model.bbmodel",
+      "scripts": "scripts/env_stonepass_slab_2x2_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_stonepass_slab_2x2_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_stonepass_curb_2m_01": {
+      "name": "env_stonepass_curb_2m_01",
+      "model": "assets/env_stonepass_curb_2m_01/model.bbmodel",
+      "scripts": "scripts/env_stonepass_curb_2m_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_stonepass_curb_2m_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_stonepass_wall_2m_h1": {
+      "name": "env_stonepass_wall_2m_h1",
+      "model": "assets/env_stonepass_wall_2m_h1/model.bbmodel",
+      "scripts": "scripts/env_stonepass_wall_2m_h1",
+      "variants": {
+        "default": {
+          "path": "assets/env_stonepass_wall_2m_h1/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_stonepass_wall_2m_h2": {
+      "name": "env_stonepass_wall_2m_h2",
+      "model": "assets/env_stonepass_wall_2m_h2/model.bbmodel",
+      "scripts": "scripts/env_stonepass_wall_2m_h2",
+      "variants": {
+        "default": {
+          "path": "assets/env_stonepass_wall_2m_h2/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_stonepass_wall_2m_h3": {
+      "name": "env_stonepass_wall_2m_h3",
+      "model": "assets/env_stonepass_wall_2m_h3/model.bbmodel",
+      "scripts": "scripts/env_stonepass_wall_2m_h3",
+      "variants": {
+        "default": {
+          "path": "assets/env_stonepass_wall_2m_h3/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_stonepass_ridge_01": {
+      "name": "env_stonepass_ridge_01",
+      "model": "assets/env_stonepass_ridge_01/model.bbmodel",
+      "scripts": "scripts/env_stonepass_ridge_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_stonepass_ridge_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_stonepass_ridge_02": {
+      "name": "env_stonepass_ridge_02",
+      "model": "assets/env_stonepass_ridge_02/model.bbmodel",
+      "scripts": "scripts/env_stonepass_ridge_02",
+      "variants": {
+        "default": {
+          "path": "assets/env_stonepass_ridge_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_stonepass_lantern": {
+      "name": "prop_stonepass_lantern",
+      "model": "assets/prop_stonepass_lantern/model.bbmodel",
+      "scripts": "scripts/prop_stonepass_lantern",
+      "variants": {
+        "default": {
+          "path": "assets/prop_stonepass_lantern/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_stonepass_lantern_02": {
+      "name": "prop_stonepass_lantern_02",
+      "model": "assets/prop_stonepass_lantern_02/model.bbmodel",
+      "scripts": "scripts/prop_stonepass_lantern_02",
+      "variants": {
+        "default": {
+          "path": "assets/prop_stonepass_lantern_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_stonepass_gate_gold": {
+      "name": "prop_stonepass_gate_gold",
+      "model": "assets/prop_stonepass_gate_gold/model.bbmodel",
+      "scripts": "scripts/prop_stonepass_gate_gold",
+      "variants": {
+        "default": {
+          "path": "assets/prop_stonepass_gate_gold/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_stonepass_gate_red": {
+      "name": "prop_stonepass_gate_red",
+      "model": "assets/prop_stonepass_gate_red/model.bbmodel",
+      "scripts": "scripts/prop_stonepass_gate_red",
+      "variants": {
+        "default": {
+          "path": "assets/prop_stonepass_gate_red/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_stonepass_gate_purple": {
+      "name": "prop_stonepass_gate_purple",
+      "model": "assets/prop_stonepass_gate_purple/model.bbmodel",
+      "scripts": "scripts/prop_stonepass_gate_purple",
+      "variants": {
+        "default": {
+          "path": "assets/prop_stonepass_gate_purple/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_stonepass_gate_blue": {
+      "name": "prop_stonepass_gate_blue",
+      "model": "assets/prop_stonepass_gate_blue/model.bbmodel",
+      "scripts": "scripts/prop_stonepass_gate_blue",
+      "variants": {
+        "default": {
+          "path": "assets/prop_stonepass_gate_blue/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "weapon_troll_club": {
+      "name": "weapon_troll_club",
+      "model": "assets/weapon_troll_club/model.bbmodel",
+      "scripts": "scripts/weapon_troll_club",
+      "variants": {
+        "default": {
+          "path": "assets/weapon_troll_club/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "boss_toll_ogre": {
+      "name": "boss_toll_ogre",
+      "model": "assets/boss_toll_ogre/model.bbmodel",
+      "scripts": "scripts/boss_toll_ogre",
+      "variants": {
+        "default": {
+          "path": "assets/boss_toll_ogre/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "weapon_warrior_buckler": {
+      "name": "weapon_warrior_buckler",
+      "model": "assets/weapon_warrior_buckler/model.bbmodel",
+      "scripts": "scripts/weapon_warrior_buckler",
+      "variants": {
+        "default": {
+          "path": "assets/weapon_warrior_buckler/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_warrior_square_loco": {
+      "name": "char_warrior_square_loco",
+      "model": "assets/char_warrior_square_loco/model.bbmodel",
+      "scripts": "scripts/char_warrior_square_loco",
+      "variants": {
+        "default": {
+          "path": "assets/char_warrior_square_loco/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_casa_enxaimel_01": {
+      "name": "env_vila_casa_enxaimel_01",
+      "model": "assets/env_vila_casa_enxaimel_01/model.bbmodel",
+      "scripts": "scripts/env_vila_casa_enxaimel_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_casa_enxaimel_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_casa_guerreiro_01": {
+      "name": "env_vila_casa_guerreiro_01",
+      "model": "assets/env_vila_casa_guerreiro_01/model.bbmodel",
+      "scripts": "scripts/env_vila_casa_guerreiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_casa_guerreiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_ferreiro_01": {
+      "name": "env_vila_ferreiro_01",
+      "model": "assets/env_vila_ferreiro_01/model.bbmodel",
+      "scripts": "scripts/env_vila_ferreiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_ferreiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_taverna_01": {
+      "name": "env_vila_taverna_01",
+      "model": "assets/env_vila_taverna_01/model.bbmodel",
+      "scripts": "scripts/env_vila_taverna_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_taverna_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_muralha_portao_01": {
+      "name": "env_vila_muralha_portao_01",
+      "model": "assets/env_vila_muralha_portao_01/model.bbmodel",
+      "scripts": "scripts/env_vila_muralha_portao_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_muralha_portao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_muralha_trecho_01": {
+      "name": "env_vila_muralha_trecho_01",
+      "model": "assets/env_vila_muralha_trecho_01/model.bbmodel",
+      "scripts": "scripts/env_vila_muralha_trecho_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_muralha_trecho_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_muralha_trecho_02": {
+      "name": "env_vila_muralha_trecho_02",
+      "model": "assets/env_vila_muralha_trecho_02/model.bbmodel",
+      "scripts": "scripts/env_vila_muralha_trecho_02",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_muralha_trecho_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_muralha_trecho_03": {
+      "name": "env_vila_muralha_trecho_03",
+      "model": "assets/env_vila_muralha_trecho_03/model.bbmodel",
+      "scripts": "scripts/env_vila_muralha_trecho_03",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_muralha_trecho_03/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_muralha_torre_01": {
+      "name": "env_vila_muralha_torre_01",
+      "model": "assets/env_vila_muralha_torre_01/model.bbmodel",
+      "scripts": "scripts/env_vila_muralha_torre_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_muralha_torre_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_quadro_avisos_01": {
+      "name": "env_vila_quadro_avisos_01",
+      "model": "assets/env_vila_quadro_avisos_01/model.bbmodel",
+      "scripts": "scripts/env_vila_quadro_avisos_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_quadro_avisos_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_salao_guildas_01": {
+      "name": "env_vila_salao_guildas_01",
+      "model": "assets/env_vila_salao_guildas_01/model.bbmodel",
+      "scripts": "scripts/env_vila_salao_guildas_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_salao_guildas_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_vila_carroca_01": {
+      "name": "prop_vila_carroca_01",
+      "model": "assets/prop_vila_carroca_01/model.bbmodel",
+      "scripts": "scripts/prop_vila_carroca_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_vila_carroca_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_vila_balde_01": {
+      "name": "prop_vila_balde_01",
+      "model": "assets/prop_vila_balde_01/model.bbmodel",
+      "scripts": "scripts/prop_vila_balde_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_vila_balde_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_vila_armeiro_01": {
+      "name": "prop_vila_armeiro_01",
+      "model": "assets/prop_vila_armeiro_01/model.bbmodel",
+      "scripts": "scripts/prop_vila_armeiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_vila_armeiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_vila_cavalete_01": {
+      "name": "prop_vila_cavalete_01",
+      "model": "assets/prop_vila_cavalete_01/model.bbmodel",
+      "scripts": "scripts/prop_vila_cavalete_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_vila_cavalete_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_vila_banco_01": {
+      "name": "prop_vila_banco_01",
+      "model": "assets/prop_vila_banco_01/model.bbmodel",
+      "scripts": "scripts/prop_vila_banco_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_vila_banco_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_casa_vila_01": {
+      "name": "env_vila_casa_vila_01",
+      "model": "assets/env_vila_casa_vila_01/model.bbmodel",
+      "scripts": "scripts/env_vila_casa_vila_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_casa_vila_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_casa_vila_02": {
+      "name": "env_vila_casa_vila_02",
+      "model": "assets/env_vila_casa_vila_02/model.bbmodel",
+      "scripts": "scripts/env_vila_casa_vila_02",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_casa_vila_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_casa_vila_03": {
+      "name": "env_vila_casa_vila_03",
+      "model": "assets/env_vila_casa_vila_03/model.bbmodel",
+      "scripts": "scripts/env_vila_casa_vila_03",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_casa_vila_03/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_casa_vila_04": {
+      "name": "env_vila_casa_vila_04",
+      "model": "assets/env_vila_casa_vila_04/model.bbmodel",
+      "scripts": "scripts/env_vila_casa_vila_04",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_casa_vila_04/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_aldeao_mulher_01": {
+      "name": "char_aldeao_mulher_01",
+      "model": "assets/char_aldeao_mulher_01/model.bbmodel",
+      "scripts": "scripts/char_aldeao_mulher_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_aldeao_mulher_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_aldeao_homem_01": {
+      "name": "char_aldeao_homem_01",
+      "model": "assets/char_aldeao_homem_01/model.bbmodel",
+      "scripts": "scripts/char_aldeao_homem_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_aldeao_homem_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_aldeao_ferreiro_01": {
+      "name": "char_aldeao_ferreiro_01",
+      "model": "assets/char_aldeao_ferreiro_01/model.bbmodel",
+      "scripts": "scripts/char_aldeao_ferreiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_aldeao_ferreiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_aldeao_cavaleiro_01": {
+      "name": "char_aldeao_cavaleiro_01",
+      "model": "assets/char_aldeao_cavaleiro_01/model.bbmodel",
+      "scripts": "scripts/char_aldeao_cavaleiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_aldeao_cavaleiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_aldeao_mago_01": {
+      "name": "char_aldeao_mago_01",
+      "model": "assets/char_aldeao_mago_01/model.bbmodel",
+      "scripts": "scripts/char_aldeao_mago_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_aldeao_mago_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_aldeao_anao_01": {
+      "name": "char_aldeao_anao_01",
+      "model": "assets/char_aldeao_anao_01/model.bbmodel",
+      "scripts": "scripts/char_aldeao_anao_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_aldeao_anao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_aldeao_viajante_01": {
+      "name": "char_aldeao_viajante_01",
+      "model": "assets/char_aldeao_viajante_01/model.bbmodel",
+      "scripts": "scripts/char_aldeao_viajante_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_aldeao_viajante_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_aldeao_cajado_mago_01": {
+      "name": "prop_aldeao_cajado_mago_01",
+      "model": "assets/prop_aldeao_cajado_mago_01/model.bbmodel",
+      "scripts": "scripts/prop_aldeao_cajado_mago_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_aldeao_cajado_mago_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_aldeao_cajado_viajante_01": {
+      "name": "prop_aldeao_cajado_viajante_01",
+      "model": "assets/prop_aldeao_cajado_viajante_01/model.bbmodel",
+      "scripts": "scripts/prop_aldeao_cajado_viajante_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_aldeao_cajado_viajante_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_aldeao_lanterna_01": {
+      "name": "prop_aldeao_lanterna_01",
+      "model": "assets/prop_aldeao_lanterna_01/model.bbmodel",
+      "scripts": "scripts/prop_aldeao_lanterna_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_aldeao_lanterna_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_aldeao_martelo_01": {
+      "name": "prop_aldeao_martelo_01",
+      "model": "assets/prop_aldeao_martelo_01/model.bbmodel",
+      "scripts": "scripts/prop_aldeao_martelo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_aldeao_martelo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_aldeao_lanca_01": {
+      "name": "prop_aldeao_lanca_01",
+      "model": "assets/prop_aldeao_lanca_01/model.bbmodel",
+      "scripts": "scripts/prop_aldeao_lanca_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_aldeao_lanca_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_aldeao_escudo_01": {
+      "name": "prop_aldeao_escudo_01",
+      "model": "assets/prop_aldeao_escudo_01/model.bbmodel",
+      "scripts": "scripts/prop_aldeao_escudo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_aldeao_escudo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_aldeao_machado_01": {
+      "name": "prop_aldeao_machado_01",
+      "model": "assets/prop_aldeao_machado_01/model.bbmodel",
+      "scripts": "scripts/prop_aldeao_machado_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_aldeao_machado_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_aldeao_cesto_01": {
+      "name": "prop_aldeao_cesto_01",
+      "model": "assets/prop_aldeao_cesto_01/model.bbmodel",
+      "scripts": "scripts/prop_aldeao_cesto_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_aldeao_cesto_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_heroi_maga_01": {
+      "name": "char_heroi_maga_01",
+      "model": "assets/char_heroi_maga_01/model.bbmodel",
+      "scripts": "scripts/char_heroi_maga_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_heroi_maga_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_heroi_patrulheira_01": {
+      "name": "char_heroi_patrulheira_01",
+      "model": "assets/char_heroi_patrulheira_01/model.bbmodel",
+      "scripts": "scripts/char_heroi_patrulheira_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_heroi_patrulheira_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_heroi_paladino_01": {
+      "name": "char_heroi_paladino_01",
+      "model": "assets/char_heroi_paladino_01/model.bbmodel",
+      "scripts": "scripts/char_heroi_paladino_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_heroi_paladino_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_heroi_bardo_01": {
+      "name": "char_heroi_bardo_01",
+      "model": "assets/char_heroi_bardo_01/model.bbmodel",
+      "scripts": "scripts/char_heroi_bardo_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_heroi_bardo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_machado_01": {
+      "name": "prop_heroi_machado_01",
+      "model": "assets/prop_heroi_machado_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_machado_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_machado_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_escudo_01": {
+      "name": "prop_heroi_escudo_01",
+      "model": "assets/prop_heroi_escudo_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_escudo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_escudo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_alaude_01": {
+      "name": "prop_heroi_alaude_01",
+      "model": "assets/prop_heroi_alaude_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_alaude_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_alaude_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_cajado_01": {
+      "name": "prop_heroi_cajado_01",
+      "model": "assets/prop_heroi_cajado_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_cajado_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_cajado_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_martelo_01": {
+      "name": "prop_heroi_martelo_01",
+      "model": "assets/prop_heroi_martelo_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_martelo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_martelo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_arco_01": {
+      "name": "prop_heroi_arco_01",
+      "model": "assets/prop_heroi_arco_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_arco_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_arco_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_aljava_01": {
+      "name": "prop_heroi_aljava_01",
+      "model": "assets/prop_heroi_aljava_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_aljava_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_aljava_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_inimigo_goblin_01": {
+      "name": "char_inimigo_goblin_01",
+      "model": "assets/char_inimigo_goblin_01/model.bbmodel",
+      "scripts": "scripts/char_inimigo_goblin_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_inimigo_goblin_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_inimigo_rato_01": {
+      "name": "char_inimigo_rato_01",
+      "model": "assets/char_inimigo_rato_01/model.bbmodel",
+      "scripts": "scripts/char_inimigo_rato_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_inimigo_rato_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_inimigo_esqueleto_01": {
+      "name": "char_inimigo_esqueleto_01",
+      "model": "assets/char_inimigo_esqueleto_01/model.bbmodel",
+      "scripts": "scripts/char_inimigo_esqueleto_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_inimigo_esqueleto_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_inimigo_arqueiro_01": {
+      "name": "char_inimigo_arqueiro_01",
+      "model": "assets/char_inimigo_arqueiro_01/model.bbmodel",
+      "scripts": "scripts/char_inimigo_arqueiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_inimigo_arqueiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_inimigo_escudeiro_01": {
+      "name": "char_inimigo_escudeiro_01",
+      "model": "assets/char_inimigo_escudeiro_01/model.bbmodel",
+      "scripts": "scripts/char_inimigo_escudeiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_inimigo_escudeiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_inimigo_bombardeiro_01": {
+      "name": "char_inimigo_bombardeiro_01",
+      "model": "assets/char_inimigo_bombardeiro_01/model.bbmodel",
+      "scripts": "scripts/char_inimigo_bombardeiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_inimigo_bombardeiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_inimigo_javali_01": {
+      "name": "char_inimigo_javali_01",
+      "model": "assets/char_inimigo_javali_01/model.bbmodel",
+      "scripts": "scripts/char_inimigo_javali_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_inimigo_javali_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_inimigo_cultista_01": {
+      "name": "char_inimigo_cultista_01",
+      "model": "assets/char_inimigo_cultista_01/model.bbmodel",
+      "scripts": "scripts/char_inimigo_cultista_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_inimigo_cultista_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_inimigo_xama_01": {
+      "name": "char_inimigo_xama_01",
+      "model": "assets/char_inimigo_xama_01/model.bbmodel",
+      "scripts": "scripts/char_inimigo_xama_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_inimigo_xama_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_inimigo_brutamonte_01": {
+      "name": "char_inimigo_brutamonte_01",
+      "model": "assets/char_inimigo_brutamonte_01/model.bbmodel",
+      "scripts": "scripts/char_inimigo_brutamonte_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_inimigo_brutamonte_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_bau_madeira_01": {
+      "name": "prop_run_bau_madeira_01",
+      "model": "assets/prop_run_bau_madeira_01/model.bbmodel",
+      "scripts": "scripts/prop_run_bau_madeira_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_bau_madeira_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_bau_dourado_01": {
+      "name": "prop_run_bau_dourado_01",
+      "model": "assets/prop_run_bau_dourado_01/model.bbmodel",
+      "scripts": "scripts/prop_run_bau_dourado_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_bau_dourado_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_moedas_01": {
+      "name": "prop_run_moedas_01",
+      "model": "assets/prop_run_moedas_01/model.bbmodel",
+      "scripts": "scripts/prop_run_moedas_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_moedas_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_ferro_01": {
+      "name": "prop_run_ferro_01",
+      "model": "assets/prop_run_ferro_01/model.bbmodel",
+      "scripts": "scripts/prop_run_ferro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_ferro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_oleo_01": {
+      "name": "prop_run_oleo_01",
+      "model": "assets/prop_run_oleo_01/model.bbmodel",
+      "scripts": "scripts/prop_run_oleo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_oleo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_po_ferro_01": {
+      "name": "prop_run_po_ferro_01",
+      "model": "assets/prop_run_po_ferro_01/model.bbmodel",
+      "scripts": "scripts/prop_run_po_ferro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_po_ferro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_racao_01": {
+      "name": "prop_run_racao_01",
+      "model": "assets/prop_run_racao_01/model.bbmodel",
+      "scripts": "scripts/prop_run_racao_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_racao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_amolar_01": {
+      "name": "prop_run_amolar_01",
+      "model": "assets/prop_run_amolar_01/model.bbmodel",
+      "scripts": "scripts/prop_run_amolar_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_amolar_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_trouxa_01": {
+      "name": "prop_run_trouxa_01",
+      "model": "assets/prop_run_trouxa_01/model.bbmodel",
+      "scripts": "scripts/prop_run_trouxa_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_trouxa_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_pedra_runica_01": {
+      "name": "prop_run_pedra_runica_01",
+      "model": "assets/prop_run_pedra_runica_01/model.bbmodel",
+      "scripts": "scripts/prop_run_pedra_runica_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_pedra_runica_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_bomba_piche_01": {
+      "name": "prop_run_bomba_piche_01",
+      "model": "assets/prop_run_bomba_piche_01/model.bbmodel",
+      "scripts": "scripts/prop_run_bomba_piche_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_bomba_piche_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_mangual_01": {
+      "name": "prop_run_mangual_01",
+      "model": "assets/prop_run_mangual_01/model.bbmodel",
+      "scripts": "scripts/prop_run_mangual_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_mangual_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_lanca_ceu_01": {
+      "name": "prop_run_lanca_ceu_01",
+      "model": "assets/prop_run_lanca_ceu_01/model.bbmodel",
+      "scripts": "scripts/prop_run_lanca_ceu_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_lanca_ceu_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_corvo_01": {
+      "name": "prop_run_corvo_01",
+      "model": "assets/prop_run_corvo_01/model.bbmodel",
+      "scripts": "scripts/prop_run_corvo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_corvo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_frasco_veneno_01": {
+      "name": "prop_run_frasco_veneno_01",
+      "model": "assets/prop_run_frasco_veneno_01/model.bbmodel",
+      "scripts": "scripts/prop_run_frasco_veneno_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_frasco_veneno_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_flecha_01": {
+      "name": "prop_run_flecha_01",
+      "model": "assets/prop_run_flecha_01/model.bbmodel",
+      "scripts": "scripts/prop_run_flecha_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_flecha_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_heroi_guerreiro_01": {
+      "name": "char_heroi_guerreiro_01",
+      "model": "assets/char_heroi_guerreiro_01/model.bbmodel",
+      "scripts": "scripts/char_heroi_guerreiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_heroi_guerreiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "boss_toll_ogre_02": {
+      "name": "boss_toll_ogre_02",
+      "model": "assets/boss_toll_ogre_02/model.bbmodel",
+      "scripts": "scripts/boss_toll_ogre_02",
+      "variants": {
+        "default": {
+          "path": "assets/boss_toll_ogre_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_placalocal_01": {
+      "name": "prop_ui_placalocal_01",
+      "model": "assets/prop_ui_placalocal_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_placalocal_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_placalocal_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_placalocaldestaque_01": {
+      "name": "prop_ui_placalocaldestaque_01",
+      "model": "assets/prop_ui_placalocaldestaque_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_placalocaldestaque_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_placalocaldestaque_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_botaomenu_01": {
+      "name": "prop_ui_botaomenu_01",
+      "model": "assets/prop_ui_botaomenu_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_botaomenu_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_botaomenu_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_contadorouro_01": {
+      "name": "prop_ui_contadorouro_01",
+      "model": "assets/prop_ui_contadorouro_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_contadorouro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_contadorouro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_contadorcarga_01": {
+      "name": "prop_ui_contadorcarga_01",
+      "model": "assets/prop_ui_contadorcarga_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_contadorcarga_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_contadorcarga_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_haloicone_01": {
+      "name": "prop_ui_haloicone_01",
+      "model": "assets/prop_ui_haloicone_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_haloicone_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_haloicone_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_barrasuperior_01": {
+      "name": "prop_ui_barrasuperior_01",
+      "model": "assets/prop_ui_barrasuperior_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_barrasuperior_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_barrasuperior_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_barrainferior_01": {
+      "name": "prop_ui_barrainferior_01",
+      "model": "assets/prop_ui_barrainferior_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_barrainferior_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_barrainferior_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_medalhaoretrato_01": {
+      "name": "prop_ui_medalhaoretrato_01",
+      "model": "assets/prop_ui_medalhaoretrato_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_medalhaoretrato_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_medalhaoretrato_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_faixatitulo_01": {
+      "name": "prop_ui_faixatitulo_01",
+      "model": "assets/prop_ui_faixatitulo_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_faixatitulo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_faixatitulo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_botaoajustes_01": {
+      "name": "prop_ui_botaoajustes_01",
+      "model": "assets/prop_ui_botaoajustes_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_botaoajustes_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_botaoajustes_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_painelmissao_01": {
+      "name": "prop_ui_painelmissao_01",
+      "model": "assets/prop_ui_painelmissao_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_painelmissao_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_painelmissao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_botaoacao_01": {
+      "name": "prop_ui_botaoacao_01",
+      "model": "assets/prop_ui_botaoacao_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_botaoacao_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_botaoacao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_etiquetatecla_01": {
+      "name": "prop_ui_etiquetatecla_01",
+      "model": "assets/prop_ui_etiquetatecla_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_etiquetatecla_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_etiquetatecla_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_etiquetateclalarga_01": {
+      "name": "prop_ui_etiquetateclalarga_01",
+      "model": "assets/prop_ui_etiquetateclalarga_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_etiquetateclalarga_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_etiquetateclalarga_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_portao_01": {
+      "name": "prop_ui_icone_portao_01",
+      "model": "assets/prop_ui_icone_portao_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_portao_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_portao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_ferreiro_01": {
+      "name": "prop_ui_icone_ferreiro_01",
+      "model": "assets/prop_ui_icone_ferreiro_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_ferreiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_ferreiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_guildas_01": {
+      "name": "prop_ui_icone_guildas_01",
+      "model": "assets/prop_ui_icone_guildas_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_guildas_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_guildas_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_taverna_01": {
+      "name": "prop_ui_icone_taverna_01",
+      "model": "assets/prop_ui_icone_taverna_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_taverna_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_taverna_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_arsenal_01": {
+      "name": "prop_ui_icone_arsenal_01",
+      "model": "assets/prop_ui_icone_arsenal_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_arsenal_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_arsenal_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_quadrorotas_01": {
+      "name": "prop_ui_icone_quadrorotas_01",
+      "model": "assets/prop_ui_icone_quadrorotas_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_quadrorotas_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_quadrorotas_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_inventario_01": {
+      "name": "prop_ui_icone_inventario_01",
+      "model": "assets/prop_ui_icone_inventario_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_inventario_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_inventario_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_personagem_01": {
+      "name": "prop_ui_icone_personagem_01",
+      "model": "assets/prop_ui_icone_personagem_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_personagem_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_personagem_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_mapa_01": {
+      "name": "prop_ui_icone_mapa_01",
+      "model": "assets/prop_ui_icone_mapa_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_mapa_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_mapa_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_missoes_01": {
+      "name": "prop_ui_icone_missoes_01",
+      "model": "assets/prop_ui_icone_missoes_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_missoes_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_missoes_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_guilda_01": {
+      "name": "prop_ui_icone_guilda_01",
+      "model": "assets/prop_ui_icone_guilda_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_guilda_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_guilda_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_sair_01": {
+      "name": "prop_ui_icone_sair_01",
+      "model": "assets/prop_ui_icone_sair_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_sair_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_sair_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_menu_01": {
+      "name": "prop_ui_icone_menu_01",
+      "model": "assets/prop_ui_icone_menu_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_menu_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_menu_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_ouro_01": {
+      "name": "prop_ui_icone_ouro_01",
+      "model": "assets/prop_ui_icone_ouro_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_ouro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_ouro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_carga_01": {
+      "name": "prop_ui_icone_carga_01",
+      "model": "assets/prop_ui_icone_carga_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_carga_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_carga_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_ajustes_01": {
+      "name": "prop_ui_icone_ajustes_01",
+      "model": "assets/prop_ui_icone_ajustes_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_ajustes_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_ajustes_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ui_icone_missaoativa_01": {
+      "name": "prop_ui_icone_missaoativa_01",
+      "model": "assets/prop_ui_icone_missaoativa_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_missaoativa_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_missaoativa_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_power_01": {
+      "name": "prop_carta_power_01",
+      "model": "assets/prop_carta_power_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_power_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_power_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_heal_01": {
+      "name": "prop_carta_heal_01",
+      "model": "assets/prop_carta_heal_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_heal_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_heal_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_haste_01": {
+      "name": "prop_carta_haste_01",
+      "model": "assets/prop_carta_haste_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_haste_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_haste_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_reach_01": {
+      "name": "prop_carta_reach_01",
+      "model": "assets/prop_carta_reach_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_reach_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_reach_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_split_01": {
+      "name": "prop_carta_split_01",
+      "model": "assets/prop_carta_split_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_split_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_split_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_pierce_01": {
+      "name": "prop_carta_pierce_01",
+      "model": "assets/prop_carta_pierce_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_pierce_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_pierce_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_seek_01": {
+      "name": "prop_carta_seek_01",
+      "model": "assets/prop_carta_seek_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_seek_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_seek_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_nova_01": {
+      "name": "prop_carta_nova_01",
+      "model": "assets/prop_carta_nova_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_nova_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_nova_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_pedra_runica_01": {
+      "name": "prop_carta_pedra_runica_01",
+      "model": "assets/prop_carta_pedra_runica_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_pedra_runica_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_pedra_runica_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_bomba_piche_01": {
+      "name": "prop_carta_bomba_piche_01",
+      "model": "assets/prop_carta_bomba_piche_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_bomba_piche_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_bomba_piche_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_mangual_01": {
+      "name": "prop_carta_mangual_01",
+      "model": "assets/prop_carta_mangual_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_mangual_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_mangual_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_lancas_ceu_01": {
+      "name": "prop_carta_lancas_ceu_01",
+      "model": "assets/prop_carta_lancas_ceu_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_lancas_ceu_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_lancas_ceu_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_corvos_01": {
+      "name": "prop_carta_corvos_01",
+      "model": "assets/prop_carta_corvos_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_corvos_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_corvos_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_frasco_veneno_01": {
+      "name": "prop_carta_frasco_veneno_01",
+      "model": "assets/prop_carta_frasco_veneno_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_frasco_veneno_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_frasco_veneno_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_vigor_01": {
+      "name": "prop_carta_vigor_01",
+      "model": "assets/prop_carta_vigor_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_vigor_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_vigor_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_volume_01": {
+      "name": "prop_carta_volume_01",
+      "model": "assets/prop_carta_volume_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_volume_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_volume_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_ricochete_01": {
+      "name": "prop_carta_ricochete_01",
+      "model": "assets/prop_carta_ricochete_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_ricochete_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_ricochete_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_elementalista_01": {
+      "name": "prop_carta_elementalista_01",
+      "model": "assets/prop_carta_elementalista_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_elementalista_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_elementalista_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_carrasco_01": {
+      "name": "prop_carta_carrasco_01",
+      "model": "assets/prop_carta_carrasco_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_carrasco_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_carrasco_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_ima_01": {
+      "name": "prop_carta_ima_01",
+      "model": "assets/prop_carta_ima_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_ima_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_ima_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_lamina_fogo_01": {
+      "name": "prop_carta_lamina_fogo_01",
+      "model": "assets/prop_carta_lamina_fogo_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_lamina_fogo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_lamina_fogo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_lamina_gelo_01": {
+      "name": "prop_carta_lamina_gelo_01",
+      "model": "assets/prop_carta_lamina_gelo_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_lamina_gelo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_lamina_gelo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_titulo_01": {
+      "name": "prop_carta_titulo_01",
+      "model": "assets/prop_carta_titulo_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_titulo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_titulo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_dica_01": {
+      "name": "prop_carta_dica_01",
+      "model": "assets/prop_carta_dica_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_dica_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_dica_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_painel_comum_01": {
+      "name": "prop_carta_painel_comum_01",
+      "model": "assets/prop_carta_painel_comum_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_painel_comum_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_painel_comum_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_painel_incomum_01": {
+      "name": "prop_carta_painel_incomum_01",
+      "model": "assets/prop_carta_painel_incomum_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_painel_incomum_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_painel_incomum_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_painel_raro_01": {
+      "name": "prop_carta_painel_raro_01",
+      "model": "assets/prop_carta_painel_raro_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_painel_raro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_painel_raro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_painel_epico_01": {
+      "name": "prop_carta_painel_epico_01",
+      "model": "assets/prop_carta_painel_epico_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_painel_epico_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_painel_epico_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_painel_lendario_01": {
+      "name": "prop_carta_painel_lendario_01",
+      "model": "assets/prop_carta_painel_lendario_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_painel_lendario_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_painel_lendario_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_fundo_comum_01": {
+      "name": "prop_carta_fundo_comum_01",
+      "model": "assets/prop_carta_fundo_comum_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_fundo_comum_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_fundo_comum_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_fundo_incomum_01": {
+      "name": "prop_carta_fundo_incomum_01",
+      "model": "assets/prop_carta_fundo_incomum_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_fundo_incomum_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_fundo_incomum_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_fundo_raro_01": {
+      "name": "prop_carta_fundo_raro_01",
+      "model": "assets/prop_carta_fundo_raro_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_fundo_raro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_fundo_raro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_fundo_epico_01": {
+      "name": "prop_carta_fundo_epico_01",
+      "model": "assets/prop_carta_fundo_epico_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_fundo_epico_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_fundo_epico_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_fundo_lendario_01": {
+      "name": "prop_carta_fundo_lendario_01",
+      "model": "assets/prop_carta_fundo_lendario_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_fundo_lendario_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_fundo_lendario_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_moldura_comum_01": {
+      "name": "prop_carta_moldura_comum_01",
+      "model": "assets/prop_carta_moldura_comum_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_moldura_comum_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_moldura_comum_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_moldura_incomum_01": {
+      "name": "prop_carta_moldura_incomum_01",
+      "model": "assets/prop_carta_moldura_incomum_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_moldura_incomum_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_moldura_incomum_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_moldura_raro_01": {
+      "name": "prop_carta_moldura_raro_01",
+      "model": "assets/prop_carta_moldura_raro_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_moldura_raro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_moldura_raro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_moldura_epico_01": {
+      "name": "prop_carta_moldura_epico_01",
+      "model": "assets/prop_carta_moldura_epico_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_moldura_epico_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_moldura_epico_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_moldura_lendario_01": {
+      "name": "prop_carta_moldura_lendario_01",
+      "model": "assets/prop_carta_moldura_lendario_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_moldura_lendario_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_moldura_lendario_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    }
+  }
+}

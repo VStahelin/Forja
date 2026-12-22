@@ -1,0 +1,10 @@
+{
+  "targets": [
+    {
+      "id": "default",
+      "format": "glb",
+      "output": "engine/char_swarm_01_Mesh.glb",
+      "runtime_role": "default"
+    }
+  ]
+}

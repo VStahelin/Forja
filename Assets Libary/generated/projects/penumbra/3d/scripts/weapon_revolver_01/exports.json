@@ -1,0 +1,10 @@
+{
+  "targets": [
+    {
+      "id": "default",
+      "format": "glb",
+      "output": "engine/SM_Wep_Revolver_01_Mesh.glb",
+      "runtime_role": "default"
+    }
+  ]
+}

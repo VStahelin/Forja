@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "id": "penumbra",
+  "name": "penumbra",
+  "assets": {
+    "cuspidor": {
+      "name": "cuspidor",
+      "model": "assets/cuspidor/model.bbmodel",
+      "scripts": "scripts/cuspidor",
+      "variants": {
+        "default": {
+          "path": "assets/cuspidor/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_sarcophagus_01": {
+      "name": "prop_sarcophagus_01",
+      "model": "assets/prop_sarcophagus_01/model.bbmodel",
+      "scripts": "scripts/prop_sarcophagus_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_sarcophagus_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "light_votive_stand_01": {
+      "name": "light_votive_stand_01",
+      "model": "assets/light_votive_stand_01/model.bbmodel",
+      "scripts": "scripts/light_votive_stand_01",
+      "variants": {
+        "default": {
+          "path": "assets/light_votive_stand_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ossuary_shelf_01": {
+      "name": "prop_ossuary_shelf_01",
+      "model": "assets/prop_ossuary_shelf_01/model.bbmodel",
+      "scripts": "scripts/prop_ossuary_shelf_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ossuary_shelf_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_warden_statue_01": {
+      "name": "prop_warden_statue_01",
+      "model": "assets/prop_warden_statue_01/model.bbmodel",
+      "scripts": "scripts/prop_warden_statue_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_warden_statue_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_gas_main_valve_01": {
+      "name": "prop_gas_main_valve_01",
+      "model": "assets/prop_gas_main_valve_01/model.bbmodel",
+      "scripts": "scripts/prop_gas_main_valve_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_gas_main_valve_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_coffin_stack_01": {
+      "name": "prop_coffin_stack_01",
+      "model": "assets/prop_coffin_stack_01/model.bbmodel",
+      "scripts": "scripts/prop_coffin_stack_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_coffin_stack_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_velador_01": {
+      "name": "char_velador_01",
+      "model": "assets/char_velador_01/model.bbmodel",
+      "scripts": "scripts/char_velador_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_velador_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_runner_01": {
+      "name": "char_runner_01",
+      "model": "assets/char_runner_01/model.bbmodel",
+      "scripts": "scripts/char_runner_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_runner_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_spitter_01": {
+      "name": "char_spitter_01",
+      "model": "assets/char_spitter_01/model.bbmodel",
+      "scripts": "scripts/char_spitter_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_spitter_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_brute_01": {
+      "name": "char_brute_01",
+      "model": "assets/char_brute_01/model.bbmodel",
+      "scripts": "scripts/char_brute_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_brute_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_shade_01": {
+      "name": "char_shade_01",
+      "model": "assets/char_shade_01/model.bbmodel",
+      "scripts": "scripts/char_shade_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_shade_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_snuffer_01": {
+      "name": "char_snuffer_01",
+      "model": "assets/char_snuffer_01/model.bbmodel",
+      "scripts": "scripts/char_snuffer_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_snuffer_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_swarm_01": {
+      "name": "char_swarm_01",
+      "model": "assets/char_swarm_01/model.bbmodel",
+      "scripts": "scripts/char_swarm_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_swarm_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_crawler_01": {
+      "name": "char_crawler_01",
+      "model": "assets/char_crawler_01/model.bbmodel",
+      "scripts": "scripts/char_crawler_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_crawler_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hand_candle_01": {
+      "name": "prop_hand_candle_01",
+      "model": "assets/prop_hand_candle_01/model.bbmodel",
+      "scripts": "scripts/prop_hand_candle_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hand_candle_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "weapon_revolver_01": {
+      "name": "weapon_revolver_01",
+      "model": "assets/weapon_revolver_01/model.bbmodel",
+      "scripts": "scripts/weapon_revolver_01",
+      "variants": {
+        "default": {
+          "path": "assets/weapon_revolver_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_library_desk_01": {
+      "name": "prop_library_desk_01",
+      "model": "assets/prop_library_desk_01/model.bbmodel",
+      "scripts": "scripts/prop_library_desk_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_library_desk_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    }
+  }
+}

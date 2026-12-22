@@ -1,0 +1,3762 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "prop_sarcophagus_01",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {
+    "model_as_code": {
+      "version": 3,
+      "uv_ready": true,
+      "modeling_mode": "free",
+      "orientation": {
+        "up": "+Y",
+        "front": "+Z"
+      },
+      "validation_policy": {
+        "check_coplanar": true
+      },
+      "sockets": {},
+      "chains": {},
+      "armature_chains": {},
+      "binding_policies": {},
+      "uv_packing": {
+        "start_size": [
+          32,
+          32
+        ],
+        "allow_rectangular": true,
+        "uv_scale": 8,
+        "max_size": 1024,
+        "fixed_texture_size": false,
+        "island_padding": 1,
+        "require_integer_uvs": false,
+        "layout": "charts"
+      }
+    }
+  },
+  "elements": [
+    {
+      "name": "stone_plinth",
+      "color": 0,
+      "origin": [
+        0,
+        0.96,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "v0": [
+          -17.6,
+          -0.96,
+          -7.2
+        ],
+        "v1": [
+          17.6,
+          -0.96,
+          -7.2
+        ],
+        "v2": [
+          17.6,
+          0.96,
+          -7.2
+        ],
+        "v3": [
+          -17.6,
+          0.96,
+          -7.2
+        ],
+        "v4": [
+          -17.6,
+          -0.96,
+          7.2
+        ],
+        "v5": [
+          17.6,
+          -0.96,
+          7.2
+        ],
+        "v6": [
+          17.6,
+          0.96,
+          7.2
+        ],
+        "v7": [
+          -17.6,
+          0.96,
+          7.2
+        ]
+      },
+      "faces": {
+        "bottom": {
+          "vertices": [
+            "v0",
+            "v1",
+            "v5",
+            "v4"
+          ],
+          "texture": 0,
+          "model_as_code_group": "bottom",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v0": [
+              1.0,
+              285.0
+            ],
+            "v1": [
+              282.6000061035156,
+              285.0
+            ],
+            "v5": [
+              282.6000061035156,
+              400.1999969482422
+            ],
+            "v4": [
+              1.0,
+              400.1999969482422
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_plinth#3"
+        },
+        "top": {
+          "vertices": [
+            "v3",
+            "v7",
+            "v6",
+            "v2"
+          ],
+          "texture": 0,
+          "model_as_code_group": "top",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v3": [
+              1.0,
+              1.0
+            ],
+            "v7": [
+              116.19999694824219,
+              1.0
+            ],
+            "v6": [
+              116.19999694824219,
+              282.6000061035156
+            ],
+            "v2": [
+              1.0,
+              282.6000061035156
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_plinth#4"
+        },
+        "front": {
+          "vertices": [
+            "v4",
+            "v5",
+            "v6",
+            "v7"
+          ],
+          "texture": 0,
+          "model_as_code_group": "front",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v4": [
+              710.0,
+              483.0
+            ],
+            "v5": [
+              428.3999938964844,
+              483.0
+            ],
+            "v6": [
+              428.3999938964844,
+              467.63999938964844
+            ],
+            "v7": [
+              710.0,
+              467.63999938964844
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_plinth#2"
+        },
+        "back": {
+          "vertices": [
+            "v1",
+            "v0",
+            "v3",
+            "v2"
+          ],
+          "texture": 0,
+          "model_as_code_group": "back",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v1": [
+              710.0,
+              501.0
+            ],
+            "v0": [
+              428.3999938964844,
+              501.0
+            ],
+            "v3": [
+              428.3999938964844,
+              485.63999938964844
+            ],
+            "v2": [
+              710.0,
+              485.63999938964844
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_plinth#5"
+        },
+        "right": {
+          "vertices": [
+            "v1",
+            "v2",
+            "v6",
+            "v5"
+          ],
+          "texture": 0,
+          "model_as_code_group": "right",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v1": [
+              759.0,
+              133.0
+            ],
+            "v2": [
+              759.0,
+              117.63999938964844
+            ],
+            "v6": [
+              874.1999969482422,
+              117.63999938964844
+            ],
+            "v5": [
+              874.1999969482422,
+              133.0
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_plinth#0"
+        },
+        "left": {
+          "vertices": [
+            "v0",
+            "v4",
+            "v7",
+            "v3"
+          ],
+          "texture": 0,
+          "model_as_code_group": "left",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v0": [
+              981.0,
+              114.0
+            ],
+            "v4": [
+              865.8000030517578,
+              114.0
+            ],
+            "v7": [
+              865.8000030517578,
+              98.63999938964844
+            ],
+            "v3": [
+              981.0,
+              98.63999938964844
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_plinth#1",
+          "model_as_code_mirror": [
+            "stone_plinth",
+            "right"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "5d52dc8c-1ad2-5fbc-b733-e5b8be0e7a32",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "base": [
+            0,
+            -0.96,
+            0
+          ],
+          "top": [
+            0,
+            0.96,
+            0
+          ],
+          "left": [
+            -17.6,
+            0,
+            0
+          ],
+          "right": [
+            17.6,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            7.2
+          ],
+          "back": [
+            0,
+            0,
+            -7.2
+          ],
+          "-x": [
+            -17.6,
+            0,
+            0
+          ],
+          "+x": [
+            17.6,
+            0,
+            0
+          ],
+          "-y": [
+            0,
+            -0.96,
+            0
+          ],
+          "+y": [
+            0,
+            0.96,
+            0
+          ],
+          "-z": [
+            0,
+            0,
+            -7.2
+          ],
+          "+z": [
+            0,
+            0,
+            7.2
+          ],
+          "screen_left": [
+            -17.6,
+            0,
+            0
+          ],
+          "screen_right": [
+            17.6,
+            0,
+            0
+          ],
+          "anatomical_left": [
+            17.6,
+            0,
+            0
+          ],
+          "anatomical_right": [
+            -17.6,
+            0,
+            0
+          ]
+        },
+        "primitive": "box"
+      },
+      "model_as_code_spatial": {
+        "anchors": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "base": [
+            0,
+            -0.96,
+            0
+          ],
+          "top": [
+            0,
+            0.96,
+            0
+          ],
+          "left": [
+            -17.6,
+            0,
+            0
+          ],
+          "right": [
+            17.6,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            7.2
+          ],
+          "back": [
+            0,
+            0,
+            -7.2
+          ],
+          "-x": [
+            -17.6,
+            0,
+            0
+          ],
+          "+x": [
+            17.6,
+            0,
+            0
+          ],
+          "-y": [
+            0,
+            -0.96,
+            0
+          ],
+          "+y": [
+            0,
+            0.96,
+            0
+          ],
+          "-z": [
+            0,
+            0,
+            -7.2
+          ],
+          "+z": [
+            0,
+            0,
+            7.2
+          ],
+          "screen_left": [
+            -17.6,
+            0,
+            0
+          ],
+          "screen_right": [
+            17.6,
+            0,
+            0
+          ],
+          "anatomical_left": [
+            17.6,
+            0,
+            0
+          ],
+          "anatomical_right": [
+            -17.6,
+            0,
+            0
+          ]
+        },
+        "frames": {
+          "center": {
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "base": {
+            "origin": [
+              0,
+              -0.96,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "top": {
+            "origin": [
+              0,
+              0.96,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "left": {
+            "origin": [
+              -17.6,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "right": {
+            "origin": [
+              17.6,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "front": {
+            "origin": [
+              0,
+              0,
+              7.2
+            ],
+            "forward": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "back": {
+            "origin": [
+              0,
+              0,
+              -7.2
+            ],
+            "forward": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "-x": {
+            "origin": [
+              -17.6,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "+x": {
+            "origin": [
+              17.6,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "-y": {
+            "origin": [
+              0,
+              -0.96,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "+y": {
+            "origin": [
+              0,
+              0.96,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "-z": {
+            "origin": [
+              0,
+              0,
+              -7.2
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "+z": {
+            "origin": [
+              0,
+              0,
+              7.2
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "screen_left": {
+            "origin": [
+              -17.6,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "screen_right": {
+            "origin": [
+              17.6,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "anatomical_left": {
+            "origin": [
+              17.6,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "anatomical_right": {
+            "origin": [
+              -17.6,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "stone_band_low",
+      "color": 0,
+      "origin": [
+        0,
+        2.48,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "v0": [
+          -16.32,
+          -0.56,
+          -6.4
+        ],
+        "v1": [
+          16.32,
+          -0.56,
+          -6.4
+        ],
+        "v2": [
+          16.32,
+          0.56,
+          -6.4
+        ],
+        "v3": [
+          -16.32,
+          0.56,
+          -6.4
+        ],
+        "v4": [
+          -16.32,
+          -0.56,
+          6.4
+        ],
+        "v5": [
+          16.32,
+          -0.56,
+          6.4
+        ],
+        "v6": [
+          16.32,
+          0.56,
+          6.4
+        ],
+        "v7": [
+          -16.32,
+          0.56,
+          6.4
+        ]
+      },
+      "faces": {
+        "bottom": {
+          "vertices": [
+            "v0",
+            "v1",
+            "v5",
+            "v4"
+          ],
+          "texture": 0,
+          "model_as_code_group": "bottom",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v0": [
+              428.0,
+              257.0
+            ],
+            "v1": [
+              689.1199951171875,
+              257.0
+            ],
+            "v5": [
+              689.1199951171875,
+              359.3999938964844
+            ],
+            "v4": [
+              428.0,
+              359.3999938964844
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_band_low#3"
+        },
+        "top": {
+          "vertices": [
+            "v3",
+            "v7",
+            "v6",
+            "v2"
+          ],
+          "texture": 0,
+          "model_as_code_group": "top",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v3": [
+              226.0,
+              1.0
+            ],
+            "v7": [
+              328.3999938964844,
+              1.0
+            ],
+            "v6": [
+              328.3999938964844,
+              262.1199951171875
+            ],
+            "v2": [
+              226.0,
+              262.1199951171875
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_band_low#4"
+        },
+        "front": {
+          "vertices": [
+            "v4",
+            "v5",
+            "v6",
+            "v7"
+          ],
+          "texture": 0,
+          "model_as_code_group": "front",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v4": [
+              954.0,
+              260.0
+            ],
+            "v5": [
+              692.8800048828125,
+              260.0
+            ],
+            "v6": [
+              692.8800048828125,
+              251.0399932861328
+            ],
+            "v7": [
+              954.0,
+              251.0399932861328
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_band_low#2"
+        },
+        "back": {
+          "vertices": [
+            "v1",
+            "v0",
+            "v3",
+            "v2"
+          ],
+          "texture": 0,
+          "model_as_code_group": "back",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v1": [
+              954.0,
+              271.0
+            ],
+            "v0": [
+              692.8800048828125,
+              271.0
+            ],
+            "v3": [
+              692.8800048828125,
+              262.0399932861328
+            ],
+            "v2": [
+              954.0,
+              262.0399932861328
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_band_low#5"
+        },
+        "right": {
+          "vertices": [
+            "v1",
+            "v2",
+            "v6",
+            "v5"
+          ],
+          "texture": 0,
+          "model_as_code_group": "right",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v1": [
+              908.0,
+              125.0
+            ],
+            "v2": [
+              908.0,
+              116.03999328613281
+            ],
+            "v6": [
+              1010.3999938964844,
+              116.03999328613281
+            ],
+            "v5": [
+              1010.3999938964844,
+              125.0
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_band_low#0"
+        },
+        "left": {
+          "vertices": [
+            "v0",
+            "v4",
+            "v7",
+            "v3"
+          ],
+          "texture": 0,
+          "model_as_code_group": "left",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v0": [
+              1011.0,
+              136.0
+            ],
+            "v4": [
+              908.6000061035156,
+              136.0
+            ],
+            "v7": [
+              908.6000061035156,
+              127.03999328613281
+            ],
+            "v3": [
+              1011.0,
+              127.03999328613281
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_band_low#1",
+          "model_as_code_mirror": [
+            "stone_band_low",
+            "right"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "af453e36-10a7-54e8-9526-6d488408a546",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "base": [
+            0,
+            -0.56,
+            0
+          ],
+          "top": [
+            0,
+            0.56,
+            0
+          ],
+          "left": [
+            -16.32,
+            0,
+            0
+          ],
+          "right": [
+            16.32,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            6.4
+          ],
+          "back": [
+            0,
+            0,
+            -6.4
+          ],
+          "-x": [
+            -16.32,
+            0,
+            0
+          ],
+          "+x": [
+            16.32,
+            0,
+            0
+          ],
+          "-y": [
+            0,
+            -0.56,
+            0
+          ],
+          "+y": [
+            0,
+            0.56,
+            0
+          ],
+          "-z": [
+            0,
+            0,
+            -6.4
+          ],
+          "+z": [
+            0,
+            0,
+            6.4
+          ],
+          "screen_left": [
+            -16.32,
+            0,
+            0
+          ],
+          "screen_right": [
+            16.32,
+            0,
+            0
+          ],
+          "anatomical_left": [
+            16.32,
+            0,
+            0
+          ],
+          "anatomical_right": [
+            -16.32,
+            0,
+            0
+          ]
+        },
+        "primitive": "box"
+      },
+      "model_as_code_spatial": {
+        "anchors": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "base": [
+            0,
+            -0.56,
+            0
+          ],
+          "top": [
+            0,
+            0.56,
+            0
+          ],
+          "left": [
+            -16.32,
+            0,
+            0
+          ],
+          "right": [
+            16.32,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            6.4
+          ],
+          "back": [
+            0,
+            0,
+            -6.4
+          ],
+          "-x": [
+            -16.32,
+            0,
+            0
+          ],
+          "+x": [
+            16.32,
+            0,
+            0
+          ],
+          "-y": [
+            0,
+            -0.56,
+            0
+          ],
+          "+y": [
+            0,
+            0.56,
+            0
+          ],
+          "-z": [
+            0,
+            0,
+            -6.4
+          ],
+          "+z": [
+            0,
+            0,
+            6.4
+          ],
+          "screen_left": [
+            -16.32,
+            0,
+            0
+          ],
+          "screen_right": [
+            16.32,
+            0,
+            0
+          ],
+          "anatomical_left": [
+            16.32,
+            0,
+            0
+          ],
+          "anatomical_right": [
+            -16.32,
+            0,
+            0
+          ]
+        },
+        "frames": {
+          "center": {
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "base": {
+            "origin": [
+              0,
+              -0.56,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "top": {
+            "origin": [
+              0,
+              0.56,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "left": {
+            "origin": [
+              -16.32,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "right": {
+            "origin": [
+              16.32,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "front": {
+            "origin": [
+              0,
+              0,
+              6.4
+            ],
+            "forward": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "back": {
+            "origin": [
+              0,
+              0,
+              -6.4
+            ],
+            "forward": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "-x": {
+            "origin": [
+              -16.32,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "+x": {
+            "origin": [
+              16.32,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "-y": {
+            "origin": [
+              0,
+              -0.56,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "+y": {
+            "origin": [
+              0,
+              0.56,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "-z": {
+            "origin": [
+              0,
+              0,
+              -6.4
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "+z": {
+            "origin": [
+              0,
+              0,
+              6.4
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "screen_left": {
+            "origin": [
+              -16.32,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "screen_right": {
+            "origin": [
+              16.32,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "anatomical_left": {
+            "origin": [
+              16.32,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "anatomical_right": {
+            "origin": [
+              -16.32,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "stone_body",
+      "color": 0,
+      "origin": [
+        0,
+        7.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "v0": [
+          -15.68,
+          -4.16,
+          -5.92
+        ],
+        "v1": [
+          15.68,
+          -4.16,
+          -5.92
+        ],
+        "v2": [
+          15.68,
+          4.16,
+          -5.92
+        ],
+        "v3": [
+          -15.68,
+          4.16,
+          -5.92
+        ],
+        "v4": [
+          -15.68,
+          -4.16,
+          5.92
+        ],
+        "v5": [
+          15.68,
+          -4.16,
+          5.92
+        ],
+        "v6": [
+          15.68,
+          4.16,
+          5.92
+        ],
+        "v7": [
+          -15.68,
+          4.16,
+          5.92
+        ]
+      },
+      "faces": {
+        "bottom": {
+          "vertices": [
+            "v0",
+            "v1",
+            "v5",
+            "v4"
+          ],
+          "texture": 0,
+          "model_as_code_group": "bottom",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v0": [
+              692.0,
+              1.0
+            ],
+            "v1": [
+              942.8800048828125,
+              1.0
+            ],
+            "v5": [
+              942.8800048828125,
+              95.72000122070312
+            ],
+            "v4": [
+              692.0,
+              95.72000122070312
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_body#3"
+        },
+        "top": {
+          "vertices": [
+            "v3",
+            "v7",
+            "v6",
+            "v2"
+          ],
+          "texture": 0,
+          "model_as_code_group": "top",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v3": [
+              331.0,
+              257.0
+            ],
+            "v7": [
+              425.7200012207031,
+              257.0
+            ],
+            "v6": [
+              425.7200012207031,
+              507.8800048828125
+            ],
+            "v2": [
+              331.0,
+              507.8800048828125
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_body#4"
+        },
+        "front": {
+          "vertices": [
+            "v4",
+            "v5",
+            "v6",
+            "v7"
+          ],
+          "texture": 0,
+          "model_as_code_group": "front",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v4": [
+              687.0,
+              68.0
+            ],
+            "v5": [
+              436.1199951171875,
+              68.0
+            ],
+            "v6": [
+              436.1199951171875,
+              1.44000244140625
+            ],
+            "v7": [
+              687.0,
+              1.44000244140625
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_body#2"
+        },
+        "back": {
+          "vertices": [
+            "v1",
+            "v0",
+            "v3",
+            "v2"
+          ],
+          "texture": 0,
+          "model_as_code_group": "back",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v1": [
+              687.0,
+              137.0
+            ],
+            "v0": [
+              436.1199951171875,
+              137.0
+            ],
+            "v3": [
+              436.1199951171875,
+              70.44000244140625
+            ],
+            "v2": [
+              687.0,
+              70.44000244140625
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_body#5"
+        },
+        "right": {
+          "vertices": [
+            "v1",
+            "v2",
+            "v6",
+            "v5"
+          ],
+          "texture": 0,
+          "model_as_code_group": "right",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v1": [
+              436.0,
+              206.0
+            ],
+            "v2": [
+              436.0,
+              139.44000244140625
+            ],
+            "v6": [
+              530.7200012207031,
+              139.44000244140625
+            ],
+            "v5": [
+              530.7200012207031,
+              206.0
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_body#0"
+        },
+        "left": {
+          "vertices": [
+            "v0",
+            "v4",
+            "v7",
+            "v3"
+          ],
+          "texture": 0,
+          "model_as_code_group": "left",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v0": [
+              628.0,
+              206.0
+            ],
+            "v4": [
+              533.2799987792969,
+              206.0
+            ],
+            "v7": [
+              533.2799987792969,
+              139.44000244140625
+            ],
+            "v3": [
+              628.0,
+              139.44000244140625
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_body#1",
+          "model_as_code_mirror": [
+            "stone_body",
+            "right"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "ed7ef06b-b9ac-5ef9-9908-dc571a65a348",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "base": [
+            0,
+            -4.16,
+            0
+          ],
+          "top": [
+            0,
+            4.16,
+            0
+          ],
+          "left": [
+            -15.68,
+            0,
+            0
+          ],
+          "right": [
+            15.68,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            5.92
+          ],
+          "back": [
+            0,
+            0,
+            -5.92
+          ],
+          "-x": [
+            -15.68,
+            0,
+            0
+          ],
+          "+x": [
+            15.68,
+            0,
+            0
+          ],
+          "-y": [
+            0,
+            -4.16,
+            0
+          ],
+          "+y": [
+            0,
+            4.16,
+            0
+          ],
+          "-z": [
+            0,
+            0,
+            -5.92
+          ],
+          "+z": [
+            0,
+            0,
+            5.92
+          ],
+          "screen_left": [
+            -15.68,
+            0,
+            0
+          ],
+          "screen_right": [
+            15.68,
+            0,
+            0
+          ],
+          "anatomical_left": [
+            15.68,
+            0,
+            0
+          ],
+          "anatomical_right": [
+            -15.68,
+            0,
+            0
+          ]
+        },
+        "primitive": "box"
+      },
+      "model_as_code_spatial": {
+        "anchors": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "base": [
+            0,
+            -4.16,
+            0
+          ],
+          "top": [
+            0,
+            4.16,
+            0
+          ],
+          "left": [
+            -15.68,
+            0,
+            0
+          ],
+          "right": [
+            15.68,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            5.92
+          ],
+          "back": [
+            0,
+            0,
+            -5.92
+          ],
+          "-x": [
+            -15.68,
+            0,
+            0
+          ],
+          "+x": [
+            15.68,
+            0,
+            0
+          ],
+          "-y": [
+            0,
+            -4.16,
+            0
+          ],
+          "+y": [
+            0,
+            4.16,
+            0
+          ],
+          "-z": [
+            0,
+            0,
+            -5.92
+          ],
+          "+z": [
+            0,
+            0,
+            5.92
+          ],
+          "screen_left": [
+            -15.68,
+            0,
+            0
+          ],
+          "screen_right": [
+            15.68,
+            0,
+            0
+          ],
+          "anatomical_left": [
+            15.68,
+            0,
+            0
+          ],
+          "anatomical_right": [
+            -15.68,
+            0,
+            0
+          ]
+        },
+        "frames": {
+          "center": {
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "base": {
+            "origin": [
+              0,
+              -4.16,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "top": {
+            "origin": [
+              0,
+              4.16,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "left": {
+            "origin": [
+              -15.68,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "right": {
+            "origin": [
+              15.68,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "front": {
+            "origin": [
+              0,
+              0,
+              5.92
+            ],
+            "forward": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "back": {
+            "origin": [
+              0,
+              0,
+              -5.92
+            ],
+            "forward": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "-x": {
+            "origin": [
+              -15.68,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "+x": {
+            "origin": [
+              15.68,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "-y": {
+            "origin": [
+              0,
+              -4.16,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "+y": {
+            "origin": [
+              0,
+              4.16,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "-z": {
+            "origin": [
+              0,
+              0,
+              -5.92
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "+z": {
+            "origin": [
+              0,
+              0,
+              5.92
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "screen_left": {
+            "origin": [
+              -15.68,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "screen_right": {
+            "origin": [
+              15.68,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "anatomical_left": {
+            "origin": [
+              15.68,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "anatomical_right": {
+            "origin": [
+              -15.68,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "stone_band_top",
+      "color": 0,
+      "origin": [
+        0,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "v0": [
+          -16.48,
+          -0.64,
+          -6.56
+        ],
+        "v1": [
+          16.48,
+          -0.64,
+          -6.56
+        ],
+        "v2": [
+          16.48,
+          0.64,
+          -6.56
+        ],
+        "v3": [
+          -16.48,
+          0.64,
+          -6.56
+        ],
+        "v4": [
+          -16.48,
+          -0.64,
+          6.56
+        ],
+        "v5": [
+          16.48,
+          -0.64,
+          6.56
+        ],
+        "v6": [
+          16.48,
+          0.64,
+          6.56
+        ],
+        "v7": [
+          -16.48,
+          0.64,
+          6.56
+        ]
+      },
+      "faces": {
+        "bottom": {
+          "vertices": [
+            "v0",
+            "v1",
+            "v5",
+            "v4"
+          ],
+          "texture": 0,
+          "model_as_code_group": "bottom",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v0": [
+              1.0,
+              403.0
+            ],
+            "v1": [
+              264.67999267578125,
+              403.0
+            ],
+            "v5": [
+              264.67999267578125,
+              507.9600067138672
+            ],
+            "v4": [
+              1.0,
+              507.9600067138672
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_band_top#3"
+        },
+        "top": {
+          "vertices": [
+            "v3",
+            "v7",
+            "v6",
+            "v2"
+          ],
+          "texture": 0,
+          "model_as_code_group": "top",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v3": [
+              119.0,
+              1.0
+            ],
+            "v7": [
+              223.9600067138672,
+              1.0
+            ],
+            "v6": [
+              223.9600067138672,
+              264.67999267578125
+            ],
+            "v2": [
+              119.0,
+              264.67999267578125
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_band_top#4"
+        },
+        "front": {
+          "vertices": [
+            "v4",
+            "v5",
+            "v6",
+            "v7"
+          ],
+          "texture": 0,
+          "model_as_code_group": "front",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v4": [
+              976.0,
+              478.0
+            ],
+            "v5": [
+              712.3200073242188,
+              478.0
+            ],
+            "v6": [
+              712.3200073242188,
+              467.75999450683594
+            ],
+            "v7": [
+              976.0,
+              467.75999450683594
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_band_top#2"
+        },
+        "back": {
+          "vertices": [
+            "v1",
+            "v0",
+            "v3",
+            "v2"
+          ],
+          "texture": 0,
+          "model_as_code_group": "back",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v1": [
+              976.0,
+              491.0
+            ],
+            "v0": [
+              712.3200073242188,
+              491.0
+            ],
+            "v3": [
+              712.3200073242188,
+              480.75999450683594
+            ],
+            "v2": [
+              976.0,
+              480.75999450683594
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_band_top#5"
+        },
+        "right": {
+          "vertices": [
+            "v1",
+            "v2",
+            "v6",
+            "v5"
+          ],
+          "texture": 0,
+          "model_as_code_group": "right",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v1": [
+              712.0,
+              504.0
+            ],
+            "v2": [
+              712.0,
+              493.75999450683594
+            ],
+            "v6": [
+              816.9600067138672,
+              493.75999450683594
+            ],
+            "v5": [
+              816.9600067138672,
+              504.0
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_band_top#0"
+        },
+        "left": {
+          "vertices": [
+            "v0",
+            "v4",
+            "v7",
+            "v3"
+          ],
+          "texture": 0,
+          "model_as_code_group": "left",
+          "model_as_code_source_face": null,
+          "uv": {
+            "v0": [
+              924.0,
+              504.0
+            ],
+            "v4": [
+              819.0399932861328,
+              504.0
+            ],
+            "v7": [
+              819.0399932861328,
+              493.75999450683594
+            ],
+            "v3": [
+              924.0,
+              493.75999450683594
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_band_top#1",
+          "model_as_code_mirror": [
+            "stone_band_top",
+            "right"
+          ]
+        }
+      },
+      "type": "mesh",
+      "uuid": "377918d8-79c3-5906-a389-b3f44069d87d",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "base": [
+            0,
+            -0.64,
+            0
+          ],
+          "top": [
+            0,
+            0.64,
+            0
+          ],
+          "left": [
+            -16.48,
+            0,
+            0
+          ],
+          "right": [
+            16.48,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            6.56
+          ],
+          "back": [
+            0,
+            0,
+            -6.56
+          ],
+          "-x": [
+            -16.48,
+            0,
+            0
+          ],
+          "+x": [
+            16.48,
+            0,
+            0
+          ],
+          "-y": [
+            0,
+            -0.64,
+            0
+          ],
+          "+y": [
+            0,
+            0.64,
+            0
+          ],
+          "-z": [
+            0,
+            0,
+            -6.56
+          ],
+          "+z": [
+            0,
+            0,
+            6.56
+          ],
+          "screen_left": [
+            -16.48,
+            0,
+            0
+          ],
+          "screen_right": [
+            16.48,
+            0,
+            0
+          ],
+          "anatomical_left": [
+            16.48,
+            0,
+            0
+          ],
+          "anatomical_right": [
+            -16.48,
+            0,
+            0
+          ]
+        },
+        "primitive": "box"
+      },
+      "model_as_code_spatial": {
+        "anchors": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "base": [
+            0,
+            -0.64,
+            0
+          ],
+          "top": [
+            0,
+            0.64,
+            0
+          ],
+          "left": [
+            -16.48,
+            0,
+            0
+          ],
+          "right": [
+            16.48,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            6.56
+          ],
+          "back": [
+            0,
+            0,
+            -6.56
+          ],
+          "-x": [
+            -16.48,
+            0,
+            0
+          ],
+          "+x": [
+            16.48,
+            0,
+            0
+          ],
+          "-y": [
+            0,
+            -0.64,
+            0
+          ],
+          "+y": [
+            0,
+            0.64,
+            0
+          ],
+          "-z": [
+            0,
+            0,
+            -6.56
+          ],
+          "+z": [
+            0,
+            0,
+            6.56
+          ],
+          "screen_left": [
+            -16.48,
+            0,
+            0
+          ],
+          "screen_right": [
+            16.48,
+            0,
+            0
+          ],
+          "anatomical_left": [
+            16.48,
+            0,
+            0
+          ],
+          "anatomical_right": [
+            -16.48,
+            0,
+            0
+          ]
+        },
+        "frames": {
+          "center": {
+            "origin": [
+              0,
+              0,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "base": {
+            "origin": [
+              0,
+              -0.64,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "top": {
+            "origin": [
+              0,
+              0.64,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "left": {
+            "origin": [
+              -16.48,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "right": {
+            "origin": [
+              16.48,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "front": {
+            "origin": [
+              0,
+              0,
+              6.56
+            ],
+            "forward": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "back": {
+            "origin": [
+              0,
+              0,
+              -6.56
+            ],
+            "forward": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "-x": {
+            "origin": [
+              -16.48,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "+x": {
+            "origin": [
+              16.48,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "-y": {
+            "origin": [
+              0,
+              -0.64,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "+y": {
+            "origin": [
+              0,
+              0.64,
+              0
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "-z": {
+            "origin": [
+              0,
+              0,
+              -6.56
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "+z": {
+            "origin": [
+              0,
+              0,
+              6.56
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          },
+          "screen_left": {
+            "origin": [
+              -16.48,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "screen_right": {
+            "origin": [
+              16.48,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "anatomical_left": {
+            "origin": [
+              16.48,
+              0,
+              0
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          },
+          "anatomical_right": {
+            "origin": [
+              -16.48,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "stone_lid",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "v0_0": [
+          -12.083802738769505,
+          12.639999999999999,
+          -7.039127306046139
+        ],
+        "v0_1": [
+          19.20616389128446,
+          12.639999999999999,
+          -2.0832834535716254
+        ],
+        "v0_2": [
+          17.203802738769504,
+          12.639999999999999,
+          10.55912730604614
+        ],
+        "v0_3": [
+          -14.086163891284459,
+          12.639999999999999,
+          5.603283453571625
+        ],
+        "v1_0": [
+          -12.083802738769505,
+          13.76,
+          -7.039127306046139
+        ],
+        "v1_1": [
+          19.20616389128446,
+          13.76,
+          -2.0832834535716254
+        ],
+        "v1_2": [
+          17.203802738769504,
+          13.76,
+          10.55912730604614
+        ],
+        "v1_3": [
+          -14.086163891284459,
+          13.76,
+          5.603283453571625
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "v0_0",
+            "v0_1",
+            "v0_2",
+            "v0_3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "v0_0": [
+              428.0,
+              362.0
+            ],
+            "v0_1": [
+              681.4400024414062,
+              362.0
+            ],
+            "v0_2": [
+              681.4400024414062,
+              464.3999938964844
+            ],
+            "v0_3": [
+              428.0,
+              464.3999938964844
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_lid#2"
+        },
+        "f1": {
+          "vertices": [
+            "v1_2",
+            "v1_1",
+            "v1_0",
+            "v1_3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "v1_2": [
+              331.0,
+              1.0
+            ],
+            "v1_1": [
+              433.3999938964844,
+              1.0
+            ],
+            "v1_0": [
+              433.3999938964844,
+              254.44000244140625
+            ],
+            "v1_3": [
+              331.0,
+              254.44000244140625
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_lid#3"
+        },
+        "f2": {
+          "vertices": [
+            "v1_1",
+            "v0_1",
+            "v0_0",
+            "v1_0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "v1_1": [
+              946.0,
+              284.0
+            ],
+            "v0_1": [
+              946.0,
+              292.9600067138672
+            ],
+            "v0_0": [
+              692.5599975585938,
+              292.9600067138672
+            ],
+            "v1_0": [
+              692.5599975585938,
+              284.0
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_lid#5"
+        },
+        "f3": {
+          "vertices": [
+            "v1_2",
+            "v0_2",
+            "v0_1",
+            "v1_1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "v1_2": [
+              989.0,
+              138.0
+            ],
+            "v0_2": [
+              989.0,
+              146.9600067138672
+            ],
+            "v0_1": [
+              886.6000061035156,
+              146.9600067138672
+            ],
+            "v1_1": [
+              886.6000061035156,
+              138.0
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_lid#1"
+        },
+        "f4": {
+          "vertices": [
+            "v1_2",
+            "v1_3",
+            "v0_3",
+            "v0_2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "v1_2": [
+              692.0,
+              273.0
+            ],
+            "v1_3": [
+              945.4400024414062,
+              273.0
+            ],
+            "v0_3": [
+              945.4400024414062,
+              281.9600067138672
+            ],
+            "v0_2": [
+              692.0,
+              281.9600067138672
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_lid#0"
+        },
+        "f5": {
+          "vertices": [
+            "v1_3",
+            "v1_0",
+            "v0_0",
+            "v0_3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "v1_3": [
+              886.0,
+              149.0
+            ],
+            "v1_0": [
+              988.3999938964844,
+              149.0
+            ],
+            "v0_0": [
+              988.3999938964844,
+              157.9600067138672
+            ],
+            "v0_3": [
+              886.0,
+              157.9600067138672
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_lid#4"
+        }
+      },
+      "type": "mesh",
+      "uuid": "a3406882-a13e-5cb0-b3ff-d14c92330ef2",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {
+          "base": [
+            0,
+            0,
+            0
+          ]
+        },
+        "primitive": null
+      },
+      "model_as_code_spatial": {
+        "anchors": {
+          "base": [
+            0,
+            0,
+            0
+          ]
+        },
+        "frames": {}
+      }
+    },
+    {
+      "name": "stone_lid_roof",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "r0": [
+          -12.083802738769505,
+          13.76,
+          -7.039127306046139
+        ],
+        "r1": [
+          19.20616389128446,
+          13.76,
+          -2.0832834535716254
+        ],
+        "r2": [
+          17.203802738769504,
+          13.76,
+          10.55912730604614
+        ],
+        "r3": [
+          -14.086163891284459,
+          13.76,
+          5.603283453571625
+        ],
+        "r4": [
+          -13.084983315026982,
+          15.84,
+          -0.7179219262372569
+        ],
+        "r5": [
+          18.204983315026983,
+          15.84,
+          4.237921926237257
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "r0",
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "r0": [
+              684.0,
+              362.0
+            ],
+            "r1": [
+              937.4400024414062,
+              362.0
+            ],
+            "r2": [
+              937.4400024414062,
+              464.3999938964844
+            ],
+            "r3": [
+              684.0,
+              464.3999938964844
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_lid_roof#2"
+        },
+        "f1": {
+          "vertices": [
+            "r5",
+            "r1",
+            "r0",
+            "r4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "r5": [
+              884.0,
+              195.0
+            ],
+            "r1": [
+              884.0,
+              248.8361358642578
+            ],
+            "r0": [
+              630.5599975585938,
+              248.8361358642578
+            ],
+            "r4": [
+              630.5599975585938,
+              195.0
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_lid_roof#4"
+        },
+        "f2": {
+          "vertices": [
+            "r3",
+            "r2",
+            "r5",
+            "r4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "r3": [
+              884.0,
+              193.0
+            ],
+            "r2": [
+              630.5599975585938,
+              193.0
+            ],
+            "r5": [
+              630.5599975585938,
+              139.1638641357422
+            ],
+            "r4": [
+              884.0,
+              139.1638641357422
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_lid_roof#0"
+        },
+        "f3": {
+          "vertices": [
+            "r0",
+            "r3",
+            "r4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "r0": [
+              329.0,
+              282.0
+            ],
+            "r3": [
+              226.60000610351562,
+              282.0
+            ],
+            "r4": [
+              277.8000030517578,
+              265.36000061035156
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_lid_roof#3"
+        },
+        "f4": {
+          "vertices": [
+            "r5",
+            "r2",
+            "r1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "r5": [
+              811.0,
+              98.0
+            ],
+            "r2": [
+              862.1999969482422,
+              114.63999938964844
+            ],
+            "r1": [
+              759.8000030517578,
+              114.63999938964844
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_lid_roof#1"
+        }
+      },
+      "type": "mesh",
+      "uuid": "33d0d0a3-696d-5809-8b93-09f9212aec56",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {
+          "base": [
+            0,
+            0,
+            0
+          ]
+        },
+        "primitive": null
+      },
+      "model_as_code_spatial": {
+        "anchors": {
+          "base": [
+            0,
+            0,
+            0
+          ]
+        },
+        "frames": {}
+      }
+    },
+    {
+      "name": "stone_fragment",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "v0_0": [
+          -17.941519521800785,
+          0.048,
+          7.256078267674751
+        ],
+        "v0_1": [
+          -14.664154385215582,
+          0.048,
+          5.198196404812874
+        ],
+        "v0_2": [
+          -12.528882198306352,
+          0.048,
+          8.262933373593699
+        ],
+        "v0_3": [
+          -15.3809909992828,
+          0.048,
+          10.475595884550279
+        ],
+        "v1_0": [
+          -17.941519521800785,
+          1.44,
+          7.256078267674751
+        ],
+        "v1_1": [
+          -14.664154385215582,
+          1.44,
+          5.198196404812874
+        ],
+        "v1_2": [
+          -12.528882198306352,
+          1.44,
+          8.262933373593699
+        ],
+        "v1_3": [
+          -15.3809909992828,
+          1.44,
+          10.475595884550279
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "v0_1",
+            "v0_2",
+            "v0_3",
+            "v0_0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "v0_1": [
+              725.0,
+              98.0
+            ],
+            "v0_2": [
+              754.8818969726562,
+              98.0
+            ],
+            "v0_3": [
+              756.3622894287109,
+              126.84014892578125
+            ],
+            "v0_0": [
+              723.5196075439453,
+              128.9236602783203
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_fragment#2"
+        },
+        "f1": {
+          "vertices": [
+            "v1_3",
+            "v1_2",
+            "v1_1",
+            "v1_0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "v1_3": [
+              690.0,
+              98.0
+            ],
+            "v1_2": [
+              718.8781127929688,
+              98.0
+            ],
+            "v1_1": [
+              720.4099578857422,
+              127.84260559082031
+            ],
+            "v1_0": [
+              689.6028594970703,
+              130.9062957763672
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_fragment#3"
+        },
+        "f2": {
+          "vertices": [
+            "v1_0",
+            "v1_1",
+            "v0_1",
+            "v0_0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "v1_0": [
+              154.0,
+              267.0
+            ],
+            "v1_1": [
+              184.95907592773438,
+              267.0
+            ],
+            "v0_1": [
+              184.95907592773438,
+              278.13600158691406
+            ],
+            "v0_0": [
+              154.0,
+              278.13600158691406
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_fragment#5"
+        },
+        "f3": {
+          "vertices": [
+            "v1_2",
+            "v0_2",
+            "v0_1",
+            "v1_1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "v1_2": [
+              217.0,
+              267.0
+            ],
+            "v0_2": [
+              217.0,
+              278.13600158691406
+            ],
+            "v0_1": [
+              187.11810302734375,
+              278.13600158691406
+            ],
+            "v1_1": [
+              187.11810302734375,
+              267.0
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_fragment#4"
+        },
+        "f4": {
+          "vertices": [
+            "v1_3",
+            "v0_3",
+            "v0_2",
+            "v1_2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "v1_3": [
+              906.0,
+              116.0
+            ],
+            "v0_3": [
+              906.0,
+              127.13600158691406
+            ],
+            "v0_2": [
+              877.1218872070312,
+              127.13600158691406
+            ],
+            "v1_2": [
+              877.1218872070312,
+              116.0
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_fragment#0"
+        },
+        "f5": {
+          "vertices": [
+            "v1_3",
+            "v1_0",
+            "v0_0",
+            "v0_3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "v1_3": [
+              119.0,
+              267.0
+            ],
+            "v1_0": [
+              151.90869140625,
+              267.0
+            ],
+            "v0_0": [
+              151.90869140625,
+              278.13600158691406
+            ],
+            "v0_3": [
+              119.0,
+              278.13600158691406
+            ]
+          },
+          "rotation": 0,
+          "model_as_code_chart": "stone_fragment#1"
+        }
+      },
+      "type": "mesh",
+      "uuid": "14ef2bc4-1507-505a-bd00-e479c3b57cd6",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {
+          "base": [
+            0,
+            0,
+            0
+          ]
+        },
+        "primitive": null
+      },
+      "model_as_code_spatial": {
+        "anchors": {
+          "base": [
+            0,
+            0,
+            0
+          ]
+        },
+        "frames": {}
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "root",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "de62c337-1acc-58e8-aa25-4db34539d25c",
+      "export": true,
+      "locked": false,
+      "visibility": true,
+      "autouv": 0,
+      "model_as_code_role": "folder"
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "de62c337-1acc-58e8-aa25-4db34539d25c",
+      "isOpen": true,
+      "children": [
+        "5d52dc8c-1ad2-5fbc-b733-e5b8be0e7a32",
+        "af453e36-10a7-54e8-9526-6d488408a546",
+        "ed7ef06b-b9ac-5ef9-9908-dc571a65a348",
+        "377918d8-79c3-5906-a389-b3f44069d87d",
+        "a3406882-a13e-5cb0-b3ff-d14c92330ef2",
+        "33d0d0a3-696d-5809-8b93-09f9212aec56",
+        "14ef2bc4-1507-505a-bd00-e479c3b57cd6"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "uuid": "d2268851-7ec7-4748-8caf-5e3dcfedf7a8",
+      "id": "0",
+      "name": "texture.png",
+      "relative_path": "texture.png",
+      "width": 1024,
+      "height": 512,
+      "uv_width": 1024,
+      "uv_height": 512,
+      "mode": "link",
+      "internal": false,
+      "saved": true,
+      "visible": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false
+    }
+  ],
+  "animations": [],
+  "resolution": {
+    "width": 1024,
+    "height": 512
+  }
+}

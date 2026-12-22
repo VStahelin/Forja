@@ -45,6 +45,8 @@ Um clique em um cartão de modelo carrega a prévia e os metadados à direita. *
 
 ## Comandos para agentes
 
+A lista completa de skills, comandos e acervo está em [O que a Forja tem](AGENTS.md#o-que-a-forja-tem).
+
 Use o mesmo ID no 2D e no 3D para juntar as duas partes do jogo em `generated/projects/<id>/`. Rode estes comandos na raiz do workspace:
 
 ```powershell

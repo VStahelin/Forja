@@ -1,0 +1,10 @@
+{
+  "targets": [
+    {
+      "id": "default",
+      "format": "glb",
+      "output": "cuspidor/exports/cuspidor.glb",
+      "runtime_role": "default"
+    }
+  ]
+}

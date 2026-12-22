@@ -2,11 +2,16 @@
   "name": "asset-forge-workspace",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node hub/server.mjs",
     "forge": "node hub/cli.mjs",
     "adopt": "node hub/adopt.mjs",
-    "test": "node hub/test.mjs"
+    "test": "node hub/test.mjs",
+    "validar": "node .agents/skills/ciclo-de-vida/scripts/validar.mjs",
+    "alinhar": "node .agents/skills/alinhar-pixel-art/scripts/alinhar.mjs",
+    "kit-godot": "node .agents/skills/instalar-kit-godot/scripts/instalar.mjs"
   }
 }

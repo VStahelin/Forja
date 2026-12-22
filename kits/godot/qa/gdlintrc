@@ -1,0 +1,4 @@
+# gdlint roda a partir desta pasta. As duas regras desligadas só reclamam de estilo. Reative se o projeto quiser.
+disable:
+  - max-line-length
+  - class-definitions-order

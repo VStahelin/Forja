@@ -1,0 +1,31 @@
+# Estados dos assets · Medieval Run Battle
+
+Estados: A fazer, Conceito, Gerado, Na cena, Testado.
+
+| Asset | Tipo | Nome na engine | Estado | Observação |
+| :--- | :--- | :--- | :--- | :--- |
+| Guerreiro (herói) | personagem | SK_Char_Warrior_01 | Gerado | 326 tri, 1,81 m com chifres, textura 256×128. Copiado para o Godot |
+| Goblin saqueador | inimigo | SK_Char_GoblinRaider_01 | Gerado | 206 tri, 1,13 m, 128×128, Eye_L/Eye_R |
+| Esqueleto | inimigo | SK_Char_SkeletonBlock_01 | Gerado | 218 tri, 1,75 m, 128×128. PV-02 falha (espada à frente, esperado) |
+| Orc de escudo | inimigo | SK_Char_OrcShield_01 | Gerado | 266 tri, 1,88 m, 256×128. PV-02 falha (escudo à frente, esperado) |
+| Rua de pedra (3 variações) | cenario | SM_Env_RoadCobble_2x2_01..03 | Gerado | 2 tri, 128×128 (64×64 úteis), encaixam sem costura |
+| Meio-fio | cenario | SM_Env_Curb_2m | Gerado | 12 tri, 0,19 m |
+| Calçada | cenario | SM_Env_Sidewalk_2x2 | Gerado | 12 tri, laje 0,19 m de altura, 512×256 |
+| Mureta em ruína 1/2/3 m | cenario | SM_Env_RuinWall_2m_H1..H3 | Gerado | 48 tri, 256×128 |
+| Poste com lampião | prop_grande | SM_Prop_LampPost_01 | Gerado | 132 tri, 3,19 m, nó Lantern |
+| Moldura do portal | prop_grande | SM_Prop_GateFrame_01 | Gerado | 228 tri, vão de 7 m, 512×512 |
+| Machado de arremesso | arma | SM_Prop_ThrowingAxe_01 | Gerado | 60 tri, pivô no centro |
+| Barril | prop | SM_Prop_Barrel_01 | Gerado | 48 tri |
+| Tufos de grama (3), sombra blob, portal ouro/vermelho, ícones machado/espada | sprite/textura/icone | T_Decal_*, T_FX_*, ICO_Icon_* | Gerado | 8 PNG em `2d/assets/` |
+
+[Stonepass · 11 variantes e estados por módulo](lotes/2026-12-19-stonepass.md)
+
+[Stonehud e lanterna · na cena](lotes/2026-12-19-stonehud-lanterna.md)
+
+[Portais Stonepass](lotes/2026-12-19-portais.md) · Gold, Red, Purple, Blue · Na cena · aguardando revisão do Vitor
+
+[Ogro do Pedágio, Troll Club e HUD](lotes/2026-12-19-ogro.md) · Na cena · aguardando revisão do Vitor
+
+[Retratos de classe](lotes/2026-12-20-retratos.md) · 11 ícones · Na cena · V6 e V7 aguardando revisão do Vitor
+
+

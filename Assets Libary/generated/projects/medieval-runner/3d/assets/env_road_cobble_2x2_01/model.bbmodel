@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "env_road_cobble_2x2_01",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {
+    "model_as_code": {
+      "version": 3,
+      "uv_ready": true,
+      "modeling_mode": "box",
+      "orientation": {
+        "up": "+Y",
+        "front": "+Z"
+      },
+      "validation_policy": {
+        "check_coplanar": true
+      },
+      "sockets": {},
+      "chains": {},
+      "armature_chains": {},
+      "binding_policies": {},
+      "uv_packing": {
+        "start_size": [
+          32,
+          32
+        ],
+        "allow_rectangular": true,
+        "uv_scale": 2,
+        "max_size": 512,
+        "fixed_texture_size": false,
+        "island_padding": 1,
+        "require_integer_uvs": true,
+        "layout": "faces"
+      }
+    }
+  },
+  "elements": [
+    {
+      "name": "cobble_road",
+      "color": 0,
+      "origin": [
+        -16,
+        0,
+        -16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "c16d4d7b": [
+          0,
+          0,
+          0
+        ],
+        "c89536f7": [
+          32,
+          0,
+          0
+        ],
+        "a3213eb8": [
+          32,
+          0,
+          32
+        ],
+        "dfd3b604": [
+          0,
+          0,
+          32
+        ]
+      },
+      "faces": {
+        "quad": {
+          "vertices": [
+            "c16d4d7b",
+            "c89536f7",
+            "a3213eb8",
+            "dfd3b604"
+          ],
+          "texture": 0,
+          "uv": {
+            "c16d4d7b": [
+              1,
+              1
+            ],
+            "c89536f7": [
+              65,
+              1
+            ],
+            "a3213eb8": [
+              65,
+              65
+            ],
+            "dfd3b604": [
+              1,
+              65
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "79ee3477-66cc-5cec-9e0f-ab9569739cf8",
+      "model_as_code_geometry_kind": "rectangular_quad",
+      "model_as_code_spatial": {
+        "anchors": {
+          "center": [
+            16,
+            0,
+            16
+          ]
+        },
+        "frames": {
+          "center": {
+            "origin": [
+              16,
+              0,
+              16
+            ],
+            "forward": [
+              0,
+              1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "root",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "de62c337-1acc-58e8-aa25-4db34539d25c",
+      "export": true,
+      "locked": false,
+      "visibility": true,
+      "autouv": 0,
+      "model_as_code_role": "folder"
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "de62c337-1acc-58e8-aa25-4db34539d25c",
+      "isOpen": true,
+      "children": [
+        "79ee3477-66cc-5cec-9e0f-ab9569739cf8"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "uuid": "cef86cbe-9362-4073-bfe8-0ae8c81ab65d",
+      "id": "0",
+      "name": "texture.png",
+      "relative_path": "texture.png",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "mode": "link",
+      "internal": false,
+      "saved": true,
+      "visible": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false
+    }
+  ],
+  "animations": [],
+  "resolution": {
+    "width": 128,
+    "height": 128
+  }
+}
