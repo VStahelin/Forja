@@ -125,6 +125,12 @@
     }
   },
   "paleta": [
+    {"hex": "#a96c36", "papel": "pelo_hamster"},
+    {"hex": "#c47d3f", "papel": "pelo_hamster"},
+    {"hex": "#c0905a", "papel": "pelo_hamster"},
+    {"hex": "#dcaa66", "papel": "pelo_hamster"},
+    {"hex": "#c08474", "papel": "pelo_hamster"},
+    {"hex": "#e8dcc6", "papel": "pelo_hamster"},
     {
       "hex": "#070c0e",
       "papel": "breu"

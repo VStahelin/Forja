@@ -2020,6 +2020,105 @@
         }
       },
       "default_variant": "default"
+    },
+    "char_hamster_dourado_01": {
+      "name": "char_hamster_dourado_01",
+      "model": "assets/char_hamster_dourado_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_dourado_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_dourado_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_malhado_01": {
+      "name": "char_hamster_malhado_01",
+      "model": "assets/char_hamster_malhado_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_malhado_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_malhado_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_cavaleiro_01": {
+      "name": "char_hamster_cavaleiro_01",
+      "model": "assets/char_hamster_cavaleiro_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_cavaleiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_cavaleiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_guerreiro_01": {
+      "name": "char_hamster_guerreiro_01",
+      "model": "assets/char_hamster_guerreiro_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_guerreiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_guerreiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_semente_01": {
+      "name": "prop_hamster_semente_01",
+      "model": "assets/prop_hamster_semente_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_semente_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_semente_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_espada_01": {
+      "name": "prop_hamster_espada_01",
+      "model": "assets/prop_hamster_espada_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_espada_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_espada_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_machado_01": {
+      "name": "prop_hamster_machado_01",
+      "model": "assets/prop_hamster_machado_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_machado_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_machado_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_escudo_aco_01": {
+      "name": "prop_hamster_escudo_aco_01",
+      "model": "assets/prop_hamster_escudo_aco_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_escudo_aco_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_escudo_aco_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_escudo_madeira_01": {
+      "name": "prop_hamster_escudo_madeira_01",
+      "model": "assets/prop_hamster_escudo_madeira_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_escudo_madeira_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_escudo_madeira_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }
