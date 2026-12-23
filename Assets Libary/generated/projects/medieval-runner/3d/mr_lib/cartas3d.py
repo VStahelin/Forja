@@ -520,6 +520,174 @@ def ic_lamina_gelo(k):
         faisca(b, x, y, t, 2, 'white')
 
 
+def ic_estopim(k):
+    """Crânio com pavio aceso, rachado de brasa: quem morre queimando explode."""
+    b = loc(k)
+    b('osso', 0, 1.0, 0, 13.0, 10.0, 8.0)
+    b('osso', 0, 1.6, 0, 15.0, 6.4, 7.2)
+    b('osso', 0, -5.6, 0.4, 8.6, 5.0, 6.8)
+    for s in (-1, 1):
+        b('dark', s * 3.4, 0.6, 4.0, 4.2, 4.2, 0.8)
+        b('fogo', s * 3.4, 0.4, 4.6, 2.6, 2.6, 0.6, 45)
+    b('dark', 0, -2.6, 3.9, 1.8, 2.0, 0.8, 45)
+    for x in (-2.7, -0.9, 0.9, 2.7):
+        b('dark', x, -6.4, 3.8, 0.7, 2.8, 0.6)
+    for x, y, L, r in ((-3.6, 4.8, 3.6, 30), (-5.0, 3.6, 2.6, -40), (4.6, 4.8, 3.2, -26)):
+        b('fogo', x, y, 4.1, 1.0, L, 0.7, r)
+    for x, y, r in ((0.4, 7.4, -8), (1.6, 9.6, -36)):
+        b('perg', x, y, 0, 1.7, 3.4, 1.7, r)
+    chama(b, 3.8, 12.0, 6.4, 0.6)
+    for x, y, t in ((-8.6, 9.0, 2.4), (-9.6, -5.6, 2.0), (9.2, -5.0, 2.4)):
+        b('fogo', x, y, 0, t, t, 1.4, 45)
+
+
+def ic_quebra_gelo(k):
+    """Cristal partido por uma bota de ferro em disparada."""
+    b = loc(k)
+    for x, y, L, w, r in ((5.6, -8.0, 17.0, 5.0, 4), (9.6, -8.0, 11.0, 4.0, -24), (2.4, -8.4, 9.0, 3.6, 26)):
+        cristal(b, x, y, L, w, r, -1.0)
+    for x, y, L, r in ((3.6, 6.4, 5.0, 58), (12.0, 6.6, 4.4, -50), (9.0, 10.4, 3.6, 12)):
+        cristal(b, x, y, L, 2.2, r, 1.6)
+    f = loc(k, -4.6, -0.6, 2.4, 14)
+    f('steel', 0, 3.4, 0, 5.4, 9.0, 5.0)
+    f('plate', 0, 8.0, 0.1, 6.6, 2.0, 5.8)
+    f('ouro', 0, 6.4, 0.1, 6.0, 0.9, 5.4)
+    f('iron', 0, -1.4, 0, 6.0, 1.6, 5.6)
+    f('steel', 1.6, -3.8, 0, 8.6, 3.8, 5.2)
+    f('plate', 6.0, -4.2, 0.1, 3.2, 2.8, 4.6)
+    f('leather', 1.8, -6.2, 0, 10.4, 1.3, 5.4)
+    for y, L in ((5.0, 4.6), (0.6, 6.0), (-4.0, 4.0)):
+        b('white', -11.6 + 0.3 * L, y, 0, L, 1.1, 0.8, 0)
+
+
+def ic_rastro_brasas(k):
+    """Bota que deixa chamas no chão atrás do dash."""
+    b = loc(k)
+    for i, (x, t) in enumerate(((-11.4, 3.6), (-6.4, 5.0), (-0.6, 6.6))):
+        b('piche', x, -9.6, 0, t * 1.15, 1.8, 5.0)
+        chama(b, x, -7.0 + 0.24 * t, t, 0.4 * i)
+    f = loc(k, 5.8, 1.6, 2.6, -14)
+    f('leather', 0, 4.2, 0, 5.6, 10.0, 5.0)
+    f('red', 0, 9.0, 0.1, 7.0, 2.6, 5.8)
+    f('brass', 0, 2.0, 0.1, 6.2, 1.3, 5.4)
+    f('ouro', 0.4, 2.0, 2.9, 2.0, 2.0, 0.8, 45)
+    f('leather', 1.8, -2.4, 0, 9.0, 4.2, 5.2)
+    f('steel', 6.0, -2.8, 0.1, 2.8, 3.4, 5.4)
+    f('wood', 1.8, -5.1, 0, 10.6, 1.4, 5.6)
+    f('fogo', -3.4, -4.4, 0.4, 2.4, 2.4, 4.0, 45)
+
+
+def ic_troco(k):
+    """Broquel que devolve um leque de machados."""
+    for i, r in enumerate((52, 0, -52)):
+        q = math.radians(r)
+        machado(loc(k, -math.sin(q) * 11, math.cos(q) * 9.4 - 1.6, -2.4 - 0.4 * i, r, 0.66), -1 if r > 0 else 1, 'plate')
+    b = loc(k, 0, -4.4)
+    for r in (0, 30, 60):
+        b('iron', 0, 0, 0, 13.4, 13.4, 2.4, r)
+        b('wood', 0, 0, 0.5, 11.0, 11.0, 2.4, r)
+    for r in (0, 45):
+        b('brass', 0, 0, 1.8, 6.2, 6.2, 1.6, r)
+        b('ouro', 0, 0, 3.0, 3.6, 3.6, 1.6, r)
+    for i in range(6):
+        a = math.tau * i / 6 + 0.26
+        b('plate', math.sin(a) * 6.4, math.cos(a) * 6.4, 1.6, 1.5, 1.5, 1.0)
+    faisca(b, 5.4, 6.2, 5.0, 4.4)
+
+
+def ic_mao_cobrador(k):
+    """Manopla de ferro que atira a moeda do pedágio."""
+    f = loc(k, -3.2, -3.8, 0, -30)
+    f('red', 0, -8.2, 0, 8.6, 3.6, 6.0)
+    f('ouro', 0, -6.0, 0.1, 9.2, 1.3, 6.4)
+    f('steel', 0, -3.6, 0, 7.4, 4.0, 5.4)
+    f('steel', 0, 1.4, 0, 9.0, 7.0, 5.0)
+    f('plate', 0, 1.6, 2.4, 6.6, 4.4, 1.0)
+    for i in range(4):
+        x = -3.5 + 2.35 * i
+        f('iron', x, 5.6, 0.6, 2.1, 2.2, 4.4)
+        f('steel', x, 7.6 + 0.3 * (i in (1, 2)), 1.3, 2.0, 3.0, 3.4)
+    f('steel', 5.6, 1.6, 1.4, 2.4, 5.6, 3.0, -28)
+    b = loc(k)
+    for r in (0, 30, 60):
+        b('ouro', 7.2, 8.6, 2.0, 7.0, 7.0, 1.8, r)
+    b('brass', 7.2, 8.6, 3.2, 3.6, 3.6, 0.8, 45)
+    for x, y, L in ((1.6, 3.4, 4.6), (4.6, 1.2, 4.0), (0.0, 7.6, 3.6)):
+        b('glow', x + 1.2, y + 0.4, 3.2, 1.1, L, 0.8, -42)
+    for r in (0, 45):
+        b('ouro', 9.6, -6.4, 1.0, 4.2, 4.2, 1.5, r)
+    b('brass', 9.6, -6.4, 2.0, 1.9, 1.9, 0.6)
+
+
+def coracao(b, mat, borda, f=1.0, z=0.0):
+    """Coração do ícone de vida, em outra cor e escala."""
+    b(mat, 0, 0, z, 9.4 * f, 9.4 * f, 4.4, 45)
+    for s in (-1, 1):
+        b(mat, s * 3.7 * f, 3.6 * f, z + 0.1 * s, 3.8 * f, 9.4 * f, 4.2)
+        b(mat, s * 3.7 * f, 3.2 * f, z, 6.6 * f, 7.6 * f, 4.0)
+        b(mat, s * 4.4 * f, 2.6 * f, z + 0.1, 7.6 * f, 5.0 * f, 4.1)
+        if borda:
+            b(borda, s * 5.2 * f, -1.0 * f, z + 1.2, 2.0 * f, 7.6 * f, 3.4, s * -45)
+
+
+def ic_fio_navalha(k):
+    """Coração atravessado por uma lâmina, sangrando: poder com a vida no fim."""
+    b = loc(k, 0, 1.6, 0, 0, 1.08)
+    coracao(b, 'rubi', 'red')
+    b('white', -5.2, 5.4, 2.4, 2.8, 2.0, 0.8)
+    b('white', -6.4, 3.6, 2.4, 1.4, 1.8, 0.8)
+    for x, y, L, r in ((3.2, 3.4, 4.0, -40), (4.2, 0.6, 3.6, 34), (-0.4, -3.0, 3.6, -30)):
+        b('dark', x, y, 3.0, 1.0, L, 0.8, r)
+    espada(loc(k, -0.6, 2.0, 5.0, 124, 1.0), 'steel', 'plate', 3.2)
+    f = loc(k)
+    for x, y, t in ((-6.4, -9.0, 2.6), (-1.6, -12.4, 2.2)):
+        f('rubi', x, y, 1.0, t, t, 1.4, 45)
+        f('rubi', x, y + 0.75 * t, 1.0, t * 0.5, t, 1.2)
+
+
+def ic_pacto_vidro(k):
+    """Coração de vidro rachado sobre um aro de ferro com pedra de pacto."""
+    b = loc(k, 0, 1.4, 0, 0, 1.12)
+    coracao(b, 'gelo', 'geloe')
+    for s in (-1, 1):
+        b('geloe', s * 7.6, 2.2, 0.6, 1.6, 4.6, 4.0)
+    b('white', -4.4, 5.6, 2.4, 3.0, 1.8, 0.8)
+    b('white', -5.8, 3.8, 2.4, 1.4, 1.8, 0.8)
+    for x, y, L, r in ((0.8, 3.0, 4.4, 26), (0.9, -0.4, 3.8, -30), (0.7, -3.8, 4.4, 24), (3.0, 1.2, 4.0, -66), (-1.6, -2.0, 3.4, 62)):
+        b('dark', x, y, 3.0, 0.9, L, 0.8, r)
+    f = loc(k)
+    for s in (-1, 1):
+        f('iron', s * 5.4, -8.0, 1.0, 2.4, 9.4, 5.4, s * -52)
+        f('plate', s * 9.2, -4.6, 1.2, 2.2, 3.4, 5.0, s * -24)
+    f('iron', 0, -10.8, 1.2, 4.8, 4.8, 5.4, 45)
+    f('magia', 0, -10.8, 4.2, 2.6, 2.6, 0.8, 45)
+    for x, y, t in ((9.8, 11.4, 2.8), (0.4, 11.6, 2.2), (12.2, 7.4, 1.8)):
+        f('gelo', x, y, 0, t, t, 1.4, 30)
+
+
+def ic_caca_marcado(k):
+    """Mira de ferro em volta de um crânio inimigo, com a pena do corvo."""
+    b = loc(k)
+    for i in range(16):
+        a = math.tau * i / 16
+        b('rubi' if i % 4 else 'red', math.sin(a) * 9.4, math.cos(a) * 9.4, 0, 4.0, 1.9, 1.8, -math.degrees(a))
+    for i in range(4):
+        a = math.tau * i / 4
+        b('plate', math.sin(a) * 10.2, math.cos(a) * 10.2, 0.8, 1.7, 5.6, 1.8, -math.degrees(a))
+    b('osso', 0, 1.0, 0, 8.6, 6.8, 5.4)
+    b('osso', 0, -3.4, 0.2, 5.6, 3.4, 4.6)
+    for s in (-1, 1):
+        b('dark', s * 2.2, 0.8, 2.6, 2.7, 2.7, 0.8)
+        b('olho', s * 2.2, 0.8, 3.2, 1.3, 1.3, 0.6)
+        b('osso', s * 5.0, 4.2, 0, 1.9, 4.6, 2.4, s * -34)
+    for x in (-1.4, 0, 1.4):
+        b('dark', x, -4.0, 2.5, 0.6, 2.0, 0.6)
+    f = loc(k, 7.6, -7.4, 3.0, 38)
+    f('mazul', 0, 1.6, 0, 3.6, 9.0, 1.0)
+    f('dark', 0, 6.0, 0.1, 2.4, 2.4, 0.9, 45)
+    f('perg', 0, -0.8, 0.5, 0.8, 13.0, 1.0)
+
+
 ICONES = {n[3:]: f for n, f in list(globals().items()) if n.startswith('ic_')}
 
 

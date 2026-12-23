@@ -3340,6 +3340,204 @@
         }
       },
       "default_variant": "default"
+    },
+    "prop_run_portal_maldito_01": {
+      "name": "prop_run_portal_maldito_01",
+      "model": "assets/prop_run_portal_maldito_01/model.bbmodel",
+      "scripts": "scripts/prop_run_portal_maldito_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_portal_maldito_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_estandarte_desafio_01": {
+      "name": "prop_run_estandarte_desafio_01",
+      "model": "assets/prop_run_estandarte_desafio_01/model.bbmodel",
+      "scripts": "scripts/prop_run_estandarte_desafio_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_estandarte_desafio_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_bola_fogo_01": {
+      "name": "prop_run_bola_fogo_01",
+      "model": "assets/prop_run_bola_fogo_01/model.bbmodel",
+      "scripts": "scripts/prop_run_bola_fogo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_bola_fogo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_martelo_julgamento_01": {
+      "name": "prop_run_martelo_julgamento_01",
+      "model": "assets/prop_run_martelo_julgamento_01/model.bbmodel",
+      "scripts": "scripts/prop_run_martelo_julgamento_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_martelo_julgamento_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_pedra_trovao_01": {
+      "name": "prop_run_pedra_trovao_01",
+      "model": "assets/prop_run_pedra_trovao_01/model.bbmodel",
+      "scripts": "scripts/prop_run_pedra_trovao_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_pedra_trovao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_barril_incendiario_01": {
+      "name": "prop_run_barril_incendiario_01",
+      "model": "assets/prop_run_barril_incendiario_01/model.bbmodel",
+      "scripts": "scripts/prop_run_barril_incendiario_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_barril_incendiario_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_mangual_triplo_01": {
+      "name": "prop_run_mangual_triplo_01",
+      "model": "assets/prop_run_mangual_triplo_01/model.bbmodel",
+      "scripts": "scripts/prop_run_mangual_triplo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_mangual_triplo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_lanca_luz_01": {
+      "name": "prop_run_lanca_luz_01",
+      "model": "assets/prop_run_lanca_luz_01/model.bbmodel",
+      "scripts": "scripts/prop_run_lanca_luz_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_lanca_luz_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_corvo_revoada_01": {
+      "name": "prop_run_corvo_revoada_01",
+      "model": "assets/prop_run_corvo_revoada_01/model.bbmodel",
+      "scripts": "scripts/prop_run_corvo_revoada_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_corvo_revoada_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_frasco_praga_01": {
+      "name": "prop_run_frasco_praga_01",
+      "model": "assets/prop_run_frasco_praga_01/model.bbmodel",
+      "scripts": "scripts/prop_run_frasco_praga_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_frasco_praga_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_estopim_01": {
+      "name": "prop_carta_estopim_01",
+      "model": "assets/prop_carta_estopim_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_estopim_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_estopim_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_quebra_gelo_01": {
+      "name": "prop_carta_quebra_gelo_01",
+      "model": "assets/prop_carta_quebra_gelo_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_quebra_gelo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_quebra_gelo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_rastro_brasas_01": {
+      "name": "prop_carta_rastro_brasas_01",
+      "model": "assets/prop_carta_rastro_brasas_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_rastro_brasas_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_rastro_brasas_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_troco_01": {
+      "name": "prop_carta_troco_01",
+      "model": "assets/prop_carta_troco_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_troco_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_troco_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_mao_cobrador_01": {
+      "name": "prop_carta_mao_cobrador_01",
+      "model": "assets/prop_carta_mao_cobrador_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_mao_cobrador_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_mao_cobrador_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_fio_navalha_01": {
+      "name": "prop_carta_fio_navalha_01",
+      "model": "assets/prop_carta_fio_navalha_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_fio_navalha_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_fio_navalha_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_pacto_vidro_01": {
+      "name": "prop_carta_pacto_vidro_01",
+      "model": "assets/prop_carta_pacto_vidro_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_pacto_vidro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_pacto_vidro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_carta_caca_marcado_01": {
+      "name": "prop_carta_caca_marcado_01",
+      "model": "assets/prop_carta_caca_marcado_01/model.bbmodel",
+      "scripts": "scripts/prop_carta_caca_marcado_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_carta_caca_marcado_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }

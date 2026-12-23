@@ -41,3 +41,5 @@ Estados: A fazer, Conceito, Gerado, Na cena, Testado.
 [Cargas da carroça de guerra](lotes/2026-12-22-run-cargas.md) · 2 peças · No jogo, falta ligar · aguardando revisão do Vitor
 
 [Magias, alma, posto e efeitos 3D da run](lotes/2026-12-22-run-magias.md) · 8 peças · No jogo, falta ligar · aguardando revisão do Vitor
+
+[Peças das novas mecânicas da run](lotes/2026-12-23-run-mecanicas.md) · 10 peças e 8 ícones · Falta ligar no jogo · aguardando revisão do Vitor
