@@ -1,1 +1,4872 @@
-{"meta":{"format_version":"5.0","model_format":"free","box_uv":false},"name":"prop_heroi_racha_cancela_01","model_identifier":"","visible_box":[1,1,0],"variable_placeholders":"","variable_placeholder_buttons":[],"timeline_setups":[],"unhandled_root_fields":{"model_as_code":{"version":3,"uv_ready":true,"modeling_mode":"free","orientation":{"up":"+Y","front":"+Z"},"validation_policy":{"check_coplanar":true},"sockets":{},"chains":{},"armature_chains":{},"binding_policies":{},"uv_sharing":[],"uv_packing":{"start_size":[32,32],"allow_rectangular":true,"uv_scale":2,"max_size":512,"fixed_texture_size":false,"island_padding":1,"require_integer_uvs":false,"layout":"faces"}}},"elements":[{"name":"oak_0001_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.4256,-6.6656,-0.4256],"1":[-0.4256,-6.6656,0.4256],"2":[-0.4256,11.5936,-0.4256],"3":[-0.4256,11.5936,0.4256],"4":[0.4256,-6.6656,-0.4256],"5":[0.4256,-6.6656,0.4256],"6":[0.4256,11.5936,-0.4256],"7":[0.4256,11.5936,0.4256]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[1.1488,37.7592],"1":[2.8512,37.7592],"2":[1.1488,1.2408000000000001],"3":[2.8512,1.2408000000000001]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[5.1488,37.7592],"5":[6.8512,37.7592],"6":[5.1488,1.2408000000000001],"7":[6.8512,1.2408000000000001]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[58.1488,15.1488],"1":[58.1488,16.8512],"4":[59.8512,15.1488],"5":[59.8512,16.8512]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[60.1488,10.1488],"3":[60.1488,11.8512],"6":[61.8512,10.1488],"7":[61.8512,11.8512]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[9.1488,37.7592],"2":[9.1488,1.2408000000000001],"4":[10.8512,37.7592],"6":[10.8512,1.2408000000000001]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[13.1488,37.7592],"3":[13.1488,1.2408000000000001],"5":[14.8512,37.7592],"7":[14.8512,1.2408000000000001]},"rotation":0}},"type":"mesh","uuid":"5680f7d1-a3c5-532d-af8e-6161e7d6c3bc","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"leather_0002_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.5498,-1.5898,-0.5498],"1":[-0.5498,-1.5898,0.5498],"2":[-0.5498,1.7178,-0.5498],"3":[-0.5498,1.7178,0.5498],"4":[0.5498,-1.5898,-0.5498],"5":[0.5498,-1.5898,0.5498],"6":[0.5498,1.7178,-0.5498],"7":[0.5498,1.7178,0.5498]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[30.4004,60.8076],"1":[32.5996,60.8076],"2":[30.4004,54.1924],"3":[32.5996,54.1924]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[24.4004,39.8076],"5":[26.5996,39.8076],"6":[24.4004,33.1924],"7":[26.5996,33.1924]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[65.4004,46.4004],"1":[65.4004,48.5996],"4":[67.5996,46.4004],"5":[67.5996,48.5996]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[68.4004,51.4004],"3":[68.4004,53.5996],"6":[70.5996,51.4004],"7":[70.5996,53.5996]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[23.4004,7.8076],"2":[23.4004,1.1924000000000001],"4":[25.5996,7.8076],"6":[25.5996,1.1924000000000001]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[23.4004,16.8076],"3":[23.4004,10.1924],"5":[25.5996,16.8076],"7":[25.5996,10.1924]},"rotation":0}},"type":"mesh","uuid":"826c6ec7-2d97-5815-aff0-6b9ebc18ee4c","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"leather_0003_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.5939,3.8061,-0.5939],"1":[-0.5939,3.8061,0.5939],"2":[-0.5939,6.2419,-0.5939],"3":[-0.5939,6.2419,0.5939],"4":[0.5939,3.8061,-0.5939],"5":[0.5939,3.8061,0.5939],"6":[0.5939,6.2419,-0.5939],"7":[0.5939,6.2419,0.5939]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[48.3122,5.9358],"1":[50.6878,5.9358],"2":[48.3122,1.0641999999999996],"3":[50.6878,1.0641999999999996]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[48.3122,12.9358],"5":[50.6878,12.9358],"6":[48.3122,8.0642],"7":[50.6878,8.0642]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[68.3122,56.3122],"1":[68.3122,58.6878],"4":[70.6878,56.3122],"5":[70.6878,58.6878]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[56.3122,1.3122],"3":[56.3122,3.6878],"6":[58.6878,1.3122],"7":[58.6878,3.6878]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[40.3122,36.9358],"2":[40.3122,32.0642],"4":[42.6878,36.9358],"6":[42.6878,32.0642]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[40.3122,43.9358],"3":[40.3122,39.0642],"5":[42.6878,43.9358],"7":[42.6878,39.0642]},"rotation":0}},"type":"mesh","uuid":"89ab57e7-0b5b-572f-8f71-6381e45cd5ea","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"iron_0004_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.6176,-7.6576,-0.6176],"1":[-0.6176,-7.6576,0.6176],"2":[-0.6176,-6.2944,-0.6176],"3":[-0.6176,-6.2944,0.6176],"4":[0.6176,-7.6576,-0.6176],"5":[0.6176,-7.6576,0.6176],"6":[0.6176,-6.2944,-0.6176],"7":[0.6176,-6.2944,0.6176]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[40.2648,48.8632],"1":[42.7352,48.8632],"2":[40.2648,46.1368],"3":[42.7352,46.1368]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[60.2648,43.8632],"5":[62.7352,43.8632],"6":[60.2648,41.1368],"7":[62.7352,41.1368]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[60.2648,46.2648],"1":[60.2648,48.7352],"4":[62.7352,46.2648],"5":[62.7352,48.7352]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[63.2648,51.2648],"3":[63.2648,53.7352],"6":[65.7352,51.2648],"7":[65.7352,53.7352]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[63.2648,58.8632],"2":[63.2648,56.1368],"4":[65.7352,58.8632],"6":[65.7352,56.1368]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[65.2648,43.8632],"3":[65.2648,41.1368],"5":[67.7352,43.8632],"7":[67.7352,41.1368]},"rotation":0}},"type":"mesh","uuid":"9f9fdc88-15bc-5973-9149-67d6883c6edb","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"iron_0005_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.7258,7.9782,-0.8058],"1":[-0.7258,7.9782,0.8058],"2":[-0.7258,11.9898,-0.8058],"3":[-0.7258,11.9898,0.8058],"4":[0.7258,7.9782,-0.8058],"5":[0.7258,7.9782,0.8058],"6":[0.7258,11.9898,-0.8058],"7":[0.7258,11.9898,0.8058]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[17.3884,9.511600000000001],"1":[20.6116,9.511600000000001],"2":[17.3884,1.4883999999999995],"3":[20.6116,1.4883999999999995]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[17.3884,20.5116],"5":[20.6116,20.5116],"6":[17.3884,12.488399999999999],"7":[20.6116,12.488399999999999]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[49.0484,58.3884],"1":[49.0484,61.6116],"4":[51.9516,58.3884],"5":[51.9516,61.6116]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[54.0484,58.3884],"3":[54.0484,61.6116],"6":[56.9516,58.3884],"7":[56.9516,61.6116]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[17.0484,31.5116],"2":[17.0484,23.4884],"4":[19.9516,31.5116],"6":[19.9516,23.4884]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[19.0484,42.5116],"3":[19.0484,34.4884],"5":[21.9516,42.5116],"7":[21.9516,34.4884]},"rotation":0}},"type":"mesh","uuid":"d657940b-9f0f-5878-92ac-37622a1c15fa","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"iron_0006_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.48,11.904,-0.48],"1":[-0.48,11.904,0.48],"2":[-0.48,13.504,0],"3":[0.48,11.904,-0.48],"4":[0.48,11.904,0.48],"5":[0.48,13.504,0]},"faces":{"f0":{"vertices":["0","1","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[55.04,55.6],"1":[56.96,55.6],"2":[56,52.4]},"rotation":0},"f1":{"vertices":["3","5","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"3":[56.04,48.6],"4":[57.96,48.6],"5":[57,45.4]},"rotation":0},"f2":{"vertices":["3","4","1","0"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[63.04,61.04],"1":[63.04,62.96],"3":[64.96,61.04],"4":[64.96,62.96]},"rotation":0},"f3":{"vertices":["4","5","2","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"1":[59.04,54.670449041425684],"2":[59.04,51.32955095857431],"4":[60.96,54.670449041425684],"5":[60.96,51.32955095857431]},"rotation":0},"f4":{"vertices":["5","3","0","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[59.04,60.670449041425684],"2":[59.04,57.32955095857431],"3":[60.96,60.670449041425684],"5":[60.96,57.32955095857431]},"rotation":0}},"type":"mesh","uuid":"fd55d050-7766-5764-9154-c463cbaa06ba","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"steel_0007_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.288,8.704,0.64],"1":[-0.288,11.264,0.64],"2":[-0.288,13.504,3.36],"3":[-0.288,12.064,4.64],"4":[-0.288,9.984,5.12],"5":[-0.288,7.584,4.64],"6":[-0.288,5.824,3.04],"7":[0.288,8.704,0.64],"8":[0.288,11.264,0.64],"9":[0.288,13.504,3.36],"10":[0.288,12.064,4.64],"11":[0.288,9.984,5.12],"12":[0.288,7.584,4.64],"13":[0.288,5.824,3.04]},"faces":{"f0":{"vertices":["2","1","0"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[11.280000000000001,49.8],"1":[11.280000000000001,44.68],"2":[16.72,40.2]},"rotation":0},"f1":{"vertices":["3","2","0"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"0":[1.0000000000000004,49.8],"2":[6.4399999999999995,40.2],"3":[9,43.08]},"rotation":0},"f2":{"vertices":["4","3","0"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[19.02,61.86],"3":[27.02,55.14],"4":[27.98,59.3]},"rotation":0},"f3":{"vertices":["5","4","0"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"0":[39.019999999999996,27.659999999999997],"4":[47.980000000000004,25.1],"5":[47.019999999999996,29.9]},"rotation":0},"f4":{"vertices":["6","5","0"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[26,19.119999999999997],"5":[34,21.36],"6":[30.8,24.880000000000003]},"rotation":0},"f5":{"vertices":["8","9","7"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"7":[11.280000000000001,61.8],"8":[11.280000000000001,56.68],"9":[16.72,52.2]},"rotation":0},"f6":{"vertices":["9","10","7"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f6","uv":{"7":[1.0000000000000004,61.8],"9":[6.4399999999999995,52.2],"10":[9,55.08]},"rotation":0},"f7":{"vertices":["10","11","7"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f7","uv":{"7":[23.02,51.86],"10":[31.02,45.14],"11":[31.98,49.3]},"rotation":0},"f8":{"vertices":["11","12","7"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f8","uv":{"7":[40.019999999999996,19.659999999999997],"11":[48.980000000000004,17.1],"12":[48.019999999999996,21.9]},"rotation":0},"f9":{"vertices":["12","13","7"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f9","uv":{"7":[29,27.119999999999997],"12":[37,29.36],"13":[33.8,32.88]},"rotation":0},"f10":{"vertices":["0","1","8","7"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f10","uv":{"0":[37.424,14.559999999999999],"1":[37.424,9.440000000000001],"7":[38.576,14.559999999999999],"8":[38.576,9.440000000000001]},"rotation":0},"f11":{"vertices":["1","2","9","8"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f11","uv":{"1":[22.424,23.47636551271276],"2":[22.424,30.52363448728724],"8":[23.576,23.47636551271276],"9":[23.576,30.52363448728724]},"rotation":0},"f12":{"vertices":["2","3","10","9"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f12","uv":{"2":[54.424,15.073344867393233],"3":[54.424,18.92665513260677],"9":[55.576,15.073344867393233],"10":[55.576,18.92665513260677]},"rotation":0},"f13":{"vertices":["3","4","11","10"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f13","uv":{"3":[45.424,53.36533374973979],"4":[45.424,57.63466625026021],"10":[46.576,53.36533374973979],"11":[46.576,57.63466625026021]},"rotation":0},"f14":{"vertices":["4","5","12","11"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f14","uv":{"4":[49.424,32.052470633475465],"5":[49.424,36.947529366524535],"11":[50.576,32.052470633475465],"12":[50.576,36.947529366524535]},"rotation":0},"f15":{"vertices":["5","6","13","12"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f15","uv":{"5":[50.424,24.12142900042904],"6":[50.424,28.87857099957096],"12":[51.576,24.12142900042904],"13":[51.576,28.87857099957096]},"rotation":0},"f16":{"vertices":["6","0","7","13"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f16","uv":{"0":[19.424,45.25108015556481],"6":[19.424,52.74891984443519],"7":[20.576,45.25108015556481],"13":[20.576,52.74891984443519]},"rotation":0}},"type":"mesh","uuid":"937f6589-09f1-59a0-aa21-ac8d224839fa","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"plate_0008_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.1933,13.8864,3.558],"1":[0.1933,13.8864,3.558],"2":[-0.1933,13.466,3.1376],"3":[0.1933,13.466,3.1376],"4":[-0.1933,12.422,5.0224],"5":[0.1933,12.422,5.0224],"6":[-0.1933,12.0016,4.602],"7":[0.1933,12.0016,4.602]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[69.1134,1.4054646183783503],"1":[69.8866,1.4054646183783503],"2":[69.1134,2.5945353816216494],"3":[69.8866,2.5945353816216494]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[67.1134,9.40546461837835],"5":[67.8866,9.40546461837835],"6":[67.1134,10.59453538162165],"7":[67.8866,10.59453538162165]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[51.1134,15.42902565926084],"1":[51.8866,15.42902565926084],"4":[51.1134,19.57097434073916],"5":[51.8866,19.57097434073916]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[53.1134,1.42902565926084],"3":[53.8866,1.42902565926084],"6":[53.1134,5.57097434073916],"7":[53.8866,5.57097434073916]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[53.956,31.1152],"2":[53.1152,31.956000000000003],"4":[56.8848,34.044],"6":[56.044,34.8848]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[49.956,52.1152],"3":[49.1152,52.956],"5":[52.8848,55.044],"7":[52.044,55.8848]},"rotation":0}},"type":"mesh","uuid":"333b420a-fdd6-55d8-8bd6-d387d4dc674c","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"plate_0009_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.2374,12.3556,5.121],"1":[0.2374,12.3556,5.121],"2":[-0.2374,12.2125,4.4533],"3":[0.2374,12.2125,4.4533],"4":[-0.2374,9.9955,5.6267],"5":[0.2374,9.9955,5.6267],"6":[-0.2374,9.8524,4.959],"7":[0.2374,9.8524,4.959]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[65.0252,18.682862284798333],"1":[65.9748,18.682862284798333],"2":[65.0252,17.317137715201667],"3":[65.9748,17.317137715201667]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[65.0252,22.682862284798333],"5":[65.9748,22.682862284798333],"6":[65.0252,21.317137715201667],"7":[65.9748,21.317137715201667]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[53.0252,8.086329662112076],"1":[53.9748,8.086329662112076],"4":[53.0252,12.913670337887924],"5":[53.9748,12.913670337887924]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[49.0252,39.08632966211208],"3":[49.9748,39.08632966211208],"6":[49.0252,43.91367033788792],"7":[49.9748,43.91367033788792]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[30.662000000000003,35.4968],"2":[29.3266,35.783],"4":[31.6734,40.217],"6":[30.338,40.5032]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[29.662000000000003,1.4967999999999986],"3":[28.3266,1.7829999999999995],"5":[30.6734,6.2170000000000005],"7":[29.338,6.503200000000001]},"rotation":0}},"type":"mesh","uuid":"761eea96-8df6-539e-bae2-1ee2a9bc05ce","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"plate_0010_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.2816,10.0167,5.6785],"1":[0.2816,10.0167,5.6785],"2":[-0.2816,10.1589,4.9205],"3":[0.2816,10.1589,4.9205],"4":[-0.2816,7.2491,5.1595],"5":[0.2816,7.2491,5.1595],"6":[-0.2816,7.3913,4.4015],"7":[0.2816,7.3913,4.4015]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[63.4368,6.771222950903304],"1":[64.5632,6.771222950903304],"2":[63.4368,5.2287770490966965],"3":[64.5632,5.2287770490966965]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[65.4368,2.771222950903304],"5":[66.5632,2.771222950903304],"6":[65.4368,1.228777049096696],"7":[66.5632,1.228777049096696]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[33.4368,9.184157184784635],"1":[34.5632,9.184157184784635],"4":[33.4368,14.815842815215365],"5":[34.5632,14.815842815215365]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[36.4368,17.184157184784635],"3":[37.5632,17.184157184784635],"6":[36.4368,22.815842815215365],"7":[37.5632,22.815842815215365]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[30.777,9.3746],"2":[29.261,9.090200000000001],"4":[29.739,14.909799999999999],"6":[28.223,14.625399999999999]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[35.777,1.3745999999999992],"3":[34.260999999999996,1.0902000000000012],"5":[34.739000000000004,6.909799999999999],"7":[33.223,6.625399999999999]},"rotation":0}},"type":"mesh","uuid":"41de2210-3f5b-53b2-b256-2ccffbebe4c9","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"plate_0011_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.2253,7.226,5.0677],"1":[0.2253,7.226,5.0677],"2":[-0.2253,7.6917,4.602],"3":[0.2253,7.6917,4.602],"4":[-0.2253,5.3963,3.238],"5":[0.2253,5.3963,3.238],"6":[-0.2253,5.862,2.7723],"7":[0.2253,5.862,2.7723]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[65.0494,26.65859925599715],"1":[65.9506,26.65859925599715],"2":[65.0494,25.34140074400285],"3":[65.9506,25.34140074400285]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[67.0494,30.65859925599715],"5":[67.9506,30.65859925599715],"6":[67.0494,29.34140074400285],"7":[67.9506,29.34140074400285]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[37.0494,40.587586555074054],"1":[37.9506,40.587586555074054],"4":[37.0494,35.412413444925946],"5":[37.9506,35.412413444925946]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[37.0494,48.587586555074054],"3":[37.9506,48.587586555074054],"6":[37.0494,43.412413444925946],"7":[37.9506,43.412413444925946]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[45.7954,2.136],"2":[44.864,1.2046000000000001],"4":[42.136,5.7954],"6":[41.2046,4.864]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[45.7954,9.136],"3":[44.864,8.2046],"5":[42.136,12.7954],"7":[41.2046,11.864]},"rotation":0}},"type":"mesh","uuid":"0ce0da53-2a9c-5985-ae89-6535e582baa5","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"iron_0012_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.416,8.864,-0.64],"1":[-0.416,11.104,-0.64],"2":[-0.416,10.464,-3.04],"3":[-0.416,9.504,-3.04],"4":[0.416,8.864,-0.64],"5":[0.416,11.104,-0.64],"6":[0.416,10.464,-3.04],"7":[0.416,9.504,-3.04]},"faces":{"f0":{"vertices":["0","1","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[42.9,55.739999999999995],"1":[42.9,51.260000000000005],"2":[38.1,52.54]},"rotation":0},"f1":{"vertices":["0","2","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"0":[53.9,49.6],"2":[49.1,46.4],"3":[49.1,48.32]},"rotation":0},"f2":{"vertices":["4","6","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"4":[42.9,62.739999999999995],"5":[42.9,58.260000000000005],"6":[38.1,59.54]},"rotation":0},"f3":{"vertices":["4","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"4":[56.9,42.6],"6":[52.1,39.4],"7":[52.1,41.32]},"rotation":0},"f4":{"vertices":["4","5","1","0"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[45.168,36.739999999999995],"1":[45.168,32.260000000000005],"4":[46.832,36.739999999999995],"5":[46.832,32.260000000000005]},"rotation":0},"f5":{"vertices":["5","6","2","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[45.168,43.983867951401606],"2":[45.168,39.016132048598394],"5":[46.832,43.983867951401606],"6":[46.832,39.016132048598394]},"rotation":0},"f6":{"vertices":["6","7","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f6","uv":{"2":[67.168,61.04],"3":[67.168,62.96],"6":[68.832,61.04],"7":[68.832,62.96]},"rotation":0},"f7":{"vertices":["7","4","0","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f7","uv":{"0":[45.168,50.983867951401606],"3":[45.168,46.016132048598394],"4":[46.832,50.983867951401606],"7":[46.832,46.016132048598394]},"rotation":0}},"type":"mesh","uuid":"fecef9bd-f104-5522-be01-a6a19f9ee8dc","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"brass_0013_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.5491,9.4669,0.6029],"1":[-0.5491,9.4669,3.2371],"2":[-0.5491,10.5011,0.6029],"3":[-0.5491,10.5011,3.2371],"4":[-0.3149,9.4669,0.6029],"5":[-0.3149,9.4669,3.2371],"6":[-0.3149,10.5011,0.6029],"7":[-0.3149,10.5011,3.2371]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[54.3658,23.5342],"1":[59.6342,23.5342],"2":[54.3658,21.4658],"3":[59.6342,21.4658]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[54.3658,28.5342],"5":[59.6342,28.5342],"6":[54.3658,26.4658],"7":[59.6342,26.4658]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[38.2658,1.3658000000000001],"1":[38.2658,6.6342],"4":[38.7342,1.3658000000000001],"5":[38.7342,6.6342]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[34.2658,35.3658],"3":[34.2658,40.6342],"6":[34.7342,35.3658],"7":[34.7342,40.6342]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[26.2658,29.5342],"2":[26.2658,27.4658],"4":[26.7342,29.5342],"6":[26.7342,27.4658]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[35.2658,61.5342],"3":[35.2658,59.4658],"5":[35.7342,61.5342],"7":[35.7342,59.4658]},"rotation":0}},"type":"mesh","uuid":"6067bb41-45c5-5d4b-8cdf-18964e491d0c","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"iron_0014_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.7213,9.6787,0.8147],"1":[-0.7213,9.6787,1.4253],"2":[-0.7213,10.2893,0.8147],"3":[-0.7213,10.2893,1.4253],"4":[-0.3987,9.6787,0.8147],"5":[-0.3987,9.6787,1.4253],"6":[-0.3987,10.2893,0.8147],"7":[-0.3987,10.2893,1.4253]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[71.3894,62.610600000000005],"1":[72.6106,62.610600000000005],"2":[71.3894,61.389399999999995],"3":[72.6106,61.389399999999995]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[56.3894,12.610600000000002],"5":[57.6106,12.610600000000002],"6":[56.3894,11.389399999999998],"7":[57.6106,11.389399999999998]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[23.1774,19.3894],"1":[23.1774,20.6106],"4":[23.8226,19.3894],"5":[23.8226,20.6106]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[62.1774,14.3894],"3":[62.1774,15.6106],"6":[62.8226,14.3894],"7":[62.8226,15.6106]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[64.1774,10.610600000000002],"2":[64.1774,9.389399999999998],"4":[64.8226,10.610600000000002],"6":[64.8226,9.389399999999998]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[62.1774,19.6106],"3":[62.1774,18.3894],"5":[62.8226,19.6106],"7":[62.8226,18.3894]},"rotation":0}},"type":"mesh","uuid":"8afd414f-81b6-5c63-ab33-7aed9c34c3b5","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"iron_0015_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[-0.665,9.735,2.471],"1":[-0.665,9.735,2.969],"2":[-0.665,10.233,2.471],"3":[-0.665,10.233,2.969],"4":[-0.455,9.735,2.471],"5":[-0.455,9.735,2.969],"6":[-0.455,10.233,2.471],"7":[-0.455,10.233,2.969]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[24.002,42.998000000000005],"1":[24.998,42.998000000000005],"2":[24.002,42.001999999999995],"3":[24.998,42.001999999999995]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[67.002,33.998000000000005],"5":[67.998,33.998000000000005],"6":[67.002,33.001999999999995],"7":[67.998,33.001999999999995]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[67.29,36.002],"1":[67.29,36.998],"4":[67.71,36.002],"5":[67.71,36.998]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[68.29,13.002],"3":[68.29,13.998],"6":[68.71,13.002],"7":[68.71,13.998]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[70.29,5.998000000000001],"2":[70.29,5.001999999999999],"4":[70.71,5.998000000000001],"6":[70.71,5.001999999999999]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[72.29,1.998000000000001],"3":[72.29,1.001999999999999],"5":[72.71,1.998000000000001],"7":[72.71,1.001999999999999]},"rotation":0}},"type":"mesh","uuid":"0a836f3b-7ac6-5ffe-8353-6f645c7bf603","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"brass_0016_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[0.2829,9.4349,0.5709],"1":[0.2829,9.4349,3.2691],"2":[0.2829,10.5331,0.5709],"3":[0.2829,10.5331,3.2691],"4":[0.5811,9.4349,0.5709],"5":[0.5811,9.4349,3.2691],"6":[0.5811,10.5331,0.5709],"7":[0.5811,10.5331,3.2691]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[59.3018,33.5982],"1":[64.6982,33.5982],"2":[59.3018,31.4018],"3":[64.6982,31.4018]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[59.3018,38.5982],"5":[64.6982,38.5982],"6":[59.3018,36.4018],"7":[64.6982,36.4018]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[34.2018,43.3018],"1":[34.2018,48.6982],"4":[34.7982,43.3018],"5":[34.7982,48.6982]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[35.2018,51.3018],"3":[35.2018,56.6982],"6":[35.7982,51.3018],"7":[35.7982,56.6982]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[45.2018,62.5982],"2":[45.2018,60.4018],"4":[45.7982,62.5982],"6":[45.7982,60.4018]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[56.2018,8.598199999999999],"3":[56.2018,6.4018000000000015],"5":[56.7982,8.598199999999999],"7":[56.7982,6.4018000000000015]},"rotation":0}},"type":"mesh","uuid":"1f85a940-293a-5c50-86f8-05d7622787a7","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"iron_0017_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[0.4672,9.7472,0.8832],"1":[0.4672,9.7472,1.3568],"2":[0.4672,10.2208,0.8832],"3":[0.4672,10.2208,1.3568],"4":[0.6528,9.7472,0.8832],"5":[0.6528,9.7472,1.3568],"6":[0.6528,10.2208,0.8832],"7":[0.6528,10.2208,1.3568]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[70.0264,8.973600000000001],"1":[70.9736,8.973600000000001],"2":[70.0264,8.026399999999999],"3":[70.9736,8.026399999999999]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[68.0264,16.9736],"5":[68.9736,16.9736],"6":[68.0264,16.0264],"7":[68.9736,16.0264]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[68.3144,19.0264],"1":[68.3144,19.9736],"4":[68.6856,19.0264],"5":[68.6856,19.9736]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[68.3144,22.0264],"3":[68.3144,22.9736],"6":[68.6856,22.0264],"7":[68.6856,22.9736]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[68.3144,25.9736],"2":[68.3144,25.0264],"4":[68.6856,25.9736],"6":[68.6856,25.0264]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[70.3144,28.9736],"3":[70.3144,28.0264],"5":[70.6856,28.9736],"7":[70.6856,28.0264]},"rotation":0}},"type":"mesh","uuid":"59206653-291e-57b1-b144-1a58bada987a","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}},{"name":"iron_0018_Racha","color":0,"origin":[0,0,0],"rotation":[0,0,0],"visibility":true,"vertices":{"0":[0.423,9.703,2.439],"1":[0.423,9.703,3.001],"2":[0.423,10.265,2.439],"3":[0.423,10.265,3.001],"4":[0.697,9.703,2.439],"5":[0.697,9.703,3.001],"6":[0.697,10.265,2.439],"7":[0.697,10.265,3.001]},"faces":{"f0":{"vertices":["0","1","3","2"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f0","uv":{"0":[59.438,7.562000000000001],"1":[60.562,7.562000000000001],"2":[59.438,6.437999999999999],"3":[60.562,6.437999999999999]},"rotation":0},"f1":{"vertices":["4","6","7","5"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f1","uv":{"4":[61.438,2.562000000000001],"5":[62.562,2.562000000000001],"6":[61.438,1.4379999999999988],"7":[62.562,1.4379999999999988]},"rotation":0},"f2":{"vertices":["0","4","5","1"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f2","uv":{"0":[62.226,22.438],"1":[62.226,23.562],"4":[62.774,22.438],"5":[62.774,23.562]},"rotation":0},"f3":{"vertices":["2","3","7","6"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f3","uv":{"2":[62.226,26.438],"3":[62.226,27.562],"6":[62.774,26.438],"7":[62.774,27.562]},"rotation":0},"f4":{"vertices":["0","2","6","4"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f4","uv":{"0":[65.226,14.562000000000001],"2":[65.226,13.437999999999999],"4":[65.774,14.562000000000001],"6":[65.774,13.437999999999999]},"rotation":0},"f5":{"vertices":["1","5","7","3"],"texture":false,"model_as_code_group":null,"model_as_code_source_face":"f5","uv":{"1":[67.226,6.562000000000001],"3":[67.226,5.437999999999999],"5":[67.774,6.562000000000001],"7":[67.774,5.437999999999999]},"rotation":0}},"type":"mesh","uuid":"bb0e0bce-42e0-5a96-a8f3-0e13e5abcd44","shading":"flat","model_as_code_mesh":{"closed":true,"anchors":{},"primitive":null}}],"groups":[{"name":"root","origin":[0,0,0],"rotation":[0,0,0],"color":0,"uuid":"de62c337-1acc-58e8-aa25-4db34539d25c","export":true,"locked":false,"visibility":true,"autouv":0,"model_as_code_role":"folder"}],"outliner":[{"uuid":"de62c337-1acc-58e8-aa25-4db34539d25c","isOpen":true,"children":["5680f7d1-a3c5-532d-af8e-6161e7d6c3bc","826c6ec7-2d97-5815-aff0-6b9ebc18ee4c","89ab57e7-0b5b-572f-8f71-6381e45cd5ea","9f9fdc88-15bc-5973-9149-67d6883c6edb","d657940b-9f0f-5878-92ac-37622a1c15fa","fd55d050-7766-5764-9154-c463cbaa06ba","937f6589-09f1-59a0-aa21-ac8d224839fa","333b420a-fdd6-55d8-8bd6-d387d4dc674c","761eea96-8df6-539e-bae2-1ee2a9bc05ce","41de2210-3f5b-53b2-b256-2ccffbebe4c9","0ce0da53-2a9c-5985-ae89-6535e582baa5","fecef9bd-f104-5522-be01-a6a19f9ee8dc","6067bb41-45c5-5d4b-8cdf-18964e491d0c","8afd414f-81b6-5c63-ab33-7aed9c34c3b5","0a836f3b-7ac6-5ffe-8353-6f645c7bf603","1f85a940-293a-5c50-86f8-05d7622787a7","59206653-291e-57b1-b144-1a58bada987a","bb0e0bce-42e0-5a96-a8f3-0e13e5abcd44"]}],"textures":[{"uuid":"68f1a119-7beb-4de3-9550-eaa998f7c883","id":"0","name":"texture.png","relative_path":"texture.png","width":128,"height":64,"uv_width":128,"uv_height":64,"mode":"link","internal":false,"saved":true,"visible":true,"render_mode":"default","render_sides":"auto"}],"animations":[],"resolution":{"width":128,"height":64}}
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "prop_heroi_racha_cancela_01",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {
+    "model_as_code": {
+      "version": 3,
+      "uv_ready": true,
+      "modeling_mode": "free",
+      "orientation": {
+        "up": "+Y",
+        "front": "+Z"
+      },
+      "validation_policy": {
+        "check_coplanar": true
+      },
+      "sockets": {},
+      "chains": {},
+      "armature_chains": {},
+      "binding_policies": {},
+      "uv_sharing": [],
+      "uv_packing": {
+        "start_size": [
+          32,
+          32
+        ],
+        "allow_rectangular": true,
+        "uv_scale": 4,
+        "max_size": 512,
+        "fixed_texture_size": false,
+        "island_padding": 1,
+        "require_integer_uvs": false,
+        "layout": "faces"
+      }
+    }
+  },
+  "elements": [
+    {
+      "name": "oak_0001_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.4256,
+          -6.6656,
+          -0.4256
+        ],
+        "1": [
+          -0.4256,
+          -6.6656,
+          0.4256
+        ],
+        "2": [
+          -0.4256,
+          11.5936,
+          -0.4256
+        ],
+        "3": [
+          -0.4256,
+          11.5936,
+          0.4256
+        ],
+        "4": [
+          0.4256,
+          -6.6656,
+          -0.4256
+        ],
+        "5": [
+          0.4256,
+          -6.6656,
+          0.4256
+        ],
+        "6": [
+          0.4256,
+          11.5936,
+          -0.4256
+        ],
+        "7": [
+          0.4256,
+          11.5936,
+          0.4256
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              1.2976,
+              74.5184
+            ],
+            "1": [
+              4.7024,
+              74.5184
+            ],
+            "3": [
+              4.7024,
+              1.4816000000000003
+            ],
+            "2": [
+              1.2976,
+              1.4816000000000003
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              7.2976,
+              74.5184
+            ],
+            "6": [
+              7.2976,
+              1.4816000000000003
+            ],
+            "7": [
+              10.7024,
+              1.4816000000000003
+            ],
+            "5": [
+              10.7024,
+              74.5184
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              90.2976,
+              1.2976
+            ],
+            "4": [
+              93.7024,
+              1.2976
+            ],
+            "5": [
+              93.7024,
+              4.7024
+            ],
+            "1": [
+              90.2976,
+              4.7024
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              77.2976,
+              37.2976
+            ],
+            "3": [
+              77.2976,
+              40.7024
+            ],
+            "7": [
+              80.7024,
+              40.7024
+            ],
+            "6": [
+              80.7024,
+              37.2976
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              13.2976,
+              74.5184
+            ],
+            "2": [
+              13.2976,
+              1.4816000000000003
+            ],
+            "6": [
+              16.7024,
+              1.4816000000000003
+            ],
+            "4": [
+              16.7024,
+              74.5184
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              19.2976,
+              74.5184
+            ],
+            "5": [
+              22.7024,
+              74.5184
+            ],
+            "7": [
+              22.7024,
+              1.4816000000000003
+            ],
+            "3": [
+              19.2976,
+              1.4816000000000003
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "5680f7d1-a3c5-532d-af8e-6161e7d6c3bc",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "leather_0002_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.5498,
+          -1.5898,
+          -0.5498
+        ],
+        "1": [
+          -0.5498,
+          -1.5898,
+          0.5498
+        ],
+        "2": [
+          -0.5498,
+          1.7178,
+          -0.5498
+        ],
+        "3": [
+          -0.5498,
+          1.7178,
+          0.5498
+        ],
+        "4": [
+          0.5498,
+          -1.5898,
+          -0.5498
+        ],
+        "5": [
+          0.5498,
+          -1.5898,
+          0.5498
+        ],
+        "6": [
+          0.5498,
+          1.7178,
+          -0.5498
+        ],
+        "7": [
+          0.5498,
+          1.7178,
+          0.5498
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              33.3008,
+              68.6152
+            ],
+            "1": [
+              37.6992,
+              68.6152
+            ],
+            "3": [
+              37.6992,
+              55.3848
+            ],
+            "2": [
+              33.3008,
+              55.3848
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              34.3008,
+              14.6152
+            ],
+            "6": [
+              34.3008,
+              1.3848000000000003
+            ],
+            "7": [
+              38.6992,
+              1.3848000000000003
+            ],
+            "5": [
+              38.6992,
+              14.6152
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              81.3008,
+              10.3008
+            ],
+            "4": [
+              85.6992,
+              10.3008
+            ],
+            "5": [
+              85.6992,
+              14.6992
+            ],
+            "1": [
+              81.3008,
+              14.6992
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              83.3008,
+              1.3008000000000002
+            ],
+            "3": [
+              83.3008,
+              5.699199999999999
+            ],
+            "7": [
+              87.6992,
+              5.699199999999999
+            ],
+            "6": [
+              87.6992,
+              1.3008000000000002
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              34.3008,
+              30.6152
+            ],
+            "2": [
+              34.3008,
+              17.3848
+            ],
+            "6": [
+              38.6992,
+              17.3848
+            ],
+            "4": [
+              38.6992,
+              30.6152
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              41.3008,
+              14.6152
+            ],
+            "5": [
+              45.6992,
+              14.6152
+            ],
+            "7": [
+              45.6992,
+              1.3848000000000003
+            ],
+            "3": [
+              41.3008,
+              1.3848000000000003
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "826c6ec7-2d97-5815-aff0-6b9ebc18ee4c",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "leather_0003_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.5939,
+          3.8061,
+          -0.5939
+        ],
+        "1": [
+          -0.5939,
+          3.8061,
+          0.5939
+        ],
+        "2": [
+          -0.5939,
+          6.2419,
+          -0.5939
+        ],
+        "3": [
+          -0.5939,
+          6.2419,
+          0.5939
+        ],
+        "4": [
+          0.5939,
+          3.8061,
+          -0.5939
+        ],
+        "5": [
+          0.5939,
+          3.8061,
+          0.5939
+        ],
+        "6": [
+          0.5939,
+          6.2419,
+          -0.5939
+        ],
+        "7": [
+          0.5939,
+          6.2419,
+          0.5939
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              37.1244,
+              108.8716
+            ],
+            "1": [
+              41.8756,
+              108.8716
+            ],
+            "3": [
+              41.8756,
+              99.1284
+            ],
+            "2": [
+              37.1244,
+              99.1284
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              74.1244,
+              102.8716
+            ],
+            "6": [
+              74.1244,
+              93.1284
+            ],
+            "7": [
+              78.8756,
+              93.1284
+            ],
+            "5": [
+              78.8756,
+              102.8716
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              85.1244,
+              17.1244
+            ],
+            "4": [
+              89.8756,
+              17.1244
+            ],
+            "5": [
+              89.8756,
+              21.8756
+            ],
+            "1": [
+              85.1244,
+              21.8756
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              88.1244,
+              8.1244
+            ],
+            "3": [
+              88.1244,
+              12.8756
+            ],
+            "7": [
+              92.8756,
+              12.8756
+            ],
+            "6": [
+              92.8756,
+              8.1244
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              79.1244,
+              114.8716
+            ],
+            "2": [
+              79.1244,
+              105.1284
+            ],
+            "6": [
+              83.8756,
+              105.1284
+            ],
+            "4": [
+              83.8756,
+              114.8716
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              79.1244,
+              126.8716
+            ],
+            "5": [
+              83.8756,
+              126.8716
+            ],
+            "7": [
+              83.8756,
+              117.1284
+            ],
+            "3": [
+              79.1244,
+              117.1284
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "89ab57e7-0b5b-572f-8f71-6381e45cd5ea",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "iron_0004_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.6176,
+          -7.6576,
+          -0.6176
+        ],
+        "1": [
+          -0.6176,
+          -7.6576,
+          0.6176
+        ],
+        "2": [
+          -0.6176,
+          -6.2944,
+          -0.6176
+        ],
+        "3": [
+          -0.6176,
+          -6.2944,
+          0.6176
+        ],
+        "4": [
+          0.6176,
+          -7.6576,
+          -0.6176
+        ],
+        "5": [
+          0.6176,
+          -7.6576,
+          0.6176
+        ],
+        "6": [
+          0.6176,
+          -6.2944,
+          -0.6176
+        ],
+        "7": [
+          0.6176,
+          -6.2944,
+          0.6176
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              41.0296,
+              36.7264
+            ],
+            "1": [
+              45.9704,
+              36.7264
+            ],
+            "3": [
+              45.9704,
+              31.273600000000002
+            ],
+            "2": [
+              41.0296,
+              31.273600000000002
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              1.0295999999999998,
+              126.7264
+            ],
+            "6": [
+              1.0295999999999998,
+              121.2736
+            ],
+            "7": [
+              5.9704,
+              121.2736
+            ],
+            "5": [
+              5.9704,
+              126.7264
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              22.0296,
+              121.0296
+            ],
+            "4": [
+              26.970399999999998,
+              121.0296
+            ],
+            "5": [
+              26.970399999999998,
+              125.9704
+            ],
+            "1": [
+              22.0296,
+              125.9704
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              78.0296,
+              21.0296
+            ],
+            "3": [
+              78.0296,
+              25.970399999999998
+            ],
+            "7": [
+              82.9704,
+              25.970399999999998
+            ],
+            "6": [
+              82.9704,
+              21.0296
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              8.0296,
+              126.7264
+            ],
+            "2": [
+              8.0296,
+              121.2736
+            ],
+            "6": [
+              12.9704,
+              121.2736
+            ],
+            "4": [
+              12.9704,
+              126.7264
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              15.0296,
+              126.7264
+            ],
+            "5": [
+              19.970399999999998,
+              126.7264
+            ],
+            "7": [
+              19.970399999999998,
+              121.2736
+            ],
+            "3": [
+              15.0296,
+              121.2736
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "9f9fdc88-15bc-5973-9149-67d6883c6edb",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "iron_0005_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.7258,
+          7.9782,
+          -0.8058
+        ],
+        "1": [
+          -0.7258,
+          7.9782,
+          0.8058
+        ],
+        "2": [
+          -0.7258,
+          11.9898,
+          -0.8058
+        ],
+        "3": [
+          -0.7258,
+          11.9898,
+          0.8058
+        ],
+        "4": [
+          0.7258,
+          7.9782,
+          -0.8058
+        ],
+        "5": [
+          0.7258,
+          7.9782,
+          0.8058
+        ],
+        "6": [
+          0.7258,
+          11.9898,
+          -0.8058
+        ],
+        "7": [
+          0.7258,
+          11.9898,
+          0.8058
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              25.2768,
+              17.523200000000003
+            ],
+            "1": [
+              31.7232,
+              17.523200000000003
+            ],
+            "3": [
+              31.7232,
+              1.476799999999999
+            ],
+            "2": [
+              25.2768,
+              1.476799999999999
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              25.2768,
+              36.5232
+            ],
+            "6": [
+              25.2768,
+              20.476799999999997
+            ],
+            "7": [
+              31.7232,
+              20.476799999999997
+            ],
+            "5": [
+              31.7232,
+              36.5232
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              69.0968,
+              36.2768
+            ],
+            "4": [
+              74.9032,
+              36.2768
+            ],
+            "5": [
+              74.9032,
+              42.7232
+            ],
+            "1": [
+              69.0968,
+              42.7232
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              69.0968,
+              45.2768
+            ],
+            "3": [
+              69.0968,
+              51.7232
+            ],
+            "7": [
+              74.9032,
+              51.7232
+            ],
+            "6": [
+              74.9032,
+              45.2768
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              25.0968,
+              55.5232
+            ],
+            "2": [
+              25.0968,
+              39.4768
+            ],
+            "6": [
+              30.9032,
+              39.4768
+            ],
+            "4": [
+              30.9032,
+              55.5232
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              25.0968,
+              74.5232
+            ],
+            "5": [
+              30.9032,
+              74.5232
+            ],
+            "7": [
+              30.9032,
+              58.4768
+            ],
+            "3": [
+              25.0968,
+              58.4768
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "d657940b-9f0f-5878-92ac-37622a1c15fa",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "iron_0006_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.48,
+          11.904,
+          -0.48
+        ],
+        "1": [
+          -0.48,
+          11.904,
+          0.48
+        ],
+        "2": [
+          -0.48,
+          13.504,
+          0
+        ],
+        "3": [
+          0.48,
+          11.904,
+          -0.48
+        ],
+        "4": [
+          0.48,
+          11.904,
+          0.48
+        ],
+        "5": [
+          0.48,
+          13.504,
+          0
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              72.08,
+              27.7
+            ],
+            "1": [
+              75.92,
+              27.7
+            ],
+            "2": [
+              74.0,
+              21.3
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "3",
+            "5",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "3": [
+              73.08,
+              60.7
+            ],
+            "5": [
+              75.0,
+              54.3
+            ],
+            "4": [
+              76.92,
+              60.7
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "3",
+            "4",
+            "1",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "3": [
+              37.92,
+              33.08
+            ],
+            "4": [
+              37.92,
+              36.92
+            ],
+            "1": [
+              34.08,
+              36.92
+            ],
+            "0": [
+              34.08,
+              33.08
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "4",
+            "5",
+            "2",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "4": [
+              76.92,
+              69.84089808285137
+            ],
+            "5": [
+              76.92,
+              63.159101917148625
+            ],
+            "2": [
+              73.08,
+              63.159101917148625
+            ],
+            "1": [
+              73.08,
+              69.84089808285137
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "5",
+            "3",
+            "0",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "5": [
+              76.92,
+              72.15910191714862
+            ],
+            "3": [
+              76.92,
+              78.84089808285137
+            ],
+            "0": [
+              73.08,
+              78.84089808285137
+            ],
+            "2": [
+              73.08,
+              72.15910191714862
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "fd55d050-7766-5764-9154-c463cbaa06ba",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "steel_0007_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.288,
+          8.704,
+          0.64
+        ],
+        "1": [
+          -0.288,
+          11.264,
+          0.64
+        ],
+        "2": [
+          -0.288,
+          13.504,
+          3.36
+        ],
+        "3": [
+          -0.288,
+          12.064,
+          4.64
+        ],
+        "4": [
+          -0.288,
+          9.984,
+          5.12
+        ],
+        "5": [
+          -0.288,
+          7.584,
+          4.64
+        ],
+        "6": [
+          -0.288,
+          5.824,
+          3.04
+        ],
+        "7": [
+          0.288,
+          8.704,
+          0.64
+        ],
+        "8": [
+          0.288,
+          11.264,
+          0.64
+        ],
+        "9": [
+          0.288,
+          13.504,
+          3.36
+        ],
+        "10": [
+          0.288,
+          12.064,
+          4.64
+        ],
+        "11": [
+          0.288,
+          9.984,
+          5.12
+        ],
+        "12": [
+          0.288,
+          7.584,
+          4.64
+        ],
+        "13": [
+          0.288,
+          5.824,
+          3.04
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "2",
+            "1",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "2": [
+              29.939999999999998,
+              77.4
+            ],
+            "1": [
+              19.060000000000002,
+              86.36
+            ],
+            "0": [
+              19.060000000000002,
+              96.6
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "3",
+            "2",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "3": [
+              17.0,
+              83.16
+            ],
+            "2": [
+              11.879999999999999,
+              77.4
+            ],
+            "0": [
+              1.0000000000000009,
+              96.6
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "4",
+            "3",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "4": [
+              49.96,
+              119.6
+            ],
+            "3": [
+              48.04,
+              111.28
+            ],
+            "0": [
+              32.04,
+              124.72
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "5",
+            "4",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "5": [
+              70.03999999999999,
+              104.8
+            ],
+            "4": [
+              71.96000000000001,
+              95.2
+            ],
+            "0": [
+              54.04,
+              100.32
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "6",
+            "5",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "6": [
+              50.6,
+              28.76
+            ],
+            "5": [
+              57.0,
+              21.720000000000002
+            ],
+            "0": [
+              41.0,
+              17.24
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "8",
+            "9",
+            "7"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "8": [
+              19.060000000000002,
+              108.36
+            ],
+            "9": [
+              29.939999999999998,
+              99.4
+            ],
+            "7": [
+              19.060000000000002,
+              118.6
+            ]
+          },
+          "rotation": 0
+        },
+        "f6": {
+          "vertices": [
+            "9",
+            "10",
+            "7"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f6",
+          "uv": {
+            "9": [
+              11.879999999999999,
+              99.4
+            ],
+            "10": [
+              17.0,
+              105.16
+            ],
+            "7": [
+              1.0000000000000009,
+              118.6
+            ]
+          },
+          "rotation": 0
+        },
+        "f7": {
+          "vertices": [
+            "10",
+            "11",
+            "7"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f7",
+          "uv": {
+            "10": [
+              49.04,
+              39.28
+            ],
+            "11": [
+              50.96,
+              47.6
+            ],
+            "7": [
+              33.04,
+              52.72
+            ]
+          },
+          "rotation": 0
+        },
+        "f8": {
+          "vertices": [
+            "11",
+            "12",
+            "7"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f8",
+          "uv": {
+            "11": [
+              72.96000000000001,
+              81.2
+            ],
+            "12": [
+              71.03999999999999,
+              90.8
+            ],
+            "7": [
+              55.04,
+              86.32
+            ]
+          },
+          "rotation": 0
+        },
+        "f9": {
+          "vertices": [
+            "12",
+            "13",
+            "7"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f9",
+          "uv": {
+            "12": [
+              64.0,
+              5.720000000000002
+            ],
+            "13": [
+              57.6,
+              12.760000000000002
+            ],
+            "7": [
+              48.0,
+              1.2399999999999984
+            ]
+          },
+          "rotation": 0
+        },
+        "f10": {
+          "vertices": [
+            "0",
+            "1",
+            "8",
+            "7"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f10",
+          "uv": {
+            "0": [
+              53.348,
+              41.62
+            ],
+            "1": [
+              53.348,
+              31.380000000000003
+            ],
+            "8": [
+              55.652,
+              31.380000000000003
+            ],
+            "7": [
+              55.652,
+              41.62
+            ]
+          },
+          "rotation": 0
+        },
+        "f11": {
+          "vertices": [
+            "1",
+            "2",
+            "9",
+            "8"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f11",
+          "uv": {
+            "1": [
+              32.348,
+              77.45273102542552
+            ],
+            "2": [
+              32.348,
+              91.54726897457448
+            ],
+            "9": [
+              34.652,
+              91.54726897457448
+            ],
+            "8": [
+              34.652,
+              77.45273102542552
+            ]
+          },
+          "rotation": 0
+        },
+        "f12": {
+          "vertices": [
+            "2",
+            "3",
+            "10",
+            "9"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f12",
+          "uv": {
+            "2": [
+              67.348,
+              26.146689734786467
+            ],
+            "3": [
+              67.348,
+              33.85331026521354
+            ],
+            "10": [
+              69.652,
+              33.85331026521354
+            ],
+            "9": [
+              69.652,
+              26.146689734786467
+            ]
+          },
+          "rotation": 0
+        },
+        "f13": {
+          "vertices": [
+            "3",
+            "4",
+            "11",
+            "10"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f13",
+          "uv": {
+            "3": [
+              66.348,
+              1.2306674994795737
+            ],
+            "4": [
+              66.348,
+              9.769332500520427
+            ],
+            "11": [
+              68.652,
+              9.769332500520427
+            ],
+            "10": [
+              68.652,
+              1.2306674994795737
+            ]
+          },
+          "rotation": 0
+        },
+        "f14": {
+          "vertices": [
+            "4",
+            "5",
+            "12",
+            "11"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f14",
+          "uv": {
+            "4": [
+              58.348,
+              31.104941266950924
+            ],
+            "5": [
+              58.348,
+              40.895058733049076
+            ],
+            "12": [
+              60.652,
+              40.895058733049076
+            ],
+            "11": [
+              60.652,
+              31.104941266950924
+            ]
+          },
+          "rotation": 0
+        },
+        "f15": {
+          "vertices": [
+            "5",
+            "6",
+            "13",
+            "12"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f15",
+          "uv": {
+            "5": [
+              56.348,
+              68.24285800085808
+            ],
+            "6": [
+              56.348,
+              77.75714199914192
+            ],
+            "13": [
+              58.652,
+              77.75714199914192
+            ],
+            "12": [
+              58.652,
+              68.24285800085808
+            ]
+          },
+          "rotation": 0
+        },
+        "f16": {
+          "vertices": [
+            "6",
+            "0",
+            "7",
+            "13"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f16",
+          "uv": {
+            "6": [
+              32.348,
+              108.99783968887039
+            ],
+            "0": [
+              32.348,
+              94.00216031112961
+            ],
+            "7": [
+              34.652,
+              94.00216031112961
+            ],
+            "13": [
+              34.652,
+              108.99783968887039
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "937f6589-09f1-59a0-aa21-ac8d224839fa",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "plate_0008_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.1933,
+          13.8864,
+          3.558
+        ],
+        "1": [
+          0.1933,
+          13.8864,
+          3.558
+        ],
+        "2": [
+          -0.1933,
+          13.466,
+          3.1376
+        ],
+        "3": [
+          0.1933,
+          13.466,
+          3.1376
+        ],
+        "4": [
+          -0.1933,
+          12.422,
+          5.0224
+        ],
+        "5": [
+          0.1933,
+          12.422,
+          5.0224
+        ],
+        "6": [
+          -0.1933,
+          12.0016,
+          4.602
+        ],
+        "7": [
+          0.1933,
+          12.0016,
+          4.602
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              90.2268,
+              117.3109292367567
+            ],
+            "1": [
+              91.7732,
+              117.3109292367567
+            ],
+            "3": [
+              91.7732,
+              119.6890707632433
+            ],
+            "2": [
+              90.2268,
+              119.6890707632433
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              90.2268,
+              122.3109292367567
+            ],
+            "6": [
+              90.2268,
+              124.6890707632433
+            ],
+            "7": [
+              91.7732,
+              124.6890707632433
+            ],
+            "5": [
+              91.7732,
+              122.3109292367567
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              63.2268,
+              26.35805131852168
+            ],
+            "4": [
+              63.2268,
+              34.64194868147832
+            ],
+            "5": [
+              64.7732,
+              34.64194868147832
+            ],
+            "1": [
+              64.7732,
+              26.35805131852168
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              65.2268,
+              37.35805131852168
+            ],
+            "3": [
+              66.7732,
+              37.35805131852168
+            ],
+            "7": [
+              66.7732,
+              45.64194868147832
+            ],
+            "6": [
+              65.2268,
+              45.64194868147832
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              56.912,
+              119.2304
+            ],
+            "2": [
+              55.2304,
+              120.912
+            ],
+            "6": [
+              61.088,
+              126.7696
+            ],
+            "4": [
+              62.7696,
+              125.088
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              66.912,
+              119.2304
+            ],
+            "5": [
+              72.7696,
+              125.088
+            ],
+            "7": [
+              71.088,
+              126.7696
+            ],
+            "3": [
+              65.2304,
+              120.912
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "333b420a-fdd6-55d8-8bd6-d387d4dc674c",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "plate_0009_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.2374,
+          12.3556,
+          5.121
+        ],
+        "1": [
+          0.2374,
+          12.3556,
+          5.121
+        ],
+        "2": [
+          -0.2374,
+          12.2125,
+          4.4533
+        ],
+        "3": [
+          0.2374,
+          12.2125,
+          4.4533
+        ],
+        "4": [
+          -0.2374,
+          9.9955,
+          5.6267
+        ],
+        "5": [
+          0.2374,
+          9.9955,
+          5.6267
+        ],
+        "6": [
+          -0.2374,
+          9.8524,
+          4.959
+        ],
+        "7": [
+          0.2374,
+          9.8524,
+          4.959
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              94.0504,
+              109.86572456959667
+            ],
+            "1": [
+              95.9496,
+              109.86572456959667
+            ],
+            "3": [
+              95.9496,
+              107.13427543040333
+            ],
+            "2": [
+              94.0504,
+              107.13427543040333
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              94.0504,
+              114.86572456959667
+            ],
+            "6": [
+              94.0504,
+              112.13427543040333
+            ],
+            "7": [
+              95.9496,
+              112.13427543040333
+            ],
+            "5": [
+              95.9496,
+              114.86572456959667
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              59.0504,
+              15.172659324224153
+            ],
+            "4": [
+              59.0504,
+              24.827340675775847
+            ],
+            "5": [
+              60.9496,
+              24.827340675775847
+            ],
+            "1": [
+              60.9496,
+              15.172659324224153
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              61.0504,
+              43.17265932422415
+            ],
+            "3": [
+              62.9496,
+              43.17265932422415
+            ],
+            "7": [
+              62.9496,
+              52.827340675775844
+            ],
+            "6": [
+              61.0504,
+              52.827340675775844
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              47.824000000000005,
+              69.4936
+            ],
+            "2": [
+              45.1532,
+              70.066
+            ],
+            "6": [
+              47.176,
+              79.5064
+            ],
+            "4": [
+              49.8468,
+              78.934
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              50.824000000000005,
+              55.4936
+            ],
+            "5": [
+              52.8468,
+              64.934
+            ],
+            "7": [
+              50.176,
+              65.5064
+            ],
+            "3": [
+              48.1532,
+              56.066
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "761eea96-8df6-539e-bae2-1ee2a9bc05ce",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "plate_0010_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.2816,
+          10.0167,
+          5.6785
+        ],
+        "1": [
+          0.2816,
+          10.0167,
+          5.6785
+        ],
+        "2": [
+          -0.2816,
+          10.1589,
+          4.9205
+        ],
+        "3": [
+          0.2816,
+          10.1589,
+          4.9205
+        ],
+        "4": [
+          -0.2816,
+          7.2491,
+          5.1595
+        ],
+        "5": [
+          0.2816,
+          7.2491,
+          5.1595
+        ],
+        "6": [
+          -0.2816,
+          7.3913,
+          4.4015
+        ],
+        "7": [
+          0.2816,
+          7.3913,
+          4.4015
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              72.3736,
+              33.54244590180661
+            ],
+            "1": [
+              74.6264,
+              33.54244590180661
+            ],
+            "3": [
+              74.6264,
+              30.45755409819339
+            ],
+            "2": [
+              72.3736,
+              30.45755409819339
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              48.3736,
+              34.54244590180661
+            ],
+            "6": [
+              48.3736,
+              31.45755409819339
+            ],
+            "7": [
+              50.626400000000004,
+              31.45755409819339
+            ],
+            "5": [
+              50.626400000000004,
+              34.54244590180661
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              37.3736,
+              85.36831436956926
+            ],
+            "4": [
+              37.3736,
+              96.63168563043074
+            ],
+            "5": [
+              39.626400000000004,
+              96.63168563043074
+            ],
+            "1": [
+              39.626400000000004,
+              85.36831436956926
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              42.3736,
+              85.36831436956928
+            ],
+            "3": [
+              44.626400000000004,
+              85.36831436956928
+            ],
+            "7": [
+              44.626400000000004,
+              96.63168563043072
+            ],
+            "6": [
+              42.3736,
+              96.63168563043072
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              42.554,
+              71.7492
+            ],
+            "2": [
+              39.522,
+              71.1804
+            ],
+            "6": [
+              37.446,
+              82.2508
+            ],
+            "4": [
+              40.478,
+              82.8196
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              45.554,
+              55.7492
+            ],
+            "5": [
+              43.478,
+              66.8196
+            ],
+            "7": [
+              40.446,
+              66.2508
+            ],
+            "3": [
+              42.522,
+              55.180400000000006
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "41de2210-3f5b-53b2-b256-2ccffbebe4c9",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "plate_0011_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.2253,
+          7.226,
+          5.0677
+        ],
+        "1": [
+          0.2253,
+          7.226,
+          5.0677
+        ],
+        "2": [
+          -0.2253,
+          7.6917,
+          4.602
+        ],
+        "3": [
+          0.2253,
+          7.6917,
+          4.602
+        ],
+        "4": [
+          -0.2253,
+          5.3963,
+          3.238
+        ],
+        "5": [
+          0.2253,
+          5.3963,
+          3.238
+        ],
+        "6": [
+          -0.2253,
+          5.862,
+          2.7723
+        ],
+        "7": [
+          0.2253,
+          5.862,
+          2.7723
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              94.0988,
+              119.8171985119943
+            ],
+            "1": [
+              95.9012,
+              119.8171985119943
+            ],
+            "3": [
+              95.9012,
+              117.1828014880057
+            ],
+            "2": [
+              94.0988,
+              117.1828014880057
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              94.0988,
+              124.8171985119943
+            ],
+            "6": [
+              94.0988,
+              122.1828014880057
+            ],
+            "7": [
+              95.9012,
+              122.1828014880057
+            ],
+            "5": [
+              95.9012,
+              124.8171985119943
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              51.0988,
+              92.67517311014811
+            ],
+            "4": [
+              51.0988,
+              82.32482688985189
+            ],
+            "5": [
+              52.9012,
+              82.32482688985189
+            ],
+            "1": [
+              52.9012,
+              92.67517311014811
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              52.0988,
+              78.67517311014811
+            ],
+            "3": [
+              53.9012,
+              78.67517311014811
+            ],
+            "7": [
+              53.9012,
+              68.32482688985189
+            ],
+            "6": [
+              52.0988,
+              68.32482688985189
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              64.5908,
+              109.272
+            ],
+            "2": [
+              62.728,
+              107.4092
+            ],
+            "6": [
+              55.4092,
+              114.728
+            ],
+            "4": [
+              57.272,
+              116.5908
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              76.5908,
+              109.272
+            ],
+            "5": [
+              69.272,
+              116.5908
+            ],
+            "7": [
+              67.4092,
+              114.728
+            ],
+            "3": [
+              74.728,
+              107.4092
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "0ce0da53-2a9c-5985-ae89-6535e582baa5",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "iron_0012_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.416,
+          8.864,
+          -0.64
+        ],
+        "1": [
+          -0.416,
+          11.104,
+          -0.64
+        ],
+        "2": [
+          -0.416,
+          10.464,
+          -3.04
+        ],
+        "3": [
+          -0.416,
+          9.504,
+          -3.04
+        ],
+        "4": [
+          0.416,
+          8.864,
+          -0.64
+        ],
+        "5": [
+          0.416,
+          11.104,
+          -0.64
+        ],
+        "6": [
+          0.416,
+          10.464,
+          -3.04
+        ],
+        "7": [
+          0.416,
+          9.504,
+          -3.04
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              70.8,
+              63.98
+            ],
+            "1": [
+              70.8,
+              55.02
+            ],
+            "2": [
+              61.2,
+              57.58
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "0",
+            "2",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "0": [
+              78.8,
+              18.7
+            ],
+            "2": [
+              69.2,
+              12.3
+            ],
+            "3": [
+              69.2,
+              16.140000000000004
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "4",
+            "6",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "4": [
+              70.8,
+              74.97999999999999
+            ],
+            "6": [
+              61.2,
+              68.58
+            ],
+            "5": [
+              70.8,
+              66.02000000000001
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "4",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "4": [
+              80.8,
+              7.699999999999999
+            ],
+            "7": [
+              71.2,
+              5.140000000000004
+            ],
+            "6": [
+              71.2,
+              1.3000000000000007
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "4",
+            "5",
+            "1",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "4": [
+              66.664,
+              23.979999999999997
+            ],
+            "5": [
+              66.664,
+              15.020000000000003
+            ],
+            "1": [
+              63.336,
+              15.020000000000003
+            ],
+            "0": [
+              63.336,
+              23.979999999999997
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "5",
+            "6",
+            "2",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "5": [
+              58.664,
+              53.967735902803206
+            ],
+            "6": [
+              58.664,
+              44.032264097196794
+            ],
+            "2": [
+              55.336,
+              44.032264097196794
+            ],
+            "1": [
+              55.336,
+              53.967735902803206
+            ]
+          },
+          "rotation": 0
+        },
+        "f6": {
+          "vertices": [
+            "6",
+            "7",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f6",
+          "uv": {
+            "6": [
+              88.664,
+              24.08
+            ],
+            "7": [
+              88.664,
+              27.92
+            ],
+            "3": [
+              85.336,
+              27.92
+            ],
+            "2": [
+              85.336,
+              24.08
+            ]
+          },
+          "rotation": 0
+        },
+        "f7": {
+          "vertices": [
+            "7",
+            "4",
+            "0",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f7",
+          "uv": {
+            "7": [
+              58.664,
+              56.032264097196794
+            ],
+            "4": [
+              58.664,
+              65.96773590280321
+            ],
+            "0": [
+              55.336,
+              65.96773590280321
+            ],
+            "3": [
+              55.336,
+              56.032264097196794
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "fecef9bd-f104-5522-be01-a6a19f9ee8dc",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "brass_0013_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.5491,
+          9.4669,
+          0.6029
+        ],
+        "1": [
+          -0.5491,
+          9.4669,
+          3.2371
+        ],
+        "2": [
+          -0.5491,
+          10.5011,
+          0.6029
+        ],
+        "3": [
+          -0.5491,
+          10.5011,
+          3.2371
+        ],
+        "4": [
+          -0.3149,
+          9.4669,
+          0.6029
+        ],
+        "5": [
+          -0.3149,
+          9.4669,
+          3.2371
+        ],
+        "6": [
+          -0.3149,
+          10.5011,
+          0.6029
+        ],
+        "7": [
+          -0.3149,
+          10.5011,
+          3.2371
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              75.2316,
+              85.5684
+            ],
+            "1": [
+              85.7684,
+              85.5684
+            ],
+            "3": [
+              85.7684,
+              81.4316
+            ],
+            "2": [
+              75.2316,
+              81.4316
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              81.2316,
+              92.5684
+            ],
+            "6": [
+              81.2316,
+              88.4316
+            ],
+            "7": [
+              91.7684,
+              88.4316
+            ],
+            "5": [
+              91.7684,
+              92.5684
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              51.0316,
+              95.2316
+            ],
+            "4": [
+              51.9684,
+              95.2316
+            ],
+            "5": [
+              51.9684,
+              105.7684
+            ],
+            "1": [
+              51.0316,
+              105.7684
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              52.0316,
+              108.2316
+            ],
+            "3": [
+              52.0316,
+              118.7684
+            ],
+            "7": [
+              52.9684,
+              118.7684
+            ],
+            "6": [
+              52.9684,
+              108.2316
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              29.0316,
+              125.5684
+            ],
+            "2": [
+              29.0316,
+              121.4316
+            ],
+            "6": [
+              29.9684,
+              121.4316
+            ],
+            "4": [
+              29.9684,
+              125.5684
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              52.0316,
+              125.5684
+            ],
+            "5": [
+              52.9684,
+              125.5684
+            ],
+            "7": [
+              52.9684,
+              121.4316
+            ],
+            "3": [
+              52.0316,
+              121.4316
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "6067bb41-45c5-5d4b-8cdf-18964e491d0c",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "iron_0014_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.7213,
+          9.6787,
+          0.8147
+        ],
+        "1": [
+          -0.7213,
+          9.6787,
+          1.4253
+        ],
+        "2": [
+          -0.7213,
+          10.2893,
+          0.8147
+        ],
+        "3": [
+          -0.7213,
+          10.2893,
+          1.4253
+        ],
+        "4": [
+          -0.3987,
+          9.6787,
+          0.8147
+        ],
+        "5": [
+          -0.3987,
+          9.6787,
+          1.4253
+        ],
+        "6": [
+          -0.3987,
+          10.2893,
+          0.8147
+        ],
+        "7": [
+          -0.3987,
+          10.2893,
+          1.4253
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              75.2788,
+              90.72120000000001
+            ],
+            "1": [
+              77.7212,
+              90.72120000000001
+            ],
+            "3": [
+              77.7212,
+              88.27879999999999
+            ],
+            "2": [
+              75.2788,
+              88.27879999999999
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              77.2788,
+              45.7212
+            ],
+            "6": [
+              77.2788,
+              43.2788
+            ],
+            "7": [
+              79.7212,
+              43.2788
+            ],
+            "5": [
+              79.7212,
+              45.7212
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              33.3548,
+              71.2788
+            ],
+            "4": [
+              34.6452,
+              71.2788
+            ],
+            "5": [
+              34.6452,
+              73.7212
+            ],
+            "1": [
+              33.3548,
+              73.7212
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              86.3548,
+              107.2788
+            ],
+            "3": [
+              86.3548,
+              109.7212
+            ],
+            "7": [
+              87.6452,
+              109.7212
+            ],
+            "6": [
+              87.6452,
+              107.2788
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              86.3548,
+              114.72120000000001
+            ],
+            "2": [
+              86.3548,
+              112.27879999999999
+            ],
+            "6": [
+              87.6452,
+              112.27879999999999
+            ],
+            "4": [
+              87.6452,
+              114.72120000000001
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              86.3548,
+              119.72120000000001
+            ],
+            "5": [
+              87.6452,
+              119.72120000000001
+            ],
+            "7": [
+              87.6452,
+              117.27879999999999
+            ],
+            "3": [
+              86.3548,
+              117.27879999999999
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "8afd414f-81b6-5c63-ab33-7aed9c34c3b5",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "iron_0015_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.665,
+          9.735,
+          2.471
+        ],
+        "1": [
+          -0.665,
+          9.735,
+          2.969
+        ],
+        "2": [
+          -0.665,
+          10.233,
+          2.471
+        ],
+        "3": [
+          -0.665,
+          10.233,
+          2.969
+        ],
+        "4": [
+          -0.455,
+          9.735,
+          2.471
+        ],
+        "5": [
+          -0.455,
+          9.735,
+          2.969
+        ],
+        "6": [
+          -0.455,
+          10.233,
+          2.471
+        ],
+        "7": [
+          -0.455,
+          10.233,
+          2.969
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              81.004,
+              18.996000000000002
+            ],
+            "1": [
+              82.996,
+              18.996000000000002
+            ],
+            "3": [
+              82.996,
+              17.003999999999998
+            ],
+            "2": [
+              81.004,
+              17.003999999999998
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              59.004,
+              28.996000000000002
+            ],
+            "6": [
+              59.004,
+              27.003999999999998
+            ],
+            "7": [
+              60.996,
+              27.003999999999998
+            ],
+            "5": [
+              60.996,
+              28.996000000000002
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              69.08,
+              21.004
+            ],
+            "4": [
+              69.92,
+              21.004
+            ],
+            "5": [
+              69.92,
+              22.996
+            ],
+            "1": [
+              69.08,
+              22.996
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              69.08,
+              77.004
+            ],
+            "3": [
+              69.08,
+              78.996
+            ],
+            "7": [
+              69.92,
+              78.996
+            ],
+            "6": [
+              69.92,
+              77.004
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              44.08,
+              100.99600000000001
+            ],
+            "2": [
+              44.08,
+              99.00399999999999
+            ],
+            "6": [
+              44.92,
+              99.00399999999999
+            ],
+            "4": [
+              44.92,
+              100.99600000000001
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              44.08,
+              104.99600000000001
+            ],
+            "5": [
+              44.92,
+              104.99600000000001
+            ],
+            "7": [
+              44.92,
+              103.00399999999999
+            ],
+            "3": [
+              44.08,
+              103.00399999999999
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "0a836f3b-7ac6-5ffe-8353-6f645c7bf603",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "brass_0016_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          0.2829,
+          9.4349,
+          0.5709
+        ],
+        "1": [
+          0.2829,
+          9.4349,
+          3.2691
+        ],
+        "2": [
+          0.2829,
+          10.5331,
+          0.5709
+        ],
+        "3": [
+          0.2829,
+          10.5331,
+          3.2691
+        ],
+        "4": [
+          0.5811,
+          9.4349,
+          0.5709
+        ],
+        "5": [
+          0.5811,
+          9.4349,
+          3.2691
+        ],
+        "6": [
+          0.5811,
+          10.5331,
+          0.5709
+        ],
+        "7": [
+          0.5811,
+          10.5331,
+          3.2691
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              81.1036,
+              99.6964
+            ],
+            "1": [
+              91.8964,
+              99.6964
+            ],
+            "3": [
+              91.8964,
+              95.3036
+            ],
+            "2": [
+              81.1036,
+              95.3036
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              77.1036,
+              34.6964
+            ],
+            "6": [
+              77.1036,
+              30.303600000000003
+            ],
+            "7": [
+              87.8964,
+              30.303600000000003
+            ],
+            "5": [
+              87.8964,
+              34.6964
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              47.4036,
+              82.1036
+            ],
+            "4": [
+              48.5964,
+              82.1036
+            ],
+            "5": [
+              48.5964,
+              92.8964
+            ],
+            "1": [
+              47.4036,
+              92.8964
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              47.4036,
+              95.1036
+            ],
+            "3": [
+              47.4036,
+              105.8964
+            ],
+            "7": [
+              48.5964,
+              105.8964
+            ],
+            "6": [
+              48.5964,
+              95.1036
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              65.4036,
+              52.6964
+            ],
+            "2": [
+              65.4036,
+              48.3036
+            ],
+            "6": [
+              66.5964,
+              48.3036
+            ],
+            "4": [
+              66.5964,
+              52.6964
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              75.4036,
+              123.6964
+            ],
+            "5": [
+              76.5964,
+              123.6964
+            ],
+            "7": [
+              76.5964,
+              119.3036
+            ],
+            "3": [
+              75.4036,
+              119.3036
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "1f85a940-293a-5c50-86f8-05d7622787a7",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "iron_0017_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          0.4672,
+          9.7472,
+          0.8832
+        ],
+        "1": [
+          0.4672,
+          9.7472,
+          1.3568
+        ],
+        "2": [
+          0.4672,
+          10.2208,
+          0.8832
+        ],
+        "3": [
+          0.4672,
+          10.2208,
+          1.3568
+        ],
+        "4": [
+          0.6528,
+          9.7472,
+          0.8832
+        ],
+        "5": [
+          0.6528,
+          9.7472,
+          1.3568
+        ],
+        "6": [
+          0.6528,
+          10.2208,
+          0.8832
+        ],
+        "7": [
+          0.6528,
+          10.2208,
+          1.3568
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              61.0528,
+              78.94720000000001
+            ],
+            "1": [
+              62.9472,
+              78.94720000000001
+            ],
+            "3": [
+              62.9472,
+              77.05279999999999
+            ],
+            "2": [
+              61.0528,
+              77.05279999999999
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              65.0528,
+              78.94720000000001
+            ],
+            "6": [
+              65.0528,
+              77.05279999999999
+            ],
+            "7": [
+              66.9472,
+              77.05279999999999
+            ],
+            "5": [
+              66.9472,
+              78.94720000000001
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              44.1288,
+              107.0528
+            ],
+            "4": [
+              44.8712,
+              107.0528
+            ],
+            "5": [
+              44.8712,
+              108.9472
+            ],
+            "1": [
+              44.1288,
+              108.9472
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              79.1288,
+              53.0528
+            ],
+            "3": [
+              79.1288,
+              54.9472
+            ],
+            "7": [
+              79.8712,
+              54.9472
+            ],
+            "6": [
+              79.8712,
+              53.0528
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              79.1288,
+              58.9472
+            ],
+            "2": [
+              79.1288,
+              57.0528
+            ],
+            "6": [
+              79.8712,
+              57.0528
+            ],
+            "4": [
+              79.8712,
+              58.9472
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              79.1288,
+              62.9472
+            ],
+            "5": [
+              79.8712,
+              62.9472
+            ],
+            "7": [
+              79.8712,
+              61.0528
+            ],
+            "3": [
+              79.1288,
+              61.0528
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "59206653-291e-57b1-b144-1a58bada987a",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "iron_0018_Racha",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          0.423,
+          9.703,
+          2.439
+        ],
+        "1": [
+          0.423,
+          9.703,
+          3.001
+        ],
+        "2": [
+          0.423,
+          10.265,
+          2.439
+        ],
+        "3": [
+          0.423,
+          10.265,
+          3.001
+        ],
+        "4": [
+          0.697,
+          9.703,
+          2.439
+        ],
+        "5": [
+          0.697,
+          9.703,
+          3.001
+        ],
+        "6": [
+          0.697,
+          10.265,
+          2.439
+        ],
+        "7": [
+          0.697,
+          10.265,
+          3.001
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "0",
+            "1",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "0": [
+              77.376,
+              50.624
+            ],
+            "1": [
+              79.624,
+              50.624
+            ],
+            "3": [
+              79.624,
+              48.376
+            ],
+            "2": [
+              77.376,
+              48.376
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "4": [
+              86.376,
+              104.624
+            ],
+            "6": [
+              86.376,
+              102.376
+            ],
+            "7": [
+              88.624,
+              102.376
+            ],
+            "5": [
+              88.624,
+              104.624
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "0",
+            "4",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "0": [
+              86.452,
+              122.376
+            ],
+            "4": [
+              87.548,
+              122.376
+            ],
+            "5": [
+              87.548,
+              124.624
+            ],
+            "1": [
+              86.452,
+              124.624
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "2",
+            "3",
+            "7",
+            "6"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "2": [
+              90.452,
+              107.376
+            ],
+            "3": [
+              90.452,
+              109.624
+            ],
+            "7": [
+              91.548,
+              109.624
+            ],
+            "6": [
+              91.548,
+              107.376
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "0",
+            "2",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "0": [
+              91.452,
+              104.624
+            ],
+            "2": [
+              91.452,
+              102.376
+            ],
+            "6": [
+              92.548,
+              102.376
+            ],
+            "4": [
+              92.548,
+              104.624
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "1",
+            "5",
+            "7",
+            "3"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "1": [
+              90.452,
+              114.624
+            ],
+            "5": [
+              91.548,
+              114.624
+            ],
+            "7": [
+              91.548,
+              112.376
+            ],
+            "3": [
+              90.452,
+              112.376
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "bb0e0bce-42e0-5a96-a8f3-0e13e5abcd44",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "root",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "de62c337-1acc-58e8-aa25-4db34539d25c",
+      "export": true,
+      "locked": false,
+      "visibility": true,
+      "autouv": 0,
+      "model_as_code_role": "folder"
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "de62c337-1acc-58e8-aa25-4db34539d25c",
+      "isOpen": true,
+      "children": [
+        "5680f7d1-a3c5-532d-af8e-6161e7d6c3bc",
+        "826c6ec7-2d97-5815-aff0-6b9ebc18ee4c",
+        "89ab57e7-0b5b-572f-8f71-6381e45cd5ea",
+        "9f9fdc88-15bc-5973-9149-67d6883c6edb",
+        "d657940b-9f0f-5878-92ac-37622a1c15fa",
+        "fd55d050-7766-5764-9154-c463cbaa06ba",
+        "937f6589-09f1-59a0-aa21-ac8d224839fa",
+        "333b420a-fdd6-55d8-8bd6-d387d4dc674c",
+        "761eea96-8df6-539e-bae2-1ee2a9bc05ce",
+        "41de2210-3f5b-53b2-b256-2ccffbebe4c9",
+        "0ce0da53-2a9c-5985-ae89-6535e582baa5",
+        "fecef9bd-f104-5522-be01-a6a19f9ee8dc",
+        "6067bb41-45c5-5d4b-8cdf-18964e491d0c",
+        "8afd414f-81b6-5c63-ab33-7aed9c34c3b5",
+        "0a836f3b-7ac6-5ffe-8353-6f645c7bf603",
+        "1f85a940-293a-5c50-86f8-05d7622787a7",
+        "59206653-291e-57b1-b144-1a58bada987a",
+        "bb0e0bce-42e0-5a96-a8f3-0e13e5abcd44"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "uuid": "08e63adf-14e9-4ed4-80f7-5e68c20cd2f8",
+      "id": "0",
+      "name": "texture.png",
+      "relative_path": "texture.png",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "mode": "link",
+      "internal": false,
+      "saved": true,
+      "visible": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false
+    }
+  ],
+  "animations": [],
+  "resolution": {
+    "width": 128,
+    "height": 128
+  }
+}

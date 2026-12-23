@@ -19,7 +19,7 @@ PALETA = dict(
     skin="c08a63", skinb="8e5c3f", hairb="4a3020", hairg="8d8a84", hairr="8e4a24", hairk="2a2420",
     linen="b9a786", wool="6d5b45", red="7c2f26", green="4b5a33", blue="3f4f63", ochre="9b7a3e",
     purple="4f3a5c", leather="60422d", dark="2f2822", steel="858987", iron="535960", brass="af8557",
-    wood="89552c", white="cfc6b1", apron="7a6650", eye="1c1815", glow="ffc163", gem="7fd0e8",
+    wood="89552c", oak="5a3821", white="cfc6b1", apron="7a6650", eye="1c1815", glow="ffc163", gem="7fd0e8",
     carv="3f2a1a", carvc="6a4a30", carve="2a1c12", ardo="16262f", ardoc="24404c", perg="d2c39c", pergs="a89468", ouro="e2ac40", navy="2c3a5c", magia="9a70d6", gob="4f6b34", gobd="34482a", orcg="3f5a36", osso="c9bc9c", ferrugem="7a4424", pele="5a4636", ratp="54483c", roxo="4a2f5e", piche="1c1712", olho="ff4a30", rubi="d83a2a", cerda="2e221a", pelo="5c4030", focinho="8e5c4a", pena="e6e0cf", moss="46583a", mustard="b08a3a", burnt="2a2324", plate="9aa0a0",
     # Cartas (cartas3d.py): metal da moldura, fundo escuro e raio claro de cada raridade.
     mverde="7f9c4e", mazul="7fa6cc", mroxo="9a70c8", fcom="2a3034", fcomb="3f484e", finc="21301f", fincb="3b5a2c",

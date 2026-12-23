@@ -11,3 +11,7 @@ Receitas em `mr_lib/armas_herois.py` (as duas armas) e `mr_lib/itens3d.py` (elmo
 | SM_Prop_Item_ManoplasPancada_01 | 408 | Mãos. Só ícone e bigorna |
 
 Ícones em `godot/assets/ui/loja/UI_Icon_Item_<Nome>.png`, fotografados dos próprios modelos por `art-work/interiores/fotografar.gd`. As regras de cada peça ficam em `godot/scripts/meta/dados.gd` e os efeitos em `godot/scripts/run/pecas_classe.gd`. `art-work/itens_guerreiro_ver.gd` fotografa o herói com cada arma e cada elmo.
+
+## Textura dos machados (23/12/2026)
+
+O Vitor achou os três machados lisos: o kit de armas pintava metal e couro em cor única (`muralha_pinta.mjs`, 32 px/m). Machado da cancela (`SM_Weapon_HandAxe_01`), Racha-cancela e Machado de corrente passaram para a pintura dos itens vestidos (`mr_lib/pinta2.py`, `arma=True`) em 64 px/m: metal manchado com borda gasta, couro enrolado e veio na madeira. Peça nova de arma já deve nascer assim. As armas das outras quatro classes ainda usam a pintura lisa.

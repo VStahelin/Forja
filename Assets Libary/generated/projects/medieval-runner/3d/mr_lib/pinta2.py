@@ -6,7 +6,7 @@ from mr_lib.aldeoes import PALETA
 
 PANO = ('green', 'blue', 'red', 'purple', 'wool', 'linen', 'ochre', 'apron', 'navy', 'moss', 'mustard', 'roxo', 'white', 'burnt', 'carne', 'barro', 'corvo', 'fcom', 'fcomb', 'finc', 'fincb', 'frar', 'frarb', 'fepi', 'fepib', 'flen', 'flenb')
 METAL = ('ouro', 'steel', 'iron', 'plate', 'brass', 'ferrugem', 'mverde', 'mazul', 'mroxo', 'gelo', 'geloe')
-VEIO = ('wood', 'carv', 'carvc', 'carve', 'osso', 'pena', 'hairb', 'hairg', 'hairr', 'hairk', 'cerda')
+VEIO = ('wood', 'oak', 'carv', 'carvc', 'carve', 'osso', 'pena', 'hairb', 'hairg', 'hairr', 'hairk', 'cerda')
 LISO = ('eye', 'glow', 'gem', 'olho', 'magia', 'rubi', 'fogo', 'veneno')
 
 
@@ -25,16 +25,18 @@ def ruido(p, s):
     return v
 
 
-def tinta(rows, name):
+def tinta(rows, name, arma=False):
     mat = name.split('_')[0]
     num = int(''.join(ch for ch in name.split('_')[1] if ch.isdigit()) or 0) if '_' in name else 0
     base = np.array(list(bytes.fromhex(PALETA[mat])), dtype=float)
-    p = np.asarray(rows.model_position, dtype=float)
+    # As armas são modeladas em metros, bem menores que os itens vestidos: manchas menores e mais contraste.
+    grao, forca = (2.4, 1.6) if arma else (1.0, 1.0)
+    p = np.asarray(rows.model_position, dtype=float) * grao
     n = np.asarray(rows.normalized_position, dtype=float)
     nor = np.abs(np.asarray(rows.element_normal, dtype=float))
     if mat in LISO:
         return np.column_stack([np.tile(base, (len(p), 1)), np.full(len(p), 255)])
-    e = np.asarray(rows.element_position, dtype=float)
+    e = np.asarray(rows.element_position, dtype=float) * grao
     esc = np.full(3, 0.52)
     if mat in VEIO:
         # estica a mancha no eixo mais comprido da caixa
@@ -45,6 +47,11 @@ def tinta(rows, name):
         q = p * esc
     v = 0.68 * ruido(q, 1) + 0.32 * ruido(q * 2.1 + 9, 2)
     tom = np.select([v < 0.36, v < 0.52, v < 0.68], [-0.15, -0.05, 0.03], 0.12)
+    tom = tom * forca
+    if arma and mat == 'leather':
+        # Tira de couro enrolada no cabo.
+        volta = np.mod(p[:, 1] * 0.42 + (p[:, 0] + p[:, 2]) * 0.16, 1)
+        tom = tom * 0.6 + np.where(volta < 0.3, -0.3, 0.05)
     # distância até a borda da face, nos dois eixos do plano dela
     livre = nor < 0.5
     d = np.where(livre, np.minimum(n, 1 - n), 1.0)
@@ -66,9 +73,9 @@ def tinta(rows, name):
     return np.column_stack([np.clip((1 + tom[:, None]) * base, 0, 255), np.full(len(p), 255)])
 
 
-def paint(model_path, texture_path):
+def paint(model_path, texture_path, arma=False):
     from Tools.TexturePainter import TexturePainter
     t = TexturePainter.from_bbmodel(model_path)
     for e in t.all_elements():
-        e.paint_surface_arrays(lambda rows, name=e.name: tinta(rows, name))
+        e.paint_surface_arrays(lambda rows, name=e.name: tinta(rows, name, arma))
     t.save(texture_path, edge_dilation=1)
