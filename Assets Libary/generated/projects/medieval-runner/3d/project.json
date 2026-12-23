@@ -3539,6 +3539,72 @@
       },
       "default_variant": "default"
     },
+    "env_vila_arrimo_01": {
+      "name": "env_vila_arrimo_01",
+      "model": "assets/env_vila_arrimo_01/model.bbmodel",
+      "scripts": "scripts/env_vila_arrimo_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_arrimo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_arrimo_02": {
+      "name": "env_vila_arrimo_02",
+      "model": "assets/env_vila_arrimo_02/model.bbmodel",
+      "scripts": "scripts/env_vila_arrimo_02",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_arrimo_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_arrimo_03": {
+      "name": "env_vila_arrimo_03",
+      "model": "assets/env_vila_arrimo_03/model.bbmodel",
+      "scripts": "scripts/env_vila_arrimo_03",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_arrimo_03/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_arrimo_pilar_01": {
+      "name": "env_vila_arrimo_pilar_01",
+      "model": "assets/env_vila_arrimo_pilar_01/model.bbmodel",
+      "scripts": "scripts/env_vila_arrimo_pilar_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_arrimo_pilar_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_escadaria_01": {
+      "name": "env_vila_escadaria_01",
+      "model": "assets/env_vila_escadaria_01/model.bbmodel",
+      "scripts": "scripts/env_vila_escadaria_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_escadaria_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_mureta_01": {
+      "name": "env_vila_mureta_01",
+      "model": "assets/env_vila_mureta_01/model.bbmodel",
+      "scripts": "scripts/env_vila_mureta_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_mureta_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
     "env_vila_boticaria_01": {
       "name": "env_vila_boticaria_01",
       "model": "assets/env_vila_boticaria_01/model.bbmodel",
