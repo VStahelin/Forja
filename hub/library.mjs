@@ -72,21 +72,21 @@ async function walk(dir, add) {
     if (entry.isDirectory()) await walk(path, add);
     else if (entry.isFile()) {
       const info = await lstat(path).catch(missing);
-      if (info?.isFile()) add(path, info.size);
+      if (info?.isFile()) add(path, info);
     }
   }
 }
 
 export async function listLibrary() {
   const entries = [];
-  function entry(path, size, category, project = null, engine = null) {
+  function entry(path, { size, mtimeMs }, category, project = null, engine = null) {
     const key = slash(relative(library, path));
     const name = key.split('/').at(-1);
     const kind = format(name);
     const mime = types[kind] || '';
     const atlas = ['VFX', 'FX', 'Smokes'].includes(category) && /(?:^|[_ -])(\d{1,2})x(\d{1,2})\.[^.]+$/i.exec(name);
     entries.push({
-      path: key, name, size, category, project, engine, format: kind,
+      path: key, name, size, mtime: mtimeMs, category, project, engine, format: kind,
       preview: mime.startsWith('image/') ? 'image' : mime.startsWith('audio/') ? 'audio'
         : ['glb', 'gltf'].includes(kind) ? 'model' : kind === 'tga' ? 'tga' : textTypes.has(kind) ? 'text' : null,
       ...(atlas && Number(atlas[1]) * Number(atlas[2]) > 1 ? { columns: Number(atlas[1]), rows: Number(atlas[2]) } : {}),
@@ -95,22 +95,22 @@ export async function listLibrary() {
   }
   const rootEntries = await readdir(library, { withFileTypes: true });
   await Promise.all(rootEntries.filter(dir => dir.isDirectory() && !dir.name.startsWith('.') && dir.name.toLowerCase() !== 'generated')
-    .map(dir => walk(join(library, dir.name), (file, size) => entry(file, size, dir.name))));
+    .map(dir => walk(join(library, dir.name), (file, info) => entry(file, info, dir.name))));
   for (const collection of await readdir(projects, { withFileTypes: true })) {
     if (!collection.isDirectory() || !idPattern.test(collection.name)) continue;
     for (const engine of ['2d', '3d']) {
       const dir = join(projects, collection.name, engine, 'assets');
       if (!(await lstat(dirname(dir)).catch(missing))?.isDirectory() || !(await lstat(dir).catch(missing))?.isDirectory()) continue;
-      await walk(dir, (file, size) => {
+      await walk(dir, (file, info) => {
         const kind = format(file);
         const category = modelTypes.has(kind)
           ? /(?:^|[\\/])animations?(?:[\\/]|$)/i.test(relative(dir, file)) ? 'Animations' : 'Models'
           : types[kind]?.startsWith('audio/') ? 'Sounds' : types[kind]?.startsWith('image/') ? 'Textures' : 'Other';
-        entry(file, size, category, collection.name, engine);
+        entry(file, info, category, collection.name, engine);
       });
     }
   }
-  return entries.sort((a, b) => a.path.localeCompare(b.path));
+  return entries.sort((a, b) => b.mtime - a.mtime || a.path.localeCompare(b.path));
 }
 
 function waveInfo(header) {

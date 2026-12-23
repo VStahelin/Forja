@@ -22,7 +22,8 @@ const maps=model.textures.map(t=>({...t,buf:Buffer.alloc(t.width*t.height*4)}))
 function hash(x,y,k){let h=Math.imul(x|0,374761393)^Math.imul(y|0,668265263)^Math.imul(k|0,2246822519);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
 function vnoise(x,y,k){const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy)
  const a=hash(ix,iy,k),b=hash(ix+1,iy,k),c=hash(ix,iy+1,k),d=hash(ix+1,iy+1,k);return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy}
-const fixed={ouro:[226,172,64],barro:[140,88,58],pao:[178,124,66],runa:[120,220,240],veneno:[126,190,62],plate:[154,160,160],magia:[176,140,236],navy:[44,58,92],pena:[230,224,207],mustard:[176,138,58],leather:[96,66,45],gut:[200,186,150],iron:[50,53,55],fire:[255,205,99],void:[19,23,27],steel:[133,137,135],red:[124,47,38],brass:[175,133,87],ochre:[155,122,62]}
+const interior=/_int_/.test(file)   // dentro de casa não nasce musgo
+const fixed={coal:[34,32,33],agua:[52,88,108],noite:[62,86,128],vidro:[112,176,204],folha:[86,108,58],carne:[126,68,42],caldo:[176,112,50],dobra:[68,46,33],ouro:[226,172,64],barro:[140,88,58],pao:[178,124,66],runa:[120,220,240],veneno:[126,190,62],plate:[154,160,160],magia:[176,140,236],navy:[44,58,92],pena:[230,224,207],mustard:[176,138,58],leather:[96,66,45],gut:[200,186,150],iron:[50,53,55],fire:[255,205,99],void:[19,23,27],steel:[133,137,135],red:[124,47,38],brass:[175,133,87],ochre:[155,122,62]}
 const moss=[72,86,54]
 for (const e of model.elements){
  const [mat,num]=e.name.split('_'),seed=Number(num)*17
@@ -50,10 +51,11 @@ for (const e of model.elements){
     else if(mat==='base')amp*=.86
     else if(mat==='trim'){amp*=1.07;tint=[1.04,1.0,.93]}
     else if(mat==='core')amp=.42
+    else if(mat==='fuligem')amp*=.5
     const ix=(Math.floor(X)&63)+quad[0], iy=(Math.floor(Y)&63)+quad[1]
     const sample=(iy*128+ix)*3,idx=(y*t.width+x)*4
     let col=fixed[mat]||Array.from(atlas.subarray(sample,sample+3)).map((c,j)=>c*amp*tint[j])
-    if(['block','base','trim'].includes(mat)&&xyz[1]<26){
+    if(!interior&&['block','base','trim'].includes(mat)&&xyz[1]<26){
       const hor=Math.abs(n[0])>.5?xyz[2]:xyz[0]
       const m=vnoise(hor/5,xyz[1]/3.5,7)*.7+vnoise(hor/2.5,xyz[1]/2,8)*.3
       if(m>.50+xyz[1]/26*.25)col=col.map((c,j)=>c+(moss[j]-c)*.62)

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, utimes, writeFile } from 'node:fs/promises';
 import { join, sep } from 'node:path';
 import { createRequire } from 'node:module';
 import { forge2d, root } from './workspace.mjs';
@@ -17,7 +17,7 @@ const child = spawn(process.execPath, ['hub/server.mjs'], {
   env: { ...process.env, ASSET_LIBRARY_ROOT: library, FORGE_PORT: '0', PYTHONDONTWRITEBYTECODE: '1' },
 });
 child.stderr.pipe(process.stderr);
-const exited = once(child, 'close');
+const exited = once(child, 'exit');
 let browser;
 
 try {
@@ -66,6 +66,14 @@ try {
   assert.equal(workbench.three[0].assets[0].id, 'crate');
   assert.equal(workbench.two[0].assets[0], 'icons/key.png');
 
+  // Novos por data, últimos por nome. As cópias pertencem apenas ao acervo temporário.
+  const recentImage = join(projectDir, '2d', 'assets', 'icons', 'zeta.png');
+  const recentModel = join(projectDir, '3d', 'assets', 'zeta.glb');
+  await writeFile(recentImage, png);
+  await writeFile(recentModel, glb);
+  const future = Math.floor(Date.now() / 1000) + 3600;
+  await utimes(recentImage, future, future);
+  await utimes(recentModel, future + 1, future + 1);
   const imported = 'Textures/Meu pacote/importada.png';
   await request('/api/import?' + new URLSearchParams({ path: imported }), { method: 'PUT', body: png });
   const duplicate = await fetch(origin + '/api/import?' + new URLSearchParams({ path: imported }), { method: 'PUT', body: png });
@@ -73,12 +81,16 @@ try {
   const moved = 'Masks/Meu pacote/importada.png';
   await post('/api/move', { from: imported, to: moved });
   const catalog = (await request('/api/library')).entries;
+  assert.ok(catalog[0].path.endsWith('/zeta.glb'));
+  assert.ok(catalog[1].path.endsWith('/zeta.png'));
   const record = catalog.find(file => file.path === moved);
   assert.equal(record.category, 'Masks');
   assert.equal(catalog.filter(file => file.project === project).length > 2, true);
   const range = await fetch(origin + record.url, { headers: { Range: 'bytes=0-7' } });
   assert.equal(range.status, 206);
   assert.ok(Buffer.from(await range.arrayBuffer()).equals(png.subarray(0, 8)));
+  // FX é uma categoria extra descoberta no disco, ausente no acervo temporário.
+  await mkdir(join(library, 'FX'), { recursive: true });
   const effect = `[gd_scene format=3]
 [sub_resource type="ParticleProcessMaterial" id="motion"]
 direction = Vector3(0, 1, 0)
@@ -127,6 +139,11 @@ draw_pass_1 = SubResource("mesh")
   await page.getByRole('combobox', { name: 'Origem' }).selectOption('');
   await page.getByRole('button', { name: 'Modelos 3D', exact: true }).click();
   await page.locator('[data-model-thumb] img').first().waitFor();
+  assert.match(await page.locator('#gallery-items [data-file]').first().getAttribute('data-file'), /zeta\.glb$/);
+  const olderModel = join(projectDir, '3d', 'assets', 'crate', 'exports', 'crate.glb');
+  await utimes(olderModel, future + 2, future + 2);
+  await page.getByRole('button', { name: 'Atualizar biblioteca', exact: true }).click();
+  await page.locator('#gallery-items [data-file$="/crate.glb"]:first-child').waitFor();
   await page.getByRole('button', { name: /crate\.glb/ }).click();
   await page.locator('#sample-preview canvas').waitFor();
   assert.equal(await page.locator('#main-model').count(), 0);
@@ -146,13 +163,21 @@ draw_pass_1 = SubResource("mesh")
   console.log('Biblioteca, rolagem, miniaturas e player verificados.');
   await page.getByRole('button', { name: 'Forja 2D', exact: true }).click();
   const two = page.frameLocator('iframe');
+  assert.equal(await two.locator('.asset-card .card-filename').first().textContent(), 'zeta.png');
+  await utimes(join(projectDir, '2d', 'assets', 'icons', 'key.png'), future + 2, future + 2);
+  await two.locator('.asset-card').first().getByText('key.png', { exact: true }).waitFor();
   await two.locator('.asset-card').first().click();
   await two.getByRole('tab', { name: 'Detalhes', exact: true }).click();
   await two.getByText('16 × 16 px', { exact: true }).last().waitFor();
   await page.getByRole('button', { name: 'Forja 3D', exact: true }).click();
   const three = page.frameLocator('iframe');
-  await three.getByRole('combobox', { name: 'Projeto', exact: true }).selectOption('smoke-test');
-  await three.locator('.model-card').first().click();
+  // Com um único projeto, o seletor fica oculto e o projeto é aberto automaticamente.
+  await three.locator('#project-select option[value="smoke-test"]').waitFor({ state: 'attached' });
+  await utimes(recentModel, future + 3, future + 3);
+  await three.locator('.model-card[title="assets/zeta.glb"]:first-child').waitFor();
+  assert.equal(await three.locator('.model-card').first().getAttribute('title'), 'assets/zeta.glb');
+  await utimes(join(projectDir, '3d', 'assets', 'crate', 'model.bbmodel'), future + 4, future + 4);
+  await three.locator('#gallery-grid .model-card:first-child[title="assets/crate/model.bbmodel"]').click();
   await three.getByRole('tab', { name: 'Rig', exact: true }).waitFor();
   assert.deepEqual(pageErrors, []);
   console.log('Workspace OK: visualizadores originais, detalhes 2D e rig 3D.');

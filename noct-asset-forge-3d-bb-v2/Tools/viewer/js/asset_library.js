@@ -12,7 +12,13 @@ function libraryFiles(assets, glbs, glbUrl) {
             path: `assets/${glb.path}`, available: true,
             source: { kind: 'glb', url: glbUrl(glb) }, revision: glb.stamp
         }))
-    ].sort((a, b) => a.path.localeCompare(b.path, 'pt-BR', { numeric: true }));
+    ].sort((a, b) => {
+        // O servidor envia [mtime em nanossegundos como texto, tamanho].
+        const left = BigInt(a.revision?.[0] ?? -1);
+        const right = BigInt(b.revision?.[0] ?? -1);
+        if (left !== right) return left > right ? -1 : 1;
+        return a.path.localeCompare(b.path, 'pt-BR', { numeric: true });
+    });
 }
 
 function folderContains(folder, filePath) {

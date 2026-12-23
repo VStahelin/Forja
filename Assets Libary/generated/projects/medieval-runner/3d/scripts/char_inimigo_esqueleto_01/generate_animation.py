@@ -25,4 +25,6 @@ if __name__ == '__main__':
     from mr_lib.inimigos_anima import ciclos
     editor = AnimationEditor.from_bbmodel(paths.model)
     ciclos(editor, _grupos(paths.model), paths.model.parent.name.replace('char_inimigo_', '')[:-3])
+    from mr_lib.run_piloto_anima import ciclos as run_piloto
+    run_piloto(editor, set(editor.group_names), paths.model.parent.name)  # Brake, Ride_* e o javali tonto
     editor.save()

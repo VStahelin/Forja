@@ -374,6 +374,35 @@ def ic_taverna(k):
     b('white', -2.6, 9.0, 4.9, 1.4, 1.8, 1.2)
 
 
+def ic_mercado(k):
+    """Barraca de feira: toldo listrado, balcão com caixotes de fruta, queijo e pão."""
+    b = lambda *a, **q: _b(k, *a, **q)
+    # balcão de tábuas com pano na frente
+    for i in range(5):
+        b('wood' if i % 2 else 'carvc', -6.4 + i * 3.2, 3.0, 3.0, 3.1, 5.6, 1.2)
+    b('carvc', 0, 6.4, 1.2, 17.4, 1.3, 6.2)
+    b('carve', 0, 3.0, -1.6, 15.6, 5.6, 1.2)
+    for x in (-7.8, 7.8):
+        b('wood', x, 7.6, 3.4, 1.3, 15.2, 1.3)
+        b('wood', x, 8.4, -3.4, 1.3, 16.8, 1.3)
+    b('carvc', 0, 14.6, 3.5, 17.2, 1.1, 1.0)
+    # toldo inclinado em faixas, com a barra recortada
+    for i in range(7):
+        m = 'red' if i % 2 == 0 else 'linen'; x = -8.7 + i * 2.9
+        b(m, x, 16.9 - 0.04 * (i % 2), 0.6, 2.9, 1.0, 10.8, rx=22)
+        b(m, x, 13.5, 5.75 + 0.05 * (i % 2), 2.9, 2.6, 0.8)
+        b(m, x, 11.9, 5.7 + 0.05 * (i % 2), 1.7, 1.1, 0.75)
+    # caixote de maçãs, queijo, pães e abóbora em cima do balcão
+    b('leather', -4.7, 7.9, 2.0, 5.2, 1.9, 4.2)
+    for x, y, z in ((-6.2, 9.3, 3.0), (-4.6, 9.5, 3.2), (-3.1, 9.3, 3.0), (-5.4, 9.5, 1.3), (-3.8, 9.6, 1.4)):
+        b('red', x, y, z, 1.7, 1.7, 1.7, ry=20 + 30 * x)
+        b('green', x + 0.1, y + 1.0, z, 0.5, 0.6, 0.5)
+    b('ouro', 0.6, 8.0, 2.4, 3.4, 1.9, 3.4, ry=18)
+    b('ouro', 0.6, 8.0, 2.4, 3.3, 1.8, 3.3, ry=63)
+    b('mustard', 5.0, 8.0, 2.2, 4.0, 1.8, 2.0, ry=14)
+    b('mustard', 4.8, 9.4, 2.0, 3.6, 1.5, 1.9, ry=-12)
+
+
 def ic_arsenal(k):
     b = lambda *a, **q: _b(k, *a, **q)
     for s in (-1, 1):
@@ -619,7 +648,7 @@ PLACAS = dict(PlacaLocal=(placa_local, 170, 37), PlacaLocalDestaque=(placa_desta
               BarraSuperior=(barra_superior, 960, 48), BarraInferior=(barra_inferior, 450, 46), MedalhaoRetrato=(medalhao, 46, 46),
               FaixaTitulo=(faixa_titulo, 280, 46), BotaoAjustes=(botao_ajustes, 32, 32), PainelMissao=(painel_missao, 170, 66),
               BotaoAcao=(botao_acao, 58, 15), EtiquetaTecla=(tecla, 15, 15), EtiquetaTeclaLarga=(tecla_larga, 26, 15))
-ICONES = dict(Portao=ic_portao, Ferreiro=ic_ferreiro, Guildas=ic_guildas, Taverna=ic_taverna, Arsenal=ic_arsenal, QuadroRotas=ic_quadro,
+ICONES = dict(Portao=ic_portao, Ferreiro=ic_ferreiro, Guildas=ic_guildas, Taverna=ic_taverna, Mercado=ic_mercado, Arsenal=ic_arsenal, QuadroRotas=ic_quadro,
               Inventario=ic_inventario, Personagem=ic_personagem, Mapa=ic_mapa, Missoes=ic_missoes, Guilda=ic_guilda, Sair=ic_sair,
               Menu=ic_menu, Ouro=ic_ouro, Carga=ic_carga, Ajustes=ic_ajustes, MissaoAtiva=ic_missao)
 

@@ -267,21 +267,7 @@ function renderGallery() {
   const query = state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let matches = chosen.filter(asset => (!state.pack || folder(asset) === state.pack)
     && query.every(term => `${asset.path} ${labelOf(asset.category)}`.toLowerCase().includes(term)));
-  if (!state.search && !state.category && !state.origin && !state.pack) {
-    const priority = asset => asset.preview === 'image' ? 0 : asset.preview ? 1 : 2;
-    matches.sort((a, b) => priority(a) - priority(b));
-    const firstByFolder = new Map();
-    for (const asset of matches) {
-      if (asset.preview === 'image' && !firstByFolder.has(folder(asset))) firstByFolder.set(folder(asset), asset);
-    }
-    const featured = new Set(firstByFolder.values());
-    matches.sort((a, b) => Number(featured.has(b)) - Number(featured.has(a)));
-  }
-  if (['Models', 'Animations'].includes(state.category)) {
-    const rank = file => file.preview === 'model' ? 0 : file.preview === 'image' ? 1 : 2;
-    matches.sort((a, b) => rank(a) - rank(b));
-  }
-  if (['VFX', 'FX'].includes(state.category)) matches.sort((a, b) => Number(Boolean(b.columns)) - Number(Boolean(a.columns)));
+  // Os filtros preservam a ordem de atualização do catálogo.
   if (state.category === 'Models' && !state.auxiliary && !query.length) {
     const distinct = new Set();
     matches = matches.filter(file => {

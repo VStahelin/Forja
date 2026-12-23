@@ -7,5 +7,6 @@ Dependencies bundled and required by the distribution.
 | Pillow | `Pillow>=10` | Python (pip) |
 | numpy | `numpy>=1.26` | Python (pip) |
 | playwright | `playwright>=1.40` | Python (pip) |
+| trimesh | `trimesh==5.2.6` | Python (pip) |
 | gltf-validator | `2.0.0-dev.3.10` | Node (npm) |
 

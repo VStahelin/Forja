@@ -176,6 +176,27 @@ def malhado(k):
     cabeca(k, body, (0, 8.4, 6.5), 'hescuro', t=0.92)
 
 
+def dourado_quatro(k):
+    """O dourado nas quatro patas, para andar. O Godot troca pelo modelo em pé quando ele para."""
+    body = k.joint('Body', 'root', (0, 4.8, -0.4))
+    k.fofo('hdour', body, (0, 5.4, -3.0), (9.4, 8.0, 8.0), 2.5)
+    k.fofo('hdour', body, (0, 5.5, 1.6), (8.0, 6.6, 7.4), 2.1)
+    k.fofo('hdoure', body, (0, 6.6, -2.6), (3.0, 6.2, 7.6), 0.9)
+    k.fofo('hdoure', body, (0, 6.4, 1.6), (2.8, 5.2, 6.4), 0.8)
+    k.fofo('hbranco', body, (0, 3.9, -0.6), (7.6, 4.4, 11.0), 1.6)
+    tail = k.joint('Tail', body, (0, 4.6, -6.6))
+    k.fofo('hrosa', tail, (0, 4.5, -7.3), (1.2, 1.1, 1.6), 0.35, (-20, 0, 0))
+    for nome, s, z in (('FL', 1, 2.9), ('FR', -1, 2.9), ('BL', 1, -3.8), ('BR', -1, -3.8)):
+        tras = z < 0
+        x = s * (3.4 if tras else 2.5)
+        leg = k.joint('Leg_' + nome, body, (x, 3.4, z))
+        k.fofo('hdour', leg, (x, 2.7, z), (3.2, 4.4, 4.6) if tras else (2.2, 3.6, 2.4), 0.9)
+        k.fofo('hrosa', leg, (x, 0.5, z + 0.8), (1.8, 0.95, 3.0 if tras else 2.2), 0.3)
+        for j in (-1, 0, 1):
+            k.box('hrosa', leg, (x + j * 0.56, 0.38, z + (2.5 if tras else 2.1)), (0.42, 0.6, 0.7))
+    cabeca(k, body, (0, 8.0, 6.6), 'hdour')
+
+
 MAO_ARMADA = dict(mao=(5.0, 6.6, 4.0), ombro=(3.9, 8.9, 1.2))
 
 
@@ -315,7 +336,7 @@ def escudo_madeira(k):
     k.box('leather', 'root', (0, 0, 0.75), (0.7, 3.4, 0.5))
 
 
-VARIANTES = dict(char_hamster_dourado_01=dourado, char_hamster_malhado_01=malhado, char_hamster_cavaleiro_01=cavaleiro,
+VARIANTES = dict(char_hamster_dourado_01=dourado, char_hamster_dourado_quatro_01=dourado_quatro, char_hamster_malhado_01=malhado, char_hamster_cavaleiro_01=cavaleiro,
                  char_hamster_guerreiro_01=guerreiro, prop_hamster_semente_01=semente, prop_hamster_espada_01=espada,
                  prop_hamster_machado_01=machado, prop_hamster_escudo_aco_01=escudo_aco,
                  prop_hamster_escudo_madeira_01=escudo_madeira)

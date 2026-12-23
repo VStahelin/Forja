@@ -29,3 +29,15 @@ Estados: A fazer, Conceito, Gerado, Na cena, Testado.
 [Retratos de classe](lotes/2026-12-20-retratos.md) · 11 ícones · Na cena · V6 e V7 aguardando revisão do Vitor
 
 
+
+[Apresentação do bardo na praça](lotes/2026-12-22-bardo-praca.md) · banjo, bardo, quatro sentados e notas · Na cena · aguardando revisão do Vitor
+
+[Run piloto, prioridade 1](lotes/2026-12-22-run-piloto.md) · 12 peças e animações novas em 10 inimigos · No jogo, falta ligar · aguardando revisão do Vitor
+
+[Igreja de Corvalto](lotes/2026-12-22-igreja.md) · `env_vila_igreja_01` · Na praça · aguardando revisão do Vitor
+
+[Peças das elites da run](lotes/2026-12-22-run-elites.md) · 6 peças · No jogo, falta ligar · aguardando revisão do Vitor
+
+[Cargas da carroça de guerra](lotes/2026-12-22-run-cargas.md) · 2 peças · No jogo, falta ligar · aguardando revisão do Vitor
+
+[Magias, alma, posto e efeitos 3D da run](lotes/2026-12-22-run-magias.md) · 8 peças · No jogo, falta ligar · aguardando revisão do Vitor

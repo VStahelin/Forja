@@ -30,7 +30,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 
 ### Ferramentas
 
-`<jogo>` é o ID do projeto. Nos comandos 3D, acrescente `--asset <id>`.
+`<jogo>` é o ID do projeto. Nos comandos 3D, acrescente `--asset <id>`. Em outro PC, rode `npm install` na raiz antes dos comandos de GLB, prints e som.
 
 | Para fazer | Comando | O que sai |
 | --- | --- | --- |
@@ -46,6 +46,10 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | Usar uma opção avançada do 3D | `npm run forge -- 3d raw --help` | Lista de todos os comandos |
 | Checar o ambiente 3D | `npm run forge -- 3d doctor` | O que falta instalar |
 | [Validar](.agents/skills/ciclo-de-vida/SKILL.md) um arquivo contra o perfil do jogo | `npm run validar -- <jogo> <arquivo> --tipo <tipo>` | Regras que falharam, com o número medido |
+| Conferir se um GLB está correto, ou todos de uma pasta | `npm run validar-glb -- <arquivo.glb ou pasta>` | Erros e avisos do formato. Não confere o estilo do jogo |
+| Ver por dentro de um GLB | `npm run inspecionar-glb -- <arquivo.glb>` | Materiais, texturas, clipes, tamanho em metros, triângulos e malha aberta |
+| Comparar dois prints | `npm run comparar-prints -- <antes.png> <depois.png> <diferenca.png>` | Quanto mudou e uma imagem com a mudança em vermelho. Use a mesma câmera, luz e instante |
+| Gerar um som retrô | `npm run gerar-som -- <som.json> <saida.wav>`, ou um modelo como `pickupCoin`, `hitHurt` ou `explosion` no lugar do JSON | WAV. Com modelo, sai também o JSON para repetir o mesmo som |
 | Alinhar pixel art de IA | `npm run alinhar -- <entrada> <saida> --cores 24` | PNG na grade, com poucas cores |
 | Instalar o [kit Godot](kits/godot/README.md) num jogo | `npm run kit-godot -- <pasta do projeto> --simular` | Lista do que seria copiado. Sem `--simular`, copia e verifica |
 | Trazer projetos antigos para a biblioteca | `npm run adopt` | Cópias em `generated/projects/` |
@@ -60,10 +64,10 @@ Procure aqui antes de gerar. Fica em `Assets Libary/` e aparece no painel.
 | `Animations/` | Universal Animation Library 1 e 2, com rig humanoide, em GLB e FBX |
 | `Models/`, `Textures/`, `Masks/` | Kits medievais e de masmorra, texturas retrô, botões de controle e máscaras de luz |
 | `FX/`, `VFX/`, `Smokes/` | Efeitos para Godot, sequências de quadros e fumaça |
-| `Sounds/`, `Voices/` | Efeitos sonoros e vozes. A Forja toca e organiza, mas não gera som |
+| `Sounds/`, `Voices/` | Efeitos sonoros e vozes prontos. Para um efeito retrô novo, use `gerar-som` |
 | `generated/projects/<jogo>/` | Peças e receitas de cada jogo. Perfil de estilo: [medieval-runner](<Assets Libary/generated/projects/medieval-runner/perfil/perfil.md>) e [penumbra](<Assets Libary/generated/projects/penumbra/perfil/perfil.md>) |
 
-Ferramentas pesquisadas e ainda não instaladas: [ferramentas candidatas](docs/ferramentas-candidatas.md).
+Ferramentas pesquisadas, com as que já estão instaladas: [ferramentas candidatas](docs/ferramentas-candidatas.md).
 
 ### Ferramentas que ficam no jogo
 

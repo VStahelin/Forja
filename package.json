@@ -12,6 +12,16 @@
     "test": "node hub/test.mjs",
     "validar": "node .agents/skills/ciclo-de-vida/scripts/validar.mjs",
     "alinhar": "node .agents/skills/alinhar-pixel-art/scripts/alinhar.mjs",
-    "kit-godot": "node .agents/skills/instalar-kit-godot/scripts/instalar.mjs"
+    "kit-godot": "node .agents/skills/instalar-kit-godot/scripts/instalar.mjs",
+    "validar-glb": "node hub/ferramentas.mjs validar-glb",
+    "inspecionar-glb": "node hub/ferramentas.mjs inspecionar-glb",
+    "comparar-prints": "node hub/ferramentas.mjs comparar-prints",
+    "gerar-som": "node hub/ferramentas.mjs gerar-som"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "4.5.1",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "jsfxr": "1.4.1",
+    "odiff-bin": "4.5.1"
   }
 }

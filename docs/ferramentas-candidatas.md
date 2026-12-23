@@ -1,17 +1,31 @@
 # Ferramentas candidatas para a Forja
 
-Pesquisa de 22/12/2026. Nada desta lista está instalado nem foi testado aqui. Estrelas conferidas no GitHub nesse dia.
+Pesquisa de 22/12/2026. Estrelas conferidas no GitHub nesse dia. As demais ferramentas desta lista não estão instaladas nem foram testadas aqui.
+
+## Já instaladas
+
+Instaladas e testadas em 22/12/2026. Os comandos estão em [O que a Forja tem](../AGENTS.md#ferramentas).
+
+| Ferramenta | Versão | Comando | Onde está declarada |
+|---|---|---|---|
+| glTF-Validator | 2.0.0-dev.3.10 | `npm run validar-glb` | `package.json` da raiz e da Forja 3D |
+| glTF-Transform | 4.5.1 | `npm run inspecionar-glb` | `package.json` da raiz |
+| trimesh | 5.2.6 | `npm run inspecionar-glb` | `requirements.txt` da Forja 3D |
+| odiff | 4.5.1 | `npm run comparar-prints` | `package.json` da raiz |
+| jsfxr | 1.4.1 | `npm run gerar-som` | `package.json` da raiz |
+
+Não use Draco, meshopt nem quantização do glTF-Transform: o importador do Godot 4.7 não lista essas extensões. O `ffmpeg-normalize` não foi instalado.
 
 ## Recomendadas, na ordem
 
-1. **[glTF-Validator](https://github.com/KhronosGroup/glTF-Validator)** (506 estrelas, Apache 2.0): valida todo GLB; é a dependência que falta nos testes da Forja 3D. Uso: `gltf_validator modelo.glb`, ou pacote npm `gltf-validator`.
-2. **[glTF-Transform](https://github.com/donmccurdy/glTF-Transform)** (2.203, MIT): inspeciona e edita GLB por script. Uso: `npx @gltf-transform/cli inspect modelo.glb`. Candidato a substituir os `agrupar.gd` manuais, a testar.
-3. **[trimesh](https://github.com/mikedh/trimesh)** (3.782, MIT): mede tamanho, malha aberta e triângulos em Python. Só para inspecionar; ida e volta com animação não foi testada.
-4. **[odiff](https://github.com/dmtrKovalenko/odiff)** (3.329, MIT): compara prints antes e depois. Uso: `npx odiff-bin antes.png depois.png dif.png`. Exige câmera e luz fixas.
+1. **[glTF-Validator](https://github.com/KhronosGroup/glTF-Validator)** **[instalado]** (506 estrelas, Apache 2.0): valida todo GLB; era a dependência que faltava nos testes da Forja 3D. Uso: `gltf_validator modelo.glb`, ou pacote npm `gltf-validator`.
+2. **[glTF-Transform](https://github.com/donmccurdy/glTF-Transform)** **[instalado]** (2.203, MIT): inspeciona e edita GLB por script. Uso: `npx @gltf-transform/cli inspect modelo.glb`. Candidato a substituir os `agrupar.gd` manuais, a testar.
+3. **[trimesh](https://github.com/mikedh/trimesh)** **[instalado]** (3.782, MIT): mede tamanho, malha aberta e triângulos em Python. Só para inspecionar; ida e volta com animação não foi testada.
+4. **[odiff](https://github.com/dmtrKovalenko/odiff)** **[instalado]** (3.329, MIT): compara prints antes e depois. Uso: `npx odiff-bin antes.png depois.png dif.png`. Exige câmera e luz fixas.
 5. **[blender-skills](https://github.com/EL4CTEO/blender-skills)** (7.074, MIT): 28 skills e 45 ferramentas para Blender em segundo plano, incluindo redirecionar animação, densidade de pixel e checagem de exportação. Pede Blender 5.2 LTS ou 5.3; este PC tem 5.1.2. Pegar só as skills necessárias e fixar o commit.
 6. **[blockbench-mcp-plugin](https://github.com/jasonjgardner/blockbench-mcp-plugin)** (688, GPL 3.0): cria, valida e renderiza `.bbmodel` sem abrir o Blockbench. Não encontramos exportação GLB sem janela. Fixar o commit no npx.
 7. **[rembg](https://github.com/danielgatis/rembg)** (26.320, código MIT): recorta fundo de imagem de IA antes do alinhador. Pede Python 3.12 ou mais novo. O modelo padrão, `bria-rmbg`, exige licença paga para uso comercial: sempre escolher outro com `-m` e conferir a licença dele.
-8. **[jsfxr](https://github.com/chr15m/jsfxr)** (536 segundo a pesquisa, Unlicense) com **[ffmpeg-normalize](https://github.com/slhck/ffmpeg-normalize)** (1.554, MIT): gera efeitos sonoros retrô por JSON e nivela o volume.
+8. **[jsfxr](https://github.com/chr15m/jsfxr)** **[instalado]** (536 segundo a pesquisa, Unlicense) com **[ffmpeg-normalize](https://github.com/slhck/ffmpeg-normalize)** (1.554, MIT): gera efeitos sonoros retrô por JSON e nivela o volume.
 
 ## Úteis para uso à mão
 

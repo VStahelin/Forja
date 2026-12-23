@@ -106,7 +106,9 @@ async function fetchCatalog() {
     if (!ticket.current()) return;
     if (catalogRevision === data.revision) return;
     const previous = currentSelection?.type === 'asset' ? currentSelection.asset : null;
-    assets = data.assets; projects = data.projects;
+    assets = data.assets;
+    assets.sort((a, b) => b.mtime - a.mtime || a.project.localeCompare(b.project) || a.subpath.localeCompare(b.subpath));
+    projects = data.projects;
     if (previous) {
       const updated = assets.find(a => a.project === previous.project && a.subpath === previous.subpath);
       if (!updated) {

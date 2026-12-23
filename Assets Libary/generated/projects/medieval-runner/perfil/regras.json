@@ -131,6 +131,16 @@
     {"hex": "#dcaa66", "papel": "pelo_hamster"},
     {"hex": "#c08474", "papel": "pelo_hamster"},
     {"hex": "#e8dcc6", "papel": "pelo_hamster"},
+    {"hex": "#8a9c54", "papel": "acento_item"},
+    {"hex": "#6c9040", "papel": "acento_item"},
+    {"hex": "#54a8d4", "papel": "acento_item"},
+    {"hex": "#9cd4ea", "papel": "acento_item"},
+    {"hex": "#84b0d0", "papel": "acento_item"},
+    {"hex": "#385880", "papel": "acento_item"},
+    {"hex": "#fc543c", "papel": "acento_item"},
+    {"hex": "#fc8c2c", "papel": "acento_item"},
+    {"hex": "#e4b43c", "papel": "acento_item"},
+    {"hex": "#fccc60", "papel": "acento_item"},
     {
       "hex": "#070c0e",
       "papel": "breu"

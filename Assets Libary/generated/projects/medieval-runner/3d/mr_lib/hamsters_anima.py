@@ -1,4 +1,5 @@
-"""Ciclos dos hamsters. De pé: Idle (respira, fareja, olha em volta), Eat (rói a semente) e Cheer (ergue a
+"""Ciclos dos hamsters. De pé: Idle (respira, fareja, olha em volta), Eat (rói a semente), Dig (cisca
+o chão) e Cheer (ergue a
 arma). De quatro: Idle (fareja o chão), Look (levanta a cabeça) e Walk (passinho rápido)."""
 from math import sin, cos, tau
 
@@ -23,7 +24,7 @@ def _orelhas(clip, t, x, quando):
 
 
 def em_pe(ed, armado):
-    D, N = 4.8, 96
+    D, N = 4.8, 97  # divisões primas: não coincidem com as amostras do exportador
     c = ed.animation('Idle', duration=D, loop=True)
     for f in range(N + 1):
         x, t = f / N, D * f / N
@@ -56,7 +57,7 @@ def em_pe(ed, armado):
             if armado == 'capa':
                 c.group('Cape').key(t, rotation=(3 + 14 * pula, 0, 0))
     else:
-        D, N = 2.4, 96
+        D, N = 2.4, 97
         c = ed.animation('Eat', duration=D, loop=True)
         for f in range(N + 1):
             x, t = f / N, D * f / N
@@ -67,6 +68,19 @@ def em_pe(ed, armado):
             for l in ('L', 'R'):
                 c.group('Shoulder_' + l).key(t, rotation=(-17 * roi - 2.5 * r, 0, 0))
             _orelhas(c, t, x, (0.3, 0.74, 0.8, 0.8))
+        # Cisca: abaixa, raspa o chão com as duas patas em duas rajadas e levanta para olhar o que achou.
+        D, N = 2.4, 113
+        c = ed.animation('Dig', duration=D, loop=True)
+        for f in range(N + 1):
+            x, t = f / N, D * f / N
+            baixa = _janela(x, 0.10, 0.74, 0.08)
+            raspa = _janela(x, 0.14, 0.38, 0.03) + _janela(x, 0.48, 0.72, 0.03)
+            r = sin(tau * 20 * x) * raspa
+            c.group('Body').key(t, rotation=(34 * baixa, 4 * r, 0))
+            c.group('Head').key(t, rotation=(-12 * baixa + 2 * r, 12 * _janela(x, 0.86, 0.92, 0.05), 0))
+            for l, s in (('L', 1), ('R', -1)):
+                c.group('Shoulder_' + l).key(t, rotation=(-24 * baixa + 34 * s * r, 0, 0))
+            _orelhas(c, t, x, (0.12, 0.44, 0.8, 0.9))
 
 
 PATAS = (('FL', 0.0), ('BR', 0.12), ('FR', 0.5), ('BL', 0.62))
@@ -103,8 +117,28 @@ def de_quatro(ed):
             c.group('Leg_' + p).key(t, position=(0, 0.6 * E * max(0.0, -cos(a)), 0))
 
 
+def trote(ed):
+    """Trotinho do dourado: pares em diagonal, corpo quicando e bumbum gingando."""
+    D, N = 0.40, 17
+    c = ed.animation('Walk', duration=D, loop=True)
+    for f in range(N + 1):
+        x, t = f / N, D * f / N
+        c.group('Body').key(t, position=(0, 0.8 * E * abs(sin(tau * x)), 0))
+        c.group('Body').key(t, rotation=(2.5 * sin(tau * 2 * x), 5 * sin(tau * x), 3.5 * sin(tau * x)))
+        c.group('Head').key(t, rotation=(-3 - 3 * sin(tau * 2 * x - 0.6), -5 * sin(tau * x), -3.5 * sin(tau * x)))
+        c.group('Tail').key(t, rotation=(0, -22 * sin(tau * x), 0))
+        for l, s in (('L', 1), ('R', -1)):
+            c.group('Ear_' + l).key(t, rotation=(-9 * abs(sin(tau * x - 0.5)), 0, 0))
+        for p, fase in (('FL', 0.0), ('BR', 0.04), ('FR', 0.5), ('BL', 0.54)):
+            a = tau * (x + fase)
+            c.group('Leg_' + p).key(t, rotation=(34 * sin(a), 0, 0))
+            c.group('Leg_' + p).key(t, position=(0, 0.9 * E * max(0.0, -cos(a)), 0))
+
+
 def ciclos(ed, asset):
-    if 'malhado' in asset:
+    if 'quatro' in asset:
+        trote(ed)
+    elif 'malhado' in asset:
         de_quatro(ed)
     elif asset.startswith('char_'):
         em_pe(ed, {'cavaleiro': 'aco', 'guerreiro': 'capa'}.get(asset.split('_')[2]))

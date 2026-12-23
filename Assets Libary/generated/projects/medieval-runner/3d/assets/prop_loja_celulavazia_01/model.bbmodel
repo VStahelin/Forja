@@ -1,0 +1,1348 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "prop_loja_celulavazia_01",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {
+    "model_as_code": {
+      "version": 3,
+      "uv_ready": true,
+      "modeling_mode": "free",
+      "orientation": {
+        "up": "+Y",
+        "front": "+Z"
+      },
+      "validation_policy": {
+        "check_coplanar": true
+      },
+      "sockets": {},
+      "chains": {},
+      "armature_chains": {},
+      "binding_policies": {},
+      "uv_sharing": [],
+      "uv_packing": {
+        "start_size": [
+          32,
+          32
+        ],
+        "allow_rectangular": true,
+        "uv_scale": 2,
+        "max_size": 512,
+        "fixed_texture_size": false,
+        "island_padding": 1,
+        "require_integer_uvs": false,
+        "layout": "faces"
+      }
+    }
+  },
+  "elements": [
+    {
+      "name": "carve_001",
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -10.026,
+          -10.026,
+          -0.776
+        ],
+        "1": [
+          10.026,
+          -10.026,
+          -0.776
+        ],
+        "2": [
+          -10.026,
+          10.026,
+          -0.776
+        ],
+        "3": [
+          10.026,
+          10.026,
+          -0.776
+        ],
+        "4": [
+          -10.026,
+          -10.026,
+          0.776
+        ],
+        "5": [
+          10.026,
+          -10.026,
+          0.776
+        ],
+        "6": [
+          -10.026,
+          10.026,
+          0.776
+        ],
+        "7": [
+          10.026,
+          10.026,
+          0.776
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "2",
+            "3",
+            "1",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "2": [
+              1.4480000000000004,
+              1.4480000000000004
+            ],
+            "3": [
+              41.552,
+              1.4480000000000004
+            ],
+            "1": [
+              41.552,
+              41.552
+            ],
+            "0": [
+              1.4480000000000004,
+              41.552
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "5",
+            "7",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "5": [
+              84.55199999999999,
+              41.552
+            ],
+            "7": [
+              84.55199999999999,
+              1.4480000000000004
+            ],
+            "6": [
+              44.448,
+              1.4480000000000004
+            ],
+            "4": [
+              44.448,
+              41.552
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "1",
+            "5",
+            "4",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "1": [
+              41.552,
+              62.448
+            ],
+            "5": [
+              41.552,
+              65.552
+            ],
+            "4": [
+              1.4480000000000004,
+              65.552
+            ],
+            "0": [
+              1.4480000000000004,
+              62.448
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "6",
+            "7",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "6": [
+              1.4480000000000004,
+              71.552
+            ],
+            "7": [
+              41.552,
+              71.552
+            ],
+            "3": [
+              41.552,
+              68.448
+            ],
+            "2": [
+              1.4480000000000004,
+              68.448
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "4",
+            "6",
+            "2",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "4": [
+              90.552,
+              41.552
+            ],
+            "6": [
+              90.552,
+              1.4480000000000004
+            ],
+            "2": [
+              87.448,
+              1.4480000000000004
+            ],
+            "0": [
+              87.448,
+              41.552
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "3",
+            "7",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "3": [
+              93.448,
+              1.4480000000000004
+            ],
+            "7": [
+              96.552,
+              1.4480000000000004
+            ],
+            "5": [
+              96.552,
+              41.552
+            ],
+            "1": [
+              93.448,
+              41.552
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "5de0d98e-3ec2-535d-b520-363ef635d35e",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "carvc_002",
+      "color": 0,
+      "origin": [
+        0,
+        9.65,
+        2.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -10.4215,
+          -0.7715,
+          -0.7715
+        ],
+        "1": [
+          10.4215,
+          -0.7715,
+          -0.7715
+        ],
+        "2": [
+          -10.4215,
+          0.7715,
+          -0.7715
+        ],
+        "3": [
+          10.4215,
+          0.7715,
+          -0.7715
+        ],
+        "4": [
+          -10.4215,
+          -0.7715,
+          0.7715
+        ],
+        "5": [
+          10.4215,
+          -0.7715,
+          0.7715
+        ],
+        "6": [
+          -10.4215,
+          0.7715,
+          0.7715
+        ],
+        "7": [
+          10.4215,
+          0.7715,
+          0.7715
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "2",
+            "3",
+            "1",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "2": [
+              1.157,
+              115.457
+            ],
+            "3": [
+              42.843,
+              115.457
+            ],
+            "1": [
+              42.843,
+              118.543
+            ],
+            "0": [
+              1.157,
+              118.543
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "5",
+            "7",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "5": [
+              42.843,
+              124.543
+            ],
+            "7": [
+              42.843,
+              121.457
+            ],
+            "6": [
+              1.157,
+              121.457
+            ],
+            "4": [
+              1.157,
+              124.543
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "1",
+            "5",
+            "4",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "1": [
+              86.843,
+              44.457
+            ],
+            "5": [
+              86.843,
+              47.543
+            ],
+            "4": [
+              45.157,
+              47.543
+            ],
+            "0": [
+              45.157,
+              44.457
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "6",
+            "7",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "6": [
+              1.157,
+              47.543
+            ],
+            "7": [
+              42.843,
+              47.543
+            ],
+            "3": [
+              42.843,
+              44.457
+            ],
+            "2": [
+              1.157,
+              44.457
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "4",
+            "6",
+            "2",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "4": [
+              92.543,
+              47.543
+            ],
+            "6": [
+              92.543,
+              44.457
+            ],
+            "2": [
+              89.457,
+              44.457
+            ],
+            "0": [
+              89.457,
+              47.543
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "3",
+            "7",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "3": [
+              89.457,
+              50.457
+            ],
+            "7": [
+              92.543,
+              50.457
+            ],
+            "5": [
+              92.543,
+              53.543
+            ],
+            "1": [
+              89.457,
+              53.543
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "a694a4ba-b364-5882-af58-0a37fbbc972e",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "carvc_003",
+      "color": 0,
+      "origin": [
+        0,
+        -9.650000000000002,
+        2.0250000000000004
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -10.417,
+          -0.767,
+          -0.767
+        ],
+        "1": [
+          10.417,
+          -0.767,
+          -0.767
+        ],
+        "2": [
+          -10.417,
+          0.767,
+          -0.767
+        ],
+        "3": [
+          10.417,
+          0.767,
+          -0.767
+        ],
+        "4": [
+          -10.417,
+          -0.767,
+          0.767
+        ],
+        "5": [
+          10.417,
+          -0.767,
+          0.767
+        ],
+        "6": [
+          -10.417,
+          0.767,
+          0.767
+        ],
+        "7": [
+          10.417,
+          0.767,
+          0.767
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "2",
+            "3",
+            "1",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "2": [
+              45.166,
+              50.466
+            ],
+            "3": [
+              86.834,
+              50.466
+            ],
+            "1": [
+              86.834,
+              53.534
+            ],
+            "0": [
+              45.166,
+              53.534
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "5",
+            "7",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "5": [
+              42.834,
+              53.534
+            ],
+            "7": [
+              42.834,
+              50.466
+            ],
+            "6": [
+              1.1660000000000004,
+              50.466
+            ],
+            "4": [
+              1.1660000000000004,
+              53.534
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "1",
+            "5",
+            "4",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "1": [
+              86.834,
+              56.466
+            ],
+            "5": [
+              86.834,
+              59.534
+            ],
+            "4": [
+              45.166,
+              59.534
+            ],
+            "0": [
+              45.166,
+              56.466
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "6",
+            "7",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "6": [
+              1.1660000000000004,
+              59.534
+            ],
+            "7": [
+              42.834,
+              59.534
+            ],
+            "3": [
+              42.834,
+              56.466
+            ],
+            "2": [
+              1.1660000000000004,
+              56.466
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "4",
+            "6",
+            "2",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "4": [
+              92.534,
+              59.534
+            ],
+            "6": [
+              92.534,
+              56.466
+            ],
+            "2": [
+              89.466,
+              56.466
+            ],
+            "0": [
+              89.466,
+              59.534
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "3",
+            "7",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "3": [
+              105.466,
+              39.466
+            ],
+            "7": [
+              108.534,
+              39.466
+            ],
+            "5": [
+              108.534,
+              42.534
+            ],
+            "1": [
+              105.466,
+              42.534
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "882c13e2-5ac0-5182-be4e-94ffd2b09586",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "carvc_004",
+      "color": 0,
+      "origin": [
+        -9.65,
+        0,
+        2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.7625,
+          -8.9125,
+          -0.7625
+        ],
+        "1": [
+          0.7625,
+          -8.9125,
+          -0.7625
+        ],
+        "2": [
+          -0.7625,
+          8.9125,
+          -0.7625
+        ],
+        "3": [
+          0.7625,
+          8.9125,
+          -0.7625
+        ],
+        "4": [
+          -0.7625,
+          -8.9125,
+          0.7625
+        ],
+        "5": [
+          0.7625,
+          -8.9125,
+          0.7625
+        ],
+        "6": [
+          -0.7625,
+          8.9125,
+          0.7625
+        ],
+        "7": [
+          0.7625,
+          8.9125,
+          0.7625
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "2",
+            "3",
+            "1",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "2": [
+              99.475,
+              1.1750000000000007
+            ],
+            "3": [
+              102.525,
+              1.1750000000000007
+            ],
+            "1": [
+              102.525,
+              36.825
+            ],
+            "0": [
+              99.475,
+              36.825
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "5",
+            "7",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "5": [
+              108.525,
+              36.825
+            ],
+            "7": [
+              108.525,
+              1.1750000000000007
+            ],
+            "6": [
+              105.475,
+              1.1750000000000007
+            ],
+            "4": [
+              105.475,
+              36.825
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "1",
+            "5",
+            "4",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "1": [
+              114.525,
+              39.475
+            ],
+            "5": [
+              114.525,
+              42.525
+            ],
+            "4": [
+              111.475,
+              42.525
+            ],
+            "0": [
+              111.475,
+              39.475
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "6",
+            "7",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "6": [
+              117.475,
+              42.525
+            ],
+            "7": [
+              120.525,
+              42.525
+            ],
+            "3": [
+              120.525,
+              39.475
+            ],
+            "2": [
+              117.475,
+              39.475
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "4",
+            "6",
+            "2",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "4": [
+              114.525,
+              36.825
+            ],
+            "6": [
+              114.525,
+              1.1750000000000007
+            ],
+            "2": [
+              111.475,
+              1.1750000000000007
+            ],
+            "0": [
+              111.475,
+              36.825
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "3",
+            "7",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "3": [
+              117.475,
+              1.1750000000000007
+            ],
+            "7": [
+              120.525,
+              1.1750000000000007
+            ],
+            "5": [
+              120.525,
+              36.825
+            ],
+            "1": [
+              117.475,
+              36.825
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "8561898b-743f-521d-ae98-d96e2c253b8f",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    },
+    {
+      "name": "carvc_005",
+      "color": 0,
+      "origin": [
+        9.650000000000002,
+        0,
+        1.975
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "visibility": true,
+      "vertices": {
+        "0": [
+          -0.758,
+          -8.908,
+          -0.758
+        ],
+        "1": [
+          0.758,
+          -8.908,
+          -0.758
+        ],
+        "2": [
+          -0.758,
+          8.908,
+          -0.758
+        ],
+        "3": [
+          0.758,
+          8.908,
+          -0.758
+        ],
+        "4": [
+          -0.758,
+          -8.908,
+          0.758
+        ],
+        "5": [
+          0.758,
+          -8.908,
+          0.758
+        ],
+        "6": [
+          -0.758,
+          8.908,
+          0.758
+        ],
+        "7": [
+          0.758,
+          8.908,
+          0.758
+        ]
+      },
+      "faces": {
+        "f0": {
+          "vertices": [
+            "2",
+            "3",
+            "1",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f0",
+          "uv": {
+            "2": [
+              123.484,
+              1.184000000000001
+            ],
+            "3": [
+              126.516,
+              1.184000000000001
+            ],
+            "1": [
+              126.516,
+              36.816
+            ],
+            "0": [
+              123.484,
+              36.816
+            ]
+          },
+          "rotation": 0
+        },
+        "f1": {
+          "vertices": [
+            "5",
+            "7",
+            "6",
+            "4"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f1",
+          "uv": {
+            "5": [
+              102.516,
+              74.816
+            ],
+            "7": [
+              102.516,
+              39.184
+            ],
+            "6": [
+              99.484,
+              39.184
+            ],
+            "4": [
+              99.484,
+              74.816
+            ]
+          },
+          "rotation": 0
+        },
+        "f2": {
+          "vertices": [
+            "1",
+            "5",
+            "4",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f2",
+          "uv": {
+            "1": [
+              126.516,
+              39.484
+            ],
+            "5": [
+              126.516,
+              42.516
+            ],
+            "4": [
+              123.484,
+              42.516
+            ],
+            "0": [
+              123.484,
+              39.484
+            ]
+          },
+          "rotation": 0
+        },
+        "f3": {
+          "vertices": [
+            "6",
+            "7",
+            "3",
+            "2"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f3",
+          "uv": {
+            "6": [
+              105.484,
+              48.516
+            ],
+            "7": [
+              108.516,
+              48.516
+            ],
+            "3": [
+              108.516,
+              45.484
+            ],
+            "2": [
+              105.484,
+              45.484
+            ]
+          },
+          "rotation": 0
+        },
+        "f4": {
+          "vertices": [
+            "4",
+            "6",
+            "2",
+            "0"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f4",
+          "uv": {
+            "4": [
+              4.516,
+              112.816
+            ],
+            "6": [
+              4.516,
+              77.184
+            ],
+            "2": [
+              1.484,
+              77.184
+            ],
+            "0": [
+              1.484,
+              112.816
+            ]
+          },
+          "rotation": 0
+        },
+        "f5": {
+          "vertices": [
+            "3",
+            "7",
+            "5",
+            "1"
+          ],
+          "texture": 0,
+          "model_as_code_group": null,
+          "model_as_code_source_face": "f5",
+          "uv": {
+            "3": [
+              7.484,
+              77.184
+            ],
+            "7": [
+              10.516,
+              77.184
+            ],
+            "5": [
+              10.516,
+              112.816
+            ],
+            "1": [
+              7.484,
+              112.816
+            ]
+          },
+          "rotation": 0
+        }
+      },
+      "type": "mesh",
+      "uuid": "56ace4ae-aac3-589c-8099-2bfdcd5b4eeb",
+      "shading": "flat",
+      "model_as_code_mesh": {
+        "closed": true,
+        "anchors": {},
+        "primitive": null
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "root",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "uuid": "de62c337-1acc-58e8-aa25-4db34539d25c",
+      "export": true,
+      "locked": false,
+      "visibility": true,
+      "autouv": 0,
+      "model_as_code_role": "folder"
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "de62c337-1acc-58e8-aa25-4db34539d25c",
+      "isOpen": true,
+      "children": [
+        "5de0d98e-3ec2-535d-b520-363ef635d35e",
+        "a694a4ba-b364-5882-af58-0a37fbbc972e",
+        "882c13e2-5ac0-5182-be4e-94ffd2b09586",
+        "8561898b-743f-521d-ae98-d96e2c253b8f",
+        "56ace4ae-aac3-589c-8099-2bfdcd5b4eeb"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "uuid": "1f197f16-234a-4ec4-acb2-3bb3109d7074",
+      "id": "0",
+      "name": "texture.png",
+      "relative_path": "texture.png",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "mode": "link",
+      "internal": false,
+      "saved": true,
+      "visible": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false
+    }
+  ],
+  "animations": [],
+  "resolution": {
+    "width": 128,
+    "height": 128
+  }
+}
