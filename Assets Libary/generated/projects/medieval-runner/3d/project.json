@@ -3538,6 +3538,17 @@
         }
       },
       "default_variant": "default"
+    },
+    "env_vila_boticaria_01": {
+      "name": "env_vila_boticaria_01",
+      "model": "assets/env_vila_boticaria_01/model.bbmodel",
+      "scripts": "scripts/env_vila_boticaria_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_boticaria_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }

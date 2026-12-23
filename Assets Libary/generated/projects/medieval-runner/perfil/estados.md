@@ -43,3 +43,5 @@ Estados: A fazer, Conceito, Gerado, Na cena, Testado.
 [Magias, alma, posto e efeitos 3D da run](lotes/2026-12-22-run-magias.md) · 8 peças · No jogo, falta ligar · aguardando revisão do Vitor
 
 [Peças das novas mecânicas da run](lotes/2026-12-23-run-mecanicas.md) · 10 peças e 8 ícones · Falta ligar no jogo · aguardando revisão do Vitor
+
+[Casa da boticária](lotes/2026-12-23-boticaria.md) · 1 casa · Cena pronta, falta posicionar na praça · aguardando revisão do Vitor
