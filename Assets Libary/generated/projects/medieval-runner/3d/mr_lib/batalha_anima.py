@@ -1,7 +1,7 @@
 """Clipes de batalha (23/12/2026), somados aos modelos originais sem mexer nos clipes que já existiam.
 
-Heróis: Hurt em todos. Guerreiro: Axe_Sweep_L, Axe_Sweep_R e Axe_Chop, a sequência de perto com o machado na
-mão esquerda. O jogo estica o tempo deles para casar com o acerto (scripts/hero_combat.gd): a lâmina entra em
+Heróis: Hurt em todos. Guerreiro: Axe_Sweep_L, Axe_Sweep_R, Axe_Chop e as variações (Axe_Cross, Axe_Upper,
+Axe_Thrust, Shield_Bash, Axe_Spin, Axe_Quake), golpes de perto com o machado na mão esquerda. O jogo estica o tempo deles para casar com o acerto (scripts/hero_combat.gd): a lâmina entra em
 GOLPE_ENTRA e termina o arco em GOLPE_SAI.
 Inimigos: Windup (arma e segura) e Strike (solta), Hit_L, Hit_R e Hit_F (reação para cada lado), Death_Fly,
 Death_Spin e Death_Slam. O deslocamento pelo chão fica com o jogo.
@@ -81,6 +81,50 @@ def _guerreiro(editor, g):
     passa = {'Body': (39, -12, 0), 'Head': (-22, 6, 0), 'Shoulder_L': (-58, -10, 0), 'Elbow_L': (-10, 0, 0), 'Wrist_L': (142, 0, 0),
              'Shoulder_R': (40, 0, -42), 'Elbow_R': (-34, 0, 0)}
     suave(editor, g, 'Axe_Chop', [(0, base), (.105, arma, 'out'), (GOLPE_ENTRA, entra, 'in'), (GOLPE_SAI - .03, sai, 'lin'), (.35, passa, 'out'), (GOLPE_FIM, base)], 60)
+
+    _guerreiro_variacoes(editor, g, base)
+
+
+def _guerreiro_variacoes(editor, g, base):
+    """Golpes que variam as sequências (23/12/2026). Mesmos tempos dos três primeiros: o jogo troca um pelo outro."""
+    def golpe(nome, arma, entra, sai, passa, fim_do_arco=GOLPE_SAI, segura=.33):
+        suave(editor, g, nome, [(0, base), (.1, arma, 'out'), (GOLPE_ENTRA, entra, 'in'), (fim_do_arco, sai, 'lin'), (segura, passa, 'out'), (GOLPE_FIM, base)], 60)
+
+    # Diagonal: sai de cima do ombro direito e rasga até embaixo, à esquerda.
+    golpe('Axe_Cross',
+          {'Body': (-16, -44, -10), 'Head': (4, 30, 0), 'Shoulder_L': (-166, -58, 0), 'Elbow_L': (-62, 0, 0), 'Wrist_L': (108, 0, 0), 'Shoulder_R': (34, 0, -48), 'Elbow_R': (-50, 0, 0)},
+          {'Body': (6, -16, -2), 'Head': (-4, 12, 0), 'Shoulder_L': (-126, -30, 0), 'Elbow_L': (-10, 0, 0), 'Wrist_L': (150, 0, 0), 'Shoulder_R': (4, 0, -46), 'Elbow_R': (-46, 0, 0)},
+          {'Body': (32, 40, 12), 'Head': (-20, -26, 0), 'Shoulder_L': (-44, 58, 0), 'Elbow_L': (-4, 0, 0), 'Wrist_L': (160, 0, 0), 'Shoulder_R': (-54, 0, -26), 'Elbow_R': (-60, 0, 0)},
+          {'Body': (30, 52, 14), 'Head': (-18, -34, 0), 'Shoulder_L': (-18, 66, 10), 'Elbow_L': (-18, 0, 0), 'Wrist_L': (146, 0, 0), 'Shoulder_R': (-62, 0, -20), 'Elbow_R': (-66, 0, 0)})
+    # Gancho: agacha com o machado atrás do quadril e sobe estourando o queixo.
+    golpe('Axe_Upper',
+          {'Body': (36, 34, 8), 'Head': (-28, -24, 0), 'Shoulder_L': (52, 14, 18), 'Elbow_L': (-24, 0, 0), 'Wrist_L': (120, 0, 0), 'Shoulder_R': (-70, 0, -22), 'Elbow_R': (-70, 0, 0)},
+          {'Body': (22, 14, 4), 'Head': (-16, -10, 0), 'Shoulder_L': (-28, 6, 4), 'Elbow_L': (-6, 0, 0), 'Wrist_L': (148, 0, 0), 'Shoulder_R': (-40, 0, -34), 'Elbow_R': (-56, 0, 0)},
+          {'Body': (-22, -26, -8), 'Head': (6, 16, 0), 'Shoulder_L': (-164, -12, 0), 'Elbow_L': (-4, 0, 0), 'Wrist_L': (156, 0, 0), 'Shoulder_R': (46, 0, -44), 'Elbow_R': (-34, 0, 0)},
+          {'Body': (-28, -32, -10), 'Head': (10, 20, 0), 'Shoulder_L': (-192, -14, 0), 'Elbow_L': (-22, 0, 0), 'Wrist_L': (134, 0, 0), 'Shoulder_R': (52, 0, -46), 'Elbow_R': (-38, 0, 0)})
+    # Estocada: recolhe o cotovelo e soca com a cabeça do machado, braço todo esticado.
+    golpe('Axe_Thrust',
+          {'Body': (4, 48, 0), 'Head': (-2, -40, 0), 'Shoulder_L': (48, 6, 16), 'Elbow_L': (-118, 0, 0), 'Wrist_L': (150, 0, 0), 'Shoulder_R': (-78, 0, -6), 'Elbow_R': (-34, 0, 0)},
+          {'Body': (14, 10, 0), 'Head': (-8, -8, 0), 'Shoulder_L': (-50, 2, 4), 'Elbow_L': (-60, 0, 0), 'Wrist_L': (164, 0, 0), 'Shoulder_R': (-20, 0, -30), 'Elbow_R': (-60, 0, 0)},
+          {'Body': (22, -46, 0), 'Head': (-14, 38, 0), 'Shoulder_L': (-100, 34, 0), 'Elbow_L': (0, 0, 0), 'Wrist_L': (172, 0, 0), 'Shoulder_R': (52, 0, -30), 'Elbow_R': (-76, 0, 0)},
+          {'Body': (20, -42, 0), 'Head': (-12, 34, 0), 'Shoulder_L': (-96, 32, 0), 'Elbow_L': (-6, 0, 0), 'Wrist_L': (168, 0, 0), 'Shoulder_R': (46, 0, -30), 'Elbow_R': (-72, 0, 0)}, .2)
+    # Escudada: o broquel vai na frente, com o ombro e o peso atrás.
+    golpe('Shield_Bash',
+          {'Body': (6, -46, 0), 'Head': (-4, 36, 0), 'Shoulder_L': (-40, 0, 26), 'Elbow_L': (-70, 0, 0), 'Wrist_L': (84, 0, 0), 'Shoulder_R': (34, 0, -24), 'Elbow_R': (-112, 0, 0)},
+          {'Body': (16, -6, 0), 'Head': (-8, 4, 0), 'Shoulder_L': (0, 0, 34), 'Elbow_L': (-60, 0, 0), 'Wrist_L': (84, 0, 0), 'Shoulder_R': (-50, 0, -8), 'Elbow_R': (-74, 0, 0)},
+          {'Body': (26, 48, 0), 'Head': (-16, -38, 0), 'Shoulder_L': (50, 0, 40), 'Elbow_L': (-50, 0, 0), 'Wrist_L': (84, 0, 0), 'Shoulder_R': (-96, -34, 0), 'Elbow_R': (-8, 0, 0)},
+          {'Body': (24, 44, 0), 'Head': (-14, -34, 0), 'Shoulder_L': (44, 0, 38), 'Elbow_L': (-54, 0, 0), 'Wrist_L': (84, 0, 0), 'Shoulder_R': (-92, -32, 0), 'Elbow_R': (-16, 0, 0)}, .2)
+    # Redemoinho: braço aberto e tronco baixo. Quem gira o corpo inteiro é o jogo.
+    aberto = {'Body': (18, 16, -10), 'Head': (-10, -10, 6), 'Shoulder_L': (-88, 84, 0), 'Elbow_L': (-2, 0, 0), 'Wrist_L': (166, 0, 0), 'Shoulder_R': (-30, 0, -74), 'Elbow_R': (-30, 0, 0)}
+    golpe('Axe_Spin',
+          {'Body': (14, 56, -6), 'Head': (-8, -44, 0), 'Shoulder_L': (-70, 88, 0), 'Elbow_L': (-50, 0, 0), 'Wrist_L': (110, 0, 0), 'Shoulder_R': (-70, 0, -10), 'Elbow_R': (-70, 0, 0)},
+          aberto, aberto, dict(aberto, Body=(22, 0, -4)), GOLPE_SAI, .36)
+    # Racha-chão: salta com os dois braços lá em cima e desce tudo.
+    golpe('Axe_Quake',
+          {'Body': (-34, 0, 0), 'Head': (12, 0, 0), 'Shoulder_L': (-204, -16, 0), 'Elbow_L': (-56, 0, 0), 'Wrist_L': (112, 0, 0), 'Shoulder_R': (-200, 22, 0), 'Elbow_R': (-60, 0, 0)},
+          {'Body': (-10, 0, 0), 'Head': (0, 0, 0), 'Shoulder_L': (-160, -16, 0), 'Elbow_L': (-14, 0, 0), 'Wrist_L': (146, 0, 0), 'Shoulder_R': (-156, 24, 0), 'Elbow_R': (-24, 0, 0)},
+          {'Body': (60, 0, 0), 'Head': (-40, 0, 0), 'Shoulder_L': (-56, -16, 0), 'Elbow_L': (0, 0, 0), 'Wrist_L': (150, 0, 0), 'Shoulder_R': (-54, 24, 0), 'Elbow_R': (-10, 0, 0)},
+          {'Body': (56, 0, 0), 'Head': (-36, 0, 0), 'Shoulder_L': (-52, -16, 0), 'Elbow_L': (-6, 0, 0), 'Wrist_L': (144, 0, 0), 'Shoulder_R': (-50, 24, 0), 'Elbow_R': (-14, 0, 0)}, GOLPE_SAI - .03, .38)
 
 
 def _dor(editor, g):
