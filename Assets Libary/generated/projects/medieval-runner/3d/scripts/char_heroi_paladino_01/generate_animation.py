@@ -25,4 +25,6 @@ if __name__ == '__main__':
     from mr_lib.herois_anima import ciclos
     editor = AnimationEditor.from_bbmodel(paths.model)
     ciclos(editor, _grupos(paths.model), 'paladino')
+    from mr_lib.batalha_anima import heroi
+    heroi(editor, _grupos(paths.model), 'paladino')  # Hurt e, no guerreiro, os golpes de perto
     editor.save()

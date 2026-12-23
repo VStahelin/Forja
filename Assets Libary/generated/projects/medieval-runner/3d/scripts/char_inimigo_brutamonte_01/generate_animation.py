@@ -27,4 +27,6 @@ if __name__ == '__main__':
     ciclos(editor, _grupos(paths.model), paths.model.parent.name.replace('char_inimigo_', '')[:-3])
     from mr_lib.run_piloto_anima import ciclos as run_piloto
     run_piloto(editor, set(editor.group_names), paths.model.parent.name)  # Brake, Ride_* e o javali tonto
+    from mr_lib.batalha_anima import inimigo
+    inimigo(editor, set(editor.group_names), paths.model.parent.name.replace('char_inimigo_', '')[:-3])  # Windup, Strike, Hit_* e Death_*
     editor.save()
