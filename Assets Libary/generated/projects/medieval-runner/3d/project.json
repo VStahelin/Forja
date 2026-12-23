@@ -3615,6 +3615,61 @@
         }
       },
       "default_variant": "default"
+    },
+    "prop_heroi_racha_cancela_01": {
+      "name": "prop_heroi_racha_cancela_01",
+      "model": "assets/prop_heroi_racha_cancela_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_racha_cancela_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_racha_cancela_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_machado_corrente_01": {
+      "name": "prop_heroi_machado_corrente_01",
+      "model": "assets/prop_heroi_machado_corrente_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_machado_corrente_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_machado_corrente_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_item_elmo_meia_legua_01": {
+      "name": "prop_item_elmo_meia_legua_01",
+      "model": "assets/prop_item_elmo_meia_legua_01/model.bbmodel",
+      "scripts": "scripts/prop_item_elmo_meia_legua_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_item_elmo_meia_legua_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_item_peitoral_sargento_01": {
+      "name": "prop_item_peitoral_sargento_01",
+      "model": "assets/prop_item_peitoral_sargento_01/model.bbmodel",
+      "scripts": "scripts/prop_item_peitoral_sargento_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_item_peitoral_sargento_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_item_manoplas_pancada_01": {
+      "name": "prop_item_manoplas_pancada_01",
+      "model": "assets/prop_item_manoplas_pancada_01/model.bbmodel",
+      "scripts": "scripts/prop_item_manoplas_pancada_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_item_manoplas_pancada_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }

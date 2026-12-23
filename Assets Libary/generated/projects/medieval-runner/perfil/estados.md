@@ -45,3 +45,5 @@ Estados: A fazer, Conceito, Gerado, Na cena, Testado.
 [Peças das novas mecânicas da run](lotes/2026-12-23-run-mecanicas.md) · 10 peças e 8 ícones · Falta ligar no jogo · aguardando revisão do Vitor
 
 [Casa da boticária](lotes/2026-12-23-boticaria.md) · 1 casa · Cena pronta, falta posicionar na praça · aguardando revisão do Vitor
+
+[Peças do Guerreiro, leva 1](lotes/2026-12-23-itens-guerreiro.md) · 5 peças e 6 ícones · No jogo · aguardando revisão do Vitor

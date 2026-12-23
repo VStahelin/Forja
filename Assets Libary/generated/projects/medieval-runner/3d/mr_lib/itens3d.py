@@ -210,8 +210,56 @@ def medalha_ouro(k):
     b('ouro', 0, -5, 1.6, 1.5, 5.4, 1); b('ouro', 0, -5, 1.65, 4, 1.5, 1)
 
 
+def elmo_meia_legua(k):
+    """Elmo de vigia de marco: um chifre inteiro, o outro serrado, e a placa com o meio traço da légua."""
+    b = _b(k)
+    _elmo(b, 'steel', 'iron', 'brass')
+    b('dark', 0, -4, -3.6, 9, 6, 1)
+    b('iron', 0, -2.2, 6.7, 2.2, 7, 1.8)
+    for s in (-1, 1):
+        b('iron', s * 3.6, -1.0, 6.4, 5.4, 1.8, 1.6, 0, 0, s * 10)
+    # Crista baixa de crina vermelha, da testa à nuca.
+    for i, (y, z, h) in enumerate(((9.6, 5.2, 3.6), (11, 2.6, 4.4), (11.6, 0, 4.8), (11, -2.8, 4.4), (9.4, -5.4, 4.2), (6.4, -7.2, 4.6))):
+        b('red', 0, y, z, 2.2 - 0.1 * (i % 2), h, 3.2, -14 * (i - 2))
+    b('brass', 0, 3.4, 6.9, 4.6, 4.6, 1, 0, 0, 45); b('dark', 0, 3.4, 7.4, 3.2, 3.2, 0.8, 0, 0, 45); b('ouro', -0.8, 3.4, 7.8, 1.8, 0.9, 0.7)
+    # Chifre inteiro de um lado, toco serrado com anel do outro.
+    for x, y, w, h, r in ((7.6, 3, 3.4, 3.2, 0), (9.8, 4.2, 3.0, 3.0, 24), (11.4, 6.6, 2.6, 4.0, 4), (11.6, 9.8, 1.9, 3.8, -10), (11, 12.6, 1.2, 3.0, -16)):
+        b('osso', x, y, 0, w, h, w * 0.94, 0, 0, r)
+    b('brass', 7.2, 3, 0, 1.4, 4, 4)
+    b('brass', -7.2, 3, 0, 1.4, 4, 4); b('osso', -8.4, 3.2, 0, 2.6, 3.2, 3.2, 0, 0, -8); b('iron', -9.8, 3.4, 0, 1, 3.4, 3.4, 0, 0, -8)
+
+
+def peitoral_sargento(k):
+    """Placa de peito com faixa vermelha e três divisas de latão."""
+    b = _b(k)
+    _torso(b, 'leather', 'steel', 'iron')
+    b('steel', 0, 3.6, 3.3, 11, 8, 1.2); b('plate', 0, 7.2, 3.6, 9.4, 1, 1); b('steel', 0, -3, 3.2, 9.6, 4.4, 0.9); b('iron', 0, -0.8, 3.7, 10.6, 0.9, 0.9)
+    b('red', 0, 1.4, 4.1, 2.8, 15.6, 0.7, 0, 0, 38); b('brass', -4.4, -4.2, 4.5, 2.6, 2.6, 0.8, 0, 0, 38)
+    for i in range(3):
+        for s in (-1, 1):
+            b('brass', 3 + s * 1.05, 5.8 - 1.7 * i, 4.3, 2.6, 0.8, 0.7, 0, 0, s * -32)
+    for s in (-1, 1):
+        for y, w in ((8.6, 5.4), (6.8, 6), (5, 5.2)):
+            b('steel' if y != 6.8 else 'plate', s * 7.9, y, 0, w, 1.7, {8.6: 7.3, 6.8: 8.3, 5: 6.7}[y], 0, 0, s * -18)
+        b('brass', s * 8, 8.6, 4, 1.2, 1.2, 0.8)
+    b('leather', 0, -7, 0, 12.8, 2.2, 7.2); b('brass', 0, -7, 3.8, 3.4, 3, 0.8)
+
+
+def manoplas_pancada(k):
+    """Punho fechado de ferro, com chapa e pregos nos nós dos dedos."""
+    for s in (-1, 1):
+        f = loc(k, s * 5.6, 0, -1.2 * (s < 0), s * -10)
+        f('leather', 0, -6.4, 0, 6.4, 6, 5.6); f('iron', 0, -8.8, 0, 7.8, 1.8, 6.6); f('iron', 0, -4.2, 0, 7.4, 1.4, 6.4)
+        f('red', 0, -6.5, 3, 6.6, 1.6, 0.5)
+        f('steel', 0, 0.8, 0, 8.2, 7.6, 6); f('iron', 0, 5, 0.6, 8.8, 3.2, 6.6)
+        for i in range(4):
+            f('plate', -3.2 + 2.15 * i, 7.4, 1.0, 1.5, 2.2, 3.2); f('brass', -3.2 + 2.15 * i, 5.0, 4.2, 1.1, 1.1, 0.8)
+        f('iron', s * -4.4, 0.4, 1.6, 2.2, 5.6, 3, s * 22)
+        f('plate', 0, 1, 3.3, 5.6, 4.2, 0.9); f('brass', 0, 1, 3.9, 2.2, 2.2, 0.7, 45)
+
+
 ITENS = [capuz, elmo_ferro, visor, chapeu_mago, colete, cota, gibao, peitoral_runa, luvas, manoplas, luvas_socorro, manoplas_pulso,
-         besta, cajado_gelo, marca_brasa, amuleto_osso, trevo, medalha_ouro]
+         besta, cajado_gelo, marca_brasa, amuleto_osso, trevo, medalha_ouro, elmo_meia_legua, peitoral_sargento, manoplas_pancada]
 POR_NOME = {f.__name__: f for f in ITENS}
 
 

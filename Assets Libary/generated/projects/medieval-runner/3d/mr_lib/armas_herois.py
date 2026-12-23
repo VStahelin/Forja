@@ -9,6 +9,8 @@ cabo para +Y, frente em +Z, medidas em metros, 32 px/m. Mesmo kit de sólidos da
 - SM_Prop_Quiver_01: aljava alta com penas brancas, nas costas da patrulheira.
 - SM_Weapon_HolyHammer_01: martelo sagrado do paladino, cabeça com sol de latão.
 - SM_Prop_TowerShield_01: escudo de torre do paladino, nas costas, com sol de latão.
+- SM_Weapon_RachaCancela_01: machado de duas mãos do guerreiro (1,3 m).
+- SM_Weapon_MachadoCorrente_01: machado de gancho do guerreiro, com corrente (0,8 m).
 - SM_Weapon_Lute_01: alaúde do bardo, caixa em gomos e braço com cravelhas dobradas.
 """
 from __future__ import annotations
@@ -156,7 +158,58 @@ def alaude(k):
     k.aabb('brass', -0.06, 0.06, -0.21, -0.19, 0.012, 0.022)
 
 
-ARMAS = dict(machado=machado, cajado=cajado, arco=arco, aljava=aljava, martelo=martelo, escudo=escudo, alaude=alaude)
+def racha_cancela(k):
+    """Machado de duas mãos: lâmina larga de um lado, cunha de rachar do outro, presa com ferragem de cancela."""
+    k.part = 'Racha'
+    k.aabb('oak', -0.026, 0.026, -0.42, 0.72, -0.026, 0.026)
+    for y0, y1 in ((-0.10, 0.10), (0.24, 0.38)):
+        k.aabb('leather', -0.031, 0.031, y0, y1, -0.031, 0.031)
+    k.aabb('iron', -0.036, 0.036, -0.48, -0.40, -0.036, 0.036)
+    k.aabb('iron', -0.04, 0.04, 0.50, 0.74, -0.045, 0.045)
+    k.prism('iron', [(-0.03, 0.74, -0.03), (-0.03, 0.74, 0.03), (-0.03, 0.84, 0.0)], (0.06, 0, 0))
+    # Lâmina em meia-lua, com o gume claro por fora.
+    k.prism('steel', [(-0.018, 0.54, 0.04), (-0.018, 0.70, 0.04), (-0.018, 0.84, 0.21), (-0.018, 0.75, 0.29),
+                      (-0.018, 0.62, 0.32), (-0.018, 0.47, 0.29), (-0.018, 0.36, 0.19)], (0.036, 0, 0))
+    gume = [(0.0, 0.85, 0.21), (0.0, 0.76, 0.30), (0.0, 0.62, 0.33), (0.0, 0.46, 0.30), (0.0, 0.35, 0.19)]
+    for a, b in zip(gume, gume[1:]):
+        k.beam3('plate', a, b, X, 0.035, 0.022)
+    # Cunha atrás e a dobradiça da cancela como reforço.
+    k.prism('iron', [(-0.026, 0.55, -0.04), (-0.026, 0.69, -0.04), (-0.026, 0.65, -0.19), (-0.026, 0.59, -0.19)], (0.052, 0, 0))
+    for s in (-1, 1):
+        k.aabb('brass', s * 0.022, s * 0.032, 0.59, 0.65, 0.04, 0.20)
+        for z in (0.07, 0.17):
+            k.aabb('iron', s * 0.030, s * 0.040, 0.606, 0.634, z - 0.014, z + 0.014)
+
+
+def machado_corrente(k):
+    """Machado de gancho: a barba comprida puxa, e a corrente sai do pomo e dá a volta no cabo."""
+    k.part = 'Corrente'
+    k.aabb('oak', -0.02, 0.02, -0.14, 0.44, -0.02, 0.02)
+    k.aabb('leather', -0.025, 0.025, -0.07, 0.08, -0.025, 0.025)
+    k.aabb('iron', -0.028, 0.028, 0.32, 0.47, -0.03, 0.03)
+    k.prism('steel', [(-0.012, 0.35, 0.02), (-0.012, 0.46, 0.02), (-0.012, 0.51, 0.13), (-0.012, 0.47, 0.22), (-0.012, 0.36, 0.20)],
+            (0.024, 0, 0))
+    # O gancho: a ponta de baixo volta para o cabo.
+    for a, b, w in (((0, 0.37, 0.19), (0, 0.25, 0.20), 0.05), ((0, 0.26, 0.205), (0, 0.18, 0.15), 0.042), ((0, 0.19, 0.155), (0, 0.19, 0.09), 0.03)):
+        k.beam3('steel', a, b, X, w, 0.024)
+    k.beam3('plate', (0, 0.50, 0.15), (0, 0.46, 0.235), X, 0.03, 0.016)
+    k.beam3('plate', (0, 0.46, 0.235), (0, 0.27, 0.228), X, 0.028, 0.016)
+    k.prism('iron', [(-0.014, 0.44, -0.03), (-0.014, 0.42, -0.12), (-0.014, 0.36, -0.03)], (0.028, 0, 0))
+    k.aabb('iron', -0.03, 0.03, -0.20, -0.13, -0.03, 0.03)
+    # Elos: alternam o plano e sobem em espiral do pomo até a cabeça.
+    for i in range(11):
+        a = i * 1.15
+        r = 0.045
+        c = (math.cos(a) * r, -0.13 + 0.045 * i, math.sin(a) * r)
+        if -0.08 < c[1] < 0.09:
+            continue
+        k.obox('iron' if i % 2 else 'plate', c, ((math.cos(a), 0, math.sin(a)), Y, (-math.sin(a), 0, math.cos(a))), (0.010, 0.027, 0.018))
+    for i in range(4):
+        k.obox('iron' if i % 2 else 'plate', (0.0, -0.215 - 0.045 * i, 0.004 * i), (X, Y, Z) if i % 2 else (Z, Y, (-1, 0, 0)), (0.018, 0.027, 0.009))
+
+
+ARMAS = dict(machado=machado, cajado=cajado, arco=arco, aljava=aljava, martelo=martelo, escudo=escudo, alaude=alaude, racha_cancela=racha_cancela,
+             machado_corrente=machado_corrente)
 
 
 def build(asset: str):
