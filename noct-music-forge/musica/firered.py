@@ -80,7 +80,9 @@ def main() -> None:
     from fireredtts3.llm.fireredtts3_instruct import FireRedTTS3Instruct as Motor
 
     def gravar(arquivo: Path, audio, sr: int) -> float:
-        sf.write(arquivo, audio.float().cpu().numpy()[0], sr, subtype="PCM_16")
+        onda = audio.float().cpu().numpy()[0]
+        # Fala gritada passa de 1,0 e o PCM_16 cortaria os picos: só nesse caso baixa o volume até caber.
+        sf.write(arquivo, onda * min(1.0, 0.99 / max(float(abs(onda).max()), 1e-9)), sr, subtype="PCM_16")
         return audio.shape[-1] / sr
 
     vozes = {}
