@@ -1,4 +1,2 @@
 -r requirements.txt
 kokoro-onnx==0.6.1
-pyworld==0.3.5
-setuptools<81

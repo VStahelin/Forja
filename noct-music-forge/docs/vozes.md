@@ -13,7 +13,7 @@ npm run forge -- audio falar "Abre o portão!" .runtime/portao.ogg --personagem 
 npm run forge -- audio falar "Open the gate!" .runtime/gate.ogg --idioma en-us --voz am_michael
 ```
 
-A fala segue a [direção de voz](direcao-de-voz.md): sem ficha, ela sai da pontuação. `--sem-direcao` fala direto, para comparar. `audio vozes` lista tudo. Personagem é uma voz mais um tratamento de tom, corpo e eco. Os prontos ficam em `PERSONAGENS`, em `musica/voz.py`. O modelo é o Kokoro-82M. Ele fala claro, mas atua pouco: não grita nem ri. Só há três vozes em português.
+`audio vozes` lista tudo. Personagem é uma voz mais um tratamento de tom, corpo e eco. Os prontos ficam em `PERSONAGENS`, em `musica/voz.py`. O modelo é o Kokoro-82M. Ele fala claro, mas não atua nem segue a [direção de voz](direcao-de-voz.md): serve de rascunho. Só há três vozes em português.
 
 Voz feita só por código, sem IA, foi testada em 23/12/2026 e recusada pelo Vitor. Não refaça.
 

@@ -5,11 +5,8 @@ import json
 import re
 from pathlib import Path
 
-import numpy as np
-
-# Como a voz pode terminar: semitons em relação ao tom médio da frase.
-FINS = {"cai": -8.0, "sobe": 7.0, "segura": 1.0, "some": -8.0, "corta": 0.0, "livre": None}
-COMECOS = {"normal": (0.0, 0.0), "baixo": (-2.0, -7.0), "forte": (2.5, 3.0), "arrastado": (-1.0, -2.0)}  # semitons e dB
+FINS = ("cai", "sobe", "segura", "some", "corta", "livre")
+COMECOS = ("normal", "baixo", "forte", "arrastado")
 # O que cada pontuação pede quando a ficha não diz outra coisa.
 PONTUACAO = {
     ".": dict(fim="cai", alonga=1.15, pausa=.45),
@@ -118,69 +115,3 @@ def em_palavras(ficha: dict) -> str:
         jeito = f"{f['como']}; " if f.get("como") else ""
         linhas.append(f"“{f['texto']}”: {jeito}{comecos[f['comeco']]}, {fins[f['fim']]}{extra}, pausa de {f['pausa']:g} s.")
     return "\n".join(linhas)
-
-
-def _world():
-    import warnings
-    with warnings.catch_warnings():  # o pyworld avisa de uma troca no setuptools que não muda nada aqui
-        warnings.simplefilter("ignore")
-        import pyworld
-    return pyworld
-
-
-def dirigir(x: np.ndarray, taxa: int, f: dict, silabas_depois: int = 1) -> np.ndarray:
-    """Refaz a melodia do começo e do fim da frase e alonga a última vogal forte, mantendo o timbre."""
-    pw = _world()
-    from scipy.ndimage import gaussian_filter1d
-    x = np.ascontiguousarray(x, dtype=np.float64)
-    f0, t = pw.harvest(x, taxa, f0_floor=50, f0_ceil=500)
-    f0 = pw.stonemask(x, f0, t, taxa)
-    voz = np.flatnonzero(f0 > 0)
-    if len(voz) < 12:
-        return x
-    sp, ap = pw.cheaptrick(x, f0, t, taxa), pw.d4c(x, f0, t, taxa)
-    passo, meio = 1 / (t[1] - t[0]), float(np.median(np.log2(f0[voz])))
-    ini, fim = voz[0], voz[-1]
-    energia = gaussian_filter1d(np.log(sp[:, :int(3000 / taxa * 2 * sp.shape[1])].sum(axis=1) + 1e-12), 3)
-    # A última vogal forte: o ponto de mais energia perto do fim, mais longe se ainda há sílabas fracas depois.
-    a = max(ini, fim - int((.26 + .16 * silabas_depois) * passo))
-    zona = [i for i in range(a, fim + 1) if f0[i] > 0]
-    forte = zona[int(np.argmax(energia[zona]))]
-    log = np.where(f0 > 0, np.log2(np.maximum(f0, 1)), 0)
-    alvo = FINS[f["fim"]]
-    if alvo is not None:
-        k = np.arange(forte, fim + 1)
-        rampa = (k - forte) / max(1, fim - forte)
-        reta = log[forte] + (meio + alvo / 12 - log[forte]) * rampa ** .8
-        peso = np.minimum(1, (k - forte + 1) / (.05 * passo))
-        log[k] = np.where(f0[k] > 0, log[k] * (1 - peso) + reta * peso, 0)
-    semi, ganho = COMECOS[f["comeco"]]
-    n = min(len(f0), ini + int(.45 * passo))
-    solta = np.ones(len(f0))
-    solta[ini:n] = np.linspace(0, 1, n - ini)
-    solta[:ini] = 0
-    log += np.where(f0 > 0, semi / 12 * (1 - solta), 0)
-    vol = 10 ** (ganho * (1 - solta) / 20)
-    if f["fim"] == "some":
-        vol[forte:] *= np.linspace(1, .22, len(vol) - forte)
-        ap[forte:] = np.clip(ap[forte:] + np.linspace(0, .3, len(ap) - forte)[:, None], 0, 1)
-    # Alonga só o miolo da vogal: as consoantes ficam do tamanho certo.
-    ordem = np.arange(len(f0), dtype=float)
-    if f["alonga"] > 1.01:
-        m = int(.045 * passo)
-        a, b = max(ini, forte - m), min(fim, forte + m)
-        novo = int((b - a) + (f["alonga"] - 1) * .3 * passo)
-        ordem = np.concatenate([ordem[:a], np.linspace(a, b, novo), ordem[b + 1:]])
-    if f["comeco"] == "arrastado":
-        b = ini + int(.3 * passo)
-        ordem = np.concatenate([np.arange(b, dtype=float), ordem[ordem >= b]])
-        ordem = np.concatenate([np.linspace(0, b, int(b * 1.35)), ordem[b:]])
-    i = np.minimum(np.round(ordem).astype(int), len(f0) - 1)
-    hz = np.where(f0[i] > 0, 2 ** log[i], 0)
-    y = pw.synthesize(np.ascontiguousarray(hz), np.ascontiguousarray(sp[i] * vol[i][:, None] ** 2), np.ascontiguousarray(ap[i]), taxa)
-    if f["fim"] == "corta":
-        ultimo = int(np.flatnonzero(hz > 0)[-1] / passo * taxa)
-        y = y[:max(1, ultimo - int(.03 * taxa))]
-        n = min(len(y), int(.012 * taxa))
-        y[-n:] *= np.linspace(1, 0, n)
-    return y

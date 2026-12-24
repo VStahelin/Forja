@@ -1,6 +1,6 @@
 # Direção de voz
 
-Toda fala gerada por IA passa por uma ficha de direção antes de gerar. A IA lê a pontuação mal: a voz local, por exemplo, termina toda frase despencando para o grave, até pergunta. A ficha diz como cada frase começa, como termina, o que se alonga e quanto dura a pausa.
+Toda fala gerada por IA passa por uma ficha de direção antes de gerar. A IA lê a pontuação mal. A ficha é a instrução que ela recebe antes de gerar, e diz como cada frase começa, como termina, o que se alonga e quanto dura a pausa.
 
 ## Passo a passo
 
@@ -11,8 +11,10 @@ Toda fala gerada por IA passa por uma ficha de direção antes de gerar. A IA l�
    npm run forge -- audio direcao "Ah... Então você voltou. Quem segura o portão agora?" --salvar .runtime/rei.json
    ```
 
-3. Gere **uma** fala e mostre antes de fazer as outras. `falar .runtime/rei.json <saida>` usa a voz local. Para o ElevenLabs, copie o texto que `direcao` imprime.
-4. Guarde a ficha na receita, no campo `direcao`. O `falar` já faz isso.
+3. Gere **uma** fala e mostre antes de fazer as outras. Use uma IA que atua: ElevenLabs v4 ou VoxCPM2. A voz local não segue direção.
+4. Guarde a ficha na receita, no campo `direcao`.
+
+A direção entra **antes** de gerar, nunca depois. Em 23/12/2026 testamos aplicar começo, fim, alongamento e pausa no som já pronto, frase por frase: ficou artificial e com pausas soltas, e o Vitor recusou. Não refaça. Gere a fala inteira de uma vez, porque separar em frases quebra o ritmo.
 
 ## O que cada pontuação pede
 
@@ -40,7 +42,7 @@ Exemplo completo: [rei_na_muralha.json](exemplos/rei_na_muralha.json).
 | `comeco` | `normal`, `baixo`, `forte`, `arrastado` |
 | `fim` | `cai`, `sobe`, `segura`, `some`, `corta`, `livre` |
 | `alonga` | 1 a 4: quanto estica a última vogal forte. 1.5 já se nota, 2.5 é drama |
-| `pausa` | Segundos depois da frase |
+| `pausa` | Segundos aproximados. No ElevenLabs, 0,7 ou mais vira `[pause]` |
 | `ritmo` | 0.5 a 2: menor é mais lento |
 | `volume` | dB a mais ou a menos |
 | `marca` | Marca de atuação do ElevenLabs v4, em inglês: `sighs`, `whispers`, `shouting`, `tired` |
@@ -59,8 +61,8 @@ Na ficha ficam também `quem` (a descrição do personagem), `personagem` ou `vo
 
 | IA | Como a ficha chega |
 | --- | --- |
-| Voz local (`falar`) | Aplica começo, fim, alongamento e pausa no som, medidos em cima da voz gerada |
+| Voz local (`falar`) | Não chega. Ela lê só o texto da ficha, como rascunho de tempo e legenda |
 | ElevenLabs v4 | O texto de `direcao`: marca entre colchetes, vogal repetida, reticências e `[pause]`. Em modelo v2 ou mais antigo, tire as marcas, porque ele as lê em voz alta |
-| VoxCPM2 | `quem` e `como` entram em `--control`; uma frase por vez se elas mudam muito |
+| VoxCPM2 | `quem` e a intenção geral entram em `--control`, e a fala vai inteira em `--text` |
 
 A marca vale até a próxima. Ponha uma quando a atuação muda, e não em toda frase.

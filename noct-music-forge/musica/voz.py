@@ -1,9 +1,8 @@
-"""Fala com o Kokoro, uma IA local que roda sem placa de vídeo, seguindo a direção de cada frase."""
+"""Fala com o Kokoro, uma IA local que roda sem placa de vídeo. Serve de rascunho: não atua nem segue direção."""
 from __future__ import annotations
 
 import hashlib
 import os
-import re
 import urllib.request
 from pathlib import Path
 
@@ -48,10 +47,8 @@ def instalar() -> Path:
 
 
 def abrir():
-    """O modelo pronto para falar. Também é usado pelo canto."""
-    from .direcao import _world
+    """O modelo pronto para falar."""
     try:
-        _world()
         from kokoro_onnx import Kokoro
     except ImportError:
         raise ValueError("falta a voz local. Rode: pip install -r noct-music-forge/requirements-voz.txt") from None
@@ -61,12 +58,11 @@ def abrir():
     return Kokoro(str(pasta / "kokoro-v1.0.onnx"), str(pasta / "voices-v1.0.bin"))
 
 
-def falar_ia(texto: str, personagem: str | None = None, voz: str | None = None, idioma: str | None = None, velocidade: float | None = None,
-             dirigida: bool = True) -> tuple[np.ndarray, dict]:
-    """Fala um texto, ou uma ficha .json de direção, e aplica o tratamento do personagem. Devolve o som e a receita para repetir."""
+def falar_ia(texto: str, personagem: str | None = None, voz: str | None = None, idioma: str | None = None, velocidade: float | None = None) -> tuple[np.ndarray, dict]:
+    """Fala um texto, ou o texto de uma ficha .json, e aplica o tratamento do personagem. Devolve o som e a receita para repetir."""
     from scipy.signal import resample_poly
 
-    from .direcao import dirigir, ler_ficha
+    from .direcao import ler_ficha
     from .editar import aplicar
     ficha = ler_ficha(texto)
     personagem = personagem or ficha.get("personagem")
@@ -76,22 +72,10 @@ def falar_ia(texto: str, personagem: str | None = None, voz: str | None = None, 
     voz = voz or ficha.get("voz") or p.get("voz", "pm_alex")
     idioma = idioma or ficha.get("idioma", "pt-br")
     velocidade, trat = velocidade or p.get("velocidade", 1.0), p.get("tratamento", {})
-    k, pedacos, taxa = abrir(), [], 24000
-    for i, f in enumerate(ficha["frases"] if dirigida else [{"texto": " ".join(f["texto"] for f in ficha["frases"])}]):
-        x, taxa = k.create(f["texto"], voice=voz, speed=float(np.clip(velocidade * f.get("ritmo", 1), .5, 2)), lang=idioma)
-        x = np.asarray(x, dtype=float)
-        if dirigida:
-            fonemas = k.tokenizer.phonemize(f["texto"], idioma)
-            depois = len(re.findall(r"[aeiouyɐɛɔɪʊæəɨ]+", fonemas.rsplit("ˈ", 1)[-1])) - 1 if "ˈ" in fonemas else 0
-            x = dirigir(x, taxa, f, max(0, min(2, depois)))
-            vivo = np.flatnonzero(np.abs(x) > np.abs(x).max() * .01)
-            x = x[vivo[0]:vivo[-1] + 1] * 10 ** (f["volume"] / 20)
-            if i < len(ficha["frases"]) - 1:
-                x = np.concatenate([x, np.zeros(int(f["pausa"] * taxa))])
-        pedacos.append(x)
-    y = resample_poly(np.concatenate(pedacos), 147, 80)
+    texto = " ".join(f["texto"] for f in ficha["frases"])
+    x, _ = abrir().create(texto, voice=voz, speed=velocidade, lang=idioma)
+    y = resample_poly(np.asarray(x, dtype=float), 147, 80)
     y = aplicar(y[:, None], {"aparar": True, **trat, **({"lufs": -18} if len(y) > TAXA * .5 else {"pico": -3})})
     receita = {"origem": "voz-local", "tipo": "voz", "modelo": "Kokoro-82M v1.0 (kokoro-onnx)", "voz": voz, "idioma": idioma, "velocidade": velocidade,
-               "pedido": " ".join(f["texto"] for f in ficha["frases"]), "personagem": personagem, "tratamento": trat,
-               "direcao": ficha["frases"] if dirigida else None, "plano": "local", "pode_vender": True, "licenca_modelo": "Apache-2.0"}
+               "pedido": texto, "personagem": personagem, "tratamento": trat, "plano": "local", "pode_vender": True, "licenca_modelo": "Apache-2.0"}
     return y, receita

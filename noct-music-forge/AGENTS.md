@@ -25,7 +25,7 @@ Suno e ElevenLabs seguem sendo a escolha para o resultado final de canto e voz. 
 1. **Procure antes de gerar.** Veja `Assets Libary/Sounds/` e `npm run forge -- audio lista <jogo>`. Para impacto físico (madeira, metal, passo), gravação real costuma ficar melhor que som gerado.
 2. **Licença.** O que sai do plano grátis do Suno ou do ElevenLabs não pode ser vendido, nem assinando depois. É rascunho.
 3. **Receita junto.** Todo áudio de IA entra com `registrar`, que guarda pedido, modelo, voz e plano ao lado do arquivo.
-4. **Voz de IA só com direção.** Nenhuma fala é gerada sem a [ficha](docs/direcao-de-voz.md), nem no ElevenLabs.
+4. **Voz de IA só com direção.** Nenhuma fala final é gerada sem a [ficha](docs/direcao-de-voz.md). A direção é instrução antes de gerar, nunca remendo no som.
 5. **Baixou da internet?** Vai para `Assets Libary/Sounds/<autor>_<pacote>/` com `License.txt`.
 6. **Medir não é ouvir.** Os comandos conferem volume, pico, silêncio, emenda e afinação. Se ficou bonito, quem decide é a pessoa: entregue o áudio e peça a opinião.
 7. **Crédito é da pessoa.** Diga o custo antes de gastar download do Suno, e não repita uma geração para tentar de novo.
@@ -43,7 +43,7 @@ Rode na raiz da Forja, com `npm run forge -- audio` na frente. Os caminhos valem
 | `conferir <arquivos>` | Mede qualquer OGG, WAV ou FLAC. Som que não repete: `--sem-loop` |
 | `editar <entrada> <saida> ...` | Muda um áudio e grava em outro arquivo |
 | `direcao "texto"` | Mostra como cada frase vai ser dita e o texto pronto para o ElevenLabs. `--salvar` grava a ficha |
-| `falar <texto ou ficha.json> <saida>` | Voz local com IA, seguindo a direção. Antes, uma vez: `instalar-voz` |
+| `falar <texto ou ficha.json> <saida>` | Rascunho com a voz local, que não segue a direção. Antes, uma vez: `instalar-voz` |
 | `vozes` | Personagens e vozes da voz local |
 | `registrar <jogo> <nome> <arquivo> <receita.json>` | Guarda áudio do Suno, do ElevenLabs ou de voz |
 | `bench` | Toca as músicas medievais de referência e compara com a última medição |

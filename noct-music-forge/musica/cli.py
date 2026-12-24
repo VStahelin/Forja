@@ -148,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
     c = s.add_parser("falar", help="fala um texto ou uma ficha .json de direção com a IA local e guarda a receita")
     c.add_argument("texto"); c.add_argument("saida", type=Path)
     c.add_argument("--personagem"); c.add_argument("--voz"); c.add_argument("--idioma"); c.add_argument("--velocidade", type=float)
-    c.add_argument("--sem-direcao", action="store_true", help="fala direto, para comparar"); c.add_argument("--forcar", action="store_true")
+    c.add_argument("--forcar", action="store_true")
     c = s.add_parser("direcao", help="mostra como cada frase vai ser dita e o texto pronto para o ElevenLabs e o VoxCPM2")
     c.add_argument("texto"); c.add_argument("--salvar", type=Path, help="grava a ficha .json para ajustar frase por frase")
     s.add_parser("vozes", help="personagens e vozes da IA local")
@@ -223,7 +223,7 @@ def _executar(a, andamento) -> int:
             from .voz import falar_ia
             if a.saida.exists() and not a.forcar:
                 raise ValueError(f"já existe {a.saida}. Use --forcar para gravar por cima")
-            y, r = falar_ia(a.texto, a.personagem, a.voz, a.idioma, a.velocidade, not a.sem_direcao)
+            y, r = falar_ia(a.texto, a.personagem, a.voz, a.idioma, a.velocidade)
             a.saida.parent.mkdir(parents=True, exist_ok=True)
             gravar(a.saida, y)
             a.saida.with_suffix(".voz.json").write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
