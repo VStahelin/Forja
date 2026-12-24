@@ -349,8 +349,8 @@ def planta_cicuta_mansa(k):
 def planta(asset: str) -> Planta:
     nome = asset.replace('prop_', '', 1)[:-3]
     k = Planta(asset, 2412 + sum(map(ord, asset)))
-    from mr_lib import botanica_vasos       # vasos, tufos e maços da casa da boticária
-    (globals().get(nome) or getattr(botanica_vasos, nome))(k)
+    from mr_lib import botanica_objetos, botanica_vasos       # peças da casa da boticária
+    (globals().get(nome) or getattr(botanica_vasos, nome, None) or getattr(botanica_objetos, nome))(k)
     return k
 
 

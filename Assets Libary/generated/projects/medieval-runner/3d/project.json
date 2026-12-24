@@ -3956,6 +3956,237 @@
         }
       },
       "default_variant": "default"
+    },
+    "env_vila_int_botanica_chao_01": {
+      "name": "env_vila_int_botanica_chao_01",
+      "model": "assets/env_vila_int_botanica_chao_01/model.bbmodel",
+      "scripts": "scripts/env_vila_int_botanica_chao_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_int_botanica_chao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_int_botanica_paredes_01": {
+      "name": "env_vila_int_botanica_paredes_01",
+      "model": "assets/env_vila_int_botanica_paredes_01/model.bbmodel",
+      "scripts": "scripts/env_vila_int_botanica_paredes_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_int_botanica_paredes_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_int_botanica_estufa_01": {
+      "name": "env_vila_int_botanica_estufa_01",
+      "model": "assets/env_vila_int_botanica_estufa_01/model.bbmodel",
+      "scripts": "scripts/env_vila_int_botanica_estufa_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_int_botanica_estufa_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_vila_int_botanica_teto_01": {
+      "name": "env_vila_int_botanica_teto_01",
+      "model": "assets/env_vila_int_botanica_teto_01/model.bbmodel",
+      "scripts": "scripts/env_vila_int_botanica_teto_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_int_botanica_teto_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_int_botanica_gaveteiro_01": {
+      "name": "prop_int_botanica_gaveteiro_01",
+      "model": "assets/prop_int_botanica_gaveteiro_01/model.bbmodel",
+      "scripts": "scripts/prop_int_botanica_gaveteiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_int_botanica_gaveteiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_int_botanica_estante_01": {
+      "name": "prop_int_botanica_estante_01",
+      "model": "assets/prop_int_botanica_estante_01/model.bbmodel",
+      "scripts": "scripts/prop_int_botanica_estante_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_int_botanica_estante_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_int_botanica_bancada_01": {
+      "name": "prop_int_botanica_bancada_01",
+      "model": "assets/prop_int_botanica_bancada_01/model.bbmodel",
+      "scripts": "scripts/prop_int_botanica_bancada_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_int_botanica_bancada_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_int_botanica_degraus_01": {
+      "name": "prop_int_botanica_degraus_01",
+      "model": "assets/prop_int_botanica_degraus_01/model.bbmodel",
+      "scripts": "scripts/prop_int_botanica_degraus_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_int_botanica_degraus_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_int_botanica_escadinha_01": {
+      "name": "prop_int_botanica_escadinha_01",
+      "model": "assets/prop_int_botanica_escadinha_01/model.bbmodel",
+      "scripts": "scripts/prop_int_botanica_escadinha_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_int_botanica_escadinha_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_int_botanica_varal_01": {
+      "name": "prop_int_botanica_varal_01",
+      "model": "assets/prop_int_botanica_varal_01/model.bbmodel",
+      "scripts": "scripts/prop_int_botanica_varal_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_int_botanica_varal_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_caldeirao_01": {
+      "name": "prop_botica_caldeirao_01",
+      "model": "assets/prop_botica_caldeirao_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_caldeirao_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_caldeirao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_alambique_01": {
+      "name": "prop_botica_alambique_01",
+      "model": "assets/prop_botica_alambique_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_alambique_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_alambique_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_frasco_brasa_01": {
+      "name": "prop_botica_frasco_brasa_01",
+      "model": "assets/prop_botica_frasco_brasa_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_frasco_brasa_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_frasco_brasa_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_frasco_verde_01": {
+      "name": "prop_botica_frasco_verde_01",
+      "model": "assets/prop_botica_frasco_verde_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_frasco_verde_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_frasco_verde_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_frasco_noite_01": {
+      "name": "prop_botica_frasco_noite_01",
+      "model": "assets/prop_botica_frasco_noite_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_frasco_noite_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_frasco_noite_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_frasco_lavanda_01": {
+      "name": "prop_botica_frasco_lavanda_01",
+      "model": "assets/prop_botica_frasco_lavanda_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_frasco_lavanda_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_frasco_lavanda_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_pote_01": {
+      "name": "prop_botica_pote_01",
+      "model": "assets/prop_botica_pote_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_pote_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_pote_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_pote_vidro_01": {
+      "name": "prop_botica_pote_vidro_01",
+      "model": "assets/prop_botica_pote_vidro_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_pote_vidro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_pote_vidro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_pilao_01": {
+      "name": "prop_botica_pilao_01",
+      "model": "assets/prop_botica_pilao_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_pilao_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_pilao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_livro_01": {
+      "name": "prop_botica_livro_01",
+      "model": "assets/prop_botica_livro_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_livro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_livro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_vela_01": {
+      "name": "prop_botica_vela_01",
+      "model": "assets/prop_botica_vela_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_vela_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_vela_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }

@@ -40,6 +40,26 @@ RAMPAS = {
     'violeta':   ['2c1748', '46236e', '643596', '8450b8', 'a474d2'],
     'violetb':   ['4a1a3c', '6e2856', '963c74', 'b95c92', 'd486b2'],
     'violetc':   ['f0c040', '4c2a78', '8f74c4', 'b9a2de', 'd9cbee'],
+    'ferrob':    ['16181b', '22262a', '30363b', '444c52', '5f6a70'],
+    'cobre':     ['4a2014', '7a3a20', 'a8592f', 'cf8048', 'efb27a'],
+    'latao':     ['5a3f1c', '85622b', 'b08a40', 'd8b663'],
+    'madeirab':  ['2e1a10', '472a18', '633d22', '80542f', '9a6c3f'],
+    'rolha':     ['6b4a2c', '8f683f', 'b08857', 'c9a574'],
+    'agua':      ['24465a', '356a80', '5694a6', '8cc2cc'],
+    'pocao':     ['1f6b34', '35a04a', '66d35c', 'b4f58a'],
+    'vidrob':    ['5d7f86', '83a8ac', 'aecdcc', 'dcefe9'],
+    'liqbrasa':  ['8c2410', 'c9441a', 'f07a2a', 'ffb84e'],
+    'liqverde':  ['1d5c36', '2f8f48', '5cc15a', 'a8ea7e'],
+    'liqnoite':  ['1c3580', '2d5cb8', '4f97e0', '9ad8f8'],
+    'liqlavanda':['4a2480', '7340b4', 'a06ed8', 'd0aaf4'],
+    'louca':     ['3a5560', '55757c', '86a3a0', 'b9cabb', 'd9dfca'],
+    'linho':     ['8a5a44', 'a87458', 'c49676', 'dcb898'],
+    'conserva':  ['3f4a22', '5d6b2c', '7f8a3a', 'a39a4c'],
+    'papel':     ['b49a6c', 'd0b98a', 'e2d0a4', 'eee0bc'],
+    'papelflor': ['b49a6c', 'd0b98a', 'e2d0a4', 'eee0bc'],
+    'couro':     ['3a1c14', '56291b', '733a24', '8c4c30'],
+    'cera':      ['b89a68', 'd6bd8c', 'ead9b2', 'f7eccf'],
+    'chama':     ['ff9a2a', 'ffc24a', 'ffe48a', 'fff6cc'],
     'pedra':     ['3b434a', '525c62', '6d777a', '8a9290'],
     'raio':      ['56683f', '74854f', '93a068'],
     'flor':      ['8a7c9c', 'b3a8bd', 'd6cfd8', 'eeeae6', 'fbf8ee'],
@@ -107,6 +127,30 @@ def pinta(mat, s, t, lado, m, dens):
         else:
             v = np.where(s > 1.02, .95, v)
             emis = np.array([rgb(c) for c in RAMPAS[mat]], float)[np.clip((np.clip(v, 0, .999) * 5).astype(int), 0, 4)] * (.25 + .55 * np.minimum(s, 1.3))[:, None]
+    elif mat.startswith('liq') or mat == 'conserva':                # vidro: conteúdo até o nível, reflexo em pé
+        nivel = {'liqverde': .60, 'liqbrasa': .62, 'conserva': .72}.get(mat, .70)
+        volta = t % 1.0
+        v = .18 + .50 * s / nivel + fino * .16 + mancha * .2 + .16 * (np.abs(volta - .5) < .2)
+        if mat == 'conserva':
+            v = .15 + hash2(gs, gt, k) * .85
+    elif mat in ('ferrob', 'cobre', 'latao', 'louca', 'linho', 'cera', 'rolha', 'couro', 'vidrob'):
+        v = .30 + .30 * s + mancha * .42 + fino * .16
+        if mat in ('cobre', 'latao', 'louca', 'ferrob'):            # brilho pintado de um lado da volta
+            v = np.where(np.abs(t % 1.0 - .30) < .07, v + .30, v)
+        if mat == 'cobre':                                          # polido: manchas mais suaves
+            v = v * .55 + (.42 + .22 * s) * .45
+            v = np.where(hash2(gs, gt, k + 9) > .97, .10, v)
+    elif mat == 'madeirab':
+        v = .40 + (hash2(np.floor(t * 11), np.zeros_like(gs), k) - .5) * .5 + (hash2(np.floor(gs / 3), gt, k) - .5) * .3
+    elif mat == 'pocao':
+        v = .45 + mancha * .9 + fino * .3
+        emis = np.array([40, 120, 50.]) * np.clip(v, .2, 1)[:, None]
+    elif mat == 'agua':
+        v = .45 + mancha * .8
+    elif mat in ('papel', 'papelflor'):
+        v = .80 + mancha * .25 + fino * .12 - .35 * (at > .93) - .25 * ((s < .03) | (s > .97))
+    elif mat == 'chama':
+        v = 1 - s * .75
     elif mat == 'lavanda':
         v = .30 + .30 * s + (hash2(np.floor(s * L / 1.5), np.floor(t * 5), k) - .5) * .75
     elif mat == 'barro':                                            # torneado: anéis, base suja e manchas de sal
@@ -132,6 +176,33 @@ def pinta(mat, s, t, lado, m, dens):
         c = VEIO_BRASA[np.clip((hash2(gs, gt, k + 7) * 1.1 + (1 - s) * 1.25).astype(int), 0, 2)]
         cor = np.where(veio[:, None], c, cor)
         emis = np.where(veio[:, None], c * .55, 0)
+    if mat.startswith('liq') or mat == 'conserva':
+        claro = np.array([rgb(c) for c in RAMPAS['vidrob']], float)[np.clip((1.2 + mancha * 2 + fino * 1.5).astype(int), 0, 3)]
+        cheio = s < nivel
+        borda = (s >= nivel) & (s < nivel + 1.2 / max(L, 1))        # menisco
+        cor = np.where(cheio[:, None], cor, claro)
+        cor = np.where(borda[:, None], ramp[-1], cor)
+        reflexo = (np.abs(volta - .16) < .045) & (s > .12) & (s < .85)
+        cor = np.where(reflexo[:, None], cor * .35 + np.array([238, 250, 246.]) * .65, cor)
+        if mat != 'conserva':
+            emis = np.where(cheio[:, None], cor * .38, 0)
+    if mat == 'louca':                                              # faixa pintada e etiqueta de papel
+        cor = np.where((np.abs(s - .80) < .05)[:, None], np.array([42, 78, 108.]), cor)
+        cor = np.where(((np.abs(s - .45) < .17) & (np.abs(t % 1.0 - .25) < .12))[:, None], np.array([222, 204, 160.]), cor)
+    if mat == 'papel':                                              # linhas de anotação
+        escreve = (gs % 3 == 1) & (at < .78) & (s > .10) & (s < .90) & (hash2(np.floor(gt / 2), gs, k) > .22)
+        cor = np.where(escreve[:, None], np.array([92, 66, 48.]), cor)
+    if mat == 'papelflor':                                          # a flor do herbário
+        dx, dy = t * .125, (s - .66) * .34
+        raio, ang = np.hypot(dx, dy), np.arctan2(dy, dx)
+        cor = np.where(((np.abs(t) < .09) & (s > .12) & (s < .62))[:, None], np.array([70, 104, 58.]), cor)
+        cor = np.where(((np.hypot(dx - .032 * np.sign(dx), (s - .30) * .34 * 1.8) < .026) & (np.abs(t) > .05))[:, None], np.array([92, 130, 70.]), cor)
+        cor = np.where((raio < .052 + .020 * np.cos(ang * 5 + 1.57))[:, None], np.array([116, 74, 162.]), cor)
+        cor = np.where((raio < .018)[:, None], np.array([226, 172, 64.]), cor)
+    if mat == 'chama':
+        emis = cor * 1.0
+    if mat == 'cera':
+        emis = (np.clip(s - .55, 0, 1) * 1.1)[:, None] * np.array([190, 110, 40.])
     if mat == 'brasa':
         emis = cor * .60
     if mat == 'brasb':
@@ -156,7 +227,7 @@ def main(arquivo):
             ks = f['vertices']
             uv = np.array([f['uv'][k] for k in ks], float)
             st = np.array([m['st'][k] for k in ks], float)
-            if m['st'] and mat.startswith(('haste', 'mio', 'sem', 'bra', 'raio', 'barro', 'corda', 'lav', 'dedal', 'noite', 'gema', 'botao', 'terra')) and np.ptp(st[:, 1]) > .5:
+            if m['st'] and mat.startswith(('haste', 'mio', 'sem', 'bra', 'raio', 'barro', 'corda', 'lav', 'dedal', 'noite', 'gema', 'botao', 'terra', 'liq', 'conserva', 'ferrob', 'cobre', 'latao', 'louca', 'linho', 'cera', 'rolha', 'madeirab', 'pocao', 'agua', 'vidrob', 'chama', 'pedra', 'folha')) and np.ptp(st[:, 1]) > .5:
                 st[st[:, 1] < .5, 1] += 1                     # emenda da volta do tubo
             lo = np.maximum(0, np.floor(uv.min(0))).astype(int)
             hi = np.minimum((W, H), np.ceil(uv.max(0))).astype(int)
