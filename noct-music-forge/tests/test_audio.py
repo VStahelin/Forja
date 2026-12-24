@@ -76,7 +76,32 @@ class Direcao(unittest.TestCase):
         self.assertEqual(para_elevenlabs({"frases": [completar({"texto": "Que noite...", "marca": "sighs", "alonga": 2})]}), "[sighs] Que noooite...")
         with self.assertRaises(ValueError):
             completar({"texto": "Vai!", "fim": "explode"})
-        self.assertEqual(len(ler_ficha(str(Path(__file__).parents[1] / "docs/exemplos/rei_na_muralha.json"))["frases"]), 6)
+        self.assertEqual(len(ler_ficha(str(Path(__file__).parents[1] / "docs/exemplos/rei_na_muralha.json"))["frases"]), 5)
+
+    @unittest.skipIf(os.name == "nt", "o programa de mentira é um script de shell")
+    def test_atuar(self):
+        from musica.atuacao import atuar
+        from musica.direcao import completar
+        with tempfile.TemporaryDirectory() as d:
+            som, falso = Path(d) / "x.wav", Path(d) / "voxcpm"
+            sf.write(som, np.sin(np.arange(48000) * .03) * .2, 48000)
+            falso.write_text(f'#!/bin/sh\necho "$@" > {d}/args\nwhile [ "$1" != "--output" ]; do shift; done\ncp {som} "$2"\n')
+            falso.chmod(0o755)
+            antes = os.environ.get("FORGE_VOXCPM")
+            os.environ["FORGE_VOXCPM"] = str(falso)
+            try:
+                ficha = {"quem": "Rei velho", "frases": [completar("Ah..."), completar("Voltou.")]}
+                y, r = atuar(ficha, 7)
+                args = (Path(d) / "args").read_text()
+                self.assertIn("design --text Ah... Voltou. --control Rei velho --seed 7", args)
+                self.assertAlmostEqual(len(y) / TAXA, 1, delta=.1)
+                self.assertEqual((r["semente"], r["pode_vender"]), (7, True))
+                atuar(ficha, 7, som)
+                self.assertIn("clone", (Path(d) / "args").read_text())
+                with self.assertRaises(ValueError):
+                    atuar({"frases": ficha["frases"]})
+            finally:
+                os.environ.pop("FORGE_VOXCPM") if antes is None else os.environ.update(FORGE_VOXCPM=antes)
 
 
 class Som(unittest.TestCase):

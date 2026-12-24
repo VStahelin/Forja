@@ -3,7 +3,8 @@
 | Preciso de | Use |
 | --- | --- |
 | Voz final de um personagem | [ElevenLabs](elevenlabs.md) |
-| Fala para testar tempo, legenda e cena, ou NPC de passagem | `falar` |
+| Fala atuada, sem pagar serviço | [`atuar`](#atuar-voxcpm2-na-placa-de-vídeo), com a ficha de direção |
+| Rascunho para testar tempo, legenda e cena | `falar` |
 | Coro, canto ou cantiga | [Suno](suno.md) |
 
 ## `falar`: IA local, sem placa de vídeo
@@ -29,21 +30,22 @@ Voz limpa demais destoa do mundo. Trate no barramento do jogo ou com [`editar`](
 
 ## Com placa de vídeo
 
-**Ainda não testado nesta forja.** Os números e comandos vêm das páginas dos projetos. Instale cada um em uma pasta própria, fora do repositório, e teste antes de prometer resultado.
+Testado em 23/12/2026 numa RTX 4060 Ti de 8 GB. Os 8 GB são o mínimo: feche jogos e o Godot antes. Instale cada IA em uma pasta própria, fora do repositório.
 
-### VoxCPM2: voz criada por descrição
+### `atuar`: VoxCPM2 na placa de vídeo
 
-[Projeto](https://github.com/OpenBMB/VoxCPM), licença Apache 2.0. Fala português, inglês, espanhol e japonês. Pede Python de 3.10 a 3.12, CUDA 12 e cerca de 8 GB de memória de vídeo.
+[Projeto](https://github.com/OpenBMB/VoxCPM), licença Apache 2.0. Fala português, inglês, espanhol e japonês. Gerou 8,8 s de fala em 18 s, fora a carga do modelo, com pico de 7,2 GB.
 
 ```powershell
-py -3.12 -m venv C:\ia\voxcpm
-C:\ia\voxcpm\Scripts\pip install voxcpm
-C:\ia\voxcpm\Scripts\voxcpm design --text "Quem ousa cruzar a minha ponte?" --control "Guerreiro velho, voz grave e rouca, bravo" --seed 42 --output ponte.wav
+$env:FORGE_VOXCPM = "C:\ia\voxcpm\Scripts\voxcpm.exe"
+npm run forge -- audio atuar noct-music-forge/docs/exemplos/rei_na_muralha.json .runtime/rei.wav --semente 42
+npm run forge -- audio atuar .runtime/outra_fala.json .runtime/rei2.wav --referencia .runtime/rei.wav
 ```
 
-Para manter a mesma voz nas próximas falas, use a primeira como referência: `voxcpm clone --text "..." --reference-audio ponte.wav --output fala2.wav`. Clone apenas voz criada aqui ou de quem autorizou.
-
-Receita para `registrar`: `{"origem": "voz-local", "tipo": "voz", "modelo": "VoxCPM2", "voz": "<a descrição>", "semente": 42, "pedido": "<o texto>", "plano": "local", "pode_vender": true}`
+- **`quem` é o que mais muda o resultado.** Diga idade, timbre, ritmo e como as frases terminam. O exemplo do rei foi a atuação que o Vitor escolheu entre quatro.
+- Reticências no texto criam as pausas. Sem elas, a fala corre.
+- Mude a `--semente` para outro sorteio da mesma direção. Gere duas ou três e deixe a pessoa escolher.
+- Voz aprovada? Use-a em `--referencia` nas próximas falas, para o personagem não mudar de voz. Clone apenas voz criada aqui ou de quem autorizou.
 
 ### ACE-Step 1.5: música cantada
 

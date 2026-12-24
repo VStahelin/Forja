@@ -63,6 +63,6 @@ Na ficha ficam também `quem` (a descrição do personagem), `personagem` ou `vo
 | --- | --- |
 | Voz local (`falar`) | Não chega. Ela lê só o texto da ficha, como rascunho de tempo e legenda |
 | ElevenLabs v4 | O texto de `direcao`: marca entre colchetes, vogal repetida, reticências e `[pause]`. Em modelo v2 ou mais antigo, tire as marcas, porque ele as lê em voz alta |
-| VoxCPM2 | `quem` e a intenção geral entram em `--control`, e a fala vai inteira em `--text` |
+| VoxCPM2 (`atuar`) | `quem` vira a descrição da voz e a fala vai inteira, com as reticências e a pontuação. Os outros campos ficam só na receita |
 
 A marca vale até a próxima. Ponha uma quando a atuação muda, e não em toda frase.
