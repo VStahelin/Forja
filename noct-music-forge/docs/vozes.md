@@ -8,7 +8,7 @@
 | Rascunho para testar tempo, legenda e cena | `falar` |
 | Fala atuada sem serviço externo, só se a pessoa pedir | [`atuar`](#atuar-voxcpm2-na-placa-de-vídeo) |
 
-Decisão do Vitor em 23/12/2026: por enquanto, voz e canto saem de serviço externo. As IAs locais ficam como opção.
+Decisão do Vitor em 23/12/2026, depois de ouvir os testes: voz e canto saem de serviço externo. As IAs locais não serviram para voz final. Não volte a testá-las sem ele pedir.
 
 ## `falar`: IA local, sem placa de vídeo
 
@@ -52,7 +52,7 @@ npm run forge -- audio atuar noct-music-forge/docs/exemplos/rei_na_muralha.json 
 npm run forge -- audio atuar .runtime/outra_fala.json .runtime/rei2.wav --referencia .runtime/rei.wav
 ```
 
-- **`quem` é o que mais muda o resultado.** Diga idade, timbre, ritmo e como as frases terminam. O exemplo do rei foi a atuação que o Vitor escolheu entre quatro.
+- **`quem` é o que mais muda o resultado.** Diga idade, timbre, ritmo e como as frases terminam. No teste do rei, pedir uma voz mais velha e rouca piorou: o Vitor recusou as quatro versões.
 - Reticências no texto criam as pausas. Sem elas, a fala corre.
 - Mude a `--semente` para outro sorteio da mesma direção. Gere duas ou três e deixe a pessoa escolher.
 - Voz aprovada? Use-a em `--referencia` nas próximas falas, para o personagem não mudar de voz. Clone apenas voz criada aqui ou de quem autorizou.
