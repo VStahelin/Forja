@@ -4187,6 +4187,39 @@
         }
       },
       "default_variant": "default"
+    },
+    "char_botanica_01": {
+      "name": "char_botanica_01",
+      "model": "assets/char_botanica_01/model.bbmodel",
+      "scripts": "scripts/char_botanica_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_botanica_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_almofariz_01": {
+      "name": "prop_botica_almofariz_01",
+      "model": "assets/prop_botica_almofariz_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_almofariz_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_almofariz_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_socador_01": {
+      "name": "prop_botica_socador_01",
+      "model": "assets/prop_botica_socador_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_socador_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_socador_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }

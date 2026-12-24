@@ -50,4 +50,4 @@ Estados: A fazer, Conceito, Gerado, Na cena, Testado.
 
 [Lojas da vila por nível](lotes/2026-12-24-lojas-nivel.md) · 14 peças · No jogo · aguardando revisão do Vitor
 
-[Plantas da botânica](lotes/2026-12-24-botanica.md) · 12 plantas, a casa sem as ervas antigas e o interior com 21 peças · No jogo, falta ligar o interior · aguardando revisão do Vitor
+[Plantas da botânica](lotes/2026-12-24-botanica.md) · 12 plantas, a casa sem as ervas antigas e o interior com 21 peças e a NPC · No jogo, falta ligar o interior · aguardando revisão do Vitor

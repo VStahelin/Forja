@@ -132,12 +132,24 @@ def botica_pote_vidro(k):
     torno(k, 'rolha', [(0.206, 0.068), (0.246, 0.072)], 10)
 
 
-def botica_pilao(k):
+def botica_pilao(k, cabo=True):
     k.part = 'Pilao'
     torno(k, 'pedra', [(0.0, 0.075), (0.02, 0.070), (0.035, 0.055), (0.06, 0.085), (0.13, 0.112), (0.15, 0.112)], 10)
     torno(k, 'folha', [(0.145, 0.088), (0.157, 0.085), (0.168, 0.045)], 9)
     aro(k, 'pedra', 0.152, 0.102, 0.013, n=5)
-    k.tubo('madeirab', [(-0.01, 0.13, 0.0), (0.05, 0.22, 0.02), (0.11, 0.31, 0.04)], [0.024, 0.014, 0.021], 7)
+    if cabo:
+        k.tubo('madeirab', [(-0.01, 0.13, 0.0), (0.05, 0.22, 0.02), (0.11, 0.31, 0.04)], [0.024, 0.014, 0.021], 7)
+
+
+def botica_almofariz(k):
+    """O pilão sem o socador, para quem soca com um na mão."""
+    botica_pilao(k, cabo=False)
+
+
+def botica_socador(k):
+    """Socador do pilão, item de mão: pega em Y = 0 e a ponta para baixo."""
+    k.part = 'Socador'
+    torno(k, 'madeirab', [(-0.215, 0.022), (-0.20, 0.034), (-0.165, 0.032), (-0.12, 0.016), (0.03, 0.015), (0.05, 0.024), (0.075, 0.018)], 7)
 
 
 def botica_livro(k):

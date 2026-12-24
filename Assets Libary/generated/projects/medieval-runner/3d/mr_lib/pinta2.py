@@ -7,7 +7,7 @@ from mr_lib.aldeoes import PALETA
 PANO = ('green', 'blue', 'red', 'purple', 'wool', 'linen', 'ochre', 'apron', 'navy', 'moss', 'mustard', 'roxo', 'white', 'burnt', 'carne', 'barro', 'corvo', 'fcom', 'fcomb', 'finc', 'fincb', 'frar', 'frarb', 'fepi', 'fepib', 'flen', 'flenb')
 METAL = ('ouro', 'steel', 'iron', 'plate', 'brass', 'ferrugem', 'mverde', 'mazul', 'mroxo', 'gelo', 'geloe')
 VEIO = ('wood', 'oak', 'carv', 'carvc', 'carve', 'osso', 'pena', 'hairb', 'hairg', 'hairr', 'hairk', 'cerda')
-LISO = ('eye', 'glow', 'gem', 'olho', 'magia', 'rubi', 'fogo', 'veneno')
+LISO = ('eye', 'iris', 'lente', 'glow', 'gem', 'olho', 'magia', 'rubi', 'fogo', 'veneno')
 
 
 def _h(i, j, l, s):
@@ -66,7 +66,11 @@ def tinta(rows, name, arma=False):
         tom = tom * 0.8 + np.where((borda < 0.03) & (ruido(p * 0.7, 6) > 0.5), 0.2, 0)
     elif mat in ('perg', 'pergs'):
         tom = tom * 0.6 - np.where((borda < 0.05) & (ruido(p * 0.6, 8) > 0.35), 0.16, 0)
-    elif mat in ('skin', 'skinb'):
+    elif mat in ('folha', 'folhac', 'petala'):
+        tom = tom * 0.9 + np.where(borda < 0.1, 0.13, 0) - np.where(ruido(p * 1.3, 4) > 0.7, 0.12, 0)
+    elif mat in ('palha', 'palhae'):
+        tom = tom * 0.6 + np.where(np.mod(np.floor(p[:, 0] * 1.4 + p[:, 2] * 1.4) + np.floor(p[:, 1]), 2) < 1, -0.16, 0.08)
+    elif mat in ('skin', 'skinb', 'tez'):
         tom = tom * 0.55
     # Cada caixa tem um leve desvio próprio, para volumes vizinhos da mesma cor não se fundirem.
     tom = tom + (((num * 7919) % 7) - 3) * 0.013
