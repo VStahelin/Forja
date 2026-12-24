@@ -1,52 +1,54 @@
-"""Fala atuada com o VoxCPM2, uma IA que roda na placa de vídeo e recebe a direção antes de gerar."""
+"""Falas em inglês com atuação, pela IA local FireRedTTS3, na placa de vídeo. Uma voz inventada serve a todas as falas."""
 from __future__ import annotations
 
+import json
 import os
-import shutil
+import re
 import subprocess
-import tempfile
 from pathlib import Path
 
-import numpy as np
 
-MODELO = "openbmb/VoxCPM2"
-
-
-def programa() -> Path:
-    """O voxcpm instalado: FORGE_VOXCPM, a pasta .runtime da Forja ou o PATH."""
-    raiz = Path(__file__).resolve().parents[2] / ".runtime" / "voxcpm"
-    lugares = [os.environ.get("FORGE_VOXCPM"), raiz / "Scripts" / "voxcpm.exe", raiz / "bin" / "voxcpm", shutil.which("voxcpm")]
-    for lugar in lugares:
-        if lugar and Path(lugar).is_file():
-            return Path(lugar)
-    raise ValueError("falta o VoxCPM2. Instale como em noct-music-forge/docs/vozes.md ou aponte FORGE_VOXCPM para o voxcpm.exe")
+def pasta_da_ia() -> tuple[Path, Path]:
+    """A pasta do FireRed e o Python dela: FORGE_FIRERED ou ia-local/firered, ao lado da Forja."""
+    raiz = Path(os.environ.get("FORGE_FIRERED") or Path(__file__).resolve().parents[3] / "ia-local" / "firered")
+    for py in (raiz / "venv" / "Scripts" / "python.exe", raiz / "venv" / "bin" / "python"):
+        if py.is_file():
+            return raiz, py
+    raise ValueError(f"não achei o FireRedTTS3 em {raiz}. Instale como em noct-music-forge/docs/vozes.md ou aponte FORGE_FIRERED para a pasta dele")
 
 
-def comando(ficha: dict, saida: Path, semente: int, referencia: Path | None = None) -> list[str]:
-    if not ficha.get("quem"):
-        raise ValueError('a ficha precisa de "quem": idade, timbre, ritmo e como termina as frases. É o que mais muda a atuação')
-    texto = " ".join(f["texto"] for f in ficha["frases"])
-    c = [str(programa()), "clone" if referencia else "design", "--text", texto, "--control", ficha["quem"], "--seed", str(semente), "--output", str(saida)]
-    return c + (["--reference-audio", str(referencia)] if referencia else [])
+def ler_lote(arquivo: Path) -> dict:
+    lote = json.loads(Path(arquivo).read_text(encoding="utf-8"))
+    if lote.get("idioma") != "en":
+        raise ValueError('o lote precisa de "idioma": "en". Em português esta IA sai errada: use o ElevenLabs')
+    vozes = lote.get("vozes") or {}
+    for nome, v in vozes.items():
+        if not v.get("texto") or not (v.get("descricao") or v.get("audio")):
+            raise ValueError(f'a voz {nome} precisa de "texto" e de "descricao" (voz nova) ou "audio" (gravação com esse texto)')
+        if v.get("audio"):
+            v["audio"] = str((Path(arquivo).resolve().parent / v["audio"]).resolve())
+            if not Path(v["audio"]).is_file():
+                raise ValueError(f"não achei o áudio da voz {nome}: {v['audio']}")
+    ids = [f["id"] for f in lote.get("falas", [])]
+    if len(ids) != len(set(ids)):
+        raise ValueError("há falas com o mesmo id no lote")
+    for f in lote.get("falas", []):
+        if f.get("voz") not in vozes:
+            raise ValueError(f"a fala {f['id']} usa a voz {f.get('voz')}, que não está em \"vozes\"")
+        if re.search(r"\d|\[", f["texto"]):
+            raise ValueError(f"a fala {f['id']} tem número ou marca entre colchetes: escreva o número por extenso e passe a emoção pela voz")
+    return lote
 
 
-def atuar(ficha: dict, semente: int = 42, referencia: Path | None = None) -> tuple[np.ndarray, dict]:
-    """Gera a fala inteira de uma vez. Com referência, mantém a voz de uma fala já aprovada."""
-    from .editar import aplicar, ler
-    if referencia and not Path(referencia).is_file():
-        raise ValueError(f"não achei a voz de referência {referencia}")
-    with tempfile.TemporaryDirectory() as pasta:
-        bruto = Path(pasta) / "fala.wav"
-        r = subprocess.run(comando(ficha, bruto, semente, referencia), capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if r.returncode or not bruto.is_file():
-            fim = (r.stderr or r.stdout).strip()[-600:]
-            dica = " A placa ficou sem memória: feche jogos e o Godot e tente de novo." if "out of memory" in fim.lower() else ""
-            raise ValueError(f"o VoxCPM2 falhou.{dica}\n{fim}")
-        x = ler(bruto)
-    y = aplicar(x, {"aparar": True, "lufs": -18} if len(x) > 22050 else {"aparar": True, "pico": -3})
-    receita = {"origem": "voz-local", "tipo": "voz", "modelo": MODELO, "voz": ficha["quem"], "semente": semente,
-               "referencia": Path(referencia).name if referencia else None, "pedido": " ".join(f["texto"] for f in ficha["frases"]),
-               "direcao": ficha["frases"], "plano": "local", "pode_vender": True, "licenca_modelo": "Apache-2.0"}
-    if ficha.get("titulo"):
-        receita["titulo"] = ficha["titulo"]
-    return y, receita
+def atuar(arquivo: Path, saida: Path) -> dict:
+    """Gera o lote em WAV e devolve o resultado por fala. Rodar de novo continua de onde parou."""
+    lote, (raiz, py) = ler_lote(arquivo), pasta_da_ia()
+    saida.mkdir(parents=True, exist_ok=True)
+    pedido = saida / "lote.json"
+    pedido.write_text(json.dumps(lote, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    r = subprocess.run([str(py), str(Path(__file__).with_name("firered.py")), str(raiz), str(pedido), str(saida)],
+                       env={**os.environ, "PYTHONUTF8": "1"})
+    if r.returncode:
+        raise ValueError("o FireRedTTS3 parou. Se faltou memória na placa, feche jogos e o Godot e rode de novo: ele continua de onde parou")
+    feito = saida / "resultado.json"
+    return json.loads(feito.read_text(encoding="utf-8")) if feito.exists() else {}

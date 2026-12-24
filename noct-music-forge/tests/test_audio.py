@@ -78,30 +78,20 @@ class Direcao(unittest.TestCase):
             completar({"texto": "Vai!", "fim": "explode"})
         self.assertEqual(len(ler_ficha(str(Path(__file__).parents[1] / "docs/exemplos/rei_na_muralha.json"))["frases"]), 5)
 
-    @unittest.skipIf(os.name == "nt", "o programa de mentira é um script de shell")
-    def test_atuar(self):
-        from musica.atuacao import atuar
-        from musica.direcao import completar
+    def test_lote_de_falas(self):
+        from musica.atuacao import ler_lote
+        from musica.firered import acerto
+        exemplo = Path(__file__).parents[1] / "docs/exemplos/guerreiro_en.json"
+        lote = ler_lote(exemplo)
+        self.assertEqual(lote["falas"][0]["voz"], "bravo")
+        self.assertEqual(acerto("Still standing... more or less.", "Still standing, more or less"), 1)
+        self.assertLess(acerto("Out of my way!", "earn those for save"), .5)
         with tempfile.TemporaryDirectory() as d:
-            som, falso = Path(d) / "x.wav", Path(d) / "voxcpm"
-            sf.write(som, np.sin(np.arange(48000) * .03) * .2, 48000)
-            falso.write_text(f'#!/bin/sh\necho "$@" > {d}/args\nwhile [ "$1" != "--output" ]; do shift; done\ncp {som} "$2"\n')
-            falso.chmod(0o755)
-            antes = os.environ.get("FORGE_VOXCPM")
-            os.environ["FORGE_VOXCPM"] = str(falso)
-            try:
-                ficha = {"quem": "Rei velho", "frases": [completar("Ah..."), completar("Voltou.")]}
-                y, r = atuar(ficha, 7)
-                args = (Path(d) / "args").read_text()
-                self.assertIn("design --text Ah... Voltou. --control Rei velho --seed 7", args)
-                self.assertAlmostEqual(len(y) / TAXA, 1, delta=.1)
-                self.assertEqual((r["semente"], r["pode_vender"]), (7, True))
-                atuar(ficha, 7, som)
-                self.assertIn("clone", (Path(d) / "args").read_text())
+            for muda in ({"idioma": "pt"}, {"falas": [{"id": "a", "voz": "outra", "texto": "Hi"}]}, {"falas": [{"id": "a", "voz": "bravo", "texto": "[laughs] Hi"}]}):
+                ruim = Path(d) / "ruim.json"
+                ruim.write_text(json.dumps({**lote, **muda}))
                 with self.assertRaises(ValueError):
-                    atuar({"frases": ficha["frases"]})
-            finally:
-                os.environ.pop("FORGE_VOXCPM") if antes is None else os.environ.update(FORGE_VOXCPM=antes)
+                    ler_lote(ruim)
 
 
 class Som(unittest.TestCase):

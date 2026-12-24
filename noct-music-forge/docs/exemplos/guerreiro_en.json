@@ -1,0 +1,10 @@
+{
+ "idioma": "en",
+ "sementes": [42, 7, 123],
+ "vozes": {
+  "bravo": {"descricao": "Big burly viking warrior, man in his forties, British accent, very deep, loud and gravelly voice, jovial, laughing, boisterous, confident. Medieval fantasy game character. Studio quality recording.", "texto": "Ha! Is that the best you've got? Come on then, my axe is hungry and the night is long!", "semente": 42}
+ },
+ "falas": [
+  {"id": "teste_1", "voz": "bravo", "texto": "Knock before you come in!"}
+ ]
+}

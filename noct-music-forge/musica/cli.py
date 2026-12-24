@@ -149,10 +149,9 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("texto"); c.add_argument("saida", type=Path)
     c.add_argument("--personagem"); c.add_argument("--voz"); c.add_argument("--idioma"); c.add_argument("--velocidade", type=float)
     c.add_argument("--forcar", action="store_true")
-    c = s.add_parser("atuar", help="fala uma ficha .json com o VoxCPM2, na placa de vídeo, seguindo a direção")
-    c.add_argument("ficha"); c.add_argument("saida", type=Path); c.add_argument("--semente", type=int, default=42)
-    c.add_argument("--referencia", type=Path, help="fala já aprovada, para manter a mesma voz"); c.add_argument("--forcar", action="store_true")
-    c = s.add_parser("direcao", help="mostra como cada frase vai ser dita e o texto pronto para o ElevenLabs e o VoxCPM2")
+    c = s.add_parser("atuar", help="gera um lote de falas em inglês com a mesma voz, pela IA local FireRedTTS3, na placa de vídeo")
+    c.add_argument("lote", type=Path); c.add_argument("saida", type=Path, help="pasta dos WAV")
+    c = s.add_parser("direcao", help="mostra como cada frase vai ser dita e o texto pronto para o ElevenLabs")
     c.add_argument("texto"); c.add_argument("--salvar", type=Path, help="grava a ficha .json para ajustar frase por frase")
     s.add_parser("vozes", help="personagens e vozes da IA local")
     s.add_parser("instalar-voz", help="baixa a IA de voz local (340 MB)")
@@ -221,17 +220,17 @@ def _executar(a, andamento) -> int:
                 if v is not None and v is not False:
                     r[o] = v
             editar(a.entrada, a.saida, r, a.variacoes, a.forcar)
-        elif a.acao in ("falar", "atuar"):
+        elif a.acao == "atuar":
+            from .atuacao import atuar
+            feitas = atuar(a.lote, a.saida)
+            ruins = [i for i, f in feitas.items() if (max(t["acerto"] or 0 for t in f["tomadas"])) < .8]
+            print(f"{len(feitas)} falas em {a.saida}" + (f". Confira as palavras de: {', '.join(ruins)}" if ruins else ""))
+        elif a.acao == "falar":
             from .editar import gravar
+            from .voz import falar_ia
             if a.saida.exists() and not a.forcar:
                 raise ValueError(f"já existe {a.saida}. Use --forcar para gravar por cima")
-            if a.acao == "falar":
-                from .voz import falar_ia
-                y, r = falar_ia(a.texto, a.personagem, a.voz, a.idioma, a.velocidade)
-            else:
-                from .atuacao import atuar
-                from .direcao import ler_ficha
-                y, r = atuar(ler_ficha(a.ficha), a.semente, a.referencia)
+            y, r = falar_ia(a.texto, a.personagem, a.voz, a.idioma, a.velocidade)
             a.saida.parent.mkdir(parents=True, exist_ok=True)
             gravar(a.saida, y)
             a.saida.with_suffix(".voz.json").write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

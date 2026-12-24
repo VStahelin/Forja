@@ -11,7 +11,7 @@ Esta forja faz música por código, vozes de teste e edição de áudio pronto, 
 | Mudar um áudio que já existe, ou fazer variações dele | `editar` | [docs/editar.md](docs/editar.md) |
 | Qualquer fala por IA, antes de gerar | Ficha de direção: como cada frase começa e termina | [docs/direcao-de-voz.md](docs/direcao-de-voz.md) |
 | Fala de teste ou de NPC de passagem | Voz local | [docs/vozes.md](docs/vozes.md) |
-| Fala com atuação sem serviço externo, só se a pessoa pedir | `atuar`, na placa de vídeo | [docs/vozes.md](docs/vozes.md#com-placa-de-vídeo) |
+| Fala de personagem em inglês, sem serviço externo | `atuar`, na placa de vídeo | [docs/vozes.md](docs/vozes.md#atuar-fala-em-inglês-na-placa-de-vídeo) |
 | Música gravada com cara de produção, canto, cantiga | MCP do Suno | [docs/suno.md](docs/suno.md) |
 | Voz final de personagem, efeito sonoro, ambiente | MCP do ElevenLabs | [docs/elevenlabs.md](docs/elevenlabs.md) |
 | Bipe ou efeito retrô 8 bits | `npm run gerar-som` | [AGENTS.md da raiz](../AGENTS.md) |
@@ -44,7 +44,7 @@ Rode na raiz da Forja, com `npm run forge -- audio` na frente. Os caminhos valem
 | `editar <entrada> <saida> ...` | Muda um áudio e grava em outro arquivo |
 | `direcao "texto"` | Mostra como cada frase vai ser dita e o texto pronto para o ElevenLabs. `--salvar` grava a ficha |
 | `falar <texto ou ficha.json> <saida>` | Rascunho com a voz local, que não segue a direção. Antes, uma vez: `instalar-voz` |
-| `atuar <ficha.json> <saida>` | Fala atuada com o VoxCPM2, na placa de vídeo. `--referencia` mantém a voz aprovada |
+| `atuar <lote.json> <pasta>` | Falas em inglês com a mesma voz, pela IA local FireRedTTS3, na placa de vídeo |
 | `vozes` | Personagens e vozes da voz local |
 | `registrar <jogo> <nome> <arquivo> <receita.json>` | Guarda áudio do Suno, do ElevenLabs ou de voz |
 | `bench` | Toca as músicas medievais de referência e compara com a última medição |

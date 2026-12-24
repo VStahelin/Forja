@@ -6,9 +6,9 @@
 | Coro, canto ou cantiga | [Suno](suno.md) |
 | Música sem voz | [Partitura em código](musica.md), a preferida do Vitor |
 | Rascunho para testar tempo, legenda e cena | `falar` |
-| Fala atuada sem serviço externo, só se a pessoa pedir | [`atuar`](#atuar-voxcpm2-na-placa-de-vídeo) |
+| Fala de personagem em inglês, sem serviço externo | [`atuar`](#atuar-fala-em-inglês-na-placa-de-vídeo) |
 
-Decisão do Vitor em 23/12/2026, depois de ouvir os testes: voz e canto saem de serviço externo. As IAs locais não serviram para voz final. Não volte a testá-las sem ele pedir.
+Decisão do Vitor em 23/12/2026, depois de ouvir os testes: em português, voz sai do ElevenLabs. Em inglês, a IA local FireRedTTS3 foi aprovada. Canto sai do Suno. Não volte a testar outras IAs locais sem ele pedir.
 
 ## `falar`: IA local, sem placa de vídeo
 
@@ -35,27 +35,29 @@ Voz limpa demais destoa do mundo. Trate no barramento do jogo ou com [`editar`](
 
 Testado em 23/12/2026 numa RTX 4060 Ti de 8 GB. Os 8 GB são o mínimo: feche jogos e o Godot antes. Instale cada IA em uma pasta própria, fora do repositório.
 
-### `atuar`: VoxCPM2 na placa de vídeo
+### `atuar`: fala em inglês na placa de vídeo
 
-[Projeto](https://github.com/OpenBMB/VoxCPM), licença Apache 2.0. Fala português, inglês, espanhol e japonês. Gerou 8,8 s de fala em 18 s, fora a carga do modelo, com pico de 7,2 GB.
-
-```powershell
-py -3.12 -m venv C:\ia\voxcpm
-C:\ia\voxcpm\Scripts\pip install voxcpm
-```
-
-Se o programa não achar a placa, instale antes o PyTorch com CUDA, pelo [seletor oficial](https://pytorch.org/get-started/locally/). Depois:
+Usa o [FireRedTTS3](https://github.com/FireRedTeam/FireRedTTS3), que inventa uma voz a partir de uma descrição e depois a repete em todas as falas. Cada fala leva perto de 10 s e a placa chega a 7,8 GB.
 
 ```powershell
-$env:FORGE_VOXCPM = "C:\ia\voxcpm\Scripts\voxcpm.exe"
-npm run forge -- audio atuar noct-music-forge/docs/exemplos/rei_na_muralha.json .runtime/rei.wav --semente 42
-npm run forge -- audio atuar .runtime/outra_fala.json .runtime/rei2.wav --referencia .runtime/rei.wav
+npm run forge -- audio atuar noct-music-forge/docs/exemplos/guerreiro_en.json .runtime/guerreiro_en
 ```
 
-- **`quem` é o que mais muda o resultado.** Diga idade, timbre, ritmo e como as frases terminam. No teste do rei, pedir uma voz mais velha e rouca piorou: o Vitor recusou as quatro versões.
-- Reticências no texto criam as pausas. Sem elas, a fala corre.
-- Mude a `--semente` para outro sorteio da mesma direção. Gere duas ou três e deixe a pessoa escolher.
-- Voz aprovada? Use-a em `--referencia` nas próximas falas, para o personagem não mudar de voz. Clone apenas voz criada aqui ou de quem autorizou.
+O lote tem `vozes` e `falas`. O comando grava um WAV por fala, guarda as tomadas em `tomadas/` e, em `resultado.json`, a semente escolhida e o que um transcritor ouviu. Fica a tomada com mais palavras certas. Rodar de novo continua de onde parou; para refazer uma fala, apague o WAV dela.
+
+- **A emoção vem da voz de referência.** A fala nova copia o jeito da gravação em `vozes`. Para gritar e para sussurrar, crie duas vozes com a mesma descrição física e humores diferentes.
+- Voz aprovada? Guarde o WAV e troque `descricao` por `audio`, com o mesmo `texto`. É o que garante a mesma voz no futuro.
+- Escreva números por extenso e não use marcas como `[laughs]`: ele as lê.
+- Não use em português. Em 23/12/2026 o transcritor não reconheceu português em nenhuma de seis versões.
+- **Antes de vender:** a licença é Apache 2.0, mas o README deles diz que repetir uma voz a partir de um áudio é "solely for academic research purposes". É o que `atuar` faz. Esclareça com os autores antes de lançar um jogo com essas falas.
+
+Instalação, numa pasta `ia-local/firered` ao lado da Forja (ou aponte `FORGE_FIRERED` para ela), com cerca de 20 GB:
+
+1. `repo/`: clone do projeto. `venv/`: Python 3.11 com `torch` e `torchaudio` 2.8.0 (CUDA 12.8), `transformers` 5.6.2, `einops` 0.8.2, `soundfile` e `faster-whisper`. Não precisa da `flash_attn`.
+2. `pesos/`: do [Hugging Face](https://huggingface.co/FireRedTeam/FireRedTTS3), as pastas `fireredtts3_instruct`, `redae` e `text_tokenizer`.
+3. `cache/hf/`: o modelo `small` do faster-whisper, baixado uma vez com `HF_HOME` nessa pasta.
+
+O VoxCPM2 ocupava este lugar. Falava português, mas o Vitor recusou a voz do rei feita nele.
 
 ### ACE-Step 1.5: testado e recusado para canto
 

@@ -11,7 +11,7 @@ Toda fala gerada por IA passa por uma ficha de direção antes de gerar. A IA l�
    npm run forge -- audio direcao "Ah... Então você voltou. Quem segura o portão agora?" --salvar .runtime/rei.json
    ```
 
-3. Gere **uma** fala e mostre antes de fazer as outras. Use uma IA que atua: ElevenLabs v4 ou VoxCPM2. A voz local não segue direção.
+3. Gere **uma** fala e mostre antes de fazer as outras. Use uma IA que atua: ElevenLabs v4 ou, em inglês, `atuar`. A voz local não segue direção.
 4. Guarde a ficha na receita, no campo `direcao`.
 
 A direção entra **antes** de gerar, nunca depois. Em 23/12/2026 testamos aplicar começo, fim, alongamento e pausa no som já pronto, frase por frase: ficou artificial e com pausas soltas, e o Vitor recusou. Não refaça. Gere a fala inteira de uma vez, porque separar em frases quebra o ritmo.
@@ -63,6 +63,6 @@ Na ficha ficam também `quem` (a descrição do personagem), `personagem` ou `vo
 | --- | --- |
 | Voz local (`falar`) | Não chega. Ela lê só o texto da ficha, como rascunho de tempo e legenda |
 | ElevenLabs v4 | O texto de `direcao`: marca entre colchetes, vogal repetida, reticências e `[pause]`. Em modelo v2 ou mais antigo, tire as marcas, porque ele as lê em voz alta |
-| VoxCPM2 (`atuar`) | `quem` vira a descrição da voz e a fala vai inteira, com as reticências e a pontuação. Os outros campos ficam só na receita |
+| FireRedTTS3 (`atuar`, só inglês) | Não recebe a ficha. A emoção vem da voz de referência do lote, e a pontuação vai no texto |
 
 A marca vale até a próxima. Ponha uma quando a atuação muda, e não em toda frase.

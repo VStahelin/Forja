@@ -26,7 +26,7 @@ Baixa cerca de 340 MB para `.runtime/voz-kokoro` e confere os arquivos. Funciona
 
 ### Com placa de vídeo (opcional)
 
-A música por código não usa a placa. Ela ajuda em dois programas de IA que se instalam à parte: VoxCPM2 para voz (cerca de 8 GB de memória de vídeo) e ACE-Step 1.5 para música cantada (a partir de 6 GB, melhor com 12 GB ou mais). Os passos estão em [docs/vozes.md](docs/vozes.md#com-placa-de-vídeo). Esses dois ainda não foram testados nesta forja.
+A música por código não usa a placa. Ela ajuda em dois programas de IA que se instalam à parte: FireRedTTS3 para falas em inglês (8 GB de memória de vídeo) e ACE-Step 1.5 para música cantada (a partir de 6 GB, melhor com 12 GB ou mais). Os passos estão em [docs/vozes.md](docs/vozes.md#com-placa-de-vídeo). O FireRedTTS3 foi aprovado para inglês; o canto do ACE-Step foi recusado.
 
 ## Conectar o Suno e o ElevenLabs
 
