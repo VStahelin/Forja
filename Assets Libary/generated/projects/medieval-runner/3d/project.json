@@ -3670,6 +3670,160 @@
         }
       },
       "default_variant": "default"
+    },
+    "prop_mercado_barraca_01": {
+      "name": "prop_mercado_barraca_01",
+      "model": "assets/prop_mercado_barraca_01/model.bbmodel",
+      "scripts": "scripts/prop_mercado_barraca_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_mercado_barraca_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_mercado_balanca_01": {
+      "name": "prop_mercado_balanca_01",
+      "model": "assets/prop_mercado_balanca_01/model.bbmodel",
+      "scripts": "scripts/prop_mercado_balanca_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_mercado_balanca_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_mercado_barraca_02": {
+      "name": "prop_mercado_barraca_02",
+      "model": "assets/prop_mercado_barraca_02/model.bbmodel",
+      "scripts": "scripts/prop_mercado_barraca_02",
+      "variants": {
+        "default": {
+          "path": "assets/prop_mercado_barraca_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_mercado_lingotes_01": {
+      "name": "prop_mercado_lingotes_01",
+      "model": "assets/prop_mercado_lingotes_01/model.bbmodel",
+      "scripts": "scripts/prop_mercado_lingotes_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_mercado_lingotes_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_mercado_verduras_01": {
+      "name": "prop_mercado_verduras_01",
+      "model": "assets/prop_mercado_verduras_01/model.bbmodel",
+      "scripts": "scripts/prop_mercado_verduras_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_mercado_verduras_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_mercado_sacos_01": {
+      "name": "prop_mercado_sacos_01",
+      "model": "assets/prop_mercado_sacos_01/model.bbmodel",
+      "scripts": "scripts/prop_mercado_sacos_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_mercado_sacos_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_mercado_potes_01": {
+      "name": "prop_mercado_potes_01",
+      "model": "assets/prop_mercado_potes_01/model.bbmodel",
+      "scripts": "scripts/prop_mercado_potes_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_mercado_potes_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_mercado_placa_01": {
+      "name": "prop_mercado_placa_01",
+      "model": "assets/prop_mercado_placa_01/model.bbmodel",
+      "scripts": "scripts/prop_mercado_placa_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_mercado_placa_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_mercado_expositor_01": {
+      "name": "prop_mercado_expositor_01",
+      "model": "assets/prop_mercado_expositor_01/model.bbmodel",
+      "scripts": "scripts/prop_mercado_expositor_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_mercado_expositor_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ferreiro_rebolo_01": {
+      "name": "prop_ferreiro_rebolo_01",
+      "model": "assets/prop_ferreiro_rebolo_01/model.bbmodel",
+      "scripts": "scripts/prop_ferreiro_rebolo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ferreiro_rebolo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ferreiro_tina_01": {
+      "name": "prop_ferreiro_tina_01",
+      "model": "assets/prop_ferreiro_tina_01/model.bbmodel",
+      "scripts": "scripts/prop_ferreiro_tina_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ferreiro_tina_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ferreiro_manequim_01": {
+      "name": "prop_ferreiro_manequim_01",
+      "model": "assets/prop_ferreiro_manequim_01/model.bbmodel",
+      "scripts": "scripts/prop_ferreiro_manequim_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ferreiro_manequim_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ferreiro_escudos_01": {
+      "name": "prop_ferreiro_escudos_01",
+      "model": "assets/prop_ferreiro_escudos_01/model.bbmodel",
+      "scripts": "scripts/prop_ferreiro_escudos_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ferreiro_escudos_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_ferreiro_altar_01": {
+      "name": "prop_ferreiro_altar_01",
+      "model": "assets/prop_ferreiro_altar_01/model.bbmodel",
+      "scripts": "scripts/prop_ferreiro_altar_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ferreiro_altar_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }

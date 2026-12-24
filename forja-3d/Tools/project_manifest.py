@@ -98,7 +98,8 @@ def validate_project(root: Path, data: dict) -> None:
         default = asset.get("default_variant")
         if default is not None and default not in asset.get("variants", {}):
             raise ValueError(f"Asset {key}: default_variant is not registered")
-    if any(path.is_relative_to(directory) for path in seen_models | seen_textures for directory in seen_scripts):
+    # Procura cada pasta acima do arquivo no conjunto de receitas. Comparar todos com todos levava minutos.
+    if any(not seen_scripts.isdisjoint((path, *path.parents)) for path in seen_models | seen_textures):
         raise ValueError("Source model/texture paths cannot be inside a recipe directory")
 
 
