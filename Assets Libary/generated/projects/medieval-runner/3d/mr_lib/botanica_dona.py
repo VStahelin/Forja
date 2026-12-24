@@ -107,7 +107,7 @@ def _frasco(k, grupo, x, y, z, mat, giro=0):
 def dona(k):
     c = dict(GENTE, hip_y=12.7, ombro_y=20.2, pescoco_y=21.4, hip_x=1.8, ombro_x=4.95, tronco_w=6.8, tronco_d=4.7, perna_w=2.7,
              braco_w=2.25, cabeca=4.3, barriga=0.5, pele='tez', roupa='moss', peito='linen', cinto='leather', gola='linen', calca='wool',
-             bota='leather', manga='linen', antebraco='tez', punho='leather', mao='leather', cabelo='hairk', queixo=0.84, maos=0.95)
+             bota='leather', manga='linen', antebraco='tez', punho='leather', mao='leather', cabelo='hairk', queixo=0.76, maos=0.95)
     pelvis, body, head = corpo(k, c)
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     f = hz + hs * 0.47
@@ -115,9 +115,9 @@ def dona(k):
     k.ombro_x, k.folga = sx, True
     # Rosto redondo: bochechas cheias e papada.
     for s in (-1, 1):
-        k.box('tez', head, (s * hs * 0.3, cy - hs * 0.19, hz + hs * 0.25), (hs * 0.36, hs * 0.26, hs * 0.5), (0, s * 12, 0))
-        k.box('tez', head, (s * hs * 0.24, cy - hs * 0.37, hz + hs * 0.16), (hs * 0.4, hs * 0.24, hs * 0.6), (0, s * 8, s * 10))
-    k.box('tez', head, (0, cy - hs * 0.52, hz + hs * 0.12), (hs * 0.62, hs * 0.14, hs * 0.52))
+        k.box('tez', head, (s * hs * 0.27, cy - hs * 0.18, hz + hs * 0.24), (hs * 0.34, hs * 0.22, hs * 0.48), (0, s * 12, 0))
+        k.box('tez', head, (s * hs * 0.2, cy - hs * 0.36, hz + hs * 0.15), (hs * 0.36, hs * 0.22, hs * 0.58), (0, s * 8, s * 10))
+    k.box('tez', head, (0, cy - hs * 0.52, hz + hs * 0.12), (hs * 0.54, hs * 0.1, hs * 0.5))
     # Boca e olhos mais vivos sobre a pele morena; bochecha com terra.
     k.box('labio', head, (0, cy - hs * 0.27, f + 0.08), (hs * 0.3, hs * 0.07, hs * 0.05))
     for s in (-1, 1):
