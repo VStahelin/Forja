@@ -1,5 +1,12 @@
 {
  "titulo": "Taverna de Corvalto",
+ "tipo": "musica",
+ "tags": [
+  "taverna",
+  "festa",
+  "dança",
+  "alegre"
+ ],
  "bpm": 168.0,
  "compasso": "6/8",
  "compassos": 32,

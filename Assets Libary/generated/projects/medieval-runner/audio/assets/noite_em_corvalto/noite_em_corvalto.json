@@ -1,5 +1,12 @@
 {
  "titulo": "Noite em Corvalto",
+ "tipo": "musica",
+ "tags": [
+  "vila",
+  "noite",
+  "calma",
+  "fundo"
+ ],
  "bpm": 84.0,
  "compasso": "3/4",
  "compassos": 32,

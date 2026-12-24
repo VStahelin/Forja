@@ -64,7 +64,7 @@ try {
   // Áudio: uma partitura pequena com duas camadas, tocada com os instrumentos do acervo.
   await mkdir(join(projectDir, 'audio', 'source'), { recursive: true });
   await writeFile(join(projectDir, 'audio', 'source', 'tema.py'), `from musica import Musica
-m = Musica("Tema de teste", bpm=120, compassos=2, tom="d dorico")
+m = Musica("Tema de teste", bpm=120, compassos=2, tom="d dorico", tags="teste, calma")
 m.trilha("harpa", "harpa", camada="base").toca(1, "d4:1 a4 f4 a4 | d4 a4 f4 a4 |")
 m.trilha("flauta", "flauta_doce_tenor", camada="melodia").toca(1, "a4:2 g4 | f4 d4 |")
 `);
@@ -192,12 +192,17 @@ draw_pass_1 = SubResource("mesh")
   await three.locator('#gallery-grid .model-card:first-child[title="assets/crate/model.bbmodel"]').click();
   await three.getByRole('tab', { name: 'Rig', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Áudio', exact: true }).click();
+  await page.getByRole('button', { name: 'Tocar Tema de teste' }).click();
+  await page.locator('.af-bar[data-playing]').waitFor();
+  await page.getByRole('button', { name: 'calma', exact: true }).click();
+  await page.locator('.af-card').getByRole('button', { name: 'Tema de teste', exact: true }).click();
   await page.getByRole('heading', { name: 'Tema de teste' }).waitFor();
+  assert.equal(await page.locator('.af-bar[data-playing]').count(), 1);
   assert.equal(await page.locator('.af-track').count(), 2);
   await page.getByRole('button', { name: 'melodia', exact: true }).click();
   assert.equal(await page.locator('.af-track.off').count(), 1);
-  await page.getByRole('button', { name: 'Ouvir' }).click();
-  await page.getByRole('button', { name: 'Parar' }).waitFor();
+  await page.goBack();
+  await page.getByRole('heading', { name: 'Forja de Áudio' }).waitFor();
   assert.deepEqual(pageErrors, []);
   console.log('Workspace OK: visualizadores originais, detalhes 2D, rig 3D e camadas de áudio.');
 } finally {

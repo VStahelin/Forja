@@ -2,7 +2,7 @@
 from musica import Musica
 from musica.medieval import acompanhar, bordao, enfeitar, segunda_voz
 
-m = Musica("Noite em Corvalto", bpm=84, compassos=32, compasso="3/4", tom="d dorico", sala="aberto",
+m = Musica("Noite em Corvalto", bpm=84, compassos=32, compasso="3/4", tom="d dorico", sala="aberto", tags="vila, noite, calma, fundo",
            volume_lufs=-19, semente=11)
 A = ["Dm", "C", "Dm", "Am", "F", "C", "G", "Dm"]
 B = ["F", "C", "Dm", "Am", "F", "G", "Am", "Dm"]

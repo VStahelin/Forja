@@ -1,5 +1,12 @@
 {
  "titulo": "Estrada da Noite",
+ "tipo": "musica",
+ "tags": [
+  "run",
+  "batalha",
+  "tenso",
+  "estrada"
+ ],
  "bpm": 144.0,
  "compasso": "4/4",
  "compassos": 32,

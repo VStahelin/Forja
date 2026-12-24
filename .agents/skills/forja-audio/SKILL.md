@@ -1,6 +1,6 @@
 ---
 name: forja-audio
-description: Cria música por código (inclusive medieval), vozes locais e coros, modifica áudio pronto e guia o uso do Suno e do ElevenLabs. Use quando o pedido envolver música, trilha, som, voz, ambiente ou editar um arquivo de áudio.
+description: Cria música por código (inclusive medieval), voz local, modifica áudio pronto e guia o uso do Suno e do ElevenLabs. Use quando o pedido envolver música, trilha, som, voz, ambiente ou editar um arquivo de áudio.
 ---
 
 # Forja de Áudio

@@ -1,82 +1,153 @@
-// Tela da Forja de Áudio: o que o agente está fazendo, cada música com suas camadas e a partitura.
+// Forja de Áudio: biblioteca com player, detalhe de cada música e o andamento do trabalho do agente.
 const colors = ['#b7f478', '#7cc7ff', '#ffb86b', '#e59bff', '#ff8f8f', '#6fe3c4'];
 const origins = { codigo: 'Por código', suno: 'Suno', elevenlabs: 'ElevenLabs', 'voz-local': 'Voz local' };
-const commands = { tocar: 'Gerar música', novo: 'Criar partitura', editar: 'Modificar áudio', falar: 'Voz local', resmungar: 'Voz por código',
-  registrar: 'Guardar áudio de IA', bench: 'Bench', importar: 'Importar instrumentos', 'criar-coro': 'Criar coro', 'instalar-voz': 'Instalar voz local' };
+const kinds = { musica: 'Músicas', voz: 'Vozes', efeito: 'Efeitos' };
+const commands = { tocar: 'Gerar música', novo: 'Criar partitura', editar: 'Modificar áudio', falar: 'Voz local',
+  registrar: 'Guardar áudio de IA', bench: 'Bench', importar: 'Importar instrumentos', 'instalar-voz': 'Instalar voz local' };
+const folders = { Miscellaneous: 'diversas', Grunting: 'esforço', Death: 'morte', Damage: 'dano', Refusal: 'recusa', Farewell: 'despedida', Greeting: 'saudação',
+  Confirmation: 'confirmação', Completion: 'conclusão', Shouting: 'grito', Male: 'masculina', Female: 'feminina', Footsteps: 'passos', 'Combat and Gore': 'combate',
+  Weapons: 'armas', Environment: 'ambiente', Items: 'itens', Machines: 'máquinas', Materials: 'materiais', 'Card and Board': 'cartas e tabuleiro',
+  Human: 'humano', 'Musical Effects': 'efeito musical', Retro: 'retrô', UI: 'interface', Other: 'outros' };
 const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+const pageSize = 40;
 
-export async function audioForge(target, { api, post, esc, svg, announce }, signal) {
+// Capa em rosácea, desenhada a partir do nome: a mesma música tem sempre a mesma capa.
+function cover(key) {
+  let seed = 7;
+  for (const letter of key) seed = (seed * 31 + letter.charCodeAt(0)) >>> 0;
+  const hue = seed % 360;
+  const petals = 6 + (seed >>> 9) % 7;
+  const ring = (radius, size, light, turn) => Array.from({ length: petals }, (_, index) =>
+    `<ellipse cx="50" cy="${50 - radius}" rx="${size}" ry="${size * 1.7}" transform="rotate(${(index + turn) * 360 / petals} 50 50)" fill="hsl(${(hue + 28) % 360} 45% ${light}%)" fill-opacity=".75" stroke="hsl(${hue} 40% 12%)"/>`).join('');
+  return `<svg class="art" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="hsl(${hue} 38% 22%)"/>
+    <circle cx="50" cy="50" r="41" fill="hsl(${hue} 42% 14%)" stroke="hsl(${(hue + 28) % 360} 45% 58%)" stroke-width="1.5"/>
+    ${ring(26, 7 + (seed >>> 14) % 3, 48, 0)}${ring(13, 4, 66, .5)}<circle cx="50" cy="50" r="5" fill="hsl(${(hue + 28) % 360} 55% 74%)"/></svg>`;
+}
+
+export async function audioForge(target, { api, post, esc, svg, announce, entries }, signal) {
   let data = await api('/api/audio', { signal });
-  let chosen = localStorage.getItem('forge-audio') || '';
   let notes = null;
-  let player = null;
+  let kind = '';
+  let search = '';
+  let limit = pageSize;
+  let context;
+  let volume = Number(localStorage.getItem('forge-audio-volume') ?? 1);
+  let repeat = false;
+  let player = null; // { item, layers, buffers, length, offset, start, playing, sources, gains }
+  let request = 0;
+  const chosenTags = new Set();
   const muted = new Set();
-  const all = () => data.projetos.flatMap(project => project.itens.map(item => ({ ...item, project: project.id, key: `${project.id}/${item.nome}` })));
-  const current = () => all().find(item => item.key === chosen) || all()[0];
   const running = item => data.historico.find(run => run.estado === 'fazendo' && run.jogo === item.project && run.alvo === item.nome);
   const problems = item => (item.ficha?.conferencia || []).flatMap(report => report.falhas.map(text => `${report.arquivo}: ${text}`));
+
+  function describe(project, item) {
+    const sheet = item.ficha || {};
+    const type = kinds[sheet.tipo] ? sheet.tipo : 'musica';
+    const tags = [...(sheet.tags || []), origins[sheet.origem] || (item.partitura ? 'Por código' : 'origem não anotada'),
+      ...(item.camadas.length > 1 ? ['em camadas'] : []), ...(sheet.loop ? ['loop'] : []),
+      ...(sheet.pode_vender === false ? ['rascunho'] : sheet.licenca ? ['pode vender'] : [])];
+    return { ...item, project, key: `${project}/${item.nome}`, title: sheet.titulo || item.nome.replaceAll('_', ' '), type, tags,
+      words: (sheet.instrumentos || []).join(' ').replaceAll('_', ' '), seconds: sheet.segundos };
+  }
+  // O acervo entra como faixa simples. As notas soltas dos instrumentos ficam de fora.
+  const shared = entries.filter(file => !file.project && file.preview === 'audio' && !/^Sounds\/versilian_instrumentos\//.test(file.path)).map(file => {
+    const tags = file.path.split('/').slice(1, -1).map(part => part.replace(/^\d+ - /, '')).map(part => folders[part] || part.replaceAll('_', ' ').toLowerCase());
+    return { key: file.path, title: file.name.replace(/\.[^.]+$/, '').replaceAll('_', ' '), type: file.category === 'Voices' ? 'voz' : 'efeito',
+      tags: [...new Set([...tags, 'acervo'])], words: '', audio: file.url, camadas: [] };
+  });
+  let made = [];
+  const refreshItems = () => { made = data.projetos.flatMap(project => project.itens.map(item => describe(project.id, item))); };
+  refreshItems();
+  const openKey = () => { try { return decodeURIComponent(location.hash.replace(/^#audio\/?/, '')); } catch { return ''; } };
+  const opened = () => made.find(item => item.key === openKey());
 
   function status(item) {
     if (running(item)) return ['doing', running(item).etapa];
     if (!item.audio) return ['wait', 'só partitura'];
     if (item.desatualizada) return ['wait', 'partitura mudou'];
     if (problems(item).length) return ['bad', 'conferir'];
-    return item.ficha?.pode_vender === false ? ['wait', 'rascunho'] : ['good', 'pronta'];
+    return null;
   }
 
-  function stop() {
-    player?.context.close();
-    player = null;
-    const button = target.querySelector('.af-play');
-    if (button) { button.setAttribute('aria-pressed', 'false'); button.innerHTML = `${svg('play')} Ouvir`; }
-  }
+  const matches = item => (!kind || item.type === kind) && [...chosenTags].every(tag => item.tags.includes(tag))
+    && search.toLowerCase().split(/\s+/).every(word => `${item.title} ${item.tags.join(' ')} ${item.words} ${item.project || ''}`.toLowerCase().includes(word));
+  const queue = () => [...made, ...shared].filter(item => item.audio && matches(item));
 
+  function halt() {
+    for (const source of player?.sources || []) { source.onended = null; source.stop(); }
+    if (player) player.sources = [];
+  }
+  function position() {
+    if (!player) return 0;
+    const at = player.playing ? player.offset + Math.max(0, context.currentTime - player.start) : player.offset;
+    return repeat && player.length ? at % player.length : Math.min(at, player.length);
+  }
+  // Todas as camadas começam no mesmo instante: ligar e desligar só muda o volume, como no jogo.
+  function startAt(offset) {
+    halt();
+    Object.assign(player, { offset, start: context.currentTime + .05, playing: true, gains: new Map() });
+    player.sources = player.layers.map((layer, index) => {
+      const source = context.createBufferSource();
+      const gain = context.createGain();
+      source.buffer = player.buffers[index];
+      source.loop = repeat;
+      gain.gain.value = muted.has(layer.nome) ? 0 : 1;
+      source.connect(gain).connect(player.output);
+      source.start(player.start, offset);
+      player.gains.set(layer.nome, gain);
+      return source;
+    });
+    if (player.sources[0]) player.sources[0].onended = () => {
+      Object.assign(player, { playing: false, offset: 0, sources: [] });
+      if (player.item.type === 'musica') step(1, true);
+      else sync();
+    };
+    sync();
+  }
   async function play(item) {
-    if (player) return stop();
-    const context = new AudioContext();
-    const mine = player = { context, gains: new Map(), key: item.key };
-    const button = target.querySelector('.af-play');
-    button.setAttribute('aria-pressed', 'true');
-    button.innerHTML = 'Carregando…';
+    if (player?.item.key === item.key && player.length) return toggle();
+    halt();
+    const turn = ++request;
+    context ||= new AudioContext();
+    context.resume();
+    const output = context.createGain();
+    output.gain.value = volume;
+    output.connect(context.destination);
+    muted.clear();
+    const mine = player = { item, output, layers: item.camadas.length > 1 ? item.camadas : [{ nome: '', url: item.audio }], buffers: [], sources: [], gains: new Map(), length: 0, offset: 0, playing: false };
+    sync();
+    if (opened()) renderView();
     try {
-      const layers = item.camadas.length > 1 ? item.camadas : [{ nome: '', url: item.audio }];
-      const buffers = await Promise.all(layers.map(async layer => {
+      mine.buffers = await Promise.all(mine.layers.map(async layer => {
         const response = await fetch(layer.url, { signal });
-        if (!response.ok) throw new Error('Não achei o áudio desta música.');
+        if (!response.ok) throw new Error('Não achei este áudio.');
         return context.decodeAudioData(await response.arrayBuffer());
       }));
-      if (player !== mine) return;
-      // Todas as camadas começam no mesmo instante: ligar e desligar só muda o volume, como no jogo.
-      mine.start = context.currentTime + .06;
-      mine.length = buffers[0].duration;
-      mine.loop = item.ficha?.loop === true;
-      layers.forEach((layer, index) => {
-        const source = context.createBufferSource();
-        const gain = context.createGain();
-        source.buffer = buffers[index];
-        source.loop = mine.loop;
-        gain.gain.value = muted.has(layer.nome) ? 0 : 1;
-        source.connect(gain).connect(context.destination);
-        source.start(mine.start);
-        mine.gains.set(layer.nome, gain);
-        if (!index) source.onended = () => { if (player === mine) stop(); };
-      });
-      button.innerHTML = `${svg('pause')} Parar`;
-      const draw = () => {
-        if (player !== mine) return;
-        const passed = Math.max(0, context.currentTime - mine.start);
-        const at = mine.loop ? passed % mine.length : Math.min(passed, mine.length);
-        const cursor = target.querySelector('.af-cursor');
-        if (cursor) cursor.style.left = `${at / mine.length * 100}%`;
-        const label = target.querySelector('.af-time');
-        if (label) label.textContent = `${clock(at)} / ${clock(mine.length)}`;
-        requestAnimationFrame(draw);
-      };
-      draw();
+      if (turn !== request) return;
+      mine.length = mine.buffers[0].duration;
+      startAt(0);
     } catch (error) {
-      if (player === mine) stop();
-      if (!signal.aborted) announce(error.message);
+      if (turn !== request || signal.aborted) return;
+      player = null;
+      sync();
+      announce(error.name === 'EncodingError' ? 'O navegador não abre este formato de áudio.' : error.message);
     }
+  }
+  function toggle() {
+    if (!player?.length) return;
+    if (player.playing) {
+      player.offset = position();
+      player.playing = false;
+      halt();
+      sync();
+    } else startAt(player.offset >= player.length ? 0 : player.offset);
+  }
+  function step(direction, automatic = false) {
+    const list = queue().filter(item => !automatic || item.type === 'musica');
+    const index = list.findIndex(item => item.key === player?.item.key);
+    const following = list[index + direction];
+    if (following && (index >= 0 || !automatic)) play(following);
+    else sync();
   }
 
   // Cada trilha é uma faixa: a altura mostra a nota, a cor mostra a camada.
@@ -95,7 +166,7 @@ export async function audioForge(target, { api, post, esc, svg, announce }, sign
         const row = drums ? pitches.indexOf(pitch) + .5 : pitch;
         return `<rect x="${start}" width="${Math.max(drums ? .12 : length * .94, .1)}" y="${((high - row) / (high - low) * 34 + 1).toFixed(2)}" height="3" opacity="${(.35 + force * .65).toFixed(2)}"/>`;
       }).join('');
-      return `<div class="af-track${muted.has(track.camada) ? ' off' : ''}"><span title="${esc(track.instrumento)}">${esc(track.nome)}<small>${esc(track.instrumento.replaceAll('_', ' '))}</small></span>
+      return `<div class="af-track${isMuted(item, track.camada) ? ' off' : ''}"><span title="${esc(track.instrumento)}">${esc(track.nome)}<small>${esc(track.instrumento.replaceAll('_', ' '))}</small></span>
         <svg viewBox="0 0 ${total} 40" preserveAspectRatio="none" fill="${color}" aria-hidden="true">${bars}</svg></div>`;
     }).join('');
   }
@@ -114,35 +185,39 @@ export async function audioForge(target, { api, post, esc, svg, announce }, sign
     return `<ol class="af-steps">${list.map(([name, kind, detail]) => `<li class="${kind}"><strong>${esc(name)}</strong><small>${esc(detail)}</small></li>`).join('')}</ol>`;
   }
 
-  function detail(item) {
-    if (!item) return '<div class="empty">Nenhuma música ainda. Peça uma ao agente, ou crie com <code>npm run forge -- audio novo &lt;jogo&gt; &lt;nome&gt;</code>.</div>';
-    const sheet = item.ficha || {};
-    const measure = sheet.conferencia?.[0]?.medidas || {};
-    const facts = [['Origem', origins[sheet.origem]], ['Andamento', sheet.bpm && `${sheet.bpm} bpm, ${sheet.compasso}`], ['Tom', sheet.tom],
-      ['Duração', sheet.segundos && clock(sheet.segundos)], ['Repete', sheet.loop === undefined ? null : sheet.loop ? 'sim, sem emenda' : 'não'],
-      ['Volume', measure.lufs && `${measure.lufs} LUFS`], ['Pico', measure.pico_db && `${measure.pico_db} dB`],
-      ['Pedido', sheet.pedido], ['Voz', sheet.voz], ['Plano', sheet.plano], ['Licença', sheet.licenca]].filter(([, value]) => value);
-    const warnings = [...problems(item), ...(sheet.avisos || [])];
-    return `<header class="panel-title"><h2>${esc(sheet.titulo || item.nome)}</h2><div class="actions">
-        <span class="af-time sub">${sheet.segundos ? clock(sheet.segundos) : ''}</span>
-        ${item.audio ? `<button type="button" class="btn primary af-play" aria-pressed="false">${svg('play')} Ouvir</button><a class="btn" href="${esc(item.audio)}?download=1" download>Baixar</a>` : ''}
-        ${item.midi ? `<a class="btn" href="${esc(item.midi)}?download=1" download>MIDI</a>` : ''}
-        ${item.partitura ? `<button type="button" class="btn af-render"${running(item) ? ' disabled' : ''}>${svg('refresh')} Gerar de novo</button>` : ''}</div></header>
-      <div class="panel-content">${steps(item)}
-      ${item.camadas.length > 1 ? `<div class="af-layers" role="group" aria-label="Camadas">${item.camadas.map((layer, index) =>
-        `<button type="button" class="chip" data-layer="${esc(layer.nome)}" aria-pressed="${!muted.has(layer.nome)}"><i style="background:${colors[index % colors.length]}"></i>${esc(layer.nome.replaceAll('_', ' '))}</button>`).join('')}
-        <small class="sub">Ligue e desligue com a música tocando.</small></div>` : ''}
-      <div class="af-score">${score(item)}<div class="af-lane"><div class="af-cursor"></div></div></div>
-      ${warnings.length ? `<ul class="af-warnings">${warnings.map(text => `<li>${esc(text)}</li>`).join('')}</ul>` : ''}
-      <dl class="metadata">${facts.map(([name, value]) => `<dt>${esc(name)}</dt><dd>${esc(value)}</dd>`).join('')}</dl>
-      ${item.partitura ? `<details><summary>Ver a partitura em código</summary><pre class="log">${esc(item.partitura)}</pre></details>` : ''}</div>`;
-  }
+  const isMuted = (item, layer) => player?.item.key === item.key && muted.has(layer);
+  const playButton = item => {
+    const on = player?.item.key === item.key && player.playing;
+    return `<button type="button" class="af-round" data-play-audio="${esc(item.key)}" aria-label="${on ? 'Pausar' : 'Tocar'} ${esc(item.title)}">${svg(on ? 'pause' : 'play')}</button>`;
+  };
+  const tagList = tags => `<div class="af-tags">${tags.map(tag => `<span>${esc(tag)}</span>`).join('')}</div>`;
 
-  const list = () => data.projetos.map(project => `<h3>${esc(project.id)}</h3>${project.itens.map(item => {
-    const full = { ...item, project: project.id, key: `${project.id}/${item.nome}` };
-    const [kind, text] = status(full);
-    return `<button type="button" data-song="${esc(full.key)}"${full.key === current()?.key ? ' aria-current="true"' : ''}><span>${esc(item.ficha?.titulo || item.nome)}<small>${esc(origins[item.ficha?.origem] || 'Por código')}</small></span><em class="af-badge ${kind}">${esc(text)}</em></button>`;
-  }).join('')}`).join('');
+  function card(item) {
+    const note = status(item);
+    return `<article class="af-card" data-item="${esc(item.key)}"><div class="af-cover">${cover(item.key)}${note ? `<em class="af-badge ${note[0]}">${esc(note[1])}</em>` : ''}${item.audio ? playButton(item) : ''}</div>
+      <button type="button" class="af-name" data-open="${esc(item.key)}">${esc(item.title)}</button>
+      <small class="sub">${esc(item.project)}${item.seconds ? ` · ${clock(item.seconds)}` : ''}</small>${tagList(item.tags)}</article>`;
+  }
+  const row = item => `<div class="af-row" data-item="${esc(item.key)}">${playButton(item)}<div><span class="af-name">${esc(item.title)}</span>${tagList(item.tags)}</div>
+    <a class="btn" href="${esc(item.audio)}?download=1" download>Baixar</a></div>`;
+
+  function results() {
+    const songs = made.filter(matches);
+    const sounds = shared.filter(matches);
+    const holder = target.querySelector('#af-results');
+    holder.innerHTML = `${songs.length ? `<section><h2>Dos seus jogos</h2><div class="af-cards">${songs.map(card).join('')}</div></section>` : ''}
+      ${sounds.length ? `<section><h2>Acervo <small class="sub">${sounds.length.toLocaleString('pt-BR')} sons</small></h2><div class="af-rows">${sounds.slice(0, limit).map(row).join('')}</div>
+        ${sounds.length > limit ? '<button type="button" class="btn" data-more>Mostrar mais</button>' : ''}</section>` : ''}
+      ${songs.length + sounds.length ? '' : '<div class="empty">Nada com esses filtros. Tire uma tag ou mude a busca.</div>'}`;
+    sync();
+  }
+  function filters() {
+    // As tags dos jogos vêm primeiro, depois as mais usadas do acervo.
+    const count = new Map();
+    for (const item of [...made, ...shared]) if (matches(item)) for (const tag of item.tags) count.set(tag, (count.get(tag) || 0) + (item.project ? 10000 : 1));
+    const shown = [...new Set([...chosenTags, ...[...count].sort((a, b) => b[1] - a[1]).map(([tag]) => tag)])].slice(0, 24);
+    target.querySelector('#af-tags').innerHTML = shown.map(tag => `<button type="button" class="chip" data-tag="${esc(tag)}" aria-pressed="${chosenTags.has(tag)}">${esc(tag)}</button>`).join('');
+  }
 
   const activity = () => data.historico.length ? data.historico.slice(0, 12).map(run => {
     const kind = { fazendo: 'doing', pronto: 'good', falhou: 'bad' }[run.estado];
@@ -154,51 +229,156 @@ export async function audioForge(target, { api, post, esc, svg, announce }, sign
   const bench = () => Object.entries(data.bench).map(([name, value]) =>
     `<li class="good"><strong>${esc(name)}</strong><small>${value.lufs} LUFS · afinação até ${value.afinacao} cents fora · ${clock(value.segundos)}</small></li>`).join('');
 
-  function renderDetail() { target.querySelector('#af-detail').innerHTML = detail(current()); }
-  function renderSides() {
-    target.querySelector('#af-list').innerHTML = list();
-    target.querySelector('#af-activity').innerHTML = activity();
-    target.querySelector('#af-bench').innerHTML = bench();
+  function libraryView() {
+    const busy = data.historico.some(run => run.estado === 'fazendo');
+    return `<div class="page-head"><div><h1>Forja de Áudio</h1><p class="sub">Músicas, vozes e efeitos dos seus jogos e do acervo.</p></div></div>
+      <nav class="tabs" aria-label="Tipos de áudio">${[['', 'Tudo'], ...Object.entries(kinds)].map(([id, name]) =>
+        `<button type="button" data-kind="${id}"${kind === id ? ' aria-current="page"' : ''}>${name}</button>`).join('')}</nav>
+      <div class="toolbar"><label class="search">${svg('search')}<input id="af-search" type="search" placeholder="Buscar por nome, tag ou instrumento…" aria-label="Buscar áudio" value="${esc(search)}"></label></div>
+      <div class="af-filters" id="af-tags" role="group" aria-label="Tags"></div><div id="af-results"></div>
+      <details id="af-work"${busy ? ' open' : ''}><summary>Andamento e bench</summary><div class="af-jobs">
+        <section class="panel"><header class="panel-title"><h2>Andamento</h2></header><ul class="af-feed" id="af-activity" aria-live="polite">${activity()}</ul></section>
+        <section class="panel"><header class="panel-title"><h2>Bench medieval</h2></header><ul class="af-feed">${bench()}</ul></section></div></details>`;
+  }
+
+  function detailView(item) {
+    const sheet = item.ficha || {};
+    const measure = sheet.conferencia?.[0]?.medidas || {};
+    const facts = [['Instrumentos', sheet.instrumentos?.join(', ').replaceAll('_', ' ')], ['Andamento', sheet.bpm && `${sheet.bpm} bpm, ${sheet.compasso}`], ['Tom', sheet.tom],
+      ['Volume', measure.lufs && `${measure.lufs} LUFS`], ['Pico', measure.pico_db && `${measure.pico_db} dB`],
+      ['Pedido', sheet.pedido], ['Voz', sheet.voz], ['Plano', sheet.plano], ['Licença', sheet.licenca]].filter(([, value]) => value);
+    const warnings = [...problems(item), ...(sheet.avisos || [])];
+    return `<button type="button" class="btn" data-back>Voltar à biblioteca</button>
+      <header class="af-hero"><div class="af-cover">${cover(item.key)}</div><div><h1>${esc(item.title)}</h1>
+        <p class="sub">${esc(item.project)}${item.seconds ? ` · ${clock(item.seconds)}` : ''}</p>${tagList(item.tags)}
+        <div class="actions">${item.audio ? `${playButton(item)}<a class="btn" href="${esc(item.audio)}?download=1" download>Baixar</a>` : ''}
+        ${item.midi ? `<a class="btn" href="${esc(item.midi)}?download=1" download>MIDI</a>` : ''}
+        ${item.partitura ? `<button type="button" class="btn" data-render${running(item) ? ' disabled' : ''}>${svg('refresh')} Gerar de novo</button>` : ''}</div></div></header>
+      ${steps(item)}
+      ${item.camadas.length > 1 ? `<div class="af-layers" role="group" aria-label="Camadas">${item.camadas.map((layer, index) =>
+        `<button type="button" class="chip" data-layer="${esc(layer.nome)}" aria-pressed="${!isMuted(item, layer.nome)}"><i style="background:${colors[index % colors.length]}"></i>${esc(layer.nome.replaceAll('_', ' '))}</button>`).join('')}
+        <small class="sub">Ligue e desligue com a música tocando.</small></div>` : ''}
+      <div class="af-score">${score(item)}<div class="af-lane"><div class="af-cursor" hidden></div></div></div>
+      ${warnings.length ? `<ul class="af-warnings">${warnings.map(text => `<li>${esc(text)}</li>`).join('')}</ul>` : ''}
+      <dl class="metadata">${facts.map(([name, value]) => `<dt>${esc(name)}</dt><dd>${esc(value)}</dd>`).join('')}</dl>
+      ${item.partitura ? `<details><summary>Ver a partitura em código</summary><pre class="log">${esc(item.partitura)}</pre></details>` : ''}`;
+  }
+
+  function renderView() {
+    const item = opened();
+    target.querySelector('#af-view').innerHTML = item ? detailView(item) : libraryView();
+    if (!item) { filters(); results(); }
+    sync();
   }
   async function loadNotes() {
-    const item = current();
+    const item = opened();
     notes = null;
     if (!item?.notas) return;
     const loaded = await fetch(item.notas, { signal }).then(response => response.ok ? response.json() : null).catch(() => null);
-    if (current()?.key === item.key) notes = loaded;
+    if (opened()?.key === item.key) notes = loaded;
+  }
+  async function show() {
+    await loadNotes();
+    if (signal.aborted || !/^#audio/.test(location.hash)) return;
+    renderView();
+    window.scrollTo(0, 0);
   }
 
-  target.innerHTML = `<div class="page-head"><div><h1>Forja de Áudio</h1><p class="sub">Músicas por código, vozes e áudios do Suno e do ElevenLabs. O agente trabalha e o processo aparece aqui.</p></div></div>
-    <div class="af-layout"><nav class="panel recipe-list" id="af-list" aria-label="Músicas"></nav>
-      <section class="panel" id="af-detail" aria-label="Música"></section>
-      <aside class="panel"><header class="panel-title"><h2>Andamento</h2></header><ul class="af-feed" id="af-activity" aria-live="polite"></ul>
-        <header class="panel-title"><h2>Bench medieval</h2></header><ul class="af-feed" id="af-bench"></ul></aside></div>`;
-  renderSides();
-  await loadNotes();
+  // Atualiza só o que depende do player, sem redesenhar a lista.
+  function sync() {
+    const bar = target.querySelector('.af-bar');
+    bar.hidden = !player;
+    bar.toggleAttribute('data-playing', Boolean(player?.playing));
+    target.querySelectorAll('[data-item]').forEach(element => element.classList.toggle('af-on', element.dataset.item === player?.item.key));
+    target.querySelectorAll('[data-play-audio]').forEach(button => {
+      const on = button.dataset.playAudio === player?.item.key && player.playing;
+      button.innerHTML = svg(on ? 'pause' : 'play');
+      button.setAttribute('aria-label', button.getAttribute('aria-label').replace(/^\S+/, on ? 'Pausar' : 'Tocar'));
+    });
+    if (!player) return;
+    const { item } = player;
+    if (bar.dataset.key !== item.key) {
+      bar.dataset.key = item.key;
+      bar.querySelector('.af-now').innerHTML = `<div class="af-cover">${cover(item.key)}</div><div>${item.project
+        ? `<button type="button" class="af-name" data-open="${esc(item.key)}" title="Ver detalhe">${esc(item.title)}</button>` : `<span class="af-name">${esc(item.title)}</span>`}<small>${esc(item.tags.slice(0, 3).join(', '))}</small></div>`;
+    }
+    const button = bar.querySelector('[data-toggle]');
+    button.innerHTML = svg(player.playing ? 'pause' : 'play');
+    button.setAttribute('aria-label', player.playing ? 'Pausar' : 'Continuar');
+    bar.querySelector('[data-repeat]').setAttribute('aria-pressed', String(repeat));
+    draw();
+  }
+  let frame;
+  function draw() {
+    cancelAnimationFrame(frame);
+    if (!player || signal.aborted) return;
+    const at = position();
+    const seek = target.querySelector('#af-seek');
+    if (!seek.matches(':active')) seek.value = player.length ? at / player.length * 1000 : 0;
+    seek.setAttribute('aria-valuetext', clock(at));
+    target.querySelector('#af-at').textContent = clock(at);
+    target.querySelector('#af-total').textContent = player.length ? clock(player.length) : '…';
+    const cursor = target.querySelector('.af-cursor');
+    if (cursor) {
+      cursor.hidden = player.item.key !== opened()?.key;
+      cursor.style.left = `${player.length ? at / player.length * 100 : 0}%`;
+    }
+    if (player.playing) frame = requestAnimationFrame(draw);
+  }
+
+  target.classList.add('af-page');
+  target.innerHTML = `<div id="af-view"></div><section class="af-bar" aria-label="Player" hidden><div class="af-now"></div>
+    <div class="af-controls"><div class="row"><button type="button" class="btn icon-only" data-step="-1" aria-label="Anterior">${svg('previous')}</button>
+      <button type="button" class="af-round" data-toggle></button><button type="button" class="btn icon-only" data-step="1" aria-label="Próxima">${svg('next')}</button>
+      <button type="button" class="btn icon-only" data-repeat aria-label="Repetir" title="Repetir" aria-pressed="false">${svg('repeat')}</button></div>
+      <div class="af-seek"><span id="af-at">0:00</span><input type="range" id="af-seek" min="0" max="1000" value="0" aria-label="Posição"><span id="af-total"></span></div></div>
+    <label class="af-volume">${svg('sound')}<input type="range" id="af-volume" min="0" max="1" step=".01" value="${volume}" aria-label="Volume"></label></section>`;
+  await show();
   if (signal.aborted) return;
-  renderDetail();
 
   target.addEventListener('click', async event => {
     const button = event.target.closest('button');
     if (!button) return;
-    const item = current();
-    if (button.dataset.song) {
-      stop();
-      muted.clear();
-      chosen = button.dataset.song;
-      localStorage.setItem('forge-audio', chosen);
-      renderSides();
-      await loadNotes();
-      renderDetail();
-    } else if (button.dataset.layer !== undefined) {
-      const layer = button.dataset.layer;
+    const { playAudio, open, layer, tag, kind: type, step: direction } = button.dataset;
+    if (playAudio) {
+      const item = [...made, ...shared].find(candidate => candidate.key === playAudio);
+      if (item) await play(item);
+    } else if (open) {
+      if (open !== openKey()) history.pushState(null, '', '#audio/' + encodeURIComponent(open));
+      await show();
+    } else if (button.hasAttribute('data-back')) {
+      history.pushState(null, '', '#audio');
+      await show();
+    } else if (button.hasAttribute('data-toggle')) toggle();
+    else if (direction) step(Number(direction));
+    else if (button.hasAttribute('data-repeat')) {
+      const at = position();
+      repeat = !repeat;
+      if (player?.playing) startAt(at);
+      else sync();
+    } else if (type !== undefined) {
+      kind = type;
+      chosenTags.clear();
+      limit = pageSize;
+      renderView();
+    } else if (tag) {
+      if (!chosenTags.delete(tag)) chosenTags.add(tag);
+      limit = pageSize;
+      filters();
+      results();
+    } else if (button.hasAttribute('data-more')) {
+      limit += pageSize;
+      results();
+    } else if (layer !== undefined) {
+      const item = opened();
+      if (player?.item.key !== item.key) await play(item);
+      if (player?.item.key !== item.key) return;
       if (!muted.delete(layer)) muted.add(layer);
-      button.setAttribute('aria-pressed', String(!muted.has(layer)));
-      const gain = player?.gains.get(layer)?.gain;
-      gain?.setTargetAtTime(muted.has(layer) ? 0 : 1, player.context.currentTime, .12);
-      target.querySelectorAll('.af-track').forEach((row, index) => row.classList.toggle('off', muted.has(notes[index].camada)));
-    } else if (button.classList.contains('af-play')) await play(item);
-    else if (button.classList.contains('af-render')) {
+      target.querySelector(`[data-layer="${CSS.escape(layer)}"]`)?.setAttribute('aria-pressed', String(!muted.has(layer)));
+      player.gains.get(layer)?.gain.setTargetAtTime(muted.has(layer) ? 0 : 1, context.currentTime, .12);
+      target.querySelectorAll('.af-track').forEach((track, index) => track.classList.toggle('off', muted.has(notes[index].camada)));
+    } else if (button.hasAttribute('data-render')) {
+      const item = opened();
       button.disabled = true;
       try {
         const result = await post('/api/job', { engine: 'audio', action: 'tocar', project: item.project, asset: item.nome });
@@ -207,21 +387,51 @@ export async function audioForge(target, { api, post, esc, svg, announce }, sign
       button.disabled = false;
     }
   }, { signal });
+  target.addEventListener('input', event => {
+    if (event.target.id === 'af-search') {
+      search = event.target.value.trim();
+      limit = pageSize;
+      filters();
+      results();
+    } else if (event.target.id === 'af-volume') {
+      volume = Number(event.target.value);
+      localStorage.setItem('forge-audio-volume', volume);
+      if (player) player.output.gain.value = volume;
+    }
+  }, { signal });
+  target.addEventListener('change', event => {
+    if (event.target.id !== 'af-seek' || !player?.length) return;
+    const at = event.target.value / 1000 * player.length;
+    if (player.playing) startAt(at);
+    else { player.offset = at; sync(); }
+  }, { signal });
+  window.addEventListener('popstate', () => { if (/^#audio/.test(location.hash)) show(); }, { signal });
 
   let last = JSON.stringify(data);
   const timer = setInterval(async () => {
     if (document.hidden) return;
     const fresh = await api('/api/audio', { signal }).catch(() => null);
     if (!fresh || signal.aborted || JSON.stringify(fresh) === last) return;
-    const before = JSON.stringify(current());
+    const before = JSON.stringify([made, opened() && running(opened())]);
     last = JSON.stringify(fresh);
     data = fresh;
-    renderSides();
-    if (JSON.stringify(current()) !== before || current() && Boolean(running(current())) !== Boolean(target.querySelector('.af-steps .doing'))) {
-      stop();
+    refreshItems();
+    const list = target.querySelector('#af-activity');
+    if (list) {
+      list.innerHTML = activity();
+      if (data.historico.some(run => run.estado === 'fazendo')) target.querySelector('#af-work').open = true;
+      filters();
+      results();
+    } else if (JSON.stringify([made, opened() && running(opened())]) !== before) {
       await loadNotes();
-      renderDetail();
+      renderView();
     }
   }, 2000);
-  signal.addEventListener('abort', () => { clearInterval(timer); stop(); }, { once: true });
+  signal.addEventListener('abort', () => {
+    clearInterval(timer);
+    cancelAnimationFrame(frame);
+    request++;
+    halt();
+    context?.close();
+  }, { once: true });
 }

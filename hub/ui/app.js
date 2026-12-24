@@ -13,6 +13,9 @@ const icons = {
   box: 'M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 9 8-5M4 7l8 5v9',
   play: 'm9 5 11 7-11 7z',
   pause: 'M9 5v14m6-14v14',
+  previous: 'M6 5v14m13-14-10 7 10 7z',
+  next: 'M18 5v14M5 5l10 7-10 7z',
+  repeat: 'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3',
   mask: 'M3 5c5 2 13 2 18 0v7c-1 5-4 7-9 8-5-1-8-3-9-8V5Zm3 6h4m4 0h4',
   smoke: 'M6 19a4 4 0 0 1 0-8 6 6 0 0 1 11-3 5 5 0 0 1 1 10H7',
   sound: 'M3 10v4h4l5 4V6l-5 4H3Zm13-1a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12',
@@ -43,7 +46,7 @@ const categoryDescriptions = {
   '@generated': 'Saídas das duas forjas reunidas por projeto.',
 };
 const state = {
-  screen: ['2d', '3d', 'audio'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'library',
+  screen: ['2d', '3d', 'audio'].includes(location.hash.slice(1).split('/')[0]) ? location.hash.slice(1).split('/')[0] : 'library',
   entries: [], categories: [], work: { projects: [], two: [], three: [], origins: {} },
   category: localStorage.getItem('forge-category') || '', origin: '', pack: '', search: '', layout: 'grid', file: '', playing: '', auxiliary: false,
   modelDetail: '', modelPreview: '',
@@ -524,7 +527,7 @@ function renderAudio() {
   transport.hidden = true;
   main.innerHTML = '<div class="page" id="audio-forge"><p class="loading">Abrindo a Forja de Áudio…</p></div>';
   const target = document.querySelector('#audio-forge');
-  import('/audio.js').then(({ audioForge }) => { if (!signal.aborted) return audioForge(target, { api, post, esc, svg, announce }, signal); })
+  import('/audio.js').then(({ audioForge }) => { if (!signal.aborted) return audioForge(target, { api, post, esc, svg, announce, entries: state.entries }, signal); })
     .catch(error => { if (!signal.aborted) target.textContent = error.message; });
 }
 
@@ -703,7 +706,7 @@ refresh().then(render).catch(error => {
 
 let uiVersion;
 async function checkVersion() {
-  if (document.hidden || dialog.open || !audio.paused || document.querySelector('.af-play[aria-pressed="true"]')) return;
+  if (document.hidden || dialog.open || !audio.paused || document.querySelector('.af-bar[data-playing]')) return;
   try {
     const { version } = await api('/api/version');
     if (uiVersion && version !== uiVersion) location.reload();

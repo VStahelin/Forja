@@ -15,6 +15,7 @@ Bom para música instrumental com cara de gravação e para cantiga. Precisa do 
 
 ```json
 {"origem": "suno", "tipo": "musica", "id": "<id da música>", "modelo": "v6-mini",
+ "titulo": "Tema do menu", "tags": ["menu", "calma"],
  "pedido": "<estilo e descrição exatos>", "plano": "grátis", "pode_vender": false}
 ```
 

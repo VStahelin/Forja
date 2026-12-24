@@ -8,8 +8,8 @@ from pathlib import Path
 
 import soundfile as sf
 
-ORIGENS = {"suno", "elevenlabs", "voz-local", "codigo"}
-PEDE = {"suno": ["id", "modelo", "pedido"], "elevenlabs": ["modelo", "pedido"], "voz-local": ["modelo", "pedido", "voz"], "codigo": ["pedido", "voz"]}
+ORIGENS = {"suno", "elevenlabs", "voz-local"}
+PEDE = {"suno": ["id", "modelo", "pedido"], "elevenlabs": ["modelo", "pedido"], "voz-local": ["modelo", "pedido", "voz"]}
 
 
 def registrar(projeto: Path, nome: str, arquivo: Path, receita: Path) -> Path:
@@ -26,6 +26,8 @@ def registrar(projeto: Path, nome: str, arquivo: Path, receita: Path) -> Path:
         raise ValueError("pode_vender precisa ser true ou false")
     if origem in ("suno", "elevenlabs") and r["pode_vender"] and "gr" in str(r["plano"]).lower()[:2]:
         raise ValueError("áudio do plano grátis não pode ser vendido, nem assinando depois: use pode_vender false")
+    if not isinstance(r.get("tags", []), list):
+        raise ValueError('tags precisa ser uma lista, como ["vila", "calma"]')
     pasta = Path(projeto) / "assets" / nome
     pasta.mkdir(parents=True, exist_ok=True)
     destino = pasta / (nome + Path(arquivo).suffix.lower())

@@ -39,6 +39,7 @@ for i, nome in enumerate(["Dm", "C"] * 8):
 - `tom`: nota e modo, como `d dorico`. O comando avisa quando uma nota sai da escala. Sair de propósito é permitido.
 - `sala`: `seco`, `taverna`, `aberto`, `salao` ou `catedral`.
 - `volume_lufs`: -16 para ação, -19 para fundo calmo.
+- `tags`: palavras separadas por vírgula, como `"vila, noite, calma"`. Diga lugar, momento e clima: são os filtros da biblioteca no painel. Origem, instrumentos e licença entram sozinhos.
 - `camada`: grupos que o jogo liga e desliga. Somadas, as camadas dão exatamente a música inteira.
 - `semente`: a mesma partitura com a mesma semente gera o mesmo áudio.
 

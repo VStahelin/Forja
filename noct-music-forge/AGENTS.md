@@ -9,7 +9,7 @@ Esta forja faz música por código, vozes de teste e edição de áudio pronto, 
 | Música de fundo, melodia, trilha em camadas | Partitura em código | [docs/musica.md](docs/musica.md) |
 | Música medieval | O mesmo motor, com danças, acordes e climas prontos | [docs/medieval.md](docs/medieval.md) |
 | Mudar um áudio que já existe, ou fazer variações dele | `editar` | [docs/editar.md](docs/editar.md) |
-| Fala de teste, resmungo de NPC, bicho, coro | Voz local ou por código | [docs/vozes.md](docs/vozes.md) |
+| Fala de teste ou de NPC de passagem | Voz local | [docs/vozes.md](docs/vozes.md) |
 | Voz melhor ou música cantada usando a placa de vídeo | Opções para GPU, ainda não testadas aqui | [docs/vozes.md](docs/vozes.md#com-placa-de-vídeo) |
 | Música gravada com cara de produção, canto, cantiga | MCP do Suno | [docs/suno.md](docs/suno.md) |
 | Voz final de personagem, efeito sonoro, ambiente | MCP do ElevenLabs | [docs/elevenlabs.md](docs/elevenlabs.md) |
@@ -41,13 +41,12 @@ Rode na raiz da Forja, com `npm run forge -- audio` na frente. Os caminhos valem
 | `conferir <arquivos>` | Mede qualquer OGG, WAV ou FLAC. Som que não repete: `--sem-loop` |
 | `editar <entrada> <saida> ...` | Muda um áudio e grava em outro arquivo |
 | `falar "texto" <saida>` | Voz local com IA. Antes, uma vez: `instalar-voz` |
-| `resmungar <saida>` | Voz por código, sem IA |
-| `vozes` | Personagens, vozes e bichos disponíveis |
+| `vozes` | Personagens e vozes da voz local |
 | `registrar <jogo> <nome> <arquivo> <receita.json>` | Guarda áudio do Suno, do ElevenLabs ou de voz |
 | `bench` | Toca as músicas medievais de referência e compara com a última medição |
 | `testar` | Testes da forja |
 
-O painel (`npm start`, aba **Áudio**) mostra cada comando enquanto roda, liga e desliga as camadas com a música tocando e desenha a partitura.
+O painel (`npm start`, aba **Áudio**) é um player com tudo o que o jogo e o acervo têm, com busca e tags. Mostra cada comando enquanto roda. No detalhe de uma música ficam a partitura, a conferência e as camadas, que ligam e desligam com ela tocando.
 
 ## Onde fica
 
@@ -56,7 +55,6 @@ Assets Libary/generated/projects/<jogo>/audio/
   source/<nome>.py          partitura
   assets/<nome>/            <nome>.ogg, <nome>__<camada>.ogg, .mid, .json
 Assets Libary/Sounds/versilian_instrumentos/   24 instrumentos gravados, CC0
-Assets Libary/Sounds/forja_vozes/              coros feitos por código
 noct-music-forge/musica/    o motor
 ```
 

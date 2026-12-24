@@ -54,7 +54,7 @@ class Instrumento:
 
 
 class Banco:
-    """Junta as pastas de instrumentos: as gravações e os que a Forja cria por código."""
+    """Instrumentos de uma ou mais pastas. Com nome repetido, vale o da primeira."""
 
     def __init__(self, *pastas: Path):
         self.pastas, self._abertos = [Path(p) for p in pastas], {}

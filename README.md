@@ -46,7 +46,7 @@ Um clique em um cartão de modelo carrega a prévia e os metadados à direita. *
 
 **FX** abre as cenas de efeitos Godot em um palco WebGL com câmera orbital, repetição e velocidade ajustável. A prévia lê emissores, malhas e parâmetros dos materiais das cenas. Shaders e scripts do pacote têm sua execução original no Godot. Use **Mostrar arquivos do pacote** para consultar a cena e suas dependências.
 
-**Áudio** mostra o que o agente está gerando naquele momento, a conferência de cada música e a partitura. Ligue e desligue as camadas com a música tocando.
+**Áudio** é um player com as músicas, vozes e efeitos dos jogos e do acervo. Busque ou filtre por tag, como taverna, calma ou Suno. Clique no nome de uma música para ver o detalhe: partitura, conferência e camadas, que ligam e desligam com ela tocando. **Andamento** mostra o que o agente está gerando naquele momento.
 
 ## Comandos para agentes
 

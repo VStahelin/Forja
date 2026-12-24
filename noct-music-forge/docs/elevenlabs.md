@@ -34,7 +34,7 @@ Voz nova soa limpa, de estúdio. Trate no barramento do jogo.
  "ajustes": {"stability": 0.5}, "pedido": "[shouting] Segurem a linha!", "plano": "grátis", "pode_vender": false}
 ```
 
-Para efeito, use `"tipo": "efeito"`, sem `voz` e `ajustes`.
+Acrescente `"titulo"` e `"tags": ["guerreiro", "grito"]`: são o nome e os filtros da biblioteca no painel. Para efeito, use `"tipo": "efeito"`, sem `voz` e `ajustes`.
 
 ```powershell
 npm run forge -- audio registrar meu-jogo guerreiro_grito_01 baixado.mp3 receita.json

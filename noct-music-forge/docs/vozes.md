@@ -4,8 +4,7 @@
 | --- | --- |
 | Voz final de um personagem | [ElevenLabs](elevenlabs.md) |
 | Fala para testar tempo, legenda e cena, ou NPC de passagem | `falar` |
-| Resmungo, bicho, língua inventada | `resmungar` |
-| Coro sem palavras em uma música | Instrumentos `coro_a`, `coro_o` e `coro_u` |
+| Coro, canto ou cantiga | [Suno](suno.md) |
 
 ## `falar`: IA local, sem placa de vídeo
 
@@ -16,20 +15,14 @@ npm run forge -- audio falar "Open the gate!" .runtime/gate.ogg --idioma en-us -
 
 `audio vozes` lista tudo. Personagem é uma voz mais um tratamento de tom, corpo e eco. Os prontos ficam em `PERSONAGENS`, em `musica/voz.py`. O modelo é o Kokoro-82M. Ele fala claro, mas atua pouco: não grita nem ri. Só há três vozes em português.
 
-## `resmungar`: só código
-
-```powershell
-npm run forge -- audio resmungar .runtime/ogro.ogg --tipo ogro --silabas 6 --semente 3
-```
-
-Soa robótico de propósito. Serve para fala sem palavras, não para diálogo. Outra semente dá outra frase.
+Voz feita só por código, sem IA, foi testada em 23/12/2026 e recusada pelo Vitor. Não refaça.
 
 ## Guardar no jogo
 
-Os dois comandos deixam um `.voz.json` com a receita ao lado. Para entrar no projeto:
+O comando deixa um `.voz.json` com a receita ao lado. Para entrar no projeto:
 
 ```powershell
-npm run forge -- audio registrar meu-jogo ogro_01 .runtime/ogro.ogg .runtime/ogro.voz.json
+npm run forge -- audio registrar meu-jogo goblin_portao .runtime/portao.ogg .runtime/portao.voz.json
 ```
 
 Voz limpa demais destoa do mundo. Trate no barramento do jogo ou com [`editar`](editar.md): `--corta-graves 120 --sala aberto .15`.

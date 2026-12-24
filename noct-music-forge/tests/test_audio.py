@@ -11,7 +11,7 @@ import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from musica import Musica, acorde, nota
-from musica.cli import CRIADOS, INSTRUMENTOS, main
+from musica.cli import INSTRUMENTOS, main
 from musica.conferir import conferir
 from musica.editar import aplicar, editar, gravar
 from musica.instrumentos import TAXA, Banco
@@ -20,7 +20,6 @@ from musica.midi import salvar
 from musica.partitura import ErroDePartitura
 from musica.registro import registrar
 from musica.render import renderizar
-from musica.voz import falar_codigo
 
 
 def tom(freq, seg=1.0, vol=.4):
@@ -71,7 +70,7 @@ class Partitura(unittest.TestCase):
 class Som(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.banco = Banco(INSTRUMENTOS, CRIADOS)
+        cls.banco = Banco(INSTRUMENTOS)
 
     def musica(self):
         m = Musica("t", 120, 2, tom="d menor", sala="taverna")
@@ -80,7 +79,7 @@ class Som(unittest.TestCase):
         return m
 
     def test_render(self):
-        r, r2 = renderizar(self.musica(), self.banco), renderizar(self.musica(), Banco(INSTRUMENTOS, CRIADOS))
+        r, r2 = renderizar(self.musica(), self.banco), renderizar(self.musica(), Banco(INSTRUMENTOS))
         np.testing.assert_array_equal(r.mix, r2.mix)  # mesma partitura, mesmo áudio
         self.assertEqual(len(r.mix), 4 * TAXA)
         np.testing.assert_allclose(sum(r.camadas.values()), r.mix, atol=1e-9)
@@ -101,11 +100,6 @@ class Som(unittest.TestCase):
             for art in self.banco[n].info["articulacoes"].values():
                 for a in art:
                     self.assertTrue((self.banco[n].pasta / a["arq"]).exists(), f"{n}/{a['arq']}")
-
-    def test_voz(self):
-        y = falar_codigo("Abre o portão!", "goblin", 3)
-        np.testing.assert_array_equal(y, falar_codigo("Abre o portão!", "goblin", 3))
-        self.assertGreater(len(y), .5 * TAXA)
 
 
 class Edicao(unittest.TestCase):

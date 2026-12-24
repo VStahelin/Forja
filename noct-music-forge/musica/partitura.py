@@ -120,11 +120,12 @@ class Trilha:
 
 class Musica:
     def __init__(self, titulo: str, bpm: float, compassos: int, compasso: str = "4/4", tom: str = "d menor",
-                 sala: str = "salao", loop: bool = True, volume_lufs: float = -16.0, semente: int = 1):
+                 sala: str = "salao", loop: bool = True, volume_lufs: float = -16.0, semente: int = 1, tags: str = ""):
         cima, baixo = (int(x) for x in compasso.split("/"))
         self.titulo, self.bpm, self.compassos, self.compasso = titulo, float(bpm), int(compassos), compasso
         self.batidas = cima * 4 / baixo  # semínimas por compasso
         self.tom, self.sala, self.loop, self.volume_lufs, self.semente = tom, sala, loop, volume_lufs, semente
+        self.tags = [t.strip().lower() for t in tags.split(",") if t.strip()]
         raiz, modo = tom.lower().split()
         if modo not in ESCALAS:
             raise ErroDePartitura(f"Escala desconhecida: {modo}. Use {', '.join(ESCALAS)}.")

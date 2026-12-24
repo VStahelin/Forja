@@ -54,7 +54,7 @@ def medir(m, banco) -> dict:
 
 
 def bench(aceitar: bool = False) -> int:
-    from .cli import CRIADOS, INSTRUMENTOS
+    from .cli import INSTRUMENTOS
     from .instrumentos import Banco
     arquivo, falhou = PASTA / "referencia.json", False
     ref = json.loads(arquivo.read_text(encoding="utf-8")) if arquivo.exists() else {}
@@ -62,7 +62,7 @@ def bench(aceitar: bool = False) -> int:
     novo = {}
     for f in sorted(PASTA.glob("*.py")):
         t0, m = time.time(), runpy.run_path(str(f))["m"]
-        novo[f.stem] = d = medir(m, Banco(INSTRUMENTOS, CRIADOS))
+        novo[f.stem] = d = medir(m, Banco(INSTRUMENTOS))
         velho, difs = ref.get(f.stem), []
         if d["afinacao"] > 20:
             difs.append(f"afinação {d['afinacao']:.0f} cents fora")

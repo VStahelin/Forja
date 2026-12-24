@@ -1,7 +1,8 @@
 """Estrada da Noite: música da run. As camadas entram conforme a horda aperta."""
 from musica import Musica, acorde
 
-m = Musica("Estrada da Noite", bpm=144, compassos=32, tom="d menor", sala="salao", semente=3)
+m = Musica("Estrada da Noite", bpm=144, compassos=32, tom="d menor", sala="salao", semente=3,
+           tags="run, batalha, tenso, estrada")
 A = ["Dm", "Dm", "Bb", "C", "Dm", "Dm", "Gm", "Am"]
 B = ["Bb", "C", "Dm", "Dm", "Gm", "Bb", "C", "Am"]
 FORMA = A + A + B + A

@@ -1,7 +1,8 @@
 """Taverna de Corvalto: jiga de fim de noite. Toca na taverna ou com o bardo na praça."""
 from musica import Musica, acorde
 
-m = Musica("Taverna de Corvalto", bpm=168, compassos=32, compasso="6/8", tom="d dorico", sala="taverna", semente=7)
+m = Musica("Taverna de Corvalto", bpm=168, compassos=32, compasso="6/8", tom="d dorico", sala="taverna", semente=7,
+           tags="taverna, festa, dança, alegre")
 A = ["Dm", "Dm", "C", "C", "Dm", "Dm", "Am", "Dm"]
 B = ["F", "F", "C", "C", "G", "G", "Am", "Dm"]
 FORMA = A + A + B + B

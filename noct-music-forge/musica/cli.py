@@ -16,14 +16,14 @@ RAIZ = Path(__file__).resolve().parents[2]
 BIBLIOTECA = Path(os.environ.get("ASSET_LIBRARY_ROOT") or next((p for p in (RAIZ / "Assets Library", RAIZ / "Assets Libary") if p.exists()), RAIZ / "Assets Libary"))
 PROJETOS = Path(os.environ.get("FORGE_PROJECTS_ROOT") or BIBLIOTECA / "generated" / "projects")
 INSTRUMENTOS = Path(os.environ.get("FORGE_INSTRUMENTOS") or RAIZ / BIBLIOTECA.name / "Sounds" / "versilian_instrumentos")
-CRIADOS = INSTRUMENTOS.parent / "forja_vozes"
 HISTORICO = BIBLIOTECA / ".forja-audio.jsonl"
 ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,79}$")
 
 MODELO = '''"""{titulo}: descreva onde toca e o clima."""
 from musica import Musica, acorde
 
-m = Musica("{titulo}", bpm=100, compassos=8, compasso="4/4", tom="d dorico", sala="taverna")
+m = Musica("{titulo}", bpm=100, compassos=8, compasso="4/4", tom="d dorico", sala="taverna",
+           tags="lugar, clima")
 
 # Uma camada por intensidade. O jogo liga e desliga cada uma sem parar a música.
 harpa = m.trilha("harpa", "harpa", camada="base", volume=-6, pan=-.2)
@@ -85,7 +85,7 @@ def tocar(jogo: str, nome: str, wav: bool = False, andamento=lambda *a, **k: Non
     andamento("lendo a partitura")
     t0, m = time.time(), _abrir(_receita(jogo, nome))
     andamento("tocando os instrumentos")
-    r = renderizar(m, Banco(INSTRUMENTOS, CRIADOS))
+    r = renderizar(m, Banco(INSTRUMENTOS))
     pasta = _projeto(jogo) / "assets" / nome
     pasta.mkdir(parents=True, exist_ok=True)
     andamento("gravando os arquivos")
@@ -105,7 +105,7 @@ def tocar(jogo: str, nome: str, wav: bool = False, andamento=lambda *a, **k: Non
     (pasta / f"{nome}.notas.json").write_text(json.dumps(notas, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     andamento("conferindo")
     laudos = [conferir(pasta / a, m.segundos if m.loop else None, m.volume_lufs if a == f"{nome}.ogg" else None, m.loop, camada="__" in a) for a in arquivos]
-    ficha = {"titulo": m.titulo, "bpm": m.bpm, "compasso": m.compasso, "compassos": m.compassos, "tom": m.tom,
+    ficha = {"titulo": m.titulo, "tipo": "musica", "tags": m.tags, "bpm": m.bpm, "compasso": m.compasso, "compassos": m.compassos, "tom": m.tom,
              "segundos": round(len(r.mix) / 44100, 3), "loop": m.loop, "camadas": m.camadas,
              "instrumentos": sorted({t.instrumento for t in m.trilhas}), "origem": "codigo",
              "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0", "conferencia": laudos, "avisos": r.avisos}
@@ -149,12 +149,8 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("texto"); c.add_argument("saida", type=Path)
     c.add_argument("--personagem"); c.add_argument("--voz", default="pm_alex"); c.add_argument("--idioma", default="pt-br")
     c.add_argument("--velocidade", type=float, default=1.0); c.add_argument("--forcar", action="store_true")
-    c = s.add_parser("resmungar", help="voz de bicho ou NPC criada só por código")
-    c.add_argument("saida", type=Path); c.add_argument("--texto", help="sem texto, inventa sílabas"); c.add_argument("--tipo", default="aldeao")
-    c.add_argument("--silabas", type=int, default=8); c.add_argument("--semente", type=int, default=1); c.add_argument("--forcar", action="store_true")
-    s.add_parser("vozes", help="personagens, vozes e tipos de bicho")
+    s.add_parser("vozes", help="personagens e vozes da IA local")
     s.add_parser("instalar-voz", help="baixa a IA de voz local (340 MB)")
-    c = s.add_parser("criar-coro", help="refaz o instrumento coro"); c.add_argument("vogal", choices=["a", "o", "u"])
     s.add_parser("bench", help="toca as músicas medievais de referência e compara com a última medição").add_argument("--aceitar", action="store_true")
     c = s.add_parser("registrar", help="guarda um áudio do Suno, ElevenLabs ou voz local com a receita")
     c.add_argument("jogo"); c.add_argument("nome"); c.add_argument("arquivo", type=Path); c.add_argument("receita", type=Path)
@@ -193,7 +189,7 @@ def _executar(a, andamento) -> int:
         elif a.acao == "instrumentos":
             from .instrumentos import Banco
             nomes = "c c# d d# e f f# g g# a a# b".split()
-            banco = Banco(INSTRUMENTOS, CRIADOS)
+            banco = Banco(INSTRUMENTOS)
             for n in banco.nomes():
                 i = banco[n]
                 arts = ", ".join(i.info["articulacoes"])
@@ -220,33 +216,24 @@ def _executar(a, andamento) -> int:
                 if v is not None and v is not False:
                     r[o] = v
             editar(a.entrada, a.saida, r, a.variacoes, a.forcar)
-        elif a.acao in ("falar", "resmungar"):
-            from . import voz
+        elif a.acao == "falar":
             from .editar import gravar
+            from .voz import falar_ia
             if a.saida.exists() and not a.forcar:
                 raise ValueError(f"já existe {a.saida}. Use --forcar para gravar por cima")
-            if a.acao == "falar":
-                y, r = voz.falar_ia(a.texto, a.personagem, a.voz, a.idioma, a.velocidade)
-            else:
-                texto = a.texto or voz.inventar(a.silabas, a.semente)
-                y = voz.falar_codigo(texto, a.tipo, a.semente)[:, None]
-                r = {"origem": "codigo", "tipo": "voz", "pedido": texto, "voz": a.tipo, "semente": a.semente, "plano": "local", "pode_vender": True}
+            y, r = falar_ia(a.texto, a.personagem, a.voz, a.idioma, a.velocidade)
             a.saida.parent.mkdir(parents=True, exist_ok=True)
             gravar(a.saida, y)
             a.saida.with_suffix(".voz.json").write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
             print(f"{a.saida} · {len(y) / 44100:.2f} s · {r['pedido']}")
         elif a.acao == "vozes":
-            from .voz import BICHOS, PERSONAGENS, VOZES
+            from .voz import PERSONAGENS, VOZES
             print("falar --personagem:", ", ".join(PERSONAGENS))
             for idioma, vs in VOZES.items():
                 print(f"falar --idioma {idioma} --voz:", ", ".join(vs))
-            print("resmungar --tipo:", ", ".join(BICHOS))
         elif a.acao == "instalar-voz":
             from .voz import instalar
             print(f"Pronto em {instalar()}")
-        elif a.acao == "criar-coro":
-            from .voz import gerar_coro
-            print(gerar_coro(CRIADOS / f"coro_{a.vogal}", a.vogal))
         elif a.acao == "bench":
             from .bench import bench
             return bench(a.aceitar)

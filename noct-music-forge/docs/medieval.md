@@ -22,7 +22,7 @@ segunda_voz(flauta, m.trilha("rabeca", "violino_solo", camada="melodia", volume=
 | Vila à noite | cantiga | dorico | aberto | harpa, flauta doce tenor, violas, sinos |
 | Taverna | jiga | dorico | taverna | cordas dedilhadas, flauta soprano, violino solo, adufe, pandeiro |
 | Mercado | branle | mixolidio | aberto | cravo, flauta contralto, saltério, adufe |
-| Igreja | pavana | dorico | catedral | coros, órgão renascença, sinos |
+| Igreja | pavana | dorico | catedral | órgão renascença, violoncelos, flauta doce tenor, sinos |
 | Castelo | pavana | menor | salao | cravo, violoncelos, trompa, tímpanos |
 | Estrada | marcha | menor | salao | violoncelos, contrabaixo, adufe, darbuca, trompa |
 | Chefe | marcha | frigio | salao | violoncelos, trombone, tímpanos, bumbo, violinos |
