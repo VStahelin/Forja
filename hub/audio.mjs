@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { open, readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { forgeAudio, idPattern, library, projects } from './workspace.mjs';
@@ -36,16 +37,17 @@ async function project(id) {
   const names = [...new Set([...scores, ...(outputs || []).filter(name => idPattern.test(name))])].sort();
   const items = await Promise.all(names.map(async name => {
     const folder = join(base, 'assets', name);
-    const [sheet, files, source] = await Promise.all([
+    const [sheet, files, score] = await Promise.all([
       readJson(join(folder, `${name}.json`)), readdir(folder).catch(none),
-      scores.includes(name) ? stat(join(base, 'source', `${name}.py`)) : null,
+      scores.includes(name) ? readFile(join(base, 'source', `${name}.py`), 'utf8') : null,
     ]);
     const main = files?.find(file => file.startsWith(`${name}.`) && /\.(ogg|mp3|wav|flac|m4a)$/i.test(file));
     const made = main && await stat(join(folder, main)).catch(none);
     const url = file => '/media/' + ['generated', 'projects', id, 'audio', 'assets', name, file].map(encodeURIComponent).join('/');
     return {
-      nome: name, ficha: sheet, partitura: source ? await readFile(join(base, 'source', `${name}.py`), 'utf8') : null,
-      feito: made?.mtimeMs || null, desatualizada: Boolean(source && made && source.mtimeMs > made.mtimeMs),
+      nome: name, ficha: sheet, partitura: score,
+      feito: made?.mtimeMs || null, desatualizada: Boolean(score && made && sheet?.partitura_sha1
+        && sheet.partitura_sha1 !== createHash('sha1').update(score.replaceAll('\r\n', '\n')).digest('hex')),
       audio: made ? url(main) : null,
       notas: files?.includes(`${name}.notas.json`) ? url(`${name}.notas.json`) : null,
       midi: files?.includes(`${name}.mid`) ? url(`${name}.mid`) : null,

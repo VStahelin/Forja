@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -83,7 +84,9 @@ def tocar(jogo: str, nome: str, wav: bool = False, andamento=lambda *a, **k: Non
     from .instrumentos import Banco
     from .render import renderizar
     andamento("lendo a partitura")
-    t0, m = time.time(), _abrir(_receita(jogo, nome))
+    receita = _receita(jogo, nome)
+    t0, m = time.time(), _abrir(receita)
+    marca = hashlib.sha1(receita.read_text(encoding="utf-8").encode()).hexdigest()
     andamento("tocando os instrumentos")
     r = renderizar(m, Banco(INSTRUMENTOS))
     pasta = _projeto(jogo) / "assets" / nome
@@ -108,7 +111,8 @@ def tocar(jogo: str, nome: str, wav: bool = False, andamento=lambda *a, **k: Non
     ficha = {"titulo": m.titulo, "tipo": "musica", "tags": m.tags, "bpm": m.bpm, "compasso": m.compasso, "compassos": m.compassos, "tom": m.tom,
              "segundos": round(len(r.mix) / 44100, 3), "loop": m.loop, "camadas": m.camadas,
              "instrumentos": sorted({t.instrumento for t in m.trilhas}), "origem": "codigo",
-             "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0", "conferencia": laudos, "avisos": r.avisos}
+             "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0", "conferencia": laudos, "avisos": r.avisos,
+             "partitura_sha1": marca}  # o painel compara com a partitura atual; a data muda a cada git pull
     (pasta / f"{nome}.json").write_text(json.dumps(ficha, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for a in r.avisos:
         print(f"aviso  {a}")
