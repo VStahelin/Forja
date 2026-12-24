@@ -145,10 +145,12 @@ def main(argv: list[str] | None = None) -> int:
     for o in ("aparar", "inverter", "mono", "forcar"):
         c.add_argument(f"--{o}", action="store_true")
     c.add_argument("--variacoes", type=int, default=0, help="quantas versões levemente diferentes")
-    c = s.add_parser("falar", help="fala com a IA de voz local e guarda a receita")
+    c = s.add_parser("falar", help="fala um texto ou uma ficha .json de direção com a IA local e guarda a receita")
     c.add_argument("texto"); c.add_argument("saida", type=Path)
-    c.add_argument("--personagem"); c.add_argument("--voz", default="pm_alex"); c.add_argument("--idioma", default="pt-br")
-    c.add_argument("--velocidade", type=float, default=1.0); c.add_argument("--forcar", action="store_true")
+    c.add_argument("--personagem"); c.add_argument("--voz"); c.add_argument("--idioma"); c.add_argument("--velocidade", type=float)
+    c.add_argument("--sem-direcao", action="store_true", help="fala direto, para comparar"); c.add_argument("--forcar", action="store_true")
+    c = s.add_parser("direcao", help="mostra como cada frase vai ser dita e o texto pronto para o ElevenLabs e o VoxCPM2")
+    c.add_argument("texto"); c.add_argument("--salvar", type=Path, help="grava a ficha .json para ajustar frase por frase")
     s.add_parser("vozes", help="personagens e vozes da IA local")
     s.add_parser("instalar-voz", help="baixa a IA de voz local (340 MB)")
     s.add_parser("bench", help="toca as músicas medievais de referência e compara com a última medição").add_argument("--aceitar", action="store_true")
@@ -157,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
     c = s.add_parser("importar", help="refaz o banco de instrumentos a partir dos originais")
     c.add_argument("vcsl", type=Path); c.add_argument("vsco", type=Path); c.add_argument("instrumentos", nargs="*")
     a = p.parse_args(argv)
-    if a.acao in ("lista", "instrumentos", "conferir", "vozes"):
+    if a.acao in ("lista", "instrumentos", "conferir", "vozes", "direcao"):
         return _executar(a, lambda *x, **k: None)
     andamento = Andamento(a)
     try:
@@ -221,11 +223,19 @@ def _executar(a, andamento) -> int:
             from .voz import falar_ia
             if a.saida.exists() and not a.forcar:
                 raise ValueError(f"já existe {a.saida}. Use --forcar para gravar por cima")
-            y, r = falar_ia(a.texto, a.personagem, a.voz, a.idioma, a.velocidade)
+            y, r = falar_ia(a.texto, a.personagem, a.voz, a.idioma, a.velocidade, not a.sem_direcao)
             a.saida.parent.mkdir(parents=True, exist_ok=True)
             gravar(a.saida, y)
             a.saida.with_suffix(".voz.json").write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
             print(f"{a.saida} · {len(y) / 44100:.2f} s · {r['pedido']}")
+        elif a.acao == "direcao":
+            from .direcao import em_palavras, ler_ficha, para_elevenlabs
+            ficha = ler_ficha(a.texto)
+            print("DIREÇÃO", em_palavras(ficha), "", "ELEVENLABS v4", para_elevenlabs(ficha), sep="\n")
+            if a.salvar:
+                if a.salvar.exists():
+                    raise ValueError(f"já existe {a.salvar}")
+                a.salvar.write_text(json.dumps(ficha, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         elif a.acao == "vozes":
             from .voz import PERSONAGENS, VOZES
             print("falar --personagem:", ", ".join(PERSONAGENS))

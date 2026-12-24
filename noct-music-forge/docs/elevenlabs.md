@@ -20,10 +20,11 @@ Duração e loop entram nos parâmetros do nó. Para batida física, procure ant
 
 ## Voz de personagem
 
-1. `creative_list_voices` para usar uma pronta, ou `creative_design_voice` com a descrição e uma fala de exemplo, e `creative_save_designed_voice` na escolhida.
-2. `creative_generate_speech` com o `voice_id`. O modelo v4 aceita marcas como `[whispering]` e `[shouting]`.
-3. Mostre uma fala antes de gerar todas.
-4. Guarde voz, modelo, ajustes e texto exato. Sem isso, não dá para repetir a mesma voz depois.
+1. Faça a [ficha de direção](direcao-de-voz.md) e use o texto que `audio direcao` imprime.
+2. `creative_list_voices` para usar uma pronta, ou `creative_design_voice` com a descrição e uma fala de exemplo, e `creative_save_designed_voice` na escolhida.
+3. `creative_generate_speech` com o `voice_id`. O modelo v4 aceita marcas como `[whispers]` e `[shouting]`.
+4. Mostre uma fala antes de gerar todas.
+5. Guarde voz, modelo, ajustes, texto exato e a ficha. Sem isso, não dá para repetir a mesma voz depois.
 
 Voz nova soa limpa, de estúdio. Trate no barramento do jogo.
 

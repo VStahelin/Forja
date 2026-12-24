@@ -67,6 +67,36 @@ class Partitura(unittest.TestCase):
             percussao(m, "marcha")
 
 
+class Direcao(unittest.TestCase):
+    def test_pontuacao(self):
+        from musica.direcao import completar, ler_ficha, para_elevenlabs, separar
+        self.assertEqual(separar("Ah... Você vem? Custa 3,5 moedas, vai!"), ["Ah...", "Você vem?", "Custa 3,5 moedas,", "vai!"])
+        fins = {t: completar(t)["fim"] for t in ("Você vem?", "Quem vem lá?", "Meu filho,", "Acabou.", "Nunca...")}
+        self.assertEqual(list(fins.values()), ["sobe", "cai", "segura", "cai", "some"])
+        self.assertEqual(para_elevenlabs({"frases": [completar({"texto": "Que noite...", "marca": "sighs", "alonga": 2})]}), "[sighs] Que noooite...")
+        with self.assertRaises(ValueError):
+            completar({"texto": "Vai!", "fim": "explode"})
+        self.assertEqual(len(ler_ficha(str(Path(__file__).parents[1] / "docs/exemplos/rei_na_muralha.json"))["frases"]), 6)
+
+    def test_melodia_do_fim(self):
+        try:
+            from musica.direcao import _world, completar, dirigir
+            pw = _world()
+        except ImportError:
+            self.skipTest("sem o pyworld (requirements-voz.txt)")
+        taxa = 24000
+        t = np.arange(int(1.2 * taxa)) / taxa
+        x = sum(np.sin(2 * np.pi * 130 * h * t) / h for h in range(1, 20)) * np.hanning(len(t)) * .1
+        alturas = {}
+        for fim in ("cai", "sobe"):
+            y = dirigir(x, taxa, completar({"texto": "a.", "fim": fim, "alonga": 2}))
+            f, _ = pw.harvest(y, taxa, f0_floor=50, f0_ceil=500)
+            alturas[fim] = np.median(f[f > 0][-20:])
+            self.assertGreater(len(y), len(x) + .2 * taxa)
+        self.assertLess(alturas["cai"], 110)
+        self.assertGreater(alturas["sobe"], 155)
+
+
 class Som(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

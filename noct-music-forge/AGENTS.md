@@ -9,6 +9,7 @@ Esta forja faz música por código, vozes de teste e edição de áudio pronto, 
 | Música de fundo, melodia, trilha em camadas | Partitura em código | [docs/musica.md](docs/musica.md) |
 | Música medieval | O mesmo motor, com danças, acordes e climas prontos | [docs/medieval.md](docs/medieval.md) |
 | Mudar um áudio que já existe, ou fazer variações dele | `editar` | [docs/editar.md](docs/editar.md) |
+| Qualquer fala por IA, antes de gerar | Ficha de direção: como cada frase começa e termina | [docs/direcao-de-voz.md](docs/direcao-de-voz.md) |
 | Fala de teste ou de NPC de passagem | Voz local | [docs/vozes.md](docs/vozes.md) |
 | Voz melhor ou música cantada usando a placa de vídeo | Opções para GPU, ainda não testadas aqui | [docs/vozes.md](docs/vozes.md#com-placa-de-vídeo) |
 | Música gravada com cara de produção, canto, cantiga | MCP do Suno | [docs/suno.md](docs/suno.md) |
@@ -24,9 +25,10 @@ Suno e ElevenLabs seguem sendo a escolha para o resultado final de canto e voz. 
 1. **Procure antes de gerar.** Veja `Assets Libary/Sounds/` e `npm run forge -- audio lista <jogo>`. Para impacto físico (madeira, metal, passo), gravação real costuma ficar melhor que som gerado.
 2. **Licença.** O que sai do plano grátis do Suno ou do ElevenLabs não pode ser vendido, nem assinando depois. É rascunho.
 3. **Receita junto.** Todo áudio de IA entra com `registrar`, que guarda pedido, modelo, voz e plano ao lado do arquivo.
-4. **Baixou da internet?** Vai para `Assets Libary/Sounds/<autor>_<pacote>/` com `License.txt`.
-5. **Medir não é ouvir.** Os comandos conferem volume, pico, silêncio, emenda e afinação. Se ficou bonito, quem decide é a pessoa: entregue o áudio e peça a opinião.
-6. **Crédito é da pessoa.** Diga o custo antes de gastar download do Suno, e não repita uma geração para tentar de novo.
+4. **Voz de IA só com direção.** Nenhuma fala é gerada sem a [ficha](docs/direcao-de-voz.md), nem no ElevenLabs.
+5. **Baixou da internet?** Vai para `Assets Libary/Sounds/<autor>_<pacote>/` com `License.txt`.
+6. **Medir não é ouvir.** Os comandos conferem volume, pico, silêncio, emenda e afinação. Se ficou bonito, quem decide é a pessoa: entregue o áudio e peça a opinião.
+7. **Crédito é da pessoa.** Diga o custo antes de gastar download do Suno, e não repita uma geração para tentar de novo.
 
 ## Comandos
 
@@ -40,7 +42,8 @@ Rode na raiz da Forja, com `npm run forge -- audio` na frente. Os caminhos valem
 | `instrumentos` | Lista os instrumentos, até onde cada um vai e os jeitos de tocar |
 | `conferir <arquivos>` | Mede qualquer OGG, WAV ou FLAC. Som que não repete: `--sem-loop` |
 | `editar <entrada> <saida> ...` | Muda um áudio e grava em outro arquivo |
-| `falar "texto" <saida>` | Voz local com IA. Antes, uma vez: `instalar-voz` |
+| `direcao "texto"` | Mostra como cada frase vai ser dita e o texto pronto para o ElevenLabs. `--salvar` grava a ficha |
+| `falar <texto ou ficha.json> <saida>` | Voz local com IA, seguindo a direção. Antes, uma vez: `instalar-voz` |
 | `vozes` | Personagens e vozes da voz local |
 | `registrar <jogo> <nome> <arquivo> <receita.json>` | Guarda áudio do Suno, do ElevenLabs ou de voz |
 | `bench` | Toca as músicas medievais de referência e compara com a última medição |

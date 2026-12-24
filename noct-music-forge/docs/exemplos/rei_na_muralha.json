@@ -1,0 +1,13 @@
+{
+ "titulo": "Rei na muralha",
+ "quem": "Rei velho e cansado, voz grave, fala pouco e pesa cada palavra",
+ "personagem": "rei",
+ "frases": [
+  {"texto": "Ah...", "marca": "sighs", "como": "suspiro de quem já esperava", "comeco": "baixo", "alonga": 2.2, "pausa": 0.5},
+  {"texto": "Então você voltou.", "marca": "tired", "como": "alívio escondido", "comeco": "baixo", "alonga": 1.6, "pausa": 0.7},
+  {"texto": "Olha essa noite, meu filho,", "marca": "warmly", "como": "aponta para fora", "alonga": 1.5, "ritmo": 0.92},
+  {"texto": "ela não acaba nunca...", "marca": "softly", "como": "a voz vai embora", "fim": "some", "alonga": 2.4, "ritmo": 0.88, "pausa": 1.0},
+  {"texto": "Quem segura o portão agora?", "marca": "serious", "como": "volta a mandar"},
+  {"texto": "Vai!", "marca": "shouting", "como": "ordem seca", "alonga": 1.4, "volume": 2}
+ ]
+}
