@@ -1,0 +1,46 @@
+{
+ "titulo": "Vitória da run",
+ "tipo": "musica",
+ "tags": [
+  "transicao",
+  "final",
+  "vitoria",
+  "festa"
+ ],
+ "bpm": 112.0,
+ "compasso": "4/4",
+ "compassos": 2,
+ "tom": "d mixolidio",
+ "segundos": 5.666,
+ "loop": false,
+ "camadas": [
+  "base"
+ ],
+ "instrumentos": [
+  "bumbo",
+  "flauta_doce_soprano",
+  "pandeiro",
+  "sinos",
+  "trombone",
+  "trompa",
+  "violinos",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "run_vitoria.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 5.666,
+    "lufs": -15.0,
+    "pico_db": -2.9,
+    "emenda": 0.0,
+    "mono": 0.55
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "065723576785a108fa91507c0a54e489a4ab638f"
+}

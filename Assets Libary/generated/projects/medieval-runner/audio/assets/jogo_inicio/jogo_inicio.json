@@ -1,0 +1,41 @@
+{
+ "titulo": "Início do jogo",
+ "tipo": "musica",
+ "tags": [
+  "transicao",
+  "inicio",
+  "menu"
+ ],
+ "bpm": 104.0,
+ "compasso": "4/4",
+ "compassos": 2,
+ "tom": "d dorico",
+ "segundos": 3.149,
+ "loop": false,
+ "camadas": [
+  "base"
+ ],
+ "instrumentos": [
+  "bumbo",
+  "harpa",
+  "trompa",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "jogo_inicio.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 3.149,
+    "lufs": -17.0,
+    "pico_db": -1.2,
+    "emenda": 0.0,
+    "mono": 0.73
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "2fd91d13d15a465ef6fa1cbad6b563cf8875221d"
+}

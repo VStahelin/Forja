@@ -1,0 +1,43 @@
+{
+ "titulo": "Derrota na run",
+ "tipo": "musica",
+ "tags": [
+  "transicao",
+  "final",
+  "derrota",
+  "triste"
+ ],
+ "bpm": 72.0,
+ "compasso": "4/4",
+ "compassos": 2,
+ "tom": "d menor",
+ "segundos": 7.506,
+ "loop": false,
+ "camadas": [
+  "base"
+ ],
+ "instrumentos": [
+  "bumbo",
+  "contrabaixo",
+  "sinos",
+  "trombone",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "run_derrota.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 7.506,
+    "lufs": -16.0,
+    "pico_db": -3.0,
+    "emenda": 0.0,
+    "mono": 0.45
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "5e614d0d6d4c7e0d136b2828fb40d2408969429c"
+}

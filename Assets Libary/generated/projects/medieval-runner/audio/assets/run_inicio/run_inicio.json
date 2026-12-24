@@ -1,0 +1,43 @@
+{
+ "titulo": "Início da run",
+ "tipo": "musica",
+ "tags": [
+  "transicao",
+  "inicio",
+  "run",
+  "batalha"
+ ],
+ "bpm": 132.0,
+ "compasso": "4/4",
+ "compassos": 2,
+ "tom": "d dorico",
+ "segundos": 2.454,
+ "loop": false,
+ "camadas": [
+  "base"
+ ],
+ "instrumentos": [
+  "bumbo",
+  "caixa_de_corda",
+  "trombone",
+  "trompa",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "run_inicio.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 2.454,
+    "lufs": -15.0,
+    "pico_db": -4.7,
+    "emenda": 0.0,
+    "mono": 0.77
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "41539a5ea989b6223aa89471a76b8fa1ec6ee8a2"
+}

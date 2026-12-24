@@ -167,6 +167,14 @@ def renderizar(m: Musica, banco: Banco) -> Resultado:
             for i in range(n, len(x), n):
                 y[:len(x[i:i + n])] += x[i:i + n]
             camadas[c] = y
+    else:
+        # Som de uma vez só: termina quando o eco some, sem segundos de silêncio no arquivo.
+        soma = np.abs(sum(camadas.values())).max(axis=1)
+        fim = int(np.flatnonzero(soma > soma.max() * db(-55))[-1]) + 1
+        solta = np.linspace(1, 0, min(fim, int(.05 * TAXA)))[:, None]
+        for c, x in camadas.items():
+            camadas[c] = x[:fim].copy()
+            camadas[c][-len(solta):] *= solta
     mix = sum(camadas.values())
     ganho = db(m.volume_lufs - lufs(mix))
     for _ in range(3):  # o limite tira um pouco de volume, então corrige e repete

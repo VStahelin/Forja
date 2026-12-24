@@ -1,0 +1,65 @@
+{
+ "titulo": "Carregando",
+ "tipo": "musica",
+ "tags": [
+  "carregamento",
+  "transicao",
+  "estrada",
+  "leve"
+ ],
+ "bpm": 104.0,
+ "compasso": "4/4",
+ "compassos": 8,
+ "tom": "d dorico",
+ "segundos": 18.462,
+ "loop": true,
+ "camadas": [
+  "base",
+  "melodia"
+ ],
+ "instrumentos": [
+  "adufe",
+  "cordas_dedilhadas",
+  "harpa",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "carregando.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 18.462,
+    "lufs": -19.0,
+    "pico_db": -4.3,
+    "emenda": 0.17,
+    "mono": 0.69
+   }
+  },
+  {
+   "arquivo": "carregando__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 18.462,
+    "lufs": -22.1,
+    "pico_db": -5.3,
+    "emenda": 0.19,
+    "mono": 0.79
+   }
+  },
+  {
+   "arquivo": "carregando__melodia.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 18.462,
+    "lufs": -21.0,
+    "pico_db": -4.0,
+    "emenda": 0.0,
+    "mono": 0.62
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "8586eb8f6045bcff381823f354c8fbc3df7c638b"
+}
