@@ -25,21 +25,33 @@ def clip(name,frames,loop=False):
                 a.group('Pelvis').key(t,position=value)
             else:
                 a.group(node).key(t,rotation=value)
-idle=pose()
-clip('Idle',[(0,idle),(.64,pose((-1.7,1,0),(2,-3,0),(-2,0,-1),(2,0,1),-6,-5,30,-22,-.19,3)),
-    (1.36,pose((.6,0,0),(-1,0,0),pitch=34,down=.15)),(1.94,pose((1,-1,0),(-2,4,1),pitch=35,down=.24)),(2.6,idle)],True)
+# Parado: curvado para a frente, bracos abertos e soltos, com o peso trocando de perna.
+def rest_pose(chest=(0,0,0),head=(0,0,0),arms=0,**k):
+    return pose((9+chest[0],-3+chest[1],chest[2]),(-9+head[0],3+head[1],head[2]),(4-arms,0,-11-arms),(2-arms,0,12+arms),
+                -15-arms,-19-arms,k.pop('pitch',30),k.pop('yaw',-24),k.pop('down',1.1),**k)
+idle=rest_pose()
+clip('Idle',[(0,idle),(.5,rest_pose((-2.5,1,1.2),(1,-3,-1),2.5,down=.7,jaw=4,lean=.35,swing=3)),
+    (1.05,rest_pose((-3.5,2,1.6),(2.5,-5,-1.6),4,down=.5,jaw=6,lean=.5,swing=1)),
+    (1.6,rest_pose((.5,0,0),(0,1,0),0,down=1.3,jaw=1,swing=-4)),
+    (2.1,rest_pose((1.5,-1.5,-1.2),(-1.5,4,1),-1,down=1.5,lean=-.4,swing=-1)),(2.6,idle)],True)
+# Ciclo de dois passos. De 0 a .5 o pe direito esta no ar. Pernas e quadril sao do ogre_stride.gd;
+# aqui o peito gira contra o quadril, os bracos caem com atraso e o cotovelo atrasa mais que o ombro.
 steps=[]
 for i in range(33):
     a=tau*i/32
-    s=sin(a)
-    p=pose((4,-6*s,2*s),(-4,6*s,-s),(17*s,0,-4),(-17*s,0,4),-12,-8,31+10*s,-11,.7+.68*cos(2*a),2,.76*s,6*s)
-    for tag,sign in [('R',-1),('L',1)]:
-        hip=-6+21*s*sign
-        knee=8+32*max(0,-cos(a)*sign)**2
-        p['Hip_'+tag]=(hip,0,0)
-        p['Knee_'+tag]=(knee,0,0)
-        p['Ankle_'+tag]=(-hip-knee+13*max(0,sign*s),0,0)
+    def c(lag,m=1):
+        return cos(m*a-lag)
+    p=pose((15+3.2*c(.9,2),19*c(.25),-4*sin(a-.2)),(-13-2.6*c(1.3,2),-10*c(.35),3*sin(a-.4)),
+           (-2-17*c(.45),0,-15-3*c(.9,2)),(2+31*c(.4),0,15+3*c(.9,2)),
+           -24-9*c(.95),-30+17*c(.9),38,-26,.0,3+2*c(1.2,2),0,8*c(1.0))
+    p['Grip_R']=(12+17-p['Shoulder_R'][0]*.6-p['Elbow_R'][0]-15-9*c(1.25),-26+6*sin(a),0)
+    p['Wrist_L']=(-8+10*c(1.4),0,0)
+    # Reserva para quem tocar o clipe sem o ogre_stride.gd.
+    for tag,k in [('R',-1),('L',1)]:
+        s_=k*cos(a); up=max(0,-k*sin(a))
+        p['Hip_'+tag]=(-8-24*s_,0,0); p['Knee_'+tag]=(12+44*up,0,0); p['Ankle_'+tag]=(-4+24*s_-34*up,0,0)
     steps.append((i*1.48/32,p))
+steps[-1]=(1.48,steps[0][1])
 clip('Walk',steps,True)
 load=pose((9,16,3),(-7,-13,-3),(-37,0,-16),(-20,0,10),-48,-24,-18,8,2,8,-.8,9)
 high=pose((3,-18,4),(4,20,-3),(-30.78,.21,-37.81),(-51.17,-62.69,-14.44),down=2,jaw=7,lean=-1,swing=-9)
