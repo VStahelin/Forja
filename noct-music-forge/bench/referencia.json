@@ -1,0 +1,38 @@
+{
+ "batalha": {
+  "lufs": -16.0,
+  "pico_db": -4.82,
+  "segundos": 13.7143,
+  "grave": -7.6,
+  "medio": -0.9,
+  "agudo": -21.4,
+  "ar": -47.8,
+  "dinamica": 4.5,
+  "afinacao": 0.0,
+  "trilha_menos_afinada": null
+ },
+ "canto": {
+  "lufs": -18.0,
+  "pico_db": -6.75,
+  "segundos": 29.0909,
+  "grave": -6.9,
+  "medio": -1.1,
+  "agudo": -18.2,
+  "ar": -57.4,
+  "dinamica": 4.0,
+  "afinacao": 5.0,
+  "trilha_menos_afinada": "flauta"
+ },
+ "danca": {
+  "lufs": -16.12,
+  "pico_db": -1.2,
+  "segundos": 8.4706,
+  "grave": -10.0,
+  "medio": -0.6,
+  "agudo": -15.7,
+  "ar": -20.8,
+  "dinamica": 4.1,
+  "afinacao": 2.5,
+  "trilha_menos_afinada": "rabeca"
+ }
+}

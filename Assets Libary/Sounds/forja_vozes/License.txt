@@ -1,0 +1,2 @@
+Coros feitos por código na Forja de Áudio (musica/voz.py, comando criar-coro). Sem gravação de terceiros.
+Pode ser usado em jogo comercial.

@@ -1,0 +1,135 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.1,
+ "origem": [
+  "VCSL/Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/Staccato",
+  "VCSL/Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_F3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 65.083
+   },
+   {
+    "arq": "sustenta_Gs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 68.039
+   },
+   {
+    "arq": "sustenta_As3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 69.986
+   },
+   {
+    "arq": "sustenta_C4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 72.015
+   },
+   {
+    "arq": "sustenta_D4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 73.997
+   },
+   {
+    "arq": "sustenta_E4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 76.079
+   },
+   {
+    "arq": "sustenta_Fs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 78.067
+   },
+   {
+    "arq": "sustenta_Gs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 80.032
+   },
+   {
+    "arq": "sustenta_As4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 82.021
+   },
+   {
+    "arq": "sustenta_C5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 84.049
+   },
+   {
+    "arq": "sustenta_D5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 86.039
+   },
+   {
+    "arq": "sustenta_E5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 88.006
+   }
+  ],
+  "curta": [
+   {
+    "arq": "curta_Fs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 66.158
+   },
+   {
+    "arq": "curta_Gs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 68.092
+   },
+   {
+    "arq": "curta_As3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 70.037
+   },
+   {
+    "arq": "curta_C4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 72.012
+   },
+   {
+    "arq": "curta_D4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 74.051
+   },
+   {
+    "arq": "curta_E4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 76.005
+   },
+   {
+    "arq": "curta_Fs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 77.993
+   },
+   {
+    "arq": "curta_Gs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 80.014
+   },
+   {
+    "arq": "curta_As4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 82.001
+   },
+   {
+    "arq": "curta_C5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 83.996
+   },
+   {
+    "arq": "curta_D5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 86.018
+   },
+   {
+    "arq": "curta_E5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 88.013
+   }
+  ]
+ }
+}

@@ -42,7 +42,7 @@ function parts(path) {
 
 function generatedParts(segments) {
   return segments.length >= 6 && segments[0] === 'generated' && segments[1] === 'projects'
-    && idPattern.test(segments[2]) && ['2d', '3d'].includes(segments[3]) && segments[4] === 'assets';
+    && idPattern.test(segments[2]) && ['2d', '3d', 'audio'].includes(segments[3]) && segments[4] === 'assets';
 }
 
 async function resolveLibraryPath(path, { importedOnly = false, createParents = false } = {}) {
@@ -98,7 +98,7 @@ export async function listLibrary() {
     .map(dir => walk(join(library, dir.name), (file, info) => entry(file, info, dir.name))));
   for (const collection of await readdir(projects, { withFileTypes: true })) {
     if (!collection.isDirectory() || !idPattern.test(collection.name)) continue;
-    for (const engine of ['2d', '3d']) {
+    for (const engine of ['2d', '3d', 'audio']) {
       const dir = join(projects, collection.name, engine, 'assets');
       if (!(await lstat(dirname(dir)).catch(missing))?.isDirectory() || !(await lstat(dir).catch(missing))?.isDirectory()) continue;
       await walk(dir, (file, info) => {

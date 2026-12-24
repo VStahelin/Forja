@@ -1,0 +1,147 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.25,
+ "origem": [
+  "VCSL/Aerophones/Edge-blown Aerophones/Renaissance Organ/8'"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_C1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 36.01
+   },
+   {
+    "arq": "sustenta_D1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 38.014
+   },
+   {
+    "arq": "sustenta_E1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 40.01
+   },
+   {
+    "arq": "sustenta_Fs1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 41.979
+   },
+   {
+    "arq": "sustenta_Gs1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 44.011
+   },
+   {
+    "arq": "sustenta_As1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 46.001
+   },
+   {
+    "arq": "sustenta_C2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 48.003
+   },
+   {
+    "arq": "sustenta_D2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 50.004
+   },
+   {
+    "arq": "sustenta_E2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 51.991
+   },
+   {
+    "arq": "sustenta_Fs2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 53.99
+   },
+   {
+    "arq": "sustenta_Gs2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 55.996
+   },
+   {
+    "arq": "sustenta_As2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 58.002
+   },
+   {
+    "arq": "sustenta_C3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 59.997
+   },
+   {
+    "arq": "sustenta_D3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 61.999
+   },
+   {
+    "arq": "sustenta_E3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 63.996
+   },
+   {
+    "arq": "sustenta_Fs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 65.995
+   },
+   {
+    "arq": "sustenta_Gs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 68.005
+   },
+   {
+    "arq": "sustenta_As3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 70.004
+   },
+   {
+    "arq": "sustenta_C4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 71.994
+   },
+   {
+    "arq": "sustenta_D4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 73.996
+   },
+   {
+    "arq": "sustenta_E4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 75.999
+   },
+   {
+    "arq": "sustenta_Fs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 77.987
+   },
+   {
+    "arq": "sustenta_Gs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 79.993
+   },
+   {
+    "arq": "sustenta_As4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 81.997
+   },
+   {
+    "arq": "sustenta_C5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 83.99
+   },
+   {
+    "arq": "sustenta_D5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 86.0
+   },
+   {
+    "arq": "sustenta_E5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 88.036
+   }
+  ]
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.2,
+ "origem": [
+  "VSCO-2-CE/Brass/F Horn/stac",
+  "VSCO-2-CE/Brass/F Horn/sus"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_A0_f1_1.flac",
+    "forca": 1.0,
+    "midi": 32.895
+   },
+   {
+    "arq": "sustenta_C1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 35.972
+   },
+   {
+    "arq": "sustenta_C1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 35.96
+   },
+   {
+    "arq": "sustenta_Ds1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 38.94
+   },
+   {
+    "arq": "sustenta_Ds1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 39.001
+   },
+   {
+    "arq": "sustenta_G1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 42.847
+   },
+   {
+    "arq": "sustenta_G1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 42.571
+   },
+   {
+    "arq": "sustenta_As1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 45.992
+   },
+   {
+    "arq": "sustenta_As1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 45.971
+   },
+   {
+    "arq": "sustenta_D2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 50.045
+   },
+   {
+    "arq": "sustenta_D2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 50.048
+   },
+   {
+    "arq": "sustenta_F2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 52.938
+   },
+   {
+    "arq": "sustenta_F2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 52.935
+   },
+   {
+    "arq": "sustenta_A2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 56.919
+   },
+   {
+    "arq": "sustenta_A2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 56.957
+   },
+   {
+    "arq": "sustenta_C3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 59.971
+   },
+   {
+    "arq": "sustenta_C3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 59.916
+   },
+   {
+    "arq": "sustenta_D4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 74.039
+   },
+   {
+    "arq": "sustenta_F4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 77.013
+   }
+  ],
+  "curta": [
+   {
+    "arq": "curta_A0_f1_1.flac",
+    "forca": 1.0,
+    "midi": 32.973
+   },
+   {
+    "arq": "curta_A0_f1_2.flac",
+    "forca": 1.0,
+    "midi": 32.969
+   },
+   {
+    "arq": "curta_C1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 36.054
+   },
+   {
+    "arq": "curta_C1_f1_2.flac",
+    "forca": 0.5,
+    "midi": 36.112
+   },
+   {
+    "arq": "curta_C1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 36
+   },
+   {
+    "arq": "curta_C1_f2_2.flac",
+    "forca": 1.0,
+    "midi": 36
+   },
+   {
+    "arq": "curta_Ds1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 39.024
+   },
+   {
+    "arq": "curta_Ds1_f1_2.flac",
+    "forca": 0.5,
+    "midi": 39.02
+   },
+   {
+    "arq": "curta_Ds1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 39.036
+   },
+   {
+    "arq": "curta_Ds1_f2_2.flac",
+    "forca": 1.0,
+    "midi": 39.012
+   },
+   {
+    "arq": "curta_G1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 43.195
+   },
+   {
+    "arq": "curta_G1_f1_2.flac",
+    "forca": 0.5,
+    "midi": 43
+   },
+   {
+    "arq": "curta_G1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 42.968
+   },
+   {
+    "arq": "curta_G1_f2_2.flac",
+    "forca": 1.0,
+    "midi": 43.016
+   },
+   {
+    "arq": "curta_As1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 46.022
+   },
+   {
+    "arq": "curta_As1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 46.037
+   },
+   {
+    "arq": "curta_As1_f2_2.flac",
+    "forca": 1.0,
+    "midi": 46.025
+   },
+   {
+    "arq": "curta_D2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 49.98
+   },
+   {
+    "arq": "curta_D2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 50.021
+   },
+   {
+    "arq": "curta_D2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 50.0
+   },
+   {
+    "arq": "curta_D2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 49.989
+   },
+   {
+    "arq": "curta_F2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 53.009
+   },
+   {
+    "arq": "curta_F2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 53.029
+   },
+   {
+    "arq": "curta_F2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 53.024
+   },
+   {
+    "arq": "curta_F2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 53.016
+   },
+   {
+    "arq": "curta_A2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 56.987
+   },
+   {
+    "arq": "curta_A2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 57.001
+   },
+   {
+    "arq": "curta_A2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 56.992
+   },
+   {
+    "arq": "curta_A2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 56.982
+   },
+   {
+    "arq": "curta_C3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 60.024
+   },
+   {
+    "arq": "curta_C3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 59.988
+   },
+   {
+    "arq": "curta_C3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 60.007
+   },
+   {
+    "arq": "curta_C3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 60.018
+   },
+   {
+    "arq": "curta_D4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 74.044
+   },
+   {
+    "arq": "curta_D4_f1_2.flac",
+    "forca": 0.5,
+    "midi": 74.016
+   },
+   {
+    "arq": "curta_D4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 73.99
+   },
+   {
+    "arq": "curta_D4_f2_2.flac",
+    "forca": 1.0,
+    "midi": 73.993
+   },
+   {
+    "arq": "curta_F4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 77.027
+   },
+   {
+    "arq": "curta_F4_f1_2.flac",
+    "forca": 0.5,
+    "midi": 77.046
+   },
+   {
+    "arq": "curta_F4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 76.99
+   }
+  ]
+ }
+}

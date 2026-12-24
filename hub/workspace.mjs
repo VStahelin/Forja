@@ -10,12 +10,13 @@ export const library = resolve(process.env.ASSET_LIBRARY_ROOT || (existsSync(pre
 export const projects = join(library, 'generated', 'projects');
 export const forge2d = join(root, 'noct-asset-forge-v2.5');
 export const forge3d = join(root, 'noct-asset-forge-3d-bb-v2');
+export const forgeAudio = join(root, 'noct-music-forge');
 export const commonCategories = ['Textures', 'Models', 'Animations', 'Masks', 'Smokes', 'Sounds', 'Voices', 'VFX', 'Text', 'Other'];
 export const idPattern = /^[a-z0-9][a-z0-9_-]{0,79}$/;
 export const sourcePattern = /^[a-zA-Z0-9][a-zA-Z0-9_-]*(?:\/[a-zA-Z0-9][a-zA-Z0-9_-]*)*$/;
 
 export function projectPath(id, engine) {
-  if (!idPattern.test(id) || !['2d', '3d'].includes(engine)) throw new Error('Projeto ou gerador inválido.');
+  if (!idPattern.test(id) || !['2d', '3d', 'audio'].includes(engine)) throw new Error('Projeto ou gerador inválido.');
   return join(projects, id, engine);
 }
 
@@ -32,6 +33,12 @@ export function launch(engine, args, options = {}) {
   }
   if (engine === '3d') {
     return spawn(python, [...pythonFlags, '-m', 'Tools.forge', ...args], { ...common, cwd: forge3d });
+  }
+  if (engine === 'audio') {
+    // Roda na raiz para os caminhos digitados valerem a partir dela.
+    const target = args[0] === 'testar' ? [join(forgeAudio, 'tests', 'test_audio.py'), ...args.slice(1)] : ['-m', 'musica', ...args];
+    return spawn(python, [...pythonFlags, ...target], { ...common, cwd: root,
+      env: { ...common.env, ASSET_LIBRARY_ROOT: library, PYTHONPATH: forgeAudio } });
   }
   throw new Error('Gerador inválido.');
 }

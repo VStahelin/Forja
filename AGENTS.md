@@ -1,6 +1,6 @@
 # Forja de assets
 
-A forja tem dois geradores programáticos de assets para jogos e aplicativos. Use o [README](README.md) para abrir o painel e localizar a biblioteca central.
+A forja tem três geradores programáticos de assets para jogos e aplicativos: 2D, 3D e áudio. Use o [README](README.md) para abrir o painel e localizar a biblioteca central.
 
 ## O que a Forja tem
 
@@ -15,6 +15,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | `ciclo-de-vida` | Criar, refazer ou revisar um asset de um jogo, ou criar o perfil de estilo de um jogo novo | [abrir](.agents/skills/ciclo-de-vida/SKILL.md) |
 | `alinhar-pixel-art` | Uma imagem de IA vai virar pixel art de grade real e poucas cores | [abrir](.agents/skills/alinhar-pixel-art/SKILL.md) |
 | `instalar-kit-godot` | Levar skills de jogo e verificador para um projeto Godot | [abrir](.agents/skills/instalar-kit-godot/SKILL.md) |
+| `forja-audio` | Música, trilha, som, voz ou editar um arquivo de áudio, inclusive com Suno e ElevenLabs | [abrir](.agents/skills/forja-audio/SKILL.md) |
 | `noct-asset-forge` | Desenhar em código sprites, texturas, ícones e UI (2D) | [abrir](noct-asset-forge-v2.5/.agents/skills/noct-asset-forge/SKILL.md) |
 | `noct-review` | Conferir um PNG exportado ou uma tela montada (2D) | [abrir](noct-asset-forge-v2.5/.agents/skills/noct-review/SKILL.md) |
 | `noct-setup` | Preparar o PC para a Forja 2D, ou algo do ambiente falhou | [abrir](noct-asset-forge-v2.5/.agents/skills/noct-setup/SKILL.md) |
@@ -49,6 +50,11 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | Conferir se um GLB está correto, ou todos de uma pasta | `npm run validar-glb -- <arquivo.glb ou pasta>` | Erros e avisos do formato. Não confere o estilo do jogo |
 | Ver por dentro de um GLB | `npm run inspecionar-glb -- <arquivo.glb>` | Materiais, texturas, clipes, tamanho em metros, triângulos e malha aberta |
 | Comparar dois prints | `npm run comparar-prints -- <antes.png> <depois.png> <diferenca.png>` | Quanto mudou e uma imagem com a mudança em vermelho. Use a mesma câmera, luz e instante |
+| Criar e gerar uma [música por código](noct-music-forge/AGENTS.md) | `npm run forge -- audio novo <jogo> <nome>` e `audio tocar <jogo> <nome>` | OGG, uma faixa por camada, MIDI e conferência |
+| [Modificar um áudio](noct-music-forge/docs/editar.md) ou fazer variações | `npm run forge -- audio editar <entrada> <saida> --tom -3 --variacoes 4` | Áudio novo e a receita. O original fica igual |
+| Fazer uma [voz de teste](noct-music-forge/docs/vozes.md) | `npm run forge -- audio falar "texto" <saida>` ou `audio resmungar <saida>` | Áudio e receita |
+| Guardar áudio do Suno ou do ElevenLabs | `npm run forge -- audio registrar <jogo> <nome> <arquivo> <receita.json>` | Arquivo em `audio/assets/`, com pedido e licença |
+| Testar e medir a Forja de Áudio | `npm run forge -- audio testar` e `audio bench` | Passou ou falhou, e o que mudou nas músicas de referência |
 | Gerar um som retrô | `npm run gerar-som -- <som.json> <saida.wav>`, ou um modelo como `pickupCoin`, `hitHurt` ou `explosion` no lugar do JSON | WAV. Com modelo, sai também o JSON para repetir o mesmo som |
 | Alinhar pixel art de IA | `npm run alinhar -- <entrada> <saida> --cores 24` | PNG na grade, com poucas cores |
 | Instalar o [kit Godot](kits/godot/README.md) num jogo | `npm run kit-godot -- <pasta do projeto> --simular` | Lista do que seria copiado. Sem `--simular`, copia e verifica |
@@ -64,7 +70,7 @@ Procure aqui antes de gerar. Fica em `Assets Libary/` e aparece no painel.
 | `Animations/` | Universal Animation Library 1 e 2, com rig humanoide, em GLB e FBX |
 | `Models/`, `Textures/`, `Masks/` | Kits medievais e de masmorra, texturas retrô, botões de controle e máscaras de luz |
 | `FX/`, `VFX/`, `Smokes/` | Efeitos para Godot, sequências de quadros e fumaça |
-| `Sounds/`, `Voices/` | Efeitos sonoros e vozes prontos. Para um efeito retrô novo, use `gerar-som` |
+| `Sounds/`, `Voices/` | Efeitos sonoros, vozes e os instrumentos da Forja de Áudio. Para um efeito retrô novo, use `gerar-som` |
 | `generated/projects/<jogo>/` | Peças e receitas de cada jogo. Perfil de estilo: [medieval-runner](<Assets Libary/generated/projects/medieval-runner/perfil/perfil.md>) e [penumbra](<Assets Libary/generated/projects/penumbra/perfil/perfil.md>) |
 
 Ferramentas pesquisadas, com as que já estão instaladas: [ferramentas candidatas](docs/ferramentas-candidatas.md).
@@ -75,15 +81,16 @@ Teste, balanceamento e chefes do Medieval Runner Battle: `../Medieval Runner Bat
 
 ## Escolha o projeto e o gerador
 
-1. Use o projeto indicado no pedido ou o projeto já estabelecido na conversa. Se houver ambiguidade, confirme qual projeto deve receber o asset. Na raiz, use `npm run forge -- 2d ...` e `npm run forge -- 3d ...` para trabalhar na biblioteca central.
+1. Use o projeto indicado no pedido ou o projeto já estabelecido na conversa. Se houver ambiguidade, confirme qual projeto deve receber o asset. Na raiz, use `npm run forge -- 2d ...`, `3d ...` e `audio ...` para trabalhar na biblioteca central.
 2. Abra o guia do gerador antes de editar. Para um pedido misto, siga o guia de cada etapa.
 
    | Pedido | Gerador | Guia para agentes |
    | --- | --- | --- |
    | Sprites, texturas, tiles, decals, ícones e UI | NoctAssetForge 2D | [AGENTS.md do 2D](noct-asset-forge-v2.5/AGENTS.md) |
    | Modelos, UV, pintura, rig, animação e exportação GLB | NoctAssetForge 3D | [AGENTS.md do 3D](noct-asset-forge-3d-bb-v2/AGENTS.md) |
+   | Música, voz, efeito sonoro e edição de áudio | Forja de Áudio | [AGENTS.md do áudio](noct-music-forge/AGENTS.md) |
 
-3. Abra `Assets Libary/generated/projects/<projeto>/`. Use `2d/source/` para receitas 2D e `3d/project.json` para localizar as receitas 3D. Leia o `AGENTS.md` e a direção de arte do projeto, quando presentes. Confira o inventário antes de criar outra peça.
+3. Abra `Assets Libary/generated/projects/<projeto>/`. Use `2d/source/` para receitas 2D, `audio/source/` para partituras e `3d/project.json` para localizar as receitas 3D. Leia o `AGENTS.md` e a direção de arte do projeto, quando presentes. Confira o inventário antes de criar outra peça.
 
 ## Ciclo de vida e estilo do jogo
 
@@ -96,6 +103,6 @@ Para textura, ícone ou moldura gerada por IA, use a skill [`alinhar-pixel-art`]
 ## Produção e entrega
 
 - Mantenha fontes, paletas, referências e saídas separadas por projeto. Use referências de outro projeto quando o pedido autorizar. Alterações no código compartilhado (`core/`, `Tools/`, `lib/`) fazem parte da manutenção dos geradores.
-- Guarde produtos oficiais em `2d/assets/` ou `3d/assets/` dentro do projeto escolhido. Áudio e arquivos importados podem ficar nas pastas por tipo da biblioteca compartilhada, fora de `generated/projects/`.
+- Guarde produtos oficiais em `2d/assets/`, `3d/assets/` ou `audio/assets/` dentro do projeto escolhido. Áudio e arquivos importados podem ficar nas pastas por tipo da biblioteca compartilhada, fora de `generated/projects/`.
 - Gere apenas as etapas e os formatos solicitados. Valide a saída com os comandos e critérios visuais do gerador e com as regras do projeto.
 - Entregue a receita e os arquivos gerados. Se o pedido ou o projeto definir integração com uma engine, siga o destino, a nomenclatura e as verificações do projeto. Atualize seu inventário quando houver um definido.

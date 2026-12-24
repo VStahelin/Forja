@@ -1,0 +1,102 @@
+{
+ "tipo": "pincado",
+ "soltura": 2.0,
+ "origem": [
+  "VCSL/Idiophones/Struck Idiophones/Tubular Bells 1"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "normal": [
+   {
+    "arq": "normal_C3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 60.0
+   },
+   {
+    "arq": "normal_C3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 60.0
+   },
+   {
+    "arq": "normal_D3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 62.0
+   },
+   {
+    "arq": "normal_D3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 62.0
+   },
+   {
+    "arq": "normal_E3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 64.0
+   },
+   {
+    "arq": "normal_E3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 64.0
+   },
+   {
+    "arq": "normal_Fs3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 66.0
+   },
+   {
+    "arq": "normal_Fs3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 66.0
+   },
+   {
+    "arq": "normal_Gs3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 68.0
+   },
+   {
+    "arq": "normal_Gs3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 68.0
+   },
+   {
+    "arq": "normal_As3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 70.0
+   },
+   {
+    "arq": "normal_As3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 70.0
+   },
+   {
+    "arq": "normal_C4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 72.0
+   },
+   {
+    "arq": "normal_C4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 72.0
+   },
+   {
+    "arq": "normal_D4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 74.0
+   },
+   {
+    "arq": "normal_D4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 74.0
+   },
+   {
+    "arq": "normal_E4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 76.0
+   },
+   {
+    "arq": "normal_E4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 76.0
+   }
+  ]
+ }
+}

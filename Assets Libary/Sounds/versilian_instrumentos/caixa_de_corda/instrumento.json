@@ -1,0 +1,71 @@
+{
+ "tipo": "percussao",
+ "soltura": 0.3,
+ "origem": [
+  "VCSL/Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Hi",
+  "VCSL/Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "grave": [
+   {
+    "arq": "grave_f1_1.flac",
+    "forca": 0.333
+   },
+   {
+    "arq": "grave_f1_2.flac",
+    "forca": 0.333
+   },
+   {
+    "arq": "grave_f2_1.flac",
+    "forca": 0.667
+   },
+   {
+    "arq": "grave_f2_2.flac",
+    "forca": 0.667
+   },
+   {
+    "arq": "grave_f3_1.flac",
+    "forca": 1.0
+   },
+   {
+    "arq": "grave_f3_2.flac",
+    "forca": 1.0
+   }
+  ],
+  "esteira": [
+   {
+    "arq": "esteira_f1_1.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "esteira_f1_2.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "esteira_f2_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "esteira_f2_2.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "esteira_f3_1.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "esteira_f3_2.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "esteira_f4_1.flac",
+    "forca": 1.0
+   },
+   {
+    "arq": "esteira_f4_2.flac",
+    "forca": 1.0
+   }
+  ]
+ }
+}

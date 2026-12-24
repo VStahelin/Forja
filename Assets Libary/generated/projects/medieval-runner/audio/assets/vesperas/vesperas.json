@@ -1,0 +1,58 @@
+{
+ "titulo": "Vésperas",
+ "bpm": 63.0,
+ "compasso": "4/4",
+ "compassos": 16,
+ "tom": "d dorico",
+ "segundos": 60.952,
+ "loop": true,
+ "camadas": [
+  "base",
+  "melodia"
+ ],
+ "instrumentos": [
+  "coro_a",
+  "coro_o",
+  "orgao_renascenca",
+  "sinos",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "vesperas.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 60.952,
+    "lufs": -19.0,
+    "pico_db": -4.4,
+    "emenda": 0.24,
+    "mono": 0.28
+   }
+  },
+  {
+   "arquivo": "vesperas__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 60.952,
+    "lufs": -19.6,
+    "pico_db": -5.9,
+    "emenda": 0.3,
+    "mono": 0.3
+   }
+  },
+  {
+   "arquivo": "vesperas__melodia.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 60.952,
+    "lufs": -24.6,
+    "pico_db": -12.6,
+    "emenda": 0.46,
+    "mono": 0.22
+   }
+  }
+ ],
+ "avisos": []
+}

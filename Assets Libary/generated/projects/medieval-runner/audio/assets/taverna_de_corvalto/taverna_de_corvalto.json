@@ -1,0 +1,72 @@
+{
+ "titulo": "Taverna de Corvalto",
+ "bpm": 168.0,
+ "compasso": "6/8",
+ "compassos": 32,
+ "tom": "d dorico",
+ "segundos": 34.286,
+ "loop": true,
+ "camadas": [
+  "base",
+  "melodia",
+  "festa"
+ ],
+ "instrumentos": [
+  "adufe",
+  "contrabaixo",
+  "cordas_dedilhadas",
+  "flauta_doce_soprano",
+  "pandeiro",
+  "salterio",
+  "violino_solo"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "taverna_de_corvalto.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 34.286,
+    "lufs": -16.0,
+    "pico_db": -2.2,
+    "emenda": 0.03,
+    "mono": 0.82
+   }
+  },
+  {
+   "arquivo": "taverna_de_corvalto__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 34.286,
+    "lufs": -20.3,
+    "pico_db": -3.0,
+    "emenda": 0.03,
+    "mono": 0.92
+   }
+  },
+  {
+   "arquivo": "taverna_de_corvalto__melodia.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 34.286,
+    "lufs": -18.6,
+    "pico_db": -6.9,
+    "emenda": 0.01,
+    "mono": 0.78
+   }
+  },
+  {
+   "arquivo": "taverna_de_corvalto__festa.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 34.286,
+    "lufs": -26.7,
+    "pico_db": -8.7,
+    "emenda": 0.15,
+    "mono": 0.94
+   }
+  }
+ ],
+ "avisos": []
+}

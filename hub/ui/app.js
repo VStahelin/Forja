@@ -43,7 +43,7 @@ const categoryDescriptions = {
   '@generated': 'Saídas das duas forjas reunidas por projeto.',
 };
 const state = {
-  screen: ['2d', '3d'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'library',
+  screen: ['2d', '3d', 'audio'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'library',
   entries: [], categories: [], work: { projects: [], two: [], three: [], origins: {} },
   category: localStorage.getItem('forge-category') || '', origin: '', pack: '', search: '', layout: 'grid', file: '', playing: '', auxiliary: false,
   modelDetail: '', modelPreview: '',
@@ -54,6 +54,7 @@ let inspectorController;
 let effectThumbnails;
 let animationController;
 let galleryObserver;
+let audioController;
 
 function esc(value = '') {
   return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
@@ -97,10 +98,12 @@ function renderSidebar() {
       ${navButton('Biblioteca', 'library', 'library')}
       ${navButton('Forja 2D', 'image', '2d')}
       ${navButton('Forja 3D', 'box', '3d')}
+      ${navButton('Áudio', 'sound', 'audio')}
     </nav>`;
 }
 
 function render() {
+  audioController?.abort();
   renderSidebar();
   if (state.screen === 'library') renderLibrary();
   else {
@@ -108,7 +111,8 @@ function render() {
     effectThumbnails?.abort();
     animationController?.abort();
       galleryObserver?.disconnect();
-    renderWorkbench();
+    if (state.screen === 'audio') renderAudio();
+    else renderWorkbench();
   }
 }
 
@@ -513,6 +517,17 @@ document.querySelector('#stop-audio').addEventListener('click', () => {
   syncAudioButtons();
 });
 
+function renderAudio() {
+  audioController = new AbortController();
+  const { signal } = audioController;
+  audio.pause();
+  transport.hidden = true;
+  main.innerHTML = '<div class="page" id="audio-forge"><p class="loading">Abrindo a Forja de Áudio…</p></div>';
+  const target = document.querySelector('#audio-forge');
+  import('/audio.js').then(({ audioForge }) => { if (!signal.aborted) return audioForge(target, { api, post, esc, svg, announce }, signal); })
+    .catch(error => { if (!signal.aborted) target.textContent = error.message; });
+}
+
 function renderWorkbench() {
   const engine = state.screen;
   const url = new URL(state.work.origins[engine] || location.origin);
@@ -688,7 +703,7 @@ refresh().then(render).catch(error => {
 
 let uiVersion;
 async function checkVersion() {
-  if (document.hidden || dialog.open || !audio.paused) return;
+  if (document.hidden || dialog.open || !audio.paused || document.querySelector('.af-play[aria-pressed="true"]')) return;
   try {
     const { version } = await api('/api/version');
     if (uiVersion && version !== uiVersion) location.reload();

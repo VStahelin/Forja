@@ -1,0 +1,30 @@
+{
+ "tipo": "percussao",
+ "soltura": 0.3,
+ "origem": [
+  "VCSL/Idiophones/Struck Idiophones/Tambourine 1"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "normal": [
+   {
+    "arq": "normal_f1_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "normal_f2_1.flac",
+    "forca": 1.0
+   }
+  ],
+  "chacoalho": [
+   {
+    "arq": "chacoalho_f1_1.flac",
+    "forca": 1.0
+   },
+   {
+    "arq": "chacoalho_f1_2.flac",
+    "forca": 1.0
+   }
+  ]
+ }
+}

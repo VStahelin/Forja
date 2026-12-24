@@ -1,0 +1,125 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.25,
+ "origem": [
+  "VCSL/Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow",
+  "VCSL/Chordophones/Zithers/Psaltery, Bowed and Plucked/Spiccato"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_As3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 70.001
+   },
+   {
+    "arq": "sustenta_C4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 71.967
+   },
+   {
+    "arq": "sustenta_D4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 73.959
+   },
+   {
+    "arq": "sustenta_E4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 75.999
+   },
+   {
+    "arq": "sustenta_Fs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 78.012
+   },
+   {
+    "arq": "sustenta_Gs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 79.983
+   },
+   {
+    "arq": "sustenta_As4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 82.013
+   },
+   {
+    "arq": "sustenta_C5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 84.011
+   },
+   {
+    "arq": "sustenta_D5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 86.006
+   },
+   {
+    "arq": "sustenta_E5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 88.025
+   },
+   {
+    "arq": "sustenta_Fs5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 89.979
+   }
+  ],
+  "curta": [
+   {
+    "arq": "curta_As3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 70.051
+   },
+   {
+    "arq": "curta_C4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 72.05
+   },
+   {
+    "arq": "curta_D4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 74.025
+   },
+   {
+    "arq": "curta_E4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 76.013
+   },
+   {
+    "arq": "curta_Fs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 77.997
+   },
+   {
+    "arq": "curta_Gs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 80.012
+   },
+   {
+    "arq": "curta_As4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 82.002
+   },
+   {
+    "arq": "curta_C5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 84.008
+   },
+   {
+    "arq": "curta_D5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 86.018
+   },
+   {
+    "arq": "curta_E5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 88.002
+   },
+   {
+    "arq": "curta_Fs5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 90.004
+   }
+  ]
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.15,
+ "origem": [
+  "VSCO-2-CE/Strings/Solo Violin/Arco Vib"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_G3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 54.968
+   },
+   {
+    "arq": "sustenta_G3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 54.986
+   },
+   {
+    "arq": "sustenta_A3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 57.045
+   },
+   {
+    "arq": "sustenta_A3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 57.032
+   },
+   {
+    "arq": "sustenta_C4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 60.215
+   },
+   {
+    "arq": "sustenta_C4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 59.917
+   },
+   {
+    "arq": "sustenta_E4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 64.065
+   },
+   {
+    "arq": "sustenta_E4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 64.035
+   },
+   {
+    "arq": "sustenta_G4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 66.979
+   },
+   {
+    "arq": "sustenta_G4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 67.024
+   },
+   {
+    "arq": "sustenta_A4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 69.025
+   },
+   {
+    "arq": "sustenta_A4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 69.149
+   },
+   {
+    "arq": "sustenta_C5_f1_1.flac",
+    "forca": 0.5,
+    "midi": 71.996
+   },
+   {
+    "arq": "sustenta_C5_f2_1.flac",
+    "forca": 1.0,
+    "midi": 71.984
+   },
+   {
+    "arq": "sustenta_E5_f1_1.flac",
+    "forca": 0.5,
+    "midi": 76.067
+   },
+   {
+    "arq": "sustenta_E5_f2_1.flac",
+    "forca": 1.0,
+    "midi": 76.181
+   },
+   {
+    "arq": "sustenta_G5_f1_1.flac",
+    "forca": 0.5,
+    "midi": 79.032
+   },
+   {
+    "arq": "sustenta_G5_f2_1.flac",
+    "forca": 1.0,
+    "midi": 79.063
+   },
+   {
+    "arq": "sustenta_A5_f1_1.flac",
+    "forca": 0.5,
+    "midi": 80.972
+   },
+   {
+    "arq": "sustenta_A5_f2_1.flac",
+    "forca": 1.0,
+    "midi": 81.034
+   },
+   {
+    "arq": "sustenta_C6_f1_1.flac",
+    "forca": 0.5,
+    "midi": 84.009
+   },
+   {
+    "arq": "sustenta_C6_f2_1.flac",
+    "forca": 1.0,
+    "midi": 83.986
+   },
+   {
+    "arq": "sustenta_E6_f1_1.flac",
+    "forca": 0.5,
+    "midi": 88.059
+   },
+   {
+    "arq": "sustenta_E6_f2_1.flac",
+    "forca": 1.0,
+    "midi": 88.139
+   },
+   {
+    "arq": "sustenta_G6_f1_1.flac",
+    "forca": 0.5,
+    "midi": 91.024
+   },
+   {
+    "arq": "sustenta_G6_f2_1.flac",
+    "forca": 1.0,
+    "midi": 90.928
+   },
+   {
+    "arq": "sustenta_A6_f1_1.flac",
+    "forca": 0.5,
+    "midi": 92.959
+   },
+   {
+    "arq": "sustenta_A6_f2_1.flac",
+    "forca": 1.0,
+    "midi": 93.046
+   },
+   {
+    "arq": "sustenta_C7_f1_1.flac",
+    "forca": 0.5,
+    "midi": 96.022
+   },
+   {
+    "arq": "sustenta_C7_f2_1.flac",
+    "forca": 1.0,
+    "midi": 95.857
+   }
+  ]
+ }
+}

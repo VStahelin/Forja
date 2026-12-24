@@ -1,10 +1,11 @@
 import { launch, projects, projectPath } from './workspace.mjs';
 
 const [engine, operation, ...rest] = process.argv.slice(2);
-if (!['2d', '3d'].includes(engine) || !operation || operation === '--help') {
+if (!['2d', '3d', 'audio'].includes(engine) || !operation || (operation === '--help' && engine !== 'audio')) {
   console.log('2D: npm run forge -- 2d <new-project|new-asset|new-sandbox|list|check|export|inspect|capture> ...');
   console.log('3D: npm run forge -- 3d <init|model|uv|texture|animation|export|status|view|...> <projeto> [opções]');
   console.log('3D avançado: npm run forge -- 3d raw <argumentos do CLI, incluindo caminhos absolutos>');
+  console.log('Áudio: npm run forge -- audio <novo|tocar|lista|instrumentos|conferir|editar|falar|resmungar|registrar|bench|testar> ...');
 } else {
   try {
     let args = [operation, ...rest];

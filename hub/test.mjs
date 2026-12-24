@@ -4,17 +4,18 @@ import { once } from 'node:events';
 import { mkdir, mkdtemp, readFile, rm, utimes, writeFile } from 'node:fs/promises';
 import { join, sep } from 'node:path';
 import { createRequire } from 'node:module';
-import { forge2d, root } from './workspace.mjs';
+import { forge2d, library as realLibrary, root } from './workspace.mjs';
 
 const { chromium } = createRequire(join(forge2d, 'package.json'))('playwright');
 const runtime = join(root, '.runtime');
 await mkdir(runtime, { recursive: true });
+const instruments = join(realLibrary, 'Sounds', 'versilian_instrumentos');
 const library = await mkdtemp(join(runtime, 'hub-test-'));
 const child = spawn(process.execPath, ['hub/server.mjs'], {
   cwd: root,
   windowsHide: true,
   stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
-  env: { ...process.env, ASSET_LIBRARY_ROOT: library, FORGE_PORT: '0', PYTHONDONTWRITEBYTECODE: '1' },
+  env: { ...process.env, ASSET_LIBRARY_ROOT: library, FORGE_INSTRUMENTOS: instruments, FORGE_PORT: '0', PYTHONDONTWRITEBYTECODE: '1' },
 });
 child.stderr.pipe(process.stderr);
 const exited = once(child, 'exit');
@@ -60,6 +61,17 @@ try {
   for (const step of ['model', 'uv', 'texture', 'animation', 'export']) await job('3d', step, { asset: 'crate' });
   const glb = await readFile(join(projectDir, '3d', 'assets', 'crate', 'exports', 'crate.glb'));
   assert.equal(glb.subarray(0, 4).toString(), 'glTF');
+  // Áudio: uma partitura pequena com duas camadas, tocada com os instrumentos do acervo.
+  await mkdir(join(projectDir, 'audio', 'source'), { recursive: true });
+  await writeFile(join(projectDir, 'audio', 'source', 'tema.py'), `from musica import Musica
+m = Musica("Tema de teste", bpm=120, compassos=2, tom="d dorico")
+m.trilha("harpa", "harpa", camada="base").toca(1, "d4:1 a4 f4 a4 | d4 a4 f4 a4 |")
+m.trilha("flauta", "flauta_doce_tenor", camada="melodia").toca(1, "a4:2 g4 | f4 d4 |")
+`);
+  await job('audio', 'tocar', { asset: 'tema' });
+  const songs = await request('/api/audio');
+  assert.equal(songs.projetos[0].itens[0].camadas.length, 2);
+  assert.equal(songs.historico[0].estado, 'pronto');
   const workbench = await request('/api/workbench');
   assert.deepEqual(workbench.projects, [project]);
   assert.equal(workbench.three[0].id, project);
@@ -179,8 +191,15 @@ draw_pass_1 = SubResource("mesh")
   await utimes(join(projectDir, '3d', 'assets', 'crate', 'model.bbmodel'), future + 4, future + 4);
   await three.locator('#gallery-grid .model-card:first-child[title="assets/crate/model.bbmodel"]').click();
   await three.getByRole('tab', { name: 'Rig', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Áudio', exact: true }).click();
+  await page.getByRole('heading', { name: 'Tema de teste' }).waitFor();
+  assert.equal(await page.locator('.af-track').count(), 2);
+  await page.getByRole('button', { name: 'melodia', exact: true }).click();
+  assert.equal(await page.locator('.af-track.off').count(), 1);
+  await page.getByRole('button', { name: 'Ouvir' }).click();
+  await page.getByRole('button', { name: 'Parar' }).waitFor();
   assert.deepEqual(pageErrors, []);
-  console.log('Workspace OK: visualizadores originais, detalhes 2D e rig 3D.');
+  console.log('Workspace OK: visualizadores originais, detalhes 2D, rig 3D e camadas de áudio.');
 } finally {
   await browser?.close();
   if (child.connected) child.disconnect();

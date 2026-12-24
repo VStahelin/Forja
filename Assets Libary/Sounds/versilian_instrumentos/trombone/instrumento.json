@@ -1,0 +1,122 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.2,
+ "origem": [
+  "VSCO-2-CE/Brass/Tenor Trombone/sus"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_As0_f1_1.flac",
+    "forca": 0.5,
+    "midi": 34.003
+   },
+   {
+    "arq": "sustenta_As0_f2_1.flac",
+    "forca": 1.0,
+    "midi": 34.005
+   },
+   {
+    "arq": "sustenta_Cs1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 36.998
+   },
+   {
+    "arq": "sustenta_Cs1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 36.998
+   },
+   {
+    "arq": "sustenta_Ds1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 39.01
+   },
+   {
+    "arq": "sustenta_Ds1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 39.0
+   },
+   {
+    "arq": "sustenta_F1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 41.001
+   },
+   {
+    "arq": "sustenta_F1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 40.995
+   },
+   {
+    "arq": "sustenta_As1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 45.995
+   },
+   {
+    "arq": "sustenta_As1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 45.999
+   },
+   {
+    "arq": "sustenta_D2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 49.998
+   },
+   {
+    "arq": "sustenta_D2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 49.998
+   },
+   {
+    "arq": "sustenta_F2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 52.996
+   },
+   {
+    "arq": "sustenta_F2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 53.0
+   },
+   {
+    "arq": "sustenta_C3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 60.002
+   },
+   {
+    "arq": "sustenta_C3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 60.002
+   },
+   {
+    "arq": "sustenta_Cs3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 60.998
+   },
+   {
+    "arq": "sustenta_Cs3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 60.999
+   },
+   {
+    "arq": "sustenta_Ds3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 62.998
+   },
+   {
+    "arq": "sustenta_Ds3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 63.0
+   },
+   {
+    "arq": "sustenta_F3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 64.994
+   },
+   {
+    "arq": "sustenta_F3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 64.999
+   }
+  ]
+ }
+}

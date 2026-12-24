@@ -1,0 +1,67 @@
+{
+ "tipo": "pincado",
+ "soltura": 0.5,
+ "origem": [
+  "VCSL/Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "normal": [
+   {
+    "arq": "normal_As3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 70.068
+   },
+   {
+    "arq": "normal_C4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 72.027
+   },
+   {
+    "arq": "normal_D4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 74.014
+   },
+   {
+    "arq": "normal_E4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 76.031
+   },
+   {
+    "arq": "normal_Fs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 78.031
+   },
+   {
+    "arq": "normal_Gs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 80.007
+   },
+   {
+    "arq": "normal_As4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 82.043
+   },
+   {
+    "arq": "normal_C5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 84.008
+   },
+   {
+    "arq": "normal_D5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 86.057
+   },
+   {
+    "arq": "normal_E5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 88.022
+   },
+   {
+    "arq": "normal_Fs5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 90.048
+   }
+  ]
+ }
+}

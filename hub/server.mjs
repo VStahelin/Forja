@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { startEngines } from './engines.mjs';
+import { audioState } from './audio.mjs';
 import { getCategories, httpError, importFile, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
 import { forge3d, idPattern, launch, library, projects, projectPath, sourcePattern } from './workspace.mjs';
 
@@ -16,6 +17,7 @@ const files = {
   '/model.js': [join(ui, 'model.js'), 'text/javascript'],
   '/media-tools.js': [join(ui, 'media-tools.js'), 'text/javascript'],
   '/animations.js': [join(ui, 'animations.js'), 'text/javascript'],
+  '/audio.js': [join(ui, 'audio.js'), 'text/javascript'],
   '/vendor/three.min.js': [join(forge3d, 'Tools/viewer/vendor/three.min.js'), 'text/javascript'],
   '/vendor/GLTFLoader.js': [join(forge3d, 'Tools/viewer/vendor/GLTFLoader.js'), 'text/javascript'],
   '/vendor/OrbitControls.js': [join(forge3d, 'Tools/viewer/vendor/OrbitControls.js'), 'text/javascript'],
@@ -71,7 +73,7 @@ async function checkProjectDirectory(id, engine) {
 
 async function job(input) {
   const { engine, project, action, asset } = input;
-  if (!['2d', '3d'].includes(engine) || typeof project !== 'string' || !idPattern.test(project)
+  if (!['2d', '3d', 'audio'].includes(engine) || typeof project !== 'string' || !idPattern.test(project)
     || /^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/i.test(project)) {
     throw httpError(400, 'Informe um identificador de projeto válido.');
   }
@@ -79,7 +81,9 @@ async function job(input) {
     && (engine === '2d' ? sourcePattern.test(asset) : idPattern.test(asset))
     && !asset.split('/').some(part => /^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/i.test(part));
   let args;
-  if (engine === '2d') {
+  if (engine === 'audio') {
+    if (action === 'tocar' && validAsset) args = ['tocar', project, asset];
+  } else if (engine === '2d') {
     if (action === 'init') args = ['new-project', project, '--style'];
     if (action === 'create' && validAsset && ['brush', 'pixel'].includes(input.mode)) {
       const size = input.size || '128x128';
@@ -127,10 +131,10 @@ async function job(input) {
   running.add(key);
   try {
     await checkProjectDirectory(project, engine);
-    const existing = engine === '3d' ? 'project.json' : 'source/_theme.ts';
+    const existing = { '3d': 'project.json', '2d': 'source/_theme.ts', audio: `source/${asset}.py` }[engine];
     if (action !== 'init' && !(await lstat(join(projectPath(project, engine), existing)).catch(error => {
       if (error.code !== 'ENOENT') throw error;
-    }))?.isFile()) throw httpError(404, 'Ative o gerador neste projeto primeiro.');
+    }))?.isFile()) throw httpError(404, engine === 'audio' ? 'Esta música não tem partitura.' : 'Ative o gerador neste projeto primeiro.');
     return await run(engine, args);
   } finally { running.delete(key); }
 }
@@ -174,6 +178,7 @@ const server = createServer(async (request, response) => {
     }
     if (method === 'GET' && url.pathname === '/api/metadata') return json(response, await readMetadata(url.searchParams.get('path')));
     if (method === 'GET' && url.pathname === '/api/workbench') return json(response, await workbench());
+    if (method === 'GET' && url.pathname === '/api/audio') return json(response, await audioState());
     if (method === 'POST' && url.pathname === '/api/job') return json(response, await job(await body(request)));
     if (method === 'PUT' && url.pathname === '/api/import') {
       return json(response, await importFile(url.searchParams.get('path'), request), 201);

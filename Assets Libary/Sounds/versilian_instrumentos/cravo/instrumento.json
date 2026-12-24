@@ -1,0 +1,172 @@
+{
+ "tipo": "pincado",
+ "soltura": 0.15,
+ "origem": [
+  "VCSL/Chordophones/Zithers/Harpsichord, Italian/Sustains/stop1"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "normal": [
+   {
+    "arq": "normal_Fs0_f1_1.flac",
+    "forca": 1.0,
+    "midi": 30.05
+   },
+   {
+    "arq": "normal_Gs0_f1_1.flac",
+    "forca": 1.0,
+    "midi": 32.028
+   },
+   {
+    "arq": "normal_As0_f1_1.flac",
+    "forca": 1.0,
+    "midi": 34.043
+   },
+   {
+    "arq": "normal_B0_f1_1.flac",
+    "forca": 1.0,
+    "midi": 35.029
+   },
+   {
+    "arq": "normal_Cs1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 37.077
+   },
+   {
+    "arq": "normal_Ds1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 39.049
+   },
+   {
+    "arq": "normal_E1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 40.036
+   },
+   {
+    "arq": "normal_Fs1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 42.025
+   },
+   {
+    "arq": "normal_Gs1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 44.078
+   },
+   {
+    "arq": "normal_As1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 46.008
+   },
+   {
+    "arq": "normal_B1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 47.097
+   },
+   {
+    "arq": "normal_Cs2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 49.072
+   },
+   {
+    "arq": "normal_Ds2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 51.101
+   },
+   {
+    "arq": "normal_E2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 52.137
+   },
+   {
+    "arq": "normal_Fs2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 54.076
+   },
+   {
+    "arq": "normal_Gs2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 56.09
+   },
+   {
+    "arq": "normal_As2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 58.117
+   },
+   {
+    "arq": "normal_B2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 59.097
+   },
+   {
+    "arq": "normal_Cs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 61.089
+   },
+   {
+    "arq": "normal_Ds3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 63.099
+   },
+   {
+    "arq": "normal_E3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 64.055
+   },
+   {
+    "arq": "normal_Fs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 66.05
+   },
+   {
+    "arq": "normal_Gs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 68.098
+   },
+   {
+    "arq": "normal_As3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 70.066
+   },
+   {
+    "arq": "normal_B3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 71.059
+   },
+   {
+    "arq": "normal_Cs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 73.066
+   },
+   {
+    "arq": "normal_Ds4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 75.04
+   },
+   {
+    "arq": "normal_E4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 76.039
+   },
+   {
+    "arq": "normal_Fs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 78.026
+   },
+   {
+    "arq": "normal_Gs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 79.983
+   },
+   {
+    "arq": "normal_As4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 82.094
+   },
+   {
+    "arq": "normal_B4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 83.05
+   }
+  ]
+ }
+}

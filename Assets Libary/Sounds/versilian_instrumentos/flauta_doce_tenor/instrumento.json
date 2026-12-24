@@ -1,0 +1,145 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.11,
+ "origem": [
+  "VCSL/Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato",
+  "VCSL/Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_C3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 60.053
+   },
+   {
+    "arq": "sustenta_D3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 62.017
+   },
+   {
+    "arq": "sustenta_E3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 64.003
+   },
+   {
+    "arq": "sustenta_Fs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 65.971
+   },
+   {
+    "arq": "sustenta_G3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 67.096
+   },
+   {
+    "arq": "sustenta_A3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 69.024
+   },
+   {
+    "arq": "sustenta_B3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 70.958
+   },
+   {
+    "arq": "sustenta_C4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 71.987
+   },
+   {
+    "arq": "sustenta_D4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 73.975
+   },
+   {
+    "arq": "sustenta_E4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 75.977
+   },
+   {
+    "arq": "sustenta_Fs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 77.948
+   },
+   {
+    "arq": "sustenta_G4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 78.993
+   },
+   {
+    "arq": "sustenta_A4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 81.036
+   },
+   {
+    "arq": "sustenta_B4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 82.959
+   }
+  ],
+  "curta": [
+   {
+    "arq": "curta_C3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 60.15
+   },
+   {
+    "arq": "curta_D3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 61.983
+   },
+   {
+    "arq": "curta_E3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 64.083
+   },
+   {
+    "arq": "curta_Fs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 65.972
+   },
+   {
+    "arq": "curta_Gs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 68.079
+   },
+   {
+    "arq": "curta_As3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 69.976
+   },
+   {
+    "arq": "curta_C4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 72.075
+   },
+   {
+    "arq": "curta_D4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 74.021
+   },
+   {
+    "arq": "curta_E4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 75.993
+   },
+   {
+    "arq": "curta_Fs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 77.906
+   },
+   {
+    "arq": "curta_Gs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 80.057
+   },
+   {
+    "arq": "curta_B4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 83.039
+   }
+  ]
+ }
+}

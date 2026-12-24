@@ -1,0 +1,70 @@
+{
+ "tipo": "percussao",
+ "soltura": 0.3,
+ "origem": [
+  "VCSL/Membranophones/Struck Membranophones/Frame Drum"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "grave": [
+   {
+    "arq": "grave_f1_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "grave_f1_2.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "grave_f2_1.flac",
+    "forca": 1.0
+   },
+   {
+    "arq": "grave_f2_2.flac",
+    "forca": 1.0
+   }
+  ],
+  "agudo": [
+   {
+    "arq": "agudo_f1_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "agudo_f1_2.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "agudo_f2_1.flac",
+    "forca": 1.0
+   },
+   {
+    "arq": "agudo_f2_2.flac",
+    "forca": 1.0
+   }
+  ],
+  "abafado": [
+   {
+    "arq": "abafado_f1_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "abafado_f1_2.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "abafado_f2_1.flac",
+    "forca": 1.0
+   },
+   {
+    "arq": "abafado_f2_2.flac",
+    "forca": 1.0
+   }
+  ],
+  "mao": [
+   {
+    "arq": "mao_f1_1.flac",
+    "forca": 1.0
+   }
+  ]
+ }
+}
