@@ -3824,6 +3824,138 @@
         }
       },
       "default_variant": "default"
+    },
+    "prop_planta_flor_do_sol_01": {
+      "name": "prop_planta_flor_do_sol_01",
+      "model": "assets/prop_planta_flor_do_sol_01/model.bbmodel",
+      "scripts": "scripts/prop_planta_flor_do_sol_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_planta_flor_do_sol_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_planta_urtiga_brasa_01": {
+      "name": "prop_planta_urtiga_brasa_01",
+      "model": "assets/prop_planta_urtiga_brasa_01/model.bbmodel",
+      "scripts": "scripts/prop_planta_urtiga_brasa_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_planta_urtiga_brasa_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_planta_cicuta_mansa_01": {
+      "name": "prop_planta_cicuta_mansa_01",
+      "model": "assets/prop_planta_cicuta_mansa_01/model.bbmodel",
+      "scripts": "scripts/prop_planta_cicuta_mansa_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_planta_cicuta_mansa_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_vaso_lavanda_01": {
+      "name": "prop_botica_vaso_lavanda_01",
+      "model": "assets/prop_botica_vaso_lavanda_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_vaso_lavanda_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_vaso_lavanda_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_vaso_dedaleira_01": {
+      "name": "prop_botica_vaso_dedaleira_01",
+      "model": "assets/prop_botica_vaso_dedaleira_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_vaso_dedaleira_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_vaso_dedaleira_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_vaso_papoula_01": {
+      "name": "prop_botica_vaso_papoula_01",
+      "model": "assets/prop_botica_vaso_papoula_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_vaso_papoula_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_vaso_papoula_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_vaso_samambaia_01": {
+      "name": "prop_botica_vaso_samambaia_01",
+      "model": "assets/prop_botica_vaso_samambaia_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_vaso_samambaia_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_vaso_samambaia_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_vaso_sino_da_noite_01": {
+      "name": "prop_botica_vaso_sino_da_noite_01",
+      "model": "assets/prop_botica_vaso_sino_da_noite_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_vaso_sino_da_noite_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_vaso_sino_da_noite_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_tufo_violeta_01": {
+      "name": "prop_botica_tufo_violeta_01",
+      "model": "assets/prop_botica_tufo_violeta_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_tufo_violeta_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_tufo_violeta_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_tufo_malmequer_01": {
+      "name": "prop_botica_tufo_malmequer_01",
+      "model": "assets/prop_botica_tufo_malmequer_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_tufo_malmequer_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_tufo_malmequer_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_maco_lavanda_01": {
+      "name": "prop_botica_maco_lavanda_01",
+      "model": "assets/prop_botica_maco_lavanda_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_maco_lavanda_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_maco_lavanda_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_botica_maco_ervas_01": {
+      "name": "prop_botica_maco_ervas_01",
+      "model": "assets/prop_botica_maco_ervas_01/model.bbmodel",
+      "scripts": "scripts/prop_botica_maco_ervas_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_botica_maco_ervas_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }

@@ -49,3 +49,5 @@ Estados: A fazer, Conceito, Gerado, Na cena, Testado.
 [Peças do Guerreiro, leva 1](lotes/2026-12-23-itens-guerreiro.md) · 5 peças e 6 ícones · No jogo · aguardando revisão do Vitor
 
 [Lojas da vila por nível](lotes/2026-12-24-lojas-nivel.md) · 14 peças · No jogo · aguardando revisão do Vitor
+
+[Plantas da botânica](lotes/2026-12-24-botanica.md) · 12 plantas e a casa sem as ervas antigas · No jogo · aguardando revisão do Vitor

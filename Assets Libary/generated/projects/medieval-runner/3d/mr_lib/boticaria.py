@@ -3,6 +3,9 @@
 Térreo de pedra, sobrado de enxaimel avançado e torto, torrinha de canto com chapéu em cone e
 estufa de vidro na lateral direita. As plantas de Aldramar só crescem com luz artificial, por isso
 a estufa tem lanternas de cultivo sobre as bancadas. Usa os sólidos de casas_base.py.
+
+As plantas são peças soltas (mr_lib/botanica_vasos.py), colocadas na cena da praça. As ervas simples de antes
+continuam sendo sorteadas, mas não viram malha: `lugares` guarda onde cada uma ficava, e o resto da casa não muda.
 """
 from __future__ import annotations
 
@@ -33,8 +36,12 @@ TAN = math.tan(math.pi / 8)
 class Casa(Obra):
     """`torto` é uma deformação afim por trecho; as faces continuam planas."""
     torto = None
+    oculto = False      # conta e sorteia, sem criar a malha
 
     def solid(self, mat, verts, faces):
+        if self.oculto:
+            self.n += 1
+            return
         if self.torto:
             verts = [self.torto(v) for v in verts]
         super().solid(mat, verts, faces)
@@ -66,6 +73,17 @@ def folha(h, p, d, comp, larg, mat):
             [(0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)])
 
 
+def solta(f):
+    """Peça que hoje é um modelo à parte: anota o lugar e não desenha."""
+    def g(h, x, y, z, *a, **k):
+        h.lugares.append((h.part, f.__name__, tuple(round(c, 3) for c in (h.torto or (lambda v: v))((x, y, z)))))
+        h.oculto = True
+        f(h, x, y, z, *a, **k)
+        h.oculto = False
+    return g
+
+
+@solta
 def erva(h, x, y, z, alt, mat, n=6, flor=None):
     f0 = h.rng.uniform(0, 6.28)
     for i in range(n):
@@ -79,11 +97,20 @@ def erva(h, x, y, z, alt, mat, n=6, flor=None):
             h.obox(flor, q, (norm((1, 1, 0)), norm((-1, 1, 0)), (0, 0, 1)), (0.045, 0.045, 0.045))
 
 
+@solta
 def vaso(h, x, y, z, r=0.13, a=0.2):
     v = [(x + q * s * math.cos((i + .5) * math.pi / 3), yy, z + q * s * math.sin((i + .5) * math.pi / 3))
          for yy, q, s in ((y, r, 0.72), (y + a, r, 1.0)) for i in range(6)]
     f = [(0, i, i + 1) for i in range(1, 5)] + [(6, 6 + i, 7 + i) for i in range(1, 5)]
     h.solid('barro', v, f + [(i, (i + 1) % 6, 6 + (i + 1) % 6, 6 + i) for i in range(6)])
+
+
+@solta
+def maco(h, x, y, z, i):
+    h.aabb('sign', x - 0.035, x + 0.035, y - 0.15, y, z - 0.035, z + 0.035)
+    for k in range(5):
+        a = k * 1.26 + i
+        folha(h, (x, y - 0.1, z), (0.3 * math.cos(a), -1, 0.3 * math.sin(a)), 0.36, 0.06, ('folha', 'seca', 'folhb')[(i + k // 3) % 3])
 
 
 def lanterna(h, x, y, z):
@@ -468,11 +495,7 @@ def aderecos(h):
     for x in (-2.0, -0.67):
         h.aabb('iron', x - 0.012, x + 0.012, 2.96, 3.24, Z1 + 0.31, Z1 + 0.335)
     for i in range(5):
-        x, y, z = -1.88 + i * 0.27, 2.93, Z1 + 0.325
-        h.aabb('sign', x - 0.035, x + 0.035, y - 0.15, y, z - 0.035, z + 0.035)
-        for k in range(5):
-            a = k * 1.26 + i
-            folha(h, (x, y - 0.1, z), (0.3 * math.cos(a), -1, 0.3 * math.sin(a)), 0.36, 0.06, ('folha', 'seca', 'folhb')[(i + k // 3) % 3])
+        maco(h, -1.88 + i * 0.27, 2.93, Z1 + 0.325, i)
     h.part = 'Barris'
     h.cask(-2.75, Z1 + 0.62, r=0.27, h=0.7)
     erva(h, -2.75, 0.7, Z1 + 0.62, 0.62, 'folha', 8, 'florb')
@@ -507,6 +530,7 @@ def build(name):
     b.add_group('root')
     h = Casa(b)
     h.rng.seed(2312)
+    h.lugares = []
     terreo(h)
     andar(h)
     telhado(h)
@@ -515,4 +539,5 @@ def build(name):
     estufa(h)
     placa(h)
     aderecos(h)
+    b.lugares = h.lugares
     return b
