@@ -7,6 +7,8 @@ const transport = document.querySelector('#transport');
 const names = { Textures: 'Texturas', Models: 'Modelos 3D', Animations: 'Rigs e animações', Masks: 'Máscaras', Smokes: 'Fumaça', Sounds: 'Sons', Voices: 'Vozes', VFX: 'VFX', FX: 'FX', Text: 'Textos', Other: 'Outros', '@generated': 'Gerados' };
 const labelOf = category => names[category] || category;
 const icons = {
+  comment: 'M4 4h16v12H9l-5 4z',
+  board: 'M3 4h18v16H3zM9 4v16m6-16v16M5 8h2m4 0h2m4 0h2M5 12h2m6 0h-2',
   forge: 'M12 2 3 7v10l9 5 9-5V7L12 2Zm0 10L3 7m9 5 9-5m-9 5v10m-4-8 4 2 4-2',
   library: 'M4 5h4v15H4zm6 0h4v15h-4zM17 5l4 14-4 1-3-14z',
   image: 'M4 4h16v16H4zm0 13 5-5 4 4 3-3 4 4m-5-8h.01',
@@ -46,7 +48,7 @@ const categoryDescriptions = {
   '@generated': 'Saídas das duas forjas reunidas por projeto.',
 };
 const state = {
-  screen: ['2d', '3d', 'audio'].includes(location.hash.slice(1).split('/')[0]) ? location.hash.slice(1).split('/')[0] : 'library',
+  screen: ['2d', '3d', 'audio', 'projetos'].includes(location.hash.slice(1).split('/')[0]) ? location.hash.slice(1).split('/')[0] : 'library',
   entries: [], categories: [], work: { projects: [], two: [], three: [], origins: {} },
   category: localStorage.getItem('forge-category') || '', origin: '', pack: '', search: '', layout: 'grid', file: '', playing: '', auxiliary: false,
   modelDetail: '', modelPreview: '',
@@ -58,6 +60,7 @@ let effectThumbnails;
 let animationController;
 let galleryObserver;
 let audioController;
+let boardController;
 
 function esc(value = '') {
   return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
@@ -102,11 +105,13 @@ function renderSidebar() {
       ${navButton('Forja 2D', 'image', '2d')}
       ${navButton('Forja 3D', 'box', '3d')}
       ${navButton('Forja Music', 'sound', 'audio')}
+      ${navButton('Projetos', 'board', 'projetos')}
     </nav>`;
 }
 
 function render() {
   audioController?.abort();
+  boardController?.abort();
   renderSidebar();
   if (state.screen === 'library') renderLibrary();
   else {
@@ -114,7 +119,17 @@ function render() {
     effectThumbnails?.abort();
     animationController?.abort();
       galleryObserver?.disconnect();
-    if (state.screen === 'audio') renderAudio();
+    if (state.screen === 'projetos') {
+      audio.pause();
+      transport.hidden = true;
+      boardController = new AbortController();
+      const { signal } = boardController;
+      main.innerHTML = '<div class="kb"><p class="loading">Abrindo projetos…</p></div>';
+      const target = main.firstElementChild;
+      import('/kanban.js').then(({ mount }) => {
+        if (!signal.aborted) return mount(target, { post, esc, svg, announce, signal });
+      }).catch(error => { if (!signal.aborted) target.textContent = error.message; });
+    } else if (state.screen === 'audio') renderAudio();
     else renderWorkbench();
   }
 }
@@ -707,7 +722,7 @@ refresh().then(render).catch(error => {
 
 let uiVersion;
 async function checkVersion() {
-  if (document.hidden || dialog.open || !audio.paused || document.querySelector('.af-bar[data-playing]')) return;
+  if (document.hidden || document.querySelector('.kb dialog[open]') || dialog.open || !audio.paused || document.querySelector('.af-bar[data-playing]')) return;
   try {
     const { version } = await api('/api/version');
     if (uiVersion && version !== uiVersion) location.reload();

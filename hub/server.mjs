@@ -5,12 +5,16 @@ import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { startEngines } from './engines.mjs';
+import { execute as kanban } from './kanban.mjs';
 import { audioState } from './audio.mjs';
 import { getCategories, httpError, importFile, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
 import { forge3d, idPattern, launch, library, projects, projectPath, sourcePattern } from './workspace.mjs';
 
 const ui = fileURLToPath(new URL('./ui/', import.meta.url));
 const files = {
+  '/kanban.js': [join(ui, 'kanban.js'), 'text/javascript'],
+  '/kanban.css': [join(ui, 'kanban.css'), 'text/css'],
+  '/vendor/markdown-it.min.js': [join(ui, '../../node_modules/markdown-it/dist/markdown-it.min.js'), 'text/javascript'],
   '/': [join(ui, 'index.html'), 'text/html'],
   '/app.js': [join(ui, 'app.js'), 'text/javascript'],
   '/styles.css': [join(ui, 'styles.css'), 'text/css'],
@@ -178,6 +182,10 @@ const server = createServer(async (request, response) => {
     }
     if (method === 'GET' && url.pathname === '/api/metadata') return json(response, await readMetadata(url.searchParams.get('path')));
     if (method === 'GET' && url.pathname === '/api/workbench') return json(response, await workbench());
+    if (method === 'POST' && url.pathname === '/api/kanban') {
+      const { action, ...args } = await body(request);
+      return json(response, await kanban(action, args));
+    }
     if (method === 'GET' && url.pathname === '/api/audio') return json(response, await audioState());
     if (method === 'POST' && url.pathname === '/api/job') return json(response, await job(await body(request)));
     if (method === 'PUT' && url.pathname === '/api/import') {

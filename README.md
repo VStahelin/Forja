@@ -75,3 +75,39 @@ Abra a receita registrada e edite a geometria ou o desenho antes de gerar. As et
 `npm run adopt` copia projetos antigos para a biblioteca central quando a pasta de destino está livre. Os projetos antigos permanecem disponíveis como cópias. `npm test` verifica os dois geradores e o painel com um projeto temporário.
 
 O logo em pixel art tem uma receita de 64 × 64 no projeto `forge-assets` da biblioteca. O PNG aparece em **Gerados**.
+
+## Projetos e Kanban local
+
+Abra [Projetos](http://127.0.0.1:8780/#projetos) depois de iniciar a Forja com `npm start`. Na primeira instalação ou após atualizar as dependências, rode `npm ci` na raiz. Use o seletor para trocar de projeto ou o botão + para abrir um identificador novo. O primeiro card salva o quadro.
+
+- Arraste cards para mudar de coluna ou reordenar. No teclado e no celular, abra o card e altere a coluna.
+- Os épicos ficam na faixa acima das colunas, com o progresso das tarefas. O funil de um épico mostra só as tarefas dele.
+- Em **Planejamento**, escolha ver tudo ou só épicos, tarefas ou subtarefas. Em **Tudo**, as subtarefas aparecem dentro da tarefa.
+- Abra um épico e use **Adicionar tarefa**. Dentro de uma tarefa, use **Adicionar subtarefa**. Tarefas independentes também são aceitas.
+- No card aberto, os campos são salvos ao mudar. A descrição e os comentários têm botão próprio.
+- A descrição aparece em Markdown. Clique duas vezes nela para editar. Os comentários aceitam Markdown e registram o nome e a data. HTML incorporado e imagens remotas ficam desativados.
+- Use **Arquivados** para recuperar um card. Antes de arquivar um pai, arquive ou mova os filhos ativos.
+
+### Dados locais e backup
+
+O quadro fica em `~/.forja/kanban/<projeto>.json`, fora do repositório. O painel e o MCP compartilham o mesmo usuário do sistema. O histórico da própria máquina não acompanha um clone. O nome do responsável é texto livre.
+
+Vincule a pasta local uma vez por máquina. Na raiz da Forja, para o Medieval Runner Battle na pasta vizinha, rode
+
+```powershell
+npm run quadro:vincular -- medieval-runner "../Medieval Runner Battle"
+```
+
+Em **Backups → Salvar JSON**, o quadro completo vai para `docs/planejamento/kanban-medieval-runner.json` dentro do jogo. Para versionar, faça o commit desse arquivo no repositório do jogo. Revise os comentários e demais dados pessoais antes de compartilhar. Em outra máquina, vincule a pasta e use **Restaurar JSON**. O arquivo precisa pertencer ao mesmo projeto. A restauração guarda a versão local anterior em `~/.forja/kanban/<projeto>.previous.json`. Um backup anterior substituído também é preservado em `<projeto>.previous-backup.json`.
+
+### Agentes via MCP
+
+O processo local usa stdio e funciona mesmo com o painel fechado. Para registrar no Codex pelo PowerShell na raiz da Forja
+
+```powershell
+codex mcp add forja-projetos -- node (Resolve-Path ./hub/kanban-mcp.mjs).Path
+```
+
+Em outros clientes, use o comando `node` com o caminho absoluto de `hub/kanban-mcp.mjs` como único argumento. As ferramentas são `kanban_list`, `kanban_read`, `kanban_create`, `kanban_update`, `kanban_move`, `kanban_comment`, `kanban_backup` e `kanban_restore`. Use a revisão mais recente do quadro em cada escrita. Se houver conflito, releia o card antes de aplicar as mudanças. O servidor não executa comandos Git.
+
+Para testar, rode `npm run quadro:testar` e `node hub/kanban-ui.test.mjs`. O segundo teste usa o Chromium do Playwright ou o executável indicado em `FORGE_BROWSER`. Ambos usam quadros temporários.

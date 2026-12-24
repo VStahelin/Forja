@@ -7,6 +7,9 @@
   },
   "scripts": {
     "start": "node hub/server.mjs",
+    "quadro:vincular": "node hub/kanban.mjs",
+    "quadro:mcp": "node hub/kanban-mcp.mjs",
+    "quadro:testar": "node --test hub/kanban.test.mjs",
     "forge": "node hub/cli.mjs",
     "adopt": "node hub/adopt.mjs",
     "test": "node hub/test.mjs",
@@ -23,5 +26,11 @@
     "gltf-validator": "2.0.0-dev.3.10",
     "jsfxr": "1.4.1",
     "odiff-bin": "4.5.1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "markdown-it": "14.4.0",
+    "proper-lockfile": "4.1.2",
+    "zod": "4.6.7"
   }
 }
