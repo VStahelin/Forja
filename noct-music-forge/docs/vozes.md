@@ -2,10 +2,13 @@
 
 | Preciso de | Use |
 | --- | --- |
-| Voz final de um personagem | [ElevenLabs](elevenlabs.md) |
-| Fala atuada, sem pagar serviço | [`atuar`](#atuar-voxcpm2-na-placa-de-vídeo), com a ficha de direção |
-| Rascunho para testar tempo, legenda e cena | `falar` |
+| Fala de personagem | [ElevenLabs](elevenlabs.md), com a [ficha de direção](direcao-de-voz.md) |
 | Coro, canto ou cantiga | [Suno](suno.md) |
+| Música sem voz | [Partitura em código](musica.md), a preferida do Vitor |
+| Rascunho para testar tempo, legenda e cena | `falar` |
+| Fala atuada sem serviço externo, só se a pessoa pedir | [`atuar`](#atuar-voxcpm2-na-placa-de-vídeo) |
+
+Decisão do Vitor em 23/12/2026: por enquanto, voz e canto saem de serviço externo. As IAs locais ficam como opção.
 
 ## `falar`: IA local, sem placa de vídeo
 
@@ -37,6 +40,13 @@ Testado em 23/12/2026 numa RTX 4060 Ti de 8 GB. Os 8 GB são o mínimo: feche jo
 [Projeto](https://github.com/OpenBMB/VoxCPM), licença Apache 2.0. Fala português, inglês, espanhol e japonês. Gerou 8,8 s de fala em 18 s, fora a carga do modelo, com pico de 7,2 GB.
 
 ```powershell
+py -3.12 -m venv C:\ia\voxcpm
+C:\ia\voxcpm\Scripts\pip install voxcpm
+```
+
+Se o programa não achar a placa, instale antes o PyTorch com CUDA, pelo [seletor oficial](https://pytorch.org/get-started/locally/). Depois:
+
+```powershell
 $env:FORGE_VOXCPM = "C:\ia\voxcpm\Scripts\voxcpm.exe"
 npm run forge -- audio atuar noct-music-forge/docs/exemplos/rei_na_muralha.json .runtime/rei.wav --semente 42
 npm run forge -- audio atuar .runtime/outra_fala.json .runtime/rei2.wav --referencia .runtime/rei.wav
@@ -47,23 +57,8 @@ npm run forge -- audio atuar .runtime/outra_fala.json .runtime/rei2.wav --refere
 - Mude a `--semente` para outro sorteio da mesma direção. Gere duas ou três e deixe a pessoa escolher.
 - Voz aprovada? Use-a em `--referencia` nas próximas falas, para o personagem não mudar de voz. Clone apenas voz criada aqui ou de quem autorizou.
 
-### ACE-Step 1.5: música cantada
+### ACE-Step 1.5: testado e recusado para canto
 
-[Projeto](https://github.com/ACE-Step/ACE-Step-1.5), licença MIT. Cria a música inteira por descrição, com canto.
-
-| Memória de vídeo | O que roda |
-| --- | --- |
-| Até 6 GB | Modelo 2B, com parte no processador |
-| 6 a 16 GB | Modelo 2B com o modelo de letra |
-| 16 GB ou mais | Modelo XL, o melhor |
-
-```powershell
-git clone https://github.com/ACE-Step/ACE-Step-1.5.git
-cd ACE-Step-1.5
-uv sync
-uv run acestep
-```
-
-Pede Python 3.11 ou 3.12 e o [uv](https://docs.astral.sh/uv/). A tela escolhe a configuração da placa sozinha.
+[Projeto](https://github.com/ACE-Step/ACE-Step-1.5), licença MIT. Em 23/12/2026 gerou dois cantos graves de 60 s na mesma placa, com pico de 6,6 GB, a partir só de descrição e letra. O Vitor achou horrível. Não tente de novo pelo mesmo caminho. Não foi testado o modo `cover`, em que a IA segue uma melodia escrita aqui, nem os modelos maiores, que pedem 12 GB ou mais.
 
 Evite em jogo vendido: XTTS-v2 e Fish Audio S2, que não têm uso comercial livre.
