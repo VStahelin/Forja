@@ -1,0 +1,82 @@
+{
+ "titulo": "Salão sob a Montanha",
+ "tipo": "musica",
+ "tags": [
+  "montanha",
+  "solene",
+  "grave",
+  "lenta",
+  "saudade"
+ ],
+ "bpm": 58.0,
+ "compasso": "4/4",
+ "compassos": 36,
+ "tom": "c menor",
+ "segundos": 148.966,
+ "loop": true,
+ "camadas": [
+  "canto",
+  "base",
+  "passos"
+ ],
+ "instrumentos": [
+  "bumbo",
+  "contrabaixo",
+  "harpa",
+  "trombone",
+  "trompa",
+  "violas",
+  "violinos",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "salao_sob_a_montanha.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 148.966,
+    "lufs": -17.0,
+    "pico_db": -1.5,
+    "emenda": 0.44,
+    "mono": 0.56
+   }
+  },
+  {
+   "arquivo": "salao_sob_a_montanha__canto.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 148.966,
+    "lufs": -17.8,
+    "pico_db": -1.6,
+    "emenda": 0.24,
+    "mono": 0.51
+   }
+  },
+  {
+   "arquivo": "salao_sob_a_montanha__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 148.966,
+    "lufs": -23.1,
+    "pico_db": -6.6,
+    "emenda": 0.31,
+    "mono": 0.71
+   }
+  },
+  {
+   "arquivo": "salao_sob_a_montanha__passos.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 148.966,
+    "lufs": -27.1,
+    "pico_db": -5.4,
+    "emenda": 0.0,
+    "mono": 0.81
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "7da2c70ce31c5e93e619d7c57c767a82aaa87c7a"
+}
