@@ -6,10 +6,10 @@ from math import acos, asin, atan2, cos, degrees, hypot, radians, sin, tau
 
 from mr_lib.aldeoes_anima import _conversa, _passo
 
-QUADRIL, OMBRO, OMBRO_X = 12.7, 20.2, 3.8                 # iguais a botanica_dona.dona
+QUADRIL, OMBRO, OMBRO_X = 12.7, 20.2, 4.95                # iguais a botanica_dona.dona
 A1 = (OMBRO - QUADRIL) * 0.62
 A2 = (OMBRO - QUADRIL) * 0.52
-ALVO = (-0.16, 1.17, 0.42)                                 # altura do punho ao socar
+ALVO = (-0.16, 1.17, 0.48)                                 # altura do punho ao socar
 
 
 def braco(lado, x, y, z, incl):
@@ -67,14 +67,14 @@ def moer(clip, dur=6.0, n=120):
         roda = tau * u * 8
         g = (1 - soca) * 0.42
         olha = _sm(0.56, 0.62, u) - _sm(0.82, 0.88, u)          # levanta os olhos para quem está na frente
-        incl = 9 - 3 * olha + 1.2 * sin(p) * soca
+        incl = 6 - 2 * olha + 1.2 * sin(p) * soca
 
         def turn(group, x=0, y=0, z=0):
             clip.group(group).key(t, rotation=(x, y, z))
 
         clip.group('Pelvis').key(t, position=(0.06 * sin(tau * u), 0.03 * sin(2 * tau * u), 0))
         turn('Body', incl)
-        turn('Head', 12 - 19 * olha + 1.5 * sin(tau * u), 3 * (1 - olha) + 3 * sin(tau * u * 2) * olha, 3 * olha)
+        turn('Head', 14 - 18 * olha + 1.5 * sin(tau * u), 3 * (1 - olha) + 3 * sin(tau * u * 2) * olha, 3 * olha)
         x, y, z = (v * 16 for v in ALVO)
         o, c, a = braco(-1, x + g * sin(roda), y + 1.3 * bate, z + g * cos(roda), incl)
         turn('Shoulder_R', o, a); turn('Elbow_R', c)

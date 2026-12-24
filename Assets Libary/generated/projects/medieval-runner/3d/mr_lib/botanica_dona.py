@@ -1,6 +1,6 @@
 """A botânica de Corvalto (24/12/2026), dona da boticária, sobre o corpo2 e com as juntas dos aldeões.
 
-Mulher adulta, de pele morena e coque com mecha grisalha, coroa de folhas e flores, lupas de latão na testa,
+Mulher adulta e cheinha, de pele morena e coque com mecha grisalha, coroa de folhas e flores, lupas de latão na testa,
 xale de folhas, avental de couro com frascos e tesoura de poda, trepadeira no braço e um cesto com mudas nas costas.
 O socador do pilão é um item separado (prop_botica_socador_01), preso ao punho direito no Godot.
 """
@@ -12,6 +12,29 @@ from lib import MeshDraft
 from mr_lib.aldeoes import Kit
 from mr_lib.aldeoes2 import GENTE
 from mr_lib.corpo2 import corpo, pano, rebites
+
+
+class KitCheio(Kit):
+    """Kit que alarga o que é vestido. As cotas da roupa foram desenhadas sobre um corpo magro (tronco de
+    5,3 x 3,6); com `folga` ligada, elas acompanham o corpo cheio sem mudar uma a uma."""
+    folga = False
+    LARGO, FUNDO, BRACO = 1.27, 1.28, 1.2
+
+    def ajusta(self, grupo, p):
+        if not self.folga:
+            return p
+        if grupo in ('Body', 'Pelvis'):
+            return (p[0] * self.LARGO, p[1], p[2] * self.FUNDO)
+        if grupo[:5] in ('Shoul', 'Elbow'):
+            eixo = self.ombro_x if p[0] > 0 else -self.ombro_x
+            return (eixo + (p[0] - eixo) * self.BRACO, p[1], p[2] * self.BRACO)
+        return p
+
+    def box(self, mat, grupo, centro, tam, rot=(0, 0, 0)):
+        if self.folga and grupo != 'Head':
+            fx, fz = (self.BRACO,) * 2 if grupo[:5] in ('Shoul', 'Elbow') else (self.LARGO, self.FUNDO)
+            tam = (tam[0] * (fx if tam[0] >= 0.6 else 1), tam[1], tam[2] * (fz if tam[2] >= 0.6 else 1))
+        super().box(mat, grupo, self.ajusta(grupo, centro), tam, rot)
 
 
 def _soma(a, b, f=1.0):
@@ -33,6 +56,7 @@ def _ponto(a, b):
 
 def folha(k, mat, grupo, p, d, frente, comp, larg, esp=0.28, meio=0.42):
     """Folha ou pétala: losango fechado que sai de `p` na direção `d`, com a face virada para `frente`."""
+    p = k.ajusta(grupo, p)
     d = _uni(d)
     lado = _uni(_cruz(d, frente))
     n = _cruz(lado, d)
@@ -81,20 +105,26 @@ def _frasco(k, grupo, x, y, z, mat, giro=0):
 
 
 def dona(k):
-    c = dict(GENTE, hip_y=12.7, ombro_y=20.2, pescoco_y=21.4, hip_x=1.5, ombro_x=3.8, tronco_w=5.3, tronco_d=3.6, perna_w=2.15,
-             braco_w=1.75, cabeca=4.2, pele='tez', roupa='moss', peito='linen', cinto='leather', gola='linen', calca='wool',
-             bota='leather', manga='linen', antebraco='tez', punho='leather', mao='leather', cabelo='hairk', queixo=0.6, maos=1.05)
+    c = dict(GENTE, hip_y=12.7, ombro_y=20.2, pescoco_y=21.4, hip_x=1.8, ombro_x=4.95, tronco_w=6.8, tronco_d=4.7, perna_w=2.7,
+             braco_w=2.25, cabeca=4.3, barriga=0.5, pele='tez', roupa='moss', peito='linen', cinto='leather', gola='linen', calca='wool',
+             bota='leather', manga='linen', antebraco='tez', punho='leather', mao='leather', cabelo='hairk', queixo=0.84, maos=0.95)
     pelvis, body, head = corpo(k, c)
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     f = hz + hs * 0.47
     ey, wy, sx = c['ey'], c['wy'], c['ombro_x']
-    # Boca e olhos mais vivos sobre a pele morena; bochecha com terra.
-    k.box('labio', head, (0, cy - hs * 0.27, f + 0.02), (hs * 0.3, hs * 0.07, hs * 0.05))
+    k.ombro_x, k.folga = sx, True
+    # Rosto redondo: bochechas cheias e papada.
     for s in (-1, 1):
-        k.box('labio', head, (s * hs * 0.17, cy - hs * 0.235, f - 0.02), (hs * 0.08, hs * 0.06, hs * 0.05), (0, 0, s * 30))
+        k.box('tez', head, (s * hs * 0.3, cy - hs * 0.19, hz + hs * 0.25), (hs * 0.36, hs * 0.26, hs * 0.5), (0, s * 12, 0))
+        k.box('tez', head, (s * hs * 0.24, cy - hs * 0.37, hz + hs * 0.16), (hs * 0.4, hs * 0.24, hs * 0.6), (0, s * 8, s * 10))
+    k.box('tez', head, (0, cy - hs * 0.52, hz + hs * 0.12), (hs * 0.62, hs * 0.14, hs * 0.52))
+    # Boca e olhos mais vivos sobre a pele morena; bochecha com terra.
+    k.box('labio', head, (0, cy - hs * 0.27, f + 0.08), (hs * 0.3, hs * 0.07, hs * 0.05))
+    for s in (-1, 1):
+        k.box('labio', head, (s * hs * 0.17, cy - hs * 0.235, f + 0.1), (hs * 0.09, hs * 0.065, hs * 0.06), (0, 0, s * 30))
         k.box('white', head, (s * hs * 0.21, cy + hs * 0.05, f - 0.03), (hs * 0.2, hs * 0.14, hs * 0.05))
         k.box('iris', head, (s * hs * 0.2, cy + hs * 0.05, f + 0.09), (hs * 0.1, hs * 0.115, hs * 0.04))
-    k.box('leather', head, (hs * 0.33, cy - hs * 0.13, f + 0.1), (hs * 0.13, hs * 0.045, 0.1), (0, 0, 22))
+    k.box('leather', head, (hs * 0.3, cy - hs * 0.12, f + 0.25), (hs * 0.13, hs * 0.045, 0.1), (0, 0, 22))
     # Saia comprida em gomos, anágua clara e barra bordada.
     pano(k, pelvis, 13.6, 1.8, 5.6, 4.1, 'moss', 7, abre=0.125, barra='mustard')
     pano(k, pelvis, 5.0, 0.9, 6.9, 5.4, 'linen', 6, abre=0.05)
@@ -107,9 +137,24 @@ def dona(k):
         k.box('mustard', body, (s * 0.72, 17.0, 2.28), (0.26, 5.1, 0.34), (-3, 0, s * 4))
         k.box('folha', body, (s * 2.6, 17.0, 0), (0.7, 5.2, 4.0))
         for i in range(3):
-            k.box('leather', body, (0, 18.8 - 1.1 * i, 2.42), (1.35, 0.2, 0.2), (0, 0, s * 26))
+            k.box('leather', body, (0, 18.5 - 1.05 * i, (3.55, 3.8, 3.3)[i]), (1.35, 0.2, 0.2), (0, 0, s * 26))
         k.box('linen', body, (s * 0.95, 21.2, 1.9), (1.6, 0.8, 0.6), (-14, 0, s * -28))
     k.box('folha', body, (0, 17.0, -1.95), (5.0, 5.2, 0.6))
+    # Busto cheio: blusa por cima, colete por baixo, em degraus que voltam para o tronco.
+    for s in (-1, 1):
+        k.box('linen', body, (s * 1.22, 19.55, 1.95), (2.2, 1.7, 1.5), (-34, s * 7, 0))
+        k.box('linen', body, (s * 1.3, 18.6, 2.5), (2.45, 1.5, 2.2), (-8, s * 9, 0))
+        k.box('folha', body, (s * 1.34, 17.6, 2.65), (2.55, 1.5, 2.4), (6, s * 9, 0))
+        k.box('folha', body, (s * 1.3, 16.6, 2.2), (2.35, 1.3, 2.0), (28, s * 7, 0))
+        k.box('mustard', body, (s * 1.34, 18.3, 2.68), (2.6, 0.26, 2.42), (0, s * 9, 0))
+    # Entre os dois lados, o pano da blusa e do colete esticado, sem fresta.
+    k.box('linen', body, (0, 18.7, 2.35), (1.1, 1.7, 2.0), (-8, 0, 0))
+    k.box('folha', body, (0, 17.3, 2.45), (1.1, 2.2, 2.0))
+    # Decote quadrado de aldeã, com a borda clara da blusa em volta.
+    k.box('tez', body, (0, 20.1, 1.95), (2.7, 1.5, 1.3), (-34, 0, 0))
+    k.box('white', body, (0, 19.42, 2.62), (3.0, 0.34, 0.7), (-34, 0, 0))
+    for s in (-1, 1):
+        k.box('white', body, (s * 1.42, 20.15, 2.08), (0.34, 1.75, 1.34), (-34, 0, s * 3))
     # Avental de couro com bolso, rebites, manchas e cintura amarrada.
     for x in (-1.45, 0, 1.45):
         k.box('leather', pelvis, (x, 8.6 - 0.3 * (x == 0), 3.55), (1.55, 9.0, 0.6), (-6, 0, x * 1.4))
@@ -141,6 +186,8 @@ def dona(k):
             p = (sn * (4.3 - 0.75 * j), 21.55 + 0.35 * j - 0.7 * abs(sn), cs * (2.3 - 0.3 * j))
             # as folhas de cima dos ombros acompanham o braço
             grupo = body if abs(sn) < 0.72 or j == 2 else 'Shoulder_' + ('L' if sn > 0 else 'R')
+            if grupo != body:
+                p = (sn * 5.0, 22.45 - 0.3 * j, cs * 2.3)
             folha(k, mats[i % 2], grupo, p, (sn * 0.8, -0.72, cs * 0.6), (sn * 0.8, 0.8, cs), compr, 2.0, 0.4)
     k.box('moss', body, (0, 21.2, -0.3), (5.4, 1.0, 3.7))
     flor(k, body, (1.5, 20.6, 2.6), (0.25, 0.15, 1), 1.15, 'petala', n=6)
@@ -205,7 +252,10 @@ def dona(k):
     k.box('leather', body, (0, 19.5, -4.0), (5.7, 0.55, 4.1))
     k.box('barro', body, (0, 19.75, -4.0), (4.9, 0.4, 3.4))
     for s in (-1, 1):
-        k.box('leather', body, (s * 2.0, 18.4, 2.42), (0.75, 5.4, 0.35), (-3, 0, s * 6))
+        k.box('leather', body, (s * 2.02, 20.2, 2.55), (0.75, 2.3, 0.35), (-34, 0, s * 5))
+        k.box('leather', body, (s * 2.02, 19.45, 3.2), (0.75, 1.5, 0.35), (-52, 0, s * 4))
+        k.box('leather', body, (s * 2.0, 18.2, 3.72), (0.75, 2.3, 0.35), (-4, s * 9, s * 3))
+        k.box('leather', body, (s * 1.85, 16.5, 3.2), (0.75, 2.2, 0.35), (30, 0, s * 4))
         k.box('leather', body, (s * 1.95, 21.45, -0.4), (0.75, 0.5, 5.0))
     # Dedaleira à esquerda, samambaia no meio e lavanda à direita.
     haste(k, 'folha', body, (2.2, 19.6, -4.0), (3.5, 27.4, -4.3), 0.34)
@@ -240,6 +290,6 @@ def dona(k):
 
 
 def build(asset: str):
-    k = Kit(asset)
+    k = KitCheio(asset)
     dona(k)
     return k.b
