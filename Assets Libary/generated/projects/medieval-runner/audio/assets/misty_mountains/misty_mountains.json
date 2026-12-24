@@ -1,0 +1,78 @@
+{
+ "titulo": "Misty Mountains | estudo acústico",
+ "tipo": "musica",
+ "tags": [
+  "cover",
+  "teste",
+  "acústico",
+  "instrumental",
+  "misty mountains"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 24,
+ "tom": "g dorico",
+ "segundos": 94.145,
+ "loop": false,
+ "camadas": [
+  "arco",
+  "harpa",
+  "grave"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "harpa",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Cover de Misty Mountains para teste interno a partir da gravação fornecida. Instrumentos Versilian CC0-1.0.",
+ "conferencia": [
+  {
+   "arquivo": "misty_mountains.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 94.145,
+    "lufs": -18.0,
+    "pico_db": -4.2,
+    "emenda": 0.0,
+    "mono": 0.76
+   }
+  },
+  {
+   "arquivo": "misty_mountains__arco.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 94.145,
+    "lufs": -21.5,
+    "pico_db": -6.0,
+    "emenda": 0.0,
+    "mono": 0.66
+   }
+  },
+  {
+   "arquivo": "misty_mountains__harpa.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 94.145,
+    "lufs": -19.7,
+    "pico_db": -4.4,
+    "emenda": 0.0,
+    "mono": 0.84
+   }
+  },
+  {
+   "arquivo": "misty_mountains__grave.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 94.145,
+    "lufs": -33.0,
+    "pico_db": -21.6,
+    "emenda": 0.0,
+    "mono": 0.89
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "ec8cf6ab8201821f93cc36e0f0df954c49519feb",
+ "pode_vender": false
+}

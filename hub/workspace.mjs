@@ -8,9 +8,9 @@ const preferredLibrary = join(root, 'Assets Library');
 export const library = resolve(process.env.ASSET_LIBRARY_ROOT || (existsSync(preferredLibrary)
   ? preferredLibrary : join(root, 'Assets Libary')));
 export const projects = join(library, 'generated', 'projects');
-export const forge2d = join(root, 'noct-asset-forge-v2.5');
-export const forge3d = join(root, 'noct-asset-forge-3d-bb-v2');
-export const forgeAudio = join(root, 'noct-music-forge');
+export const forge2d = join(root, 'forja-2d');
+export const forge3d = join(root, 'forja-3d');
+export const forgeAudio = join(root, 'forja-music');
 export const commonCategories = ['Textures', 'Models', 'Animations', 'Masks', 'Smokes', 'Sounds', 'Voices', 'VFX', 'Text', 'Other'];
 export const idPattern = /^[a-z0-9][a-z0-9_-]{0,79}$/;
 export const sourcePattern = /^[a-zA-Z0-9][a-zA-Z0-9_-]*(?:\/[a-zA-Z0-9][a-zA-Z0-9_-]*)*$/;

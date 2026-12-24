@@ -47,7 +47,7 @@ npm run validar -- penumbra caminho/da/cena.png --tipo cena --json
 
 - Vistas padrão, salvo se o perfil disser outras: frente, lado, 3/4, cinza sem textura e a câmera do jogo com a luz do jogo.
 - Para cada regra V e VX do perfil, responda passou ou falhou com uma frase concreta ("bevel ausente nas quinas do pilar").
-- Use o gerador para renderizar (3D: `forge-3d-visualize` e `forge-3d-visual-conformance`; 2D: `noct-review`).
+- Use o gerador para renderizar (3D: `forge-3d-visualize` e `forge-3d-visual-conformance`; 2D: `forja-review`).
 
 ## Economia de tokens
 

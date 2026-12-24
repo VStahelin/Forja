@@ -1,6 +1,6 @@
-// Forja de Áudio: biblioteca com player, detalhe de cada música e o andamento do trabalho do agente.
+// Forja Music: biblioteca com player, detalhe de cada música e o andamento do trabalho do agente.
 const colors = ['#b7f478', '#7cc7ff', '#ffb86b', '#e59bff', '#ff8f8f', '#6fe3c4'];
-const origins = { codigo: 'Por código', suno: 'Suno', elevenlabs: 'ElevenLabs', 'voz-local': 'Voz local' };
+const origins = { edicao: 'Edição de áudio', codigo: 'Por código', suno: 'Suno', elevenlabs: 'ElevenLabs', 'voz-local': 'Voz local' };
 const kinds = { musica: 'Músicas', voz: 'Vozes', efeito: 'Efeitos' };
 const commands = { tocar: 'Gerar música', novo: 'Criar partitura', editar: 'Modificar áudio', falar: 'Voz local',
   registrar: 'Guardar áudio de IA', bench: 'Bench', importar: 'Importar instrumentos', 'instalar-voz': 'Instalar voz local' };
@@ -69,7 +69,66 @@ export async function audioForge(target, { api, post, esc, svg, announce, entrie
     return null;
   }
 
-  const matches = item => (!kind || item.type === kind) && [...chosenTags].every(tag => item.tags.includes(tag))
+  let scope = '';
+  const inScope = item => !scope || (item.project ? scope === 'project/' + item.project
+    : scope === 'shared' || ('shared/' + item.key).startsWith(scope + '/'));
+  const foldersByPath = new Map();
+  for (const item of shared) {
+    let path = 'shared';
+    for (const part of item.key.split('/').slice(0, -1)) {
+      if (!foldersByPath.has(path)) foldersByPath.set(path, new Map());
+      const children = foldersByPath.get(path);
+      path += '/' + part;
+      children.set(part, (children.get(part) || 0) + 1);
+    }
+  }
+
+  function explorer() {
+    const nav = target.querySelector('#af-tree');
+    const expanded = new Set([...nav.querySelectorAll('details[open]')].map(d => d.dataset.path));
+    const active = opened();
+    const current = active ? 'project/' + active.project : scope;
+    const projects = data.projetos.filter(p => p.itens.length);
+    const row = (path, label, count) => '<button type="button" data-scope="' + esc(path) + '" aria-pressed="' +
+      (!active && path === scope) + '">' + svg(path ? 'folder' : 'grid') + '<span>' + esc(label) + '</span><small>' + count + '</small></button>';
+    function branch(path, label, count, content) {
+      const open = expanded.has(path) || current === path || current.startsWith(path + '/') ||
+        (!nav.childElementCount && path.startsWith('project/'));
+      return '<details data-path="' + esc(path) + '"' + (open ? ' open' : '') + '><summary>' +
+        row(path, label, count) + '</summary><div>' + content + '</div></details>';
+    }
+    function sharedTree(path) {
+      return [...(foldersByPath.get(path) || [])].sort(([a],[b]) => a.localeCompare(b,'pt-BR')).map(([part,count]) => {
+        const child = path + '/' + part;
+        const label = ({Sounds:'Sons', Voices:'Vozes'})[part] || part.replaceAll('_',' ');
+        return foldersByPath.has(child) ? branch(child,label,count,sharedTree(child)) : row(child,label,count);
+      }).join('');
+    }
+    const top = nav.scrollTop;
+    nav.innerHTML = row('', 'Todos os áudios', made.length + shared.length) + projects.map(p => {
+      const files = made.filter(item => item.project === p.id).map(item =>
+        '<button type="button" data-open="' + esc(item.key) + '" aria-pressed="' + (active?.key === item.key) +
+        '">' + svg('sound') + '<span>' + esc(item.title) + '</span></button>').join('');
+      return branch('project/' + p.id, p.id, p.itens.length, files);
+    }).join('') + branch('shared','Acervo compartilhado',shared.length,sharedTree('shared'));
+    nav.scrollTop = top;
+    const picker = target.querySelector('#af-project');
+    picker.innerHTML = '<option value="">Todos os áudios</option>' + projects.map(p =>
+      '<option value="project/' + esc(p.id) + '">' + esc(p.id) + '</option>').join('') +
+      '<option value="shared">Acervo compartilhado</option>';
+    picker.value = current.startsWith('shared') ? 'shared' : current;
+  }
+
+  async function selectFolder(path) {
+    scope = path;
+    search = kind = '';
+    limit = pageSize;
+    chosenTags.clear();
+    if (opened()) history.pushState(null, '', '#audio');
+    await show();
+  }
+
+  const matches = item => inScope(item) && (!kind || item.type === kind) && [...chosenTags].every(tag => item.tags.includes(tag))
     && search.toLowerCase().split(/\s+/).every(word => `${item.title} ${item.tags.join(' ')} ${item.words} ${item.project || ''}`.toLowerCase().includes(word));
   const queue = () => [...made, ...shared].filter(item => item.audio && matches(item));
 
@@ -231,7 +290,7 @@ export async function audioForge(target, { api, post, esc, svg, announce, entrie
 
   function libraryView() {
     const busy = data.historico.some(run => run.estado === 'fazendo');
-    return `<div class="page-head"><div><h1>Forja de Áudio</h1><p class="sub">Músicas, vozes e efeitos dos seus jogos e do acervo.</p></div></div>
+    return `<div class="page-head"><div><h1>Forja Music</h1><p class="sub">Músicas, vozes e efeitos dos seus jogos e do acervo.</p></div></div>
       <nav class="tabs" aria-label="Tipos de áudio">${[['', 'Tudo'], ...Object.entries(kinds)].map(([id, name]) =>
         `<button type="button" data-kind="${id}"${kind === id ? ' aria-current="page"' : ''}>${name}</button>`).join('')}</nav>
       <div class="toolbar"><label class="search">${svg('search')}<input id="af-search" type="search" placeholder="Buscar por nome, tag ou instrumento…" aria-label="Buscar áudio" value="${esc(search)}"></label></div>
@@ -265,6 +324,7 @@ export async function audioForge(target, { api, post, esc, svg, announce, entrie
   }
 
   function renderView() {
+    explorer();
     const item = opened();
     target.querySelector('#af-view').innerHTML = item ? detailView(item) : libraryView();
     if (!item) { filters(); results(); }
@@ -327,12 +387,15 @@ export async function audioForge(target, { api, post, esc, svg, announce, entrie
   }
 
   target.classList.add('af-page');
-  target.innerHTML = `<div id="af-view"></div><section class="af-bar" aria-label="Player" hidden><div class="af-now"></div>
+  target.innerHTML = `<aside class="af-explorer"><label for="af-project">Ir para projeto</label>
+    <select id="af-project" aria-label="Projeto"></select>
+    <nav id="af-tree" aria-label="Projetos, pastas e faixas"></nav></aside><div id="af-view"></div><section class="af-bar" aria-label="Player" hidden><div class="af-now"></div>
     <div class="af-controls"><div class="row"><button type="button" class="btn icon-only" data-step="-1" aria-label="Anterior">${svg('previous')}</button>
       <button type="button" class="af-round" data-toggle></button><button type="button" class="btn icon-only" data-step="1" aria-label="Próxima">${svg('next')}</button>
       <button type="button" class="btn icon-only" data-repeat aria-label="Repetir" title="Repetir" aria-pressed="false">${svg('repeat')}</button></div>
       <div class="af-seek"><span id="af-at">0:00</span><input type="range" id="af-seek" min="0" max="1000" value="0" aria-label="Posição"><span id="af-total"></span></div></div>
     <label class="af-volume">${svg('sound')}<input type="range" id="af-volume" min="0" max="1" step=".01" value="${volume}" aria-label="Volume"></label></section>`;
+  target.querySelector('#af-project').addEventListener('change', event => selectFolder(event.target.value), { signal });
   await show();
   if (signal.aborted) return;
 
@@ -340,10 +403,18 @@ export async function audioForge(target, { api, post, esc, svg, announce, entrie
     const button = event.target.closest('button');
     if (!button) return;
     const { playAudio, open, layer, tag, kind: type, step: direction } = button.dataset;
-    if (playAudio) {
+    if (button.hasAttribute('data-scope')) {
+      event.preventDefault();
+      await selectFolder(button.dataset.scope);
+    } else if (playAudio) {
       const item = [...made, ...shared].find(candidate => candidate.key === playAudio);
       if (item) await play(item);
     } else if (open) {
+      if (button.closest('#af-tree')) {
+        scope = 'project/' + open.split('/')[0];
+        kind = search = '';
+        chosenTags.clear();
+      }
       if (open !== openKey()) history.pushState(null, '', '#audio/' + encodeURIComponent(open));
       await show();
     } else if (button.hasAttribute('data-back')) {
@@ -418,6 +489,7 @@ export async function audioForge(target, { api, post, esc, svg, announce, entrie
     refreshItems();
     const list = target.querySelector('#af-activity');
     if (list) {
+      explorer();
       list.innerHTML = activity();
       if (data.historico.some(run => run.estado === 'fazendo')) target.querySelector('#af-work').open = true;
       filters();

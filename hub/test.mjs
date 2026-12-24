@@ -191,7 +191,7 @@ draw_pass_1 = SubResource("mesh")
   await utimes(join(projectDir, '3d', 'assets', 'crate', 'model.bbmodel'), future + 4, future + 4);
   await three.locator('#gallery-grid .model-card:first-child[title="assets/crate/model.bbmodel"]').click();
   await three.getByRole('tab', { name: 'Rig', exact: true }).waitFor();
-  await page.getByRole('button', { name: 'Áudio', exact: true }).click();
+  await page.getByRole('button', { name: 'Forja Music', exact: true }).click();
   await page.getByRole('button', { name: 'Tocar Tema de teste' }).click();
   await page.locator('.af-bar[data-playing]').waitFor();
   await page.getByRole('button', { name: 'calma', exact: true }).click();
@@ -202,7 +202,7 @@ draw_pass_1 = SubResource("mesh")
   await page.getByRole('button', { name: 'melodia', exact: true }).click();
   assert.equal(await page.locator('.af-track.off').count(), 1);
   await page.goBack();
-  await page.getByRole('heading', { name: 'Forja de Áudio' }).waitFor();
+  await page.getByRole('heading', { name: 'Forja Music' }).waitFor();
   assert.deepEqual(pageErrors, []);
   console.log('Workspace OK: visualizadores originais, detalhes 2D, rig 3D e camadas de áudio.');
 } finally {

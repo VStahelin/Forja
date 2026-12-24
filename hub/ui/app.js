@@ -101,7 +101,7 @@ function renderSidebar() {
       ${navButton('Biblioteca', 'library', 'library')}
       ${navButton('Forja 2D', 'image', '2d')}
       ${navButton('Forja 3D', 'box', '3d')}
-      ${navButton('Áudio', 'sound', 'audio')}
+      ${navButton('Forja Music', 'sound', 'audio')}
     </nav>`;
 }
 
@@ -525,7 +525,7 @@ function renderAudio() {
   const { signal } = audioController;
   audio.pause();
   transport.hidden = true;
-  main.innerHTML = '<div class="page" id="audio-forge"><p class="loading">Abrindo a Forja de Áudio…</p></div>';
+  main.innerHTML = '<div class="page" id="audio-forge"><p class="loading">Abrindo a Forja Music…</p></div>';
   const target = document.querySelector('#audio-forge');
   import('/audio.js').catch(() => { throw new Error('O painel foi atualizado e precisa reiniciar. Feche a janela em que ele roda, use npm start de novo e recarregue esta página.'); })
     .then(({ audioForge }) => { if (!signal.aborted) return audioForge(target, { api, post, esc, svg, announce, entries: state.entries }, signal); })

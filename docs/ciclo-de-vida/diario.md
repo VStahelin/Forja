@@ -4,7 +4,7 @@ Registro etapa por etapa da criação da skill genérica. Mais recente embaixo.
 
 ## 26/11/2026
 
-**Etapa 1 · Leitura.** O ciclo de vida anexado veio do Cleaners (20/11): pedido → ficha → geração → script → visual → loop de 5 → Godot → revisão → aprendizado. Tudo nele apontava para arquivos do Cleaners (`motor-de-decisao.md`, `regras.json`, skill `criar-asset`, `cleaners-godot/`). A Forja tinha skills de geração (2D `noct-review`, 3D `forge-3d-visual-conformance`), mas nenhuma que soubesse do estilo de um jogo.
+**Etapa 1 · Leitura.** O ciclo de vida anexado veio do Cleaners (20/11): pedido → ficha → geração → script → visual → loop de 5 → Godot → revisão → aprendizado. Tudo nele apontava para arquivos do Cleaners (`motor-de-decisao.md`, `regras.json`, skill `criar-asset`, `cleaners-godot/`). A Forja tinha skills de geração (2D `forja-review`, 3D `forge-3d-visual-conformance`), mas nenhuma que soubesse do estilo de um jogo.
 
 **Etapa 2 · Desenho.** Decisão: separar em duas camadas.
 - Forja: o ciclo, os estados, o validador e o formato do relatório. Arquivo: [README.md](README.md).

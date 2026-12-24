@@ -17,8 +17,8 @@ if __name__ == '__main__':
     import numpy as np
     from PIL import Image
     source = Path(__file__).resolve().parents
-    forge = next(parent for parent in source if (parent / 'noct-asset-forge-v2.5').is_dir())
-    textures = forge / 'noct-asset-forge-v2.5/projects/penumbra/assets/env/library'
+    forge = next(parent for parent in source if (parent / 'forja-2d').is_dir())
+    textures = forge / 'forja-2d/projects/penumbra/assets/env/library'
     types = {'wood':'edge','brass':'gold','bone':'paper','iron':'iron','dark':'blue'}
     painter = TexturePainter.from_bbmodel(paths.model)
     for part in painter.all_elements():

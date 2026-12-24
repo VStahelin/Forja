@@ -17,7 +17,7 @@ if __name__ == '__main__':
 
     painter = TexturePainter.from_bbmodel(paths.model)
     sibling_2d = paths.project.parent / '2d'
-    legacy_2d = REPO_ROOT.parent / 'noct-asset-forge-v2.5/projects/cleaners'
+    legacy_2d = REPO_ROOT.parent / 'forja-2d/projects/cleaners'
     root_2d = sibling_2d if paths.project.name == '3d' else legacy_2d
     decal = root_2d / 'assets/dirt/dirt_blood_blade_01.png'
     paint_props(painter, paths.model.parent.name, blade_decal=decal)

@@ -10,7 +10,7 @@ Na raiz do workspace, execute:
 npm start
 ```
 
-Abra [a Forja de Assets](http://127.0.0.1:8780/). O serviço sobe os dois visualizadores em loopback e usa as dependências dos geradores. Em outra máquina, prepare primeiro o [2D](noct-asset-forge-v2.5/README.md) com Node.js 20+ e Chromium e o [3D](noct-asset-forge-3d-bb-v2/README.md) com Python 3.12. Para a aba **Áudio**, siga o [README da Forja de Áudio](noct-music-forge/README.md), que também explica como conectar o Suno e o ElevenLabs. O painel lê as mudanças da biblioteca e permite atualizar o catálogo. A geração de assets usa os comandos da raiz, descritos abaixo.
+Abra [a Forja de Assets](http://127.0.0.1:8780/). O serviço sobe os dois visualizadores em loopback e usa as dependências dos geradores. Em outra máquina, prepare primeiro o [2D](forja-2d/README.md) com Node.js 20+ e Chromium e o [3D](forja-3d/README.md) com Python 3.12. Para a aba **Forja Music**, siga o [README da Forja Music](forja-music/README.md), que também explica como conectar o Suno e o ElevenLabs. O painel lê as mudanças da biblioteca e permite atualizar o catálogo. A geração de assets usa os comandos da raiz, descritos abaixo.
 
 ## Onde ficam os arquivos
 
@@ -46,7 +46,7 @@ Um clique em um cartão de modelo carrega a prévia e os metadados à direita. *
 
 **FX** abre as cenas de efeitos Godot em um palco WebGL com câmera orbital, repetição e velocidade ajustável. A prévia lê emissores, malhas e parâmetros dos materiais das cenas. Shaders e scripts do pacote têm sua execução original no Godot. Use **Mostrar arquivos do pacote** para consultar a cena e suas dependências.
 
-**Áudio** é um player com as músicas, vozes e efeitos dos jogos e do acervo. Busque ou filtre por tag, como taverna, calma ou Suno. Clique no nome de uma música para ver o detalhe: partitura, conferência e camadas, que ligam e desligam com ela tocando. **Andamento** mostra o que o agente está gerando naquele momento.
+**Forja Music** é um player com as músicas, vozes e efeitos dos jogos e do acervo. Busque ou filtre por tag, como taverna, calma ou Suno. Clique no nome de uma música para ver o detalhe: partitura, conferência e camadas, que ligam e desligam com ela tocando. **Andamento** mostra o que o agente está gerando naquele momento.
 
 ## Comandos para agentes
 
@@ -70,7 +70,7 @@ npm run forge -- audio novo meu-jogo tema_da_vila
 npm run forge -- audio tocar meu-jogo tema_da_vila
 ```
 
-Abra a receita registrada e edite a geometria ou o desenho antes de gerar. As etapas 3D são independentes e operam sobre o BBModel atual. Veja o [fluxo para agentes](AGENTS.md) e o [pipeline 3D](noct-asset-forge-3d-bb-v2/docs/pipeline.md). Para comandos 3D que recebem caminhos e argumentos próprios, use `npm run forge -- 3d raw <argumentos>`.
+Abra a receita registrada e edite a geometria ou o desenho antes de gerar. As etapas 3D são independentes e operam sobre o BBModel atual. Veja o [fluxo para agentes](AGENTS.md) e o [pipeline 3D](forja-3d/docs/pipeline.md). Para comandos 3D que recebem caminhos e argumentos próprios, use `npm run forge -- 3d raw <argumentos>`.
 
 `npm run adopt` copia projetos antigos para a biblioteca central quando a pasta de destino está livre. Os projetos antigos permanecem disponíveis como cópias. `npm test` verifica os dois geradores e o painel com um projeto temporário.
 

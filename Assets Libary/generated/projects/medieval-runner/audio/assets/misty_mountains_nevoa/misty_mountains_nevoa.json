@@ -1,0 +1,73 @@
+{
+  "titulo": "Misty Mountains | Névoa",
+  "tipo": "musica",
+  "tags": [
+    "cover",
+    "teste",
+    "tensão suave",
+    "grave contínuo",
+    "cordas"
+  ],
+  "camadas": [
+    "cordas",
+    "baixo",
+    "ressonancia"
+  ],
+  "instrumentos": [
+    "violoncelos",
+    "contrabaixo",
+    "ressonância grave filtrada"
+  ],
+  "origem": "edicao",
+  "segundos": 94.145,
+  "loop": false,
+  "licenca": "Cover para teste interno. Gravação fornecida pelo usuário e instrumentos Versilian CC0-1.0.",
+  "pode_vender": false,
+  "conferencia": [
+    {
+      "arquivo": "misty_mountains_nevoa.ogg",
+      "falhas": [],
+      "medidas": {
+        "segundos": 94.145,
+        "lufs": -18.0,
+        "pico_db": -4.9,
+        "emenda": 0.0,
+        "mono": 0.61
+      }
+    },
+    {
+      "arquivo": "misty_mountains_nevoa__cordas.ogg",
+      "falhas": [],
+      "medidas": {
+        "segundos": 94.145,
+        "lufs": -21.1,
+        "pico_db": -5.5,
+        "emenda": 0.0,
+        "mono": 0.38
+      }
+    },
+    {
+      "arquivo": "misty_mountains_nevoa__baixo.ogg",
+      "falhas": [],
+      "medidas": {
+        "segundos": 94.145,
+        "lufs": -27.6,
+        "pico_db": -15.4,
+        "emenda": 0.0,
+        "mono": 0.54
+      }
+    },
+    {
+      "arquivo": "misty_mountains_nevoa__ressonancia.ogg",
+      "falhas": [],
+      "medidas": {
+        "segundos": 94.145,
+        "lufs": -20.3,
+        "pico_db": -6.7,
+        "emenda": 0.0,
+        "mono": 0.83
+      }
+    }
+  ],
+  "avisos": []
+}

@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "canonicalSource": "forja-2d/viewer",
+  "hashes": {
+    "forge-session.js": "62071707df93d6140264593eaf2ec109f9e05de478c5d518115257b1d380e993",
+    "forge-theme.css": "40190471c11bf70432d8b90610914983be72da4debbb2770b62e68061747dd8c"
+  }
+}
