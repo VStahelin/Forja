@@ -27,6 +27,8 @@ PALETA = dict(
     fogo="ff8a2a", corvo="454c62", gelo="a8e4f4", geloe="4f9cc8", veneno="86d048", carne="a85a3c", barro="7a4630",
     # Botânica (botanica_dona.py): pele, folhas, flores e vime.
     tez="99633f", labio="7c3a30", iris="4a6a2e", lente="6fa3ad", folha="4f7034", folhac="7d9c48", petala="cf6a94", lilas="8a70c0", palha="a8824a", palhae="7e5c34",
+    # Necromante (necromante.py): luto da casaca e da capa, forro, pele pálida, máscara, terra de cova e fogo verde.
+    luto="3a3835", lutoc="56524c", forrov="2b4632", palido="a08a76", mascara="ddd3b8", couroc="7a5638", terra="5e4530", cera="d9c79a", alma="8dff8f", almae="2f9a4c",
 )
 
 

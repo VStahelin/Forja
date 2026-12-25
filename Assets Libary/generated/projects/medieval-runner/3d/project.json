@@ -4220,6 +4220,50 @@
         }
       },
       "default_variant": "default"
+    },
+    "char_heroi_necromante_01": {
+      "name": "char_heroi_necromante_01",
+      "model": "assets/char_heroi_necromante_01/model.bbmodel",
+      "scripts": "scripts/char_heroi_necromante_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_heroi_necromante_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_pa_01": {
+      "name": "prop_heroi_pa_01",
+      "model": "assets/prop_heroi_pa_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_pa_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_pa_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_lanterna_01": {
+      "name": "prop_heroi_lanterna_01",
+      "model": "assets/prop_heroi_lanterna_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_lanterna_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_lanterna_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_caixao_01": {
+      "name": "prop_heroi_caixao_01",
+      "model": "assets/prop_heroi_caixao_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_caixao_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_caixao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }

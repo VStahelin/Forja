@@ -4,10 +4,10 @@ import numpy as np
 
 from mr_lib.aldeoes import PALETA
 
-PANO = ('green', 'blue', 'red', 'purple', 'wool', 'linen', 'ochre', 'apron', 'navy', 'moss', 'mustard', 'roxo', 'white', 'burnt', 'carne', 'barro', 'corvo', 'fcom', 'fcomb', 'finc', 'fincb', 'frar', 'frarb', 'fepi', 'fepib', 'flen', 'flenb')
+PANO = ('green', 'blue', 'red', 'purple', 'wool', 'linen', 'ochre', 'apron', 'navy', 'moss', 'mustard', 'roxo', 'white', 'burnt', 'carne', 'barro', 'corvo', 'fcom', 'fcomb', 'finc', 'fincb', 'frar', 'frarb', 'fepi', 'fepib', 'flen', 'flenb', 'luto', 'lutoc', 'forrov')
 METAL = ('ouro', 'steel', 'iron', 'plate', 'brass', 'ferrugem', 'mverde', 'mazul', 'mroxo', 'gelo', 'geloe')
 VEIO = ('wood', 'oak', 'carv', 'carvc', 'carve', 'osso', 'pena', 'hairb', 'hairg', 'hairr', 'hairk', 'cerda')
-LISO = ('eye', 'iris', 'lente', 'glow', 'gem', 'olho', 'magia', 'rubi', 'fogo', 'veneno')
+LISO = ('eye', 'iris', 'lente', 'glow', 'gem', 'olho', 'magia', 'rubi', 'fogo', 'veneno', 'alma', 'almae')
 
 
 def _h(i, j, l, s):
@@ -58,7 +58,7 @@ def tinta(rows, name, arma=False):
     borda = d.min(1)
     if mat in METAL:
         tom = tom * 0.8 + np.where((borda < 0.09) & (ruido(p * 0.9, 5) > 0.38), 0.17, 0)
-    elif mat in ('leather', 'dark', 'pele'):
+    elif mat in ('leather', 'dark', 'pele', 'couroc'):
         tom = tom + np.where((borda < 0.08) & (ruido(p * 0.8, 6) > 0.52), 0.12, 0)
     elif mat in PANO:
         tom = tom - 0.13 * np.clip((3.2 - p[:, 1]) / 3.2, 0, 1)
@@ -70,7 +70,7 @@ def tinta(rows, name, arma=False):
         tom = tom * 0.9 + np.where(borda < 0.1, 0.13, 0) - np.where(ruido(p * 1.3, 4) > 0.7, 0.12, 0)
     elif mat in ('palha', 'palhae'):
         tom = tom * 0.6 + np.where(np.mod(np.floor(p[:, 0] * 1.4 + p[:, 2] * 1.4) + np.floor(p[:, 1]), 2) < 1, -0.16, 0.08)
-    elif mat in ('skin', 'skinb', 'tez'):
+    elif mat in ('skin', 'skinb', 'tez', 'palido'):
         tom = tom * 0.55
     # Cada caixa tem um leve desvio próprio, para volumes vizinhos da mesma cor não se fundirem.
     tom = tom + (((num * 7919) % 7) - 3) * 0.013
