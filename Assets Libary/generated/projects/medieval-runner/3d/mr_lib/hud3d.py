@@ -403,6 +403,41 @@ def ic_mercado(k):
     b('mustard', 4.8, 9.4, 2.0, 3.6, 1.5, 1.9, ry=-12)
 
 
+def ic_botanica(k):
+    """Frasco bojudo de poção verde com rolha, folhas em volta e uma flor-do-sol encostada."""
+    b = lambda *a, **q: _b(k, *a, **q)
+    # bojo em camadas oitavadas: vidro escuro embaixo, poção no meio, vidro claro em cima
+    for mat, y, raio, alt in (('folha', 0.9, 4.4, 1.6), ('mverde', 2.7, 6.2, 2.2), ('folhac', 5.4, 7.1, 3.6),
+                              ('mverde', 8.3, 6.4, 2.4), ('plate', 10.2, 4.8, 1.7), ('plate', 11.6, 2.7, 1.8)):
+        lado = raio * 2 * math.tan(math.pi / 8)
+        for i in range(4):
+            b(mat, 0, y, 0, raio * 2, alt - 0.02 * i, lado, ry=45 * i)
+    # gargalo, aro de latão e rolha
+    for i in range(2):
+        b('plate', 0, 13.8, 0, 3.4, 3.4, 3.4, ry=45 * i)
+        b('brass', 0, 12.7, 0, 4.2, 1.1, 4.2, ry=45 * i)
+        b('plate', 0, 15.6, 0, 4.4, 1.0, 4.4, ry=45 * i)
+        b('wood', 0, 17.2, 0, 2.9, 2.6, 2.9, ry=45 * i)
+    # brilho no vidro e bolhas
+    b('white', -3.6, 6.6, 6.2, 1.2, 3.4, 0.8, ry=-30)
+    b('white', -3.2, 9.2, 5.6, 1.1, 1.0, 0.7, ry=-30)
+    # ramo de folhas largas saindo de trás, dos dois lados
+    for s, y, comp, incl, z in ((-1, 7.4, 8.6, 58, -2.4), (1, 7.4, 8.6, -58, -2.4), (-1, 10.6, 10.0, 26, -3.4), (1, 10.6, 10.0, -26, -3.4)):
+        r = math.radians(incl); x0 = s * 3.6
+        for n, (u, larg) in enumerate(((0.12, 2.6), (0.34, 4.6), (0.56, 5.2), (0.78, 3.8), (0.96, 1.9))):
+            b('green' if n % 2 else 'folha', x0 - math.sin(r) * comp * u, y + math.cos(r) * comp * u, z - 0.04 * n, larg, comp * 0.24, 1.0, rz=incl)
+        b('folhac', x0 - math.sin(r) * comp * 0.5, y + math.cos(r) * comp * 0.5, z + 0.5, 0.8, comp * 0.92, 0.6, rz=incl)
+    # flor-do-sol na frente, embaixo à direita
+    fx, fy, fz = 5.2, 3.4, 7.4
+    for i in range(8):
+        a = math.tau * i / 8
+        m = 'ouro' if i % 2 else 'mustard'
+        b(m, fx - math.sin(a) * 3.0, fy + math.cos(a) * 3.0, fz - 0.25 * (i % 2), 2.2, 3.2, 0.9, rz=math.degrees(a))
+    for i in range(2):
+        b('carvc', fx, fy, fz + 0.5, 3.0, 3.0, 1.4, rz=45 * i)
+    b('leather', fx, fy, fz + 1.1, 1.6, 1.6, 1.0)
+
+
 def ic_arsenal(k):
     b = lambda *a, **q: _b(k, *a, **q)
     for s in (-1, 1):
@@ -648,7 +683,7 @@ PLACAS = dict(PlacaLocal=(placa_local, 170, 37), PlacaLocalDestaque=(placa_desta
               BarraSuperior=(barra_superior, 960, 48), BarraInferior=(barra_inferior, 450, 46), MedalhaoRetrato=(medalhao, 46, 46),
               FaixaTitulo=(faixa_titulo, 280, 46), BotaoAjustes=(botao_ajustes, 32, 32), PainelMissao=(painel_missao, 170, 66),
               BotaoAcao=(botao_acao, 58, 15), EtiquetaTecla=(tecla, 15, 15), EtiquetaTeclaLarga=(tecla_larga, 26, 15))
-ICONES = dict(Portao=ic_portao, Ferreiro=ic_ferreiro, Guildas=ic_guildas, Taverna=ic_taverna, Mercado=ic_mercado, Arsenal=ic_arsenal, QuadroRotas=ic_quadro,
+ICONES = dict(Portao=ic_portao, Ferreiro=ic_ferreiro, Guildas=ic_guildas, Taverna=ic_taverna, Mercado=ic_mercado, Botanica=ic_botanica, Arsenal=ic_arsenal, QuadroRotas=ic_quadro,
               Inventario=ic_inventario, Personagem=ic_personagem, Mapa=ic_mapa, Missoes=ic_missoes, Guilda=ic_guilda, Sair=ic_sair,
               Menu=ic_menu, Ouro=ic_ouro, Carga=ic_carga, Ajustes=ic_ajustes, MissaoAtiva=ic_missao)
 

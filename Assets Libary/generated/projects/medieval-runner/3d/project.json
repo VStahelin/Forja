@@ -4264,6 +4264,17 @@
         }
       },
       "default_variant": "default"
+    },
+    "prop_ui_icone_botanica_01": {
+      "name": "prop_ui_icone_botanica_01",
+      "model": "assets/prop_ui_icone_botanica_01/model.bbmodel",
+      "scripts": "scripts/prop_ui_icone_botanica_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_ui_icone_botanica_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }
