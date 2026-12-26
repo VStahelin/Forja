@@ -1,0 +1,36 @@
+{
+  "ferramenta": "forja-imagem",
+  "modelo": "gemini-nano-banana-3",
+  "prompt": "Game VFX sprite sheet, 4 columns by 4 rows, 16 equal square cells, perfectly aligned grid, every sprite centered in its cell with generous empty margin, nothing crosses cell borders, no grid lines, no text, no numbers.\nBackground: one flat solid pure magenta #FF00FF everywhere, no gradient, no shadow on the background, no magenta inside the sprites.\nStyle: hand-painted stylized dark medieval fantasy game effect, crisp clean silhouettes, 3 to 4 flat tone steps per shape, angular painterly facets, high resolution, smooth edges, no pixelation, no blur, no photorealism, no black outlines.\nColors: only sickly poison greens, deep moss green shadows #1f3d12, mid green #4f8a24, bright acid highlight #a8d84a. Matte, not neon.\nRows 1 and 2, cells 1 to 8 in reading order: ONE wisp of toxic vapor over its life, seen from the side: 1 tiny curl, 2 small rising curl, 3 swelling puff, 4 full round puff with curled tip, 5 largest puff starting to open, 6 puff breaking into two curls, 7 thin torn curls, 8 a few last tiny shreds.\nRows 3 and 4, cells 9 to 16 in reading order: ONE thick poison bubble on a liquid surface over its life, seen from slightly above: 9 small bump, 10 low dome, 11 half dome with highlight, 12 large round glossy dome with one clear highlight, 13 dome bursting open at the top, 14 crown-shaped splash with droplets, 15 low splash ring with falling droplets, 16 flat fading ripple ring.\nConsistent light from the upper left, consistent scale between neighbouring cells.",
+  "proporcao": "1:1",
+  "tamanho": "1K",
+  "transparente": false,
+  "referencias": [],
+  "gerado_em": "2026-12-26T18:22:35.516Z",
+  "estimativa_usd": [
+    0.0376,
+    0.0636
+  ],
+  "custo_usd": 0.058,
+  "uso": {
+    "total_tokens": 4683,
+    "total_input_tokens": 389,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 389
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3174,
+    "initial_input_tokens": 389
+  }
+}
