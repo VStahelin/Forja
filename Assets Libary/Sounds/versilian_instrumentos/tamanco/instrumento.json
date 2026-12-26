@@ -1,0 +1,58 @@
+{
+ "tipo": "percussao",
+ "soltura": 0.15,
+ "origem": [
+  "VSCO-2-CE/VSCO 1 Percussion/varWood"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "seco": [
+   {
+    "arq": "seco_f1_1.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "seco_f1_2.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "seco_f2_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "seco_f2_2.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "seco_f3_1.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "seco_f4_1.flac",
+    "forca": 1.0
+   }
+  ],
+  "claro": [
+   {
+    "arq": "claro_f1_1.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "claro_f2_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "claro_f3_1.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "claro_f3_2.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "claro_f4_1.flac",
+    "forca": 1.0
+   }
+  ]
+ }
+}

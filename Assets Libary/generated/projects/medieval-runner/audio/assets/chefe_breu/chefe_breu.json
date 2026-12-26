@@ -1,0 +1,95 @@
+{
+ "titulo": "Mestre Breu",
+ "tipo": "musica",
+ "tags": [
+  "chefe",
+  "ato 2",
+  "stonepass",
+  "máquina",
+  "pesada",
+  "fogo"
+ ],
+ "bpm": 138.0,
+ "compasso": "5/4",
+ "compassos": 44,
+ "tom": "e frigio",
+ "segundos": 95.652,
+ "loop": true,
+ "camadas": [
+  "maquina",
+  "canto",
+  "estaca"
+ ],
+ "instrumentos": [
+  "bigorna",
+  "bumbo",
+  "contrabaixo",
+  "ferro",
+  "gongo",
+  "tons",
+  "trombone",
+  "trombone_marcado",
+  "trompa",
+  "trompete",
+  "tuba",
+  "violinos_tremolo",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "chefe_breu.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 95.652,
+    "lufs": -17.2,
+    "pico_db": -1.1,
+    "emenda": 0.05,
+    "mono": 0.77
+   }
+  },
+  {
+   "arquivo": "chefe_breu__maquina.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 95.652,
+    "lufs": -21.6,
+    "pico_db": -6.4,
+    "emenda": 0.1,
+    "mono": 0.8
+   }
+  },
+  {
+   "arquivo": "chefe_breu__canto.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 95.652,
+    "lufs": -21.7,
+    "pico_db": -8.3,
+    "emenda": 0.12,
+    "mono": 0.59
+   }
+  },
+  {
+   "arquivo": "chefe_breu__estaca.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 95.652,
+    "lufs": -21.2,
+    "pico_db": -0.4,
+    "emenda": 0.02,
+    "mono": 0.86
+   }
+  }
+ ],
+ "avisos": [
+  "tuba: notas fora de e frigio: a#",
+  "contrabaixo: notas fora de e frigio: a#",
+  "trombone_marcado: notas fora de e frigio: a#",
+  "violoncelos: notas fora de e frigio: a#",
+  "trompete: notas fora de e frigio: a#",
+  "violinos_tremolo: notas fora de e frigio: a#"
+ ],
+ "partitura_sha1": "ab9820a2093f97f6f9cd2bccf7016d384a77d0cc"
+}

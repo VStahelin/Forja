@@ -1,0 +1,117 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.3,
+ "origem": [
+  "VSCO-2-CE/Strings/Violin Section/Trem"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_G2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 54.985
+   },
+   {
+    "arq": "sustenta_G2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 55.029
+   },
+   {
+    "arq": "sustenta_A2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 57.02
+   },
+   {
+    "arq": "sustenta_A2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 57.055
+   },
+   {
+    "arq": "sustenta_B2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 59.072
+   },
+   {
+    "arq": "sustenta_B2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 58.994
+   },
+   {
+    "arq": "sustenta_D3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 62.013
+   },
+   {
+    "arq": "sustenta_D3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 62.051
+   },
+   {
+    "arq": "sustenta_Fs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 65.977
+   },
+   {
+    "arq": "sustenta_A3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 69.013
+   },
+   {
+    "arq": "sustenta_A3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 69.02
+   },
+   {
+    "arq": "sustenta_C4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 71.988
+   },
+   {
+    "arq": "sustenta_C4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 72.001
+   },
+   {
+    "arq": "sustenta_E4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 76.017
+   },
+   {
+    "arq": "sustenta_E4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 75.994
+   },
+   {
+    "arq": "sustenta_G4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 78.993
+   },
+   {
+    "arq": "sustenta_G4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 78.997
+   },
+   {
+    "arq": "sustenta_B4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 83.004
+   },
+   {
+    "arq": "sustenta_B4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 82.992
+   },
+   {
+    "arq": "sustenta_D5_f1_1.flac",
+    "forca": 0.5,
+    "midi": 86.015
+   },
+   {
+    "arq": "sustenta_D5_f2_1.flac",
+    "forca": 1.0,
+    "midi": 85.988
+   }
+  ]
+ }
+}

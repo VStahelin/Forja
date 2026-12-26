@@ -1,0 +1,232 @@
+{
+ "tipo": "pincado",
+ "soltura": 0.3,
+ "origem": [
+  "VSCO-2-CE/Strings/Violin Section/Pizz"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "normal": [
+   {
+    "arq": "normal_G2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 55.034
+   },
+   {
+    "arq": "normal_G2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 55.015
+   },
+   {
+    "arq": "normal_G2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 54.998
+   },
+   {
+    "arq": "normal_G2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 55.006
+   },
+   {
+    "arq": "normal_A2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 57.049
+   },
+   {
+    "arq": "normal_A2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 56.883
+   },
+   {
+    "arq": "normal_A2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 56.982
+   },
+   {
+    "arq": "normal_A2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 56.957
+   },
+   {
+    "arq": "normal_B2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 59.05
+   },
+   {
+    "arq": "normal_B2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 58.902
+   },
+   {
+    "arq": "normal_B2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 58.949
+   },
+   {
+    "arq": "normal_B2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 58.959
+   },
+   {
+    "arq": "normal_D3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 62.0
+   },
+   {
+    "arq": "normal_D3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 62.088
+   },
+   {
+    "arq": "normal_D3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 61.954
+   },
+   {
+    "arq": "normal_D3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 62.026
+   },
+   {
+    "arq": "normal_Fs3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 65.936
+   },
+   {
+    "arq": "normal_Fs3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 65.959
+   },
+   {
+    "arq": "normal_Fs3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 66.039
+   },
+   {
+    "arq": "normal_Fs3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 65.998
+   },
+   {
+    "arq": "normal_A3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 69.006
+   },
+   {
+    "arq": "normal_A3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 68.95
+   },
+   {
+    "arq": "normal_A3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 68.921
+   },
+   {
+    "arq": "normal_A3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 68.925
+   },
+   {
+    "arq": "normal_C4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 72.067
+   },
+   {
+    "arq": "normal_C4_f1_2.flac",
+    "forca": 0.5,
+    "midi": 72.081
+   },
+   {
+    "arq": "normal_C4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 72.075
+   },
+   {
+    "arq": "normal_C4_f2_2.flac",
+    "forca": 1.0,
+    "midi": 72.021
+   },
+   {
+    "arq": "normal_E4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 75.759
+   },
+   {
+    "arq": "normal_E4_f1_2.flac",
+    "forca": 0.5,
+    "midi": 75.805
+   },
+   {
+    "arq": "normal_E4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 75.851
+   },
+   {
+    "arq": "normal_E4_f2_2.flac",
+    "forca": 1.0,
+    "midi": 75.93
+   },
+   {
+    "arq": "normal_G4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 78.968
+   },
+   {
+    "arq": "normal_G4_f1_2.flac",
+    "forca": 0.5,
+    "midi": 78.941
+   },
+   {
+    "arq": "normal_G4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 79.082
+   },
+   {
+    "arq": "normal_G4_f2_2.flac",
+    "forca": 1.0,
+    "midi": 78.982
+   },
+   {
+    "arq": "normal_B4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 82.81
+   },
+   {
+    "arq": "normal_B4_f1_2.flac",
+    "forca": 0.5,
+    "midi": 82.994
+   },
+   {
+    "arq": "normal_B4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 82.95
+   },
+   {
+    "arq": "normal_B4_f2_2.flac",
+    "forca": 1.0,
+    "midi": 82.934
+   },
+   {
+    "arq": "normal_D5_f1_1.flac",
+    "forca": 0.5,
+    "midi": 85.915
+   },
+   {
+    "arq": "normal_D5_f1_2.flac",
+    "forca": 0.5,
+    "midi": 86.065
+   },
+   {
+    "arq": "normal_D5_f2_1.flac",
+    "forca": 1.0,
+    "midi": 85.792
+   },
+   {
+    "arq": "normal_D5_f2_2.flac",
+    "forca": 1.0,
+    "midi": 85.977
+   }
+  ]
+ }
+}

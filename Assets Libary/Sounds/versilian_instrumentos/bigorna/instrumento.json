@@ -1,0 +1,52 @@
+{
+ "tipo": "percussao",
+ "soltura": 0.4,
+ "origem": [
+  "VCSL/Idiophones/Struck Idiophones/Anvil"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "g1": [
+   {
+    "arq": "g1_f1_1.flac",
+    "forca": 0.333
+   },
+   {
+    "arq": "g1_f2_1.flac",
+    "forca": 0.667
+   },
+   {
+    "arq": "g1_f3_1.flac",
+    "forca": 1.0
+   }
+  ],
+  "g2": [
+   {
+    "arq": "g2_f1_1.flac",
+    "forca": 0.333
+   },
+   {
+    "arq": "g2_f2_1.flac",
+    "forca": 0.667
+   },
+   {
+    "arq": "g2_f3_1.flac",
+    "forca": 1.0
+   }
+  ],
+  "g3": [
+   {
+    "arq": "g3_f1_1.flac",
+    "forca": 0.333
+   },
+   {
+    "arq": "g3_f2_1.flac",
+    "forca": 0.667
+   },
+   {
+    "arq": "g3_f3_1.flac",
+    "forca": 1.0
+   }
+  ]
+ }
+}

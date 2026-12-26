@@ -1,0 +1,152 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.15,
+ "origem": [
+  "VSCO-2-CE/Brass/Tenor Trombone/stac"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "curta": [
+   {
+    "arq": "curta_As0_f1_1.flac",
+    "forca": 0.5,
+    "midi": 34.037
+   },
+   {
+    "arq": "curta_As0_f1_2.flac",
+    "forca": 0.5,
+    "midi": 34.047
+   },
+   {
+    "arq": "curta_As0_f2_1.flac",
+    "forca": 1.0,
+    "midi": 34.029
+   },
+   {
+    "arq": "curta_As0_f2_2.flac",
+    "forca": 1.0,
+    "midi": 34.133
+   },
+   {
+    "arq": "curta_F1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 41.1
+   },
+   {
+    "arq": "curta_F1_f1_2.flac",
+    "forca": 0.5,
+    "midi": 40.942
+   },
+   {
+    "arq": "curta_F1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 41.077
+   },
+   {
+    "arq": "curta_F1_f2_2.flac",
+    "forca": 1.0,
+    "midi": 41.189
+   },
+   {
+    "arq": "curta_As1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 45.986
+   },
+   {
+    "arq": "curta_As1_f1_2.flac",
+    "forca": 0.5,
+    "midi": 46.067
+   },
+   {
+    "arq": "curta_As1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 46.011
+   },
+   {
+    "arq": "curta_As1_f2_2.flac",
+    "forca": 1.0,
+    "midi": 45.957
+   },
+   {
+    "arq": "curta_F2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 53.011
+   },
+   {
+    "arq": "curta_F2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 53.015
+   },
+   {
+    "arq": "curta_F2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 52.979
+   },
+   {
+    "arq": "curta_F2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 52.988
+   },
+   {
+    "arq": "curta_As2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 58.003
+   },
+   {
+    "arq": "curta_As2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 58.036
+   },
+   {
+    "arq": "curta_As2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 57.977
+   },
+   {
+    "arq": "curta_As2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 57.987
+   },
+   {
+    "arq": "curta_D3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 62.025
+   },
+   {
+    "arq": "curta_D3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 61.987
+   },
+   {
+    "arq": "curta_D3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 61.958
+   },
+   {
+    "arq": "curta_D3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 61.942
+   },
+   {
+    "arq": "curta_F3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 65.074
+   },
+   {
+    "arq": "curta_F3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 64.936
+   },
+   {
+    "arq": "curta_F3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 64.968
+   },
+   {
+    "arq": "curta_F3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 64.983
+   }
+  ]
+ }
+}

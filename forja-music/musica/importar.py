@@ -19,6 +19,7 @@ from .partitura import nota
 SOPRO, HARPA = "Aerophones/Edge-blown Aerophones/", "Chordophones/Composite Chordophones/"
 TAMBOR, METAL = "Membranophones/Struck Membranophones/", "Idiophones/Struck Idiophones/"
 CITARA = "Chordophones/Zithers/"
+VARIOS = "VSCO 1 Percussion/"
 V, S = "vcsl", "vsco"
 # nome: (tipo, estéreo, soltura em s, segundos máximos, {articulação: (biblioteca, pasta, filtro)})
 MAPA = {
@@ -46,6 +47,26 @@ MAPA = {
     "caixa_de_corda": ("percussao", False, .3, 2, {"grave": (V, TAMBOR + "Snare Drum, Rope Tension/Low", "_ns_"), "esteira": (V, TAMBOR + "Snare Drum, Rope Tension/Hi", "_sn_")}),
     "pandeiro": ("percussao", False, .3, 1.5, {"normal": (V, METAL + "Tambourine 1", "Hit"), "chacoalho": (V, METAL + "Tambourine 1", "Shake")}),
     "timpanos": ("percussao", True, .6, 4, {f"t{i}": (S, "Percussion/Timpani", f"Timpani{i}_Hit") for i in (1, 2, 3, 4, 5)}),
+    "charamela": ("sustentado", False, .1, 5, {"sustenta": (S, "Woodwinds/Oboe/Sus", ""), "curta": (S, "Woodwinds/Oboe/Stacc", "")}),
+    "fagote": ("sustentado", False, .12, 5, {"sustenta": (S, "Woodwinds/Bassoon/sus", ""), "curta": (S, "Woodwinds/Bassoon/stac", "")}),
+    "trompete": ("sustentado", False, .15, 5, {"sustenta": (S, "Brass/Trumpet/sus", ""), "curta": (S, "Brass/Trumpet/stac", "")}),
+    "trombone_marcado": ("sustentado", False, .15, 5, {"curta": (S, "Brass/Tenor Trombone/stac", "")}),
+    "tuba": ("sustentado", False, .2, 5, {"sustenta": (S, "Brass/Tuba/sus", ""), "curta": (S, "Brass/Tuba/stac", "")}),
+    "orgao_tubos": ("sustentado", True, .4, 5, {"sustenta": (V, SOPRO + "Pipe Organ/Loud", ""), "suave": (V, SOPRO + "Pipe Organ/Quiet", "")}),
+    "orgao_pedal": ("sustentado", True, .5, 5, {"sustenta": (V, SOPRO + "Pipe Organ/Loud Pedal", "")}),
+    "violinos_tremolo": ("sustentado", True, .3, 5, {"sustenta": (S, "Strings/Violin Section/Trem", "")}),
+    "violas_tremolo": ("sustentado", True, .3, 5, {"sustenta": (S, "Strings/Viola Section/trem", "")}),
+    "violinos_pizz": ("pincado", True, .3, 2, {"normal": (S, "Strings/Violin Section/Pizz", "")}),
+    "bigorna": ("percussao", False, .4, 2.5, {f"g{i}": (V, METAL + "Anvil", f"Anvil_Hit{i}_") for i in (1, 2, 3)}),
+    "ferro": ("percussao", False, .3, 2, {"martelo": (V, METAL + "Brake Drum", "BrakeDrum1_Hammer"), "solto": (V, METAL + "Brake Drum", "BrakeDrum1_Susp")}),
+    "tronco": ("percussao", False, .2, 1.5, {"agudo": (V, METAL + "Slit Drum", "LogDrumHi"), "grave": (V, METAL + "Slit Drum", "LogDrumLo")}),
+    "tamanco": ("percussao", False, .15, 1, {"seco": (S, VARIOS + "varWood", "wood_click"), "claro": (S, VARIOS + "varWood", "claves_")}),
+    "catraca": ("percussao", False, .2, 2, {"normal": (V, METAL + "Ratchet", "Ratchet1_Crank"), "rapida": (V, METAL + "Ratchet", "Ratchet1_Fast")}),
+    "chicote": ("percussao", False, .2, 1.2, {"normal": (V, METAL + "Slapstick", "slapstick_rr")}),
+    "corrente": ("percussao", False, .3, 1.5, {"normal": (S, VARIOS + "varMetal/various", "sleighbell2_hit"), "sacode": (S, VARIOS + "varMetal/various", "sleighbell2_shake")}),
+    "tambor_gigante": ("percussao", True, .6, 4, {"macete": (S, VARIOS + "drums/other/ethnic/giant/mallet", ""), "baqueta": (S, VARIOS + "drums/other/ethnic/giant/sticks", ""), "mao": (S, VARIOS + "drums/other/ethnic/giant/hand", "hit")}),
+    "tons": ("percussao", False, .4, 2.5, {"agudo": (V, TAMBOR + "Tom 1/Mallet", ""), "grave": (V, TAMBOR + "Tom 2/Mallet", "")}),
+    "gongo": ("percussao", True, 1.5, 8, {"normal": (S, VARIOS + "varMetal/Gong", "gong_hit")}),
 }
 FORCAS = {"ppp": 1, "pp": 2, "p": 3, "mp": 4, "mf": 5, "f": 6, "ff": 7, "fff": 8}
 
@@ -155,7 +176,7 @@ def importar(vcsl: Path, vsco: Path, saida: Path, so: list[str] = ()) -> list[st
                     clareza = a.pop("clareza")
                     if nome == "sinos":
                         desvio = 0  # som de sino não tem período fixo: a medida erra, a nota do nome vale
-                    elif abs(desvio) > .45 or clareza < .5:
+                    elif clareza < .5 or abs(desvio) > .45 and clareza < .9:
                         avisos.append(f"{nome}/{a['arq']}: afinação incerta ({desvio * 100:+.0f} cents, clareza {clareza:.2f}), usei a do nome")
                         desvio = 0
                     a["midi"] = round(certo + desvio, 3)

@@ -1,0 +1,71 @@
+{
+ "tipo": "percussao",
+ "soltura": 0.4,
+ "origem": [
+  "VCSL/Membranophones/Struck Membranophones/Tom 1/Mallet",
+  "VCSL/Membranophones/Struck Membranophones/Tom 2/Mallet"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "agudo": [
+   {
+    "arq": "agudo_f1_1.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "agudo_f2_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "agudo_f2_2.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "agudo_f3_1.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "agudo_f3_2.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "agudo_f4_1.flac",
+    "forca": 1.0
+   },
+   {
+    "arq": "agudo_f4_2.flac",
+    "forca": 1.0
+   }
+  ],
+  "grave": [
+   {
+    "arq": "grave_f1_1.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "grave_f2_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "grave_f2_2.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "grave_f3_1.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "grave_f3_2.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "grave_f4_1.flac",
+    "forca": 1.0
+   },
+   {
+    "arq": "grave_f4_2.flac",
+    "forca": 1.0
+   }
+  ]
+ }
+}

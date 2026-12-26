@@ -1,0 +1,91 @@
+{
+ "titulo": "A Cancela",
+ "tipo": "musica",
+ "tags": [
+  "run",
+  "ato 1",
+  "stonepass",
+  "goblin",
+  "debochada",
+  "dança"
+ ],
+ "bpm": 159.0,
+ "compasso": "6/8",
+ "compassos": 136,
+ "tom": "g mixolidio",
+ "segundos": 153.962,
+ "loop": true,
+ "camadas": [
+  "melodia",
+  "passo",
+  "batida"
+ ],
+ "instrumentos": [
+  "adufe",
+  "catraca",
+  "charamela",
+  "chicote",
+  "contrabaixo",
+  "cordas_dedilhadas",
+  "corrente",
+  "fagote",
+  "flauta_doce_soprano",
+  "pandeiro",
+  "tamanco",
+  "violinos_pizz"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "ato_cancela.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 153.962,
+    "lufs": -18.0,
+    "pico_db": -2.6,
+    "emenda": 0.04,
+    "mono": 0.84
+   }
+  },
+  {
+   "arquivo": "ato_cancela__melodia.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 153.962,
+    "lufs": -21.0,
+    "pico_db": -8.2,
+    "emenda": 0.02,
+    "mono": 0.84
+   }
+  },
+  {
+   "arquivo": "ato_cancela__passo.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 153.962,
+    "lufs": -23.5,
+    "pico_db": -8.1,
+    "emenda": 0.09,
+    "mono": 0.85
+   }
+  },
+  {
+   "arquivo": "ato_cancela__batida.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 153.962,
+    "lufs": -24.5,
+    "pico_db": -4.5,
+    "emenda": 0.07,
+    "mono": 0.88
+   }
+  }
+ ],
+ "avisos": [
+  "fagote: notas fora de g mixolidio: c#, a#",
+  "charamela: notas fora de g mixolidio: c#, a#",
+  "violinos_pizz: notas fora de g mixolidio: f#, a#"
+ ],
+ "partitura_sha1": "f2b6edb0f38d2d48be9c50fcbff28dedf1f4a300"
+}

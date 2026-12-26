@@ -1,0 +1,91 @@
+{
+ "titulo": "Carroça-Forte",
+ "tipo": "musica",
+ "tags": [
+  "chefe",
+  "ato 1",
+  "stonepass",
+  "perseguição",
+  "galope"
+ ],
+ "bpm": 168.0,
+ "compasso": "2/4",
+ "compassos": 128,
+ "tom": "g menor",
+ "segundos": 91.429,
+ "loop": true,
+ "camadas": [
+  "melodia",
+  "passo",
+  "galope"
+ ],
+ "instrumentos": [
+  "bumbo",
+  "caixa_de_corda",
+  "charamela",
+  "chicote",
+  "contrabaixo",
+  "corrente",
+  "fagote",
+  "tamanco",
+  "trombone_marcado",
+  "trompete",
+  "violinos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "chefe_carroca.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 91.429,
+    "lufs": -17.5,
+    "pico_db": -1.2,
+    "emenda": 0.06,
+    "mono": 0.81
+   }
+  },
+  {
+   "arquivo": "chefe_carroca__melodia.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 91.429,
+    "lufs": -21.9,
+    "pico_db": -7.0,
+    "emenda": 0.16,
+    "mono": 0.75
+   }
+  },
+  {
+   "arquivo": "chefe_carroca__passo.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 91.429,
+    "lufs": -23.0,
+    "pico_db": -5.6,
+    "emenda": 0.09,
+    "mono": 0.74
+   }
+  },
+  {
+   "arquivo": "chefe_carroca__galope.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 91.429,
+    "lufs": -21.4,
+    "pico_db": -0.3,
+    "emenda": 0.04,
+    "mono": 0.92
+   }
+  }
+ ],
+ "avisos": [
+  "trompete: notas fora de g menor: f#",
+  "charamela: notas fora de g menor: f#",
+  "fagote: notas fora de g menor: f#",
+  "violinos: notas fora de g menor: f#",
+  "trombone_marcado: notas fora de g menor: f#"
+ ],
+ "partitura_sha1": "9cf554ca90cf38f0e75bf311b6f98680a6a7d397"
+}

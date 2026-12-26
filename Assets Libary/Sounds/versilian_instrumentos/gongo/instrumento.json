@@ -1,0 +1,36 @@
+{
+ "tipo": "percussao",
+ "soltura": 1.5,
+ "origem": [
+  "VSCO-2-CE/VSCO 1 Percussion/varMetal/Gong"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "normal": [
+   {
+    "arq": "normal_f1_1.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "normal_f1_2.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "normal_f2_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "normal_f2_2.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "normal_f3_1.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "normal_f4_1.flac",
+    "forca": 1.0
+   }
+  ]
+ }
+}

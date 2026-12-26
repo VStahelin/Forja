@@ -1,0 +1,67 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.5,
+ "origem": [
+  "VCSL/Aerophones/Edge-blown Aerophones/Pipe Organ/Loud Pedal"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_C1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 11.957
+   },
+   {
+    "arq": "sustenta_Ds1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 14.979
+   },
+   {
+    "arq": "sustenta_Fs1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 17.981
+   },
+   {
+    "arq": "sustenta_A1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 20.96
+   },
+   {
+    "arq": "sustenta_C2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 23.962
+   },
+   {
+    "arq": "sustenta_Ds2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 27.051
+   },
+   {
+    "arq": "sustenta_Fs2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 29.995
+   },
+   {
+    "arq": "sustenta_A2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 32.973
+   },
+   {
+    "arq": "sustenta_C3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 35.962
+   },
+   {
+    "arq": "sustenta_Ds3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 38.992
+   },
+   {
+    "arq": "sustenta_Fs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 41.98
+   }
+  ]
+ }
+}

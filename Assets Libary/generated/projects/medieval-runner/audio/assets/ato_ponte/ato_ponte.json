@@ -1,0 +1,98 @@
+{
+ "titulo": "A Ponte",
+ "tipo": "musica",
+ "tags": [
+  "run",
+  "ato 3",
+  "stonepass",
+  "mortos",
+  "procissão",
+  "órgão",
+  "sombria"
+ ],
+ "bpm": 80.0,
+ "compasso": "4/4",
+ "compassos": 64,
+ "tom": "b menor",
+ "segundos": 192.0,
+ "loop": true,
+ "camadas": [
+  "procissao",
+  "marcha",
+  "tambores"
+ ],
+ "instrumentos": [
+  "caixa_de_corda",
+  "contrabaixo",
+  "gongo",
+  "orgao_tubos",
+  "salterio_arco",
+  "sinos",
+  "tambor_gigante",
+  "timpanos",
+  "trombone",
+  "trompa",
+  "violas_tremolo",
+  "violinos",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "ato_ponte.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 192.0,
+    "lufs": -18.0,
+    "pico_db": -1.1,
+    "emenda": 0.27,
+    "mono": 0.44
+   }
+  },
+  {
+   "arquivo": "ato_ponte__procissao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 192.0,
+    "lufs": -23.8,
+    "pico_db": -10.4,
+    "emenda": 0.01,
+    "mono": 0.61
+   }
+  },
+  {
+   "arquivo": "ato_ponte__marcha.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 192.0,
+    "lufs": -20.7,
+    "pico_db": -5.5,
+    "emenda": 0.29,
+    "mono": 0.33
+   }
+  },
+  {
+   "arquivo": "ato_ponte__tambores.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 192.0,
+    "lufs": -21.9,
+    "pico_db": -0.7,
+    "emenda": 0.05,
+    "mono": 0.44
+   }
+  }
+ ],
+ "avisos": [
+  "orgao: notas fora de b menor: a#",
+  "orgao_forte: notas fora de b menor: a#",
+  "salterio_arco: notas fora de b menor: a#",
+  "violoncelos: notas fora de b menor: a#",
+  "violas_tremolo: notas fora de b menor: a#",
+  "violinos: notas fora de b menor: a#",
+  "trombone: notas fora de b menor: a#",
+  "trompas: notas fora de b menor: a#"
+ ],
+ "partitura_sha1": "6f05d76f5b265e94b8f73425786d258e5884ed8e"
+}

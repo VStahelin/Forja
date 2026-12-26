@@ -1,0 +1,225 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.4,
+ "origem": [
+  "VCSL/Aerophones/Edge-blown Aerophones/Pipe Organ/Loud",
+  "VCSL/Aerophones/Edge-blown Aerophones/Pipe Organ/Quiet"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_C1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 24.02
+   },
+   {
+    "arq": "sustenta_Ds1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 27.049
+   },
+   {
+    "arq": "sustenta_Fs1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 30.033
+   },
+   {
+    "arq": "sustenta_A1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 33.009
+   },
+   {
+    "arq": "sustenta_C2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 36.027
+   },
+   {
+    "arq": "sustenta_Ds2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 39.009
+   },
+   {
+    "arq": "sustenta_Fs2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 42.018
+   },
+   {
+    "arq": "sustenta_A2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 44.993
+   },
+   {
+    "arq": "sustenta_C3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 47.977
+   },
+   {
+    "arq": "sustenta_Ds3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 50.963
+   },
+   {
+    "arq": "sustenta_Fs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 53.994
+   },
+   {
+    "arq": "sustenta_A3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 56.997
+   },
+   {
+    "arq": "sustenta_C4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 59.986
+   },
+   {
+    "arq": "sustenta_Ds4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 62.977
+   },
+   {
+    "arq": "sustenta_Fs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 65.999
+   },
+   {
+    "arq": "sustenta_A4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 68.998
+   },
+   {
+    "arq": "sustenta_C5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 71.998
+   },
+   {
+    "arq": "sustenta_Ds5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 74.982
+   },
+   {
+    "arq": "sustenta_Fs5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 77.993
+   },
+   {
+    "arq": "sustenta_A5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 80.986
+   },
+   {
+    "arq": "sustenta_C6_f1_1.flac",
+    "forca": 1.0,
+    "midi": 83.961
+   }
+  ],
+  "suave": [
+   {
+    "arq": "suave_C1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 35.964
+   },
+   {
+    "arq": "suave_Ds1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 39.021
+   },
+   {
+    "arq": "suave_Fs1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 42.123
+   },
+   {
+    "arq": "suave_A1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 44.999
+   },
+   {
+    "arq": "suave_C2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 48.019
+   },
+   {
+    "arq": "suave_Ds2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 51.03
+   },
+   {
+    "arq": "suave_Fs2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 54.048
+   },
+   {
+    "arq": "suave_A2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 57.039
+   },
+   {
+    "arq": "suave_C3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 60.024
+   },
+   {
+    "arq": "suave_Ds3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 63.004
+   },
+   {
+    "arq": "suave_Fs3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 66.002
+   },
+   {
+    "arq": "suave_A3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 68.969
+   },
+   {
+    "arq": "suave_C4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 71.966
+   },
+   {
+    "arq": "suave_Ds4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 74.972
+   },
+   {
+    "arq": "suave_Fs4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 78.0
+   },
+   {
+    "arq": "suave_A4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 80.995
+   },
+   {
+    "arq": "suave_C5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 83.967
+   },
+   {
+    "arq": "suave_Ds5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 86.923
+   },
+   {
+    "arq": "suave_Fs5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 89.964
+   },
+   {
+    "arq": "suave_A5_f1_1.flac",
+    "forca": 1.0,
+    "midi": 92.981
+   },
+   {
+    "arq": "suave_C6_f1_1.flac",
+    "forca": 1.0,
+    "midi": 95.99
+   }
+  ]
+ }
+}

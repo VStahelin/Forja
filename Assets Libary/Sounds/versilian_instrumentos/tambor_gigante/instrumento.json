@@ -1,0 +1,90 @@
+{
+ "tipo": "percussao",
+ "soltura": 0.6,
+ "origem": [
+  "VSCO-2-CE/VSCO 1 Percussion/drums/other/ethnic/giant/hand",
+  "VSCO-2-CE/VSCO 1 Percussion/drums/other/ethnic/giant/mallet",
+  "VSCO-2-CE/VSCO 1 Percussion/drums/other/ethnic/giant/sticks"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "macete": [
+   {
+    "arq": "macete_f1_1.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "macete_f2_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "macete_f3_1.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "macete_f4_1.flac",
+    "forca": 1.0
+   },
+   {
+    "arq": "macete_f4_2.flac",
+    "forca": 1.0
+   }
+  ],
+  "baqueta": [
+   {
+    "arq": "baqueta_f1_1.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "baqueta_f1_2.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "baqueta_f2_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "baqueta_f3_1.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "baqueta_f3_2.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "baqueta_f4_1.flac",
+    "forca": 1.0
+   }
+  ],
+  "mao": [
+   {
+    "arq": "mao_f1_1.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "mao_f1_2.flac",
+    "forca": 0.25
+   },
+   {
+    "arq": "mao_f2_1.flac",
+    "forca": 0.5
+   },
+   {
+    "arq": "mao_f3_1.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "mao_f3_2.flac",
+    "forca": 0.75
+   },
+   {
+    "arq": "mao_f4_1.flac",
+    "forca": 1.0
+   },
+   {
+    "arq": "mao_f4_2.flac",
+    "forca": 1.0
+   }
+  ]
+ }
+}

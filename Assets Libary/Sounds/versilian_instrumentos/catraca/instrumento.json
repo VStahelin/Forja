@@ -1,0 +1,26 @@
+{
+ "tipo": "percussao",
+ "soltura": 0.2,
+ "origem": [
+  "VCSL/Idiophones/Struck Idiophones/Ratchet"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "normal": [
+   {
+    "arq": "normal_f1_1.flac",
+    "forca": 1.0
+   },
+   {
+    "arq": "normal_f1_2.flac",
+    "forca": 1.0
+   }
+  ],
+  "rapida": [
+   {
+    "arq": "rapida_f1_1.flac",
+    "forca": 1.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.2,
+ "origem": [
+  "VSCO-2-CE/Brass/Tuba/stac",
+  "VSCO-2-CE/Brass/Tuba/sus"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_F0_f1_1.flac",
+    "forca": 1.0,
+    "midi": 28.742
+   },
+   {
+    "arq": "sustenta_As0_f1_1.flac",
+    "forca": 0.5,
+    "midi": 33.939
+   },
+   {
+    "arq": "sustenta_As0_f2_1.flac",
+    "forca": 1.0,
+    "midi": 34.027
+   },
+   {
+    "arq": "sustenta_Ds1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 39.007
+   },
+   {
+    "arq": "sustenta_Ds1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 39.006
+   },
+   {
+    "arq": "sustenta_F1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 40.901
+   },
+   {
+    "arq": "sustenta_F1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 41.019
+   },
+   {
+    "arq": "sustenta_As1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 45.958
+   },
+   {
+    "arq": "sustenta_As1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 46.009
+   },
+   {
+    "arq": "sustenta_D2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 49.994
+   },
+   {
+    "arq": "sustenta_D2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 49.957
+   },
+   {
+    "arq": "sustenta_F2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 53.006
+   },
+   {
+    "arq": "sustenta_F2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 52.971
+   },
+   {
+    "arq": "sustenta_As2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 57.968
+   },
+   {
+    "arq": "sustenta_As2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 58.003
+   },
+   {
+    "arq": "sustenta_D3_f1_1.flac",
+    "forca": 1.0,
+    "midi": 61.982
+   }
+  ],
+  "curta": [
+   {
+    "arq": "curta_As0_f1_1.flac",
+    "forca": 0.5,
+    "midi": 34.127
+   },
+   {
+    "arq": "curta_As0_f1_2.flac",
+    "forca": 0.5,
+    "midi": 33.936
+   },
+   {
+    "arq": "curta_As0_f2_1.flac",
+    "forca": 1.0,
+    "midi": 34.006
+   },
+   {
+    "arq": "curta_As0_f2_2.flac",
+    "forca": 1.0,
+    "midi": 33.757
+   },
+   {
+    "arq": "curta_Ds1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 38.888
+   },
+   {
+    "arq": "curta_Ds1_f1_2.flac",
+    "forca": 0.5,
+    "midi": 39.112
+   },
+   {
+    "arq": "curta_Ds1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 39.046
+   },
+   {
+    "arq": "curta_Ds1_f2_2.flac",
+    "forca": 1.0,
+    "midi": 39.093
+   },
+   {
+    "arq": "curta_F1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 40.43
+   },
+   {
+    "arq": "curta_F1_f1_2.flac",
+    "forca": 0.5,
+    "midi": 40.86
+   },
+   {
+    "arq": "curta_F1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 40.976
+   },
+   {
+    "arq": "curta_F1_f2_2.flac",
+    "forca": 1.0,
+    "midi": 41.005
+   },
+   {
+    "arq": "curta_As1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 45.43
+   },
+   {
+    "arq": "curta_As1_f1_2.flac",
+    "forca": 0.5,
+    "midi": 45.636
+   },
+   {
+    "arq": "curta_As1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 45.915
+   },
+   {
+    "arq": "curta_As1_f2_2.flac",
+    "forca": 1.0,
+    "midi": 46.036
+   },
+   {
+    "arq": "curta_D2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 49.835
+   },
+   {
+    "arq": "curta_D2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 49.999
+   },
+   {
+    "arq": "curta_D2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 49.926
+   },
+   {
+    "arq": "curta_D2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 49.985
+   },
+   {
+    "arq": "curta_F2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 52.83
+   },
+   {
+    "arq": "curta_F2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 52.861
+   },
+   {
+    "arq": "curta_F2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 52.976
+   },
+   {
+    "arq": "curta_F2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 53.049
+   },
+   {
+    "arq": "curta_As2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 57.79
+   },
+   {
+    "arq": "curta_As2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 57.888
+   },
+   {
+    "arq": "curta_As2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 57.888
+   },
+   {
+    "arq": "curta_As2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 57.956
+   },
+   {
+    "arq": "curta_D3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 62.03
+   },
+   {
+    "arq": "curta_D3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 62.017
+   },
+   {
+    "arq": "curta_D3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 61.943
+   },
+   {
+    "arq": "curta_D3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 61.979
+   }
+  ]
+ }
+}

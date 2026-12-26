@@ -1,0 +1,370 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.12,
+ "origem": [
+  "VSCO-2-CE/Woodwinds/Bassoon/stac",
+  "VSCO-2-CE/Woodwinds/Bassoon/sus"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_As0_f1_1.flac",
+    "forca": 0.5,
+    "midi": 34.001
+   },
+   {
+    "arq": "sustenta_As0_f2_1.flac",
+    "forca": 1.0,
+    "midi": 33.999
+   },
+   {
+    "arq": "sustenta_Cs1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 36.998
+   },
+   {
+    "arq": "sustenta_Cs1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 36.997
+   },
+   {
+    "arq": "sustenta_F1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 40.997
+   },
+   {
+    "arq": "sustenta_F1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 40.999
+   },
+   {
+    "arq": "sustenta_A1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 44.995
+   },
+   {
+    "arq": "sustenta_A1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 44.998
+   },
+   {
+    "arq": "sustenta_As1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 45.995
+   },
+   {
+    "arq": "sustenta_As1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 46.002
+   },
+   {
+    "arq": "sustenta_C2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 47.996
+   },
+   {
+    "arq": "sustenta_C2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 47.998
+   },
+   {
+    "arq": "sustenta_G2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 55.005
+   },
+   {
+    "arq": "sustenta_G2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 55.003
+   },
+   {
+    "arq": "sustenta_C3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 60.002
+   },
+   {
+    "arq": "sustenta_C3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 59.999
+   },
+   {
+    "arq": "sustenta_Ds3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 63.012
+   },
+   {
+    "arq": "sustenta_Ds3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 63.006
+   },
+   {
+    "arq": "sustenta_Gs3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 68.002
+   },
+   {
+    "arq": "sustenta_Gs3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 67.999
+   },
+   {
+    "arq": "sustenta_A3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 68.998
+   },
+   {
+    "arq": "sustenta_A3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 68.999
+   },
+   {
+    "arq": "sustenta_C4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 72.008
+   },
+   {
+    "arq": "sustenta_C4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 72.007
+   },
+   {
+    "arq": "sustenta_Ds4_f1_1.flac",
+    "forca": 1.0,
+    "midi": 75.005
+   }
+  ],
+  "curta": [
+   {
+    "arq": "curta_As0_f1_1.flac",
+    "forca": 1.0,
+    "midi": 34.006
+   },
+   {
+    "arq": "curta_As0_f1_2.flac",
+    "forca": 1.0,
+    "midi": 34.003
+   },
+   {
+    "arq": "curta_D1_f1_1.flac",
+    "forca": 1.0,
+    "midi": 37.998
+   },
+   {
+    "arq": "curta_D1_f1_2.flac",
+    "forca": 1.0,
+    "midi": 37.985
+   },
+   {
+    "arq": "curta_F1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 41.005
+   },
+   {
+    "arq": "curta_F1_f1_2.flac",
+    "forca": 0.5,
+    "midi": 41.009
+   },
+   {
+    "arq": "curta_F1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 40.995
+   },
+   {
+    "arq": "curta_F1_f2_2.flac",
+    "forca": 1.0,
+    "midi": 41.003
+   },
+   {
+    "arq": "curta_A1_f1_1.flac",
+    "forca": 0.5,
+    "midi": 45.005
+   },
+   {
+    "arq": "curta_A1_f1_2.flac",
+    "forca": 0.5,
+    "midi": 44.982
+   },
+   {
+    "arq": "curta_A1_f2_1.flac",
+    "forca": 1.0,
+    "midi": 44.995
+   },
+   {
+    "arq": "curta_A1_f2_2.flac",
+    "forca": 1.0,
+    "midi": 45.002
+   },
+   {
+    "arq": "curta_C2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 48.002
+   },
+   {
+    "arq": "curta_C2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 47.981
+   },
+   {
+    "arq": "curta_C2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 47.998
+   },
+   {
+    "arq": "curta_C2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 48.005
+   },
+   {
+    "arq": "curta_Ds2_f1_1.flac",
+    "forca": 1.0,
+    "midi": 51.025
+   },
+   {
+    "arq": "curta_Ds2_f1_2.flac",
+    "forca": 1.0,
+    "midi": 51.024
+   },
+   {
+    "arq": "curta_E2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 51.997
+   },
+   {
+    "arq": "curta_E2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 51.977
+   },
+   {
+    "arq": "curta_E2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 51.997
+   },
+   {
+    "arq": "curta_E2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 52.003
+   },
+   {
+    "arq": "curta_G2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 54.99
+   },
+   {
+    "arq": "curta_G2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 54.975
+   },
+   {
+    "arq": "curta_G2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 55.005
+   },
+   {
+    "arq": "curta_G2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 55.014
+   },
+   {
+    "arq": "curta_A2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 57.006
+   },
+   {
+    "arq": "curta_A2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 56.996
+   },
+   {
+    "arq": "curta_A2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 57.004
+   },
+   {
+    "arq": "curta_A2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 57.002
+   },
+   {
+    "arq": "curta_C3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 59.986
+   },
+   {
+    "arq": "curta_C3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 59.979
+   },
+   {
+    "arq": "curta_C3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 59.981
+   },
+   {
+    "arq": "curta_C3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 59.999
+   },
+   {
+    "arq": "curta_E3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 64.005
+   },
+   {
+    "arq": "curta_E3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 63.981
+   },
+   {
+    "arq": "curta_E3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 63.991
+   },
+   {
+    "arq": "curta_E3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 64.0
+   },
+   {
+    "arq": "curta_G3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 66.998
+   },
+   {
+    "arq": "curta_G3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 66.998
+   },
+   {
+    "arq": "curta_G3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 67.016
+   },
+   {
+    "arq": "curta_G3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 67.006
+   },
+   {
+    "arq": "curta_C4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 72.019
+   },
+   {
+    "arq": "curta_C4_f1_2.flac",
+    "forca": 0.5,
+    "midi": 72.006
+   },
+   {
+    "arq": "curta_C4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 72.006
+   },
+   {
+    "arq": "curta_C4_f2_2.flac",
+    "forca": 1.0,
+    "midi": 72.001
+   }
+  ]
+ }
+}

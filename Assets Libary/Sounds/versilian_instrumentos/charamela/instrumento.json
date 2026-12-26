@@ -1,0 +1,280 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.1,
+ "origem": [
+  "VSCO-2-CE/Woodwinds/Oboe/Stacc",
+  "VSCO-2-CE/Woodwinds/Oboe/Sus"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_As2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 58.021
+   },
+   {
+    "arq": "sustenta_As2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 58.023
+   },
+   {
+    "arq": "sustenta_D3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 62.005
+   },
+   {
+    "arq": "sustenta_D3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 62.026
+   },
+   {
+    "arq": "sustenta_F3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 64.955
+   },
+   {
+    "arq": "sustenta_F3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 65.034
+   },
+   {
+    "arq": "sustenta_As3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 69.97
+   },
+   {
+    "arq": "sustenta_As3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 69.996
+   },
+   {
+    "arq": "sustenta_D4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 73.987
+   },
+   {
+    "arq": "sustenta_D4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 74.021
+   },
+   {
+    "arq": "sustenta_F4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 77.021
+   },
+   {
+    "arq": "sustenta_F4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 77.034
+   },
+   {
+    "arq": "sustenta_As4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 82.023
+   },
+   {
+    "arq": "sustenta_As4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 81.998
+   },
+   {
+    "arq": "sustenta_D5_f1_1.flac",
+    "forca": 0.5,
+    "midi": 85.986
+   },
+   {
+    "arq": "sustenta_D5_f2_1.flac",
+    "forca": 1.0,
+    "midi": 86.015
+   },
+   {
+    "arq": "sustenta_F5_f1_1.flac",
+    "forca": 0.5,
+    "midi": 89.031
+   },
+   {
+    "arq": "sustenta_F5_f2_1.flac",
+    "forca": 1.0,
+    "midi": 89.002
+   }
+  ],
+  "curta": [
+   {
+    "arq": "curta_As2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 57.968
+   },
+   {
+    "arq": "curta_As2_f1_2.flac",
+    "forca": 0.5,
+    "midi": 57.989
+   },
+   {
+    "arq": "curta_As2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 57.967
+   },
+   {
+    "arq": "curta_As2_f2_2.flac",
+    "forca": 1.0,
+    "midi": 57.99
+   },
+   {
+    "arq": "curta_D3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 62.046
+   },
+   {
+    "arq": "curta_D3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 62.011
+   },
+   {
+    "arq": "curta_D3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 62.03
+   },
+   {
+    "arq": "curta_D3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 62.004
+   },
+   {
+    "arq": "curta_F3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 64.94
+   },
+   {
+    "arq": "curta_F3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 65.019
+   },
+   {
+    "arq": "curta_F3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 65.021
+   },
+   {
+    "arq": "curta_F3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 64.982
+   },
+   {
+    "arq": "curta_As3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 69.953
+   },
+   {
+    "arq": "curta_As3_f1_2.flac",
+    "forca": 0.5,
+    "midi": 70.018
+   },
+   {
+    "arq": "curta_As3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 69.957
+   },
+   {
+    "arq": "curta_As3_f2_2.flac",
+    "forca": 1.0,
+    "midi": 70.031
+   },
+   {
+    "arq": "curta_D4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 73.982
+   },
+   {
+    "arq": "curta_D4_f1_2.flac",
+    "forca": 0.5,
+    "midi": 73.984
+   },
+   {
+    "arq": "curta_D4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 73.988
+   },
+   {
+    "arq": "curta_D4_f2_2.flac",
+    "forca": 1.0,
+    "midi": 73.968
+   },
+   {
+    "arq": "curta_F4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 76.933
+   },
+   {
+    "arq": "curta_F4_f1_2.flac",
+    "forca": 0.5,
+    "midi": 76.987
+   },
+   {
+    "arq": "curta_F4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 76.962
+   },
+   {
+    "arq": "curta_F4_f2_2.flac",
+    "forca": 1.0,
+    "midi": 76.859
+   },
+   {
+    "arq": "curta_As4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 81.998
+   },
+   {
+    "arq": "curta_As4_f1_2.flac",
+    "forca": 0.5,
+    "midi": 82.062
+   },
+   {
+    "arq": "curta_As4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 81.94
+   },
+   {
+    "arq": "curta_As4_f2_2.flac",
+    "forca": 1.0,
+    "midi": 81.978
+   },
+   {
+    "arq": "curta_D5_f1_1.flac",
+    "forca": 0.5,
+    "midi": 85.962
+   },
+   {
+    "arq": "curta_D5_f1_2.flac",
+    "forca": 0.5,
+    "midi": 85.956
+   },
+   {
+    "arq": "curta_D5_f2_1.flac",
+    "forca": 1.0,
+    "midi": 86.081
+   },
+   {
+    "arq": "curta_F5_f1_1.flac",
+    "forca": 0.5,
+    "midi": 89.013
+   },
+   {
+    "arq": "curta_F5_f1_2.flac",
+    "forca": 0.5,
+    "midi": 88.957
+   },
+   {
+    "arq": "curta_F5_f2_1.flac",
+    "forca": 1.0,
+    "midi": 89.013
+   },
+   {
+    "arq": "curta_F5_f2_2.flac",
+    "forca": 1.0,
+    "midi": 88.954
+   }
+  ]
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.3,
+ "origem": [
+  "VSCO-2-CE/Strings/Viola Section/trem"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_C2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 47.933
+   },
+   {
+    "arq": "sustenta_C2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 48.016
+   },
+   {
+    "arq": "sustenta_E2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 51.985
+   },
+   {
+    "arq": "sustenta_E2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 52.021
+   },
+   {
+    "arq": "sustenta_G2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 55.109
+   },
+   {
+    "arq": "sustenta_G2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 55.008
+   },
+   {
+    "arq": "sustenta_B2_f1_1.flac",
+    "forca": 0.5,
+    "midi": 59.011
+   },
+   {
+    "arq": "sustenta_B2_f2_1.flac",
+    "forca": 1.0,
+    "midi": 58.995
+   },
+   {
+    "arq": "sustenta_D3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 61.873
+   },
+   {
+    "arq": "sustenta_D3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 62.0
+   },
+   {
+    "arq": "sustenta_F3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 64.995
+   },
+   {
+    "arq": "sustenta_F3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 65.02
+   },
+   {
+    "arq": "sustenta_A3_f1_1.flac",
+    "forca": 0.5,
+    "midi": 68.982
+   },
+   {
+    "arq": "sustenta_A3_f2_1.flac",
+    "forca": 1.0,
+    "midi": 69.017
+   },
+   {
+    "arq": "sustenta_C4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 71.984
+   },
+   {
+    "arq": "sustenta_C4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 72.0
+   },
+   {
+    "arq": "sustenta_E4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 76.009
+   },
+   {
+    "arq": "sustenta_E4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 75.997
+   },
+   {
+    "arq": "sustenta_G4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 79.013
+   },
+   {
+    "arq": "sustenta_G4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 79.015
+   },
+   {
+    "arq": "sustenta_B4_f1_1.flac",
+    "forca": 0.5,
+    "midi": 82.949
+   },
+   {
+    "arq": "sustenta_B4_f2_1.flac",
+    "forca": 1.0,
+    "midi": 83.007
+   },
+   {
+    "arq": "sustenta_D5_f1_1.flac",
+    "forca": 0.5,
+    "midi": 85.853
+   },
+   {
+    "arq": "sustenta_D5_f2_1.flac",
+    "forca": 1.0,
+    "midi": 86.002
+   }
+  ]
+ }
+}

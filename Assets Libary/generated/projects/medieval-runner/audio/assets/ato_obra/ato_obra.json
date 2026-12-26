@@ -1,0 +1,90 @@
+{
+ "titulo": "A Obra",
+ "tipo": "musica",
+ "tags": [
+  "run",
+  "ato 2",
+  "stonepass",
+  "obra",
+  "pesada",
+  "trabalho"
+ ],
+ "bpm": 126.0,
+ "compasso": "7/8",
+ "compassos": 96,
+ "tom": "e frigio",
+ "segundos": 160.0,
+ "loop": true,
+ "camadas": [
+  "maquina",
+  "canto",
+  "oficina"
+ ],
+ "instrumentos": [
+  "bigorna",
+  "bumbo",
+  "contrabaixo",
+  "corrente",
+  "ferro",
+  "tons",
+  "trombone",
+  "trombone_marcado",
+  "trompa",
+  "trompete",
+  "tronco",
+  "tuba",
+  "violas_tremolo",
+  "violinos",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "ato_obra.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 160.0,
+    "lufs": -18.0,
+    "pico_db": -1.1,
+    "emenda": 0.0,
+    "mono": 0.76
+   }
+  },
+  {
+   "arquivo": "ato_obra__maquina.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 160.0,
+    "lufs": -23.0,
+    "pico_db": -3.6,
+    "emenda": 0.02,
+    "mono": 0.84
+   }
+  },
+  {
+   "arquivo": "ato_obra__canto.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 160.0,
+    "lufs": -22.8,
+    "pico_db": -8.6,
+    "emenda": 0.15,
+    "mono": 0.4
+   }
+  },
+  {
+   "arquivo": "ato_obra__oficina.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 160.0,
+    "lufs": -21.8,
+    "pico_db": -2.2,
+    "emenda": 0.07,
+    "mono": 0.9
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "244a28e97a3cf46d18257761ccb063f09b20f580"
+}
