@@ -1,6 +1,6 @@
 """Estandarte do desafio, refeito em 26/12/2026 a pedido do Vitor (o de run_mecanicas.py era simples demais).
 
-Metros, 64 px/m, base no chão, frente +Z, 3,8 m de altura. Base de cantaria com espadas cravadas e um escudo
+Metros, 64 px/m (256 no pano e no escudo, que têm desenho fino), base no chão, frente +Z, 3,8 m de altura. Base de cantaria com espadas cravadas e um escudo
 encostado, mastro oitavado, travessa com correntes e dois fogaréus, pano com dobras de verdade e duas flâmulas.
 Poucas malhas: `corpo_*_Mastro`, `pano_*_Bandeira` (balança, pivô na travessa) e `fire_*_Chama`. O material de cada
 sólido fica em `SOLIDOS`, que a pintura consulta pelo nome da face.
@@ -37,6 +37,7 @@ class Junta(Kit):
         import random
         self.rng = random.Random(seed)
         self.part = 'corpo_001_Mastro'
+        self.limpo = False
         SOLIDOS.clear()
 
     def solid(self, mat, verts, faces, livre=False, **extra):
@@ -50,7 +51,7 @@ class Junta(Kit):
         self.lotes.setdefault(self.part, []).append((self.n, verts, certas))
         a = np.array(verts, float)
         q = a - a.mean(0)
-        SOLIDOS[self.n] = dict(mat=mat, faces=[a[list(f)] for f in certas], eixo=np.linalg.svd(q, full_matrices=False)[2][0], c=a.mean(0), **extra)
+        SOLIDOS[self.n] = dict(mat=mat, faces=[a[list(f)] for f in certas], eixo=np.linalg.svd(q, full_matrices=False)[2][0], c=a.mean(0), limpo=self.limpo, **extra)
 
     def cone(self, mat, a, b, r0, r1, n=8, giro=None, **extra):
         """Tronco de cone de n lados entre dois pontos quaisquer."""
@@ -130,6 +131,7 @@ def base(k):
 
 def espada(k, pe, topo, n):
     """Espada cravada na pedra, com o punho para cima. `n`: para onde olha o fio largo."""
+    k.limpo = True
     L = math.dist(pe, topo)
     P = lambda h, lado=0, frente=0: tuple(np.array(_s(pe, topo, h / L)) + lado * w + frente * np.array(n))
     d = (np.array(topo) - pe) / L
@@ -146,6 +148,7 @@ def espada(k, pe, topo, n):
         k.cone('dark', P(g + h), P(g + h + 0.013), 0.024, 0.024, 6)
     k.cone('brass', P(g + 0.185), P(g + 0.215), 0.022, 0.036, 6)
     k.cone('ouro', P(g + 0.215), P(g + 0.255), 0.036, 0.016, 6)
+    k.limpo = False
 
 
 def escudo(k):
@@ -364,8 +367,7 @@ def _manchas(v, forca=1.0):
 
 def _bandeira(p, frente):
     """Campo creme, barra vermelha com galão dourado e o brasão: espadas cruzadas sob uma coroa."""
-    x = np.round(p[:, 0] * 64) / 64
-    y = np.round((TOPO - p[:, 1]) * 64) / 64
+    x, y = p[:, 0], TOPO - p[:, 1]
     fim = np.array([comprimento(v) for v in x])
     lado = LARG / 2 * (1 - 0.035 * np.clip(y / 1.4, 0, 1)) - np.abs(x)
     d = np.minimum(np.minimum(lado, y), (fim - y) * 0.72)
@@ -418,19 +420,31 @@ def _bandeira(p, frente):
         nome[q < 0.022] = 'ouro'
     cor = np.array([_rgb(n) for n in nome])
     # Trama em faixas largas, sujeira que sobe da barra e remendos gastos.
-    trama = np.where(np.mod(np.round(p[:, 1] * 64), 4) < 1, -0.035, 0.0)
+    trama = np.where(np.mod(np.round(p[:, 1] * 64), 4) < 1, -0.018, 0.0)
     suja = -0.30 * np.clip((y - 0.75) / 0.75, 0, 1) * (0.45 + ruido(p * 9, 11))
     fio = np.where((ruido(p * np.array((22, 7, 7)), 3) > 0.74) & (nome != 'ouro'), -0.09, 0)
     return cor, trama + suja + fio
 
 
 def tinta(rows):
+    """Pinta uma face. Desenho fino (panos e escudo) é a média de 16 pontos por pixel, para o contorno sair sem degraus."""
     num = int(rows.face_name.split('_')[0][1:])
     idx = int(rows.face_name.split('_')[1])
-    s = SOLIDOS[num]
-    mat, poli = s['mat'], s['faces'][idx]
     p = np.asarray(rows.model_position, float) / U
     nor = np.asarray(rows.model_normal, float)[0]
+    if SOLIDOS[num]['mat'] not in ('bandeira', 'fita', 'escudo'):
+        return _cor_da_face(num, idx, p, nor)
+    a = np.cross(nor, (0, 1, 0) if abs(nor[1]) < 0.9 else (1, 0, 0))
+    a = a / np.linalg.norm(a)
+    b = np.cross(nor, a)
+    # Janela um pouco maior que o pixel (1/256 m): amacia sem borrar.
+    passos = (np.arange(4) - 1.5) / 4 * 1.3 / 256
+    return np.mean([_cor_da_face(num, idx, p + i * a + j * b, nor) for i in passos for j in passos], axis=0)
+
+
+def _cor_da_face(num, idx, p, nor):
+    s = SOLIDOS[num]
+    mat, poli = s['mat'], s['faces'][idx]
     borda = np.min([np.linalg.norm(p - (a + np.clip((p - a) @ (b - a) / max(1e-9, (b - a) @ (b - a)), 0, 1)[:, None] * (b - a)), axis=1) for a, b in zip(poli, np.roll(poli, -1, 0))], axis=0)
     q = p * 9.5
     if mat in VEIO:
@@ -439,7 +453,11 @@ def tinta(rows):
         q = (p - ao) * 34 + ao * 3.0 + num * 3.7
     v = 0.66 * ruido(q, 1) + 0.34 * ruido(q * 2.1 + 9, 2)
     tom = _manchas(v)
-    if mat == 'bandeira':
+    if s['limpo']:
+        # Espadas: cor limpa, com o volume dado pelas faces. Mancha em peça fina e inclinada vira serrilhado.
+        cor = np.tile(_rgb('plate' if mat == 'steel' else mat), (len(p), 1))
+        tom = (ruido(p * 5, 1) - 0.5) * 0.10
+    elif mat == 'bandeira':
         cor, t = _bandeira(p, nor[2] > 0)
         tom = tom * 0.42 + t
     elif mat == 'fita':
@@ -447,8 +465,7 @@ def tinta(rows):
         cor = np.tile(_rgb('navy'), (len(p), 1))
         y = 2.945 - p[:, 1]
         cor[np.abs(np.mod(y, 0.24) - 0.12) + np.abs(p[:, 0] - s['xc'] * (0.655 + 0.05 * y)) * 1.2 < 0.038] = _rgb('ouro')
-        if len(rows) and borda.max() >= 0:
-            cor[y > 0.90] = _rgb('red')
+        cor[y > 0.90] = _rgb('red')
         tom = tom * 0.6 - 0.16 * np.clip(y - 0.4, 0, 1)
     elif mat == 'chama':
         h = np.clip((p[:, 1] - 3.15) / 0.30, 0, 1) + (ruido(p * 26, 4) - 0.5) * 0.35
@@ -490,6 +507,12 @@ def tinta(rows):
             tom = tom + np.where(np.mod(np.round(p[:, 0] * 64), 3) < 1, -0.16, 0)
     tom = tom + ((num * 7919) % 7 - 3) * 0.013
     return np.column_stack([np.clip((1 + tom[:, None]) * cor, 0, 255), np.full(len(p), 255)])
+
+
+def faces_finas():
+    """Faces do escudo, que tem desenho pintado e pede densidade maior."""
+    build('uv')
+    return [f's{n}_*' for n, d in SOLIDOS.items() if d['mat'] == 'escudo']
 
 
 def pinta(modelo, saida):
