@@ -108,7 +108,7 @@ async function backupPath(name, create) {
   return path;
 }
 // Leitura parcial: devolve só o que foi pedido, para a resposta caber na conversa do agente.
-function select(b, { status, ids, parent, summary }) {
+export function select(b, { status, ids, parent, summary }) {
   const titles = new Map(b.cards.map(c => [c.id, c.title]));
   const cards = b.cards.filter(c => (!status || c.status === status) &&
     (!ids || ids.includes(c.id)) && (!parent || c.parent === parent));

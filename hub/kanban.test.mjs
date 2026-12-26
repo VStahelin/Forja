@@ -25,12 +25,15 @@ test('Kanban local, concorrência, MCP e restauração', async t => {
   const invoke=async(action,args)=>client.callTool({name:'kanban_'+action,arguments:{project,...args}});
   const result=await invoke('create',{revision:0,card:{title:'Épico',type:'epic'}});
   assert.equal(result.structuredContent.board.cards[0].id,1);
+  assert.equal(result.structuredContent.board.revision,1);
   await run('create',1,{card:{title:'Tarefa',parent:1,assignee:'Lia',description:'**OK**'}});
   await run('create',2,{card:{title:'Filha',type:'subtask',parent:2}});
   await assert.rejects(run('update',3,{id:2,patch:{parent:3}}));
   await assert.rejects(run('update',3,{id:1,patch:{archived:true}}));
   const edited=await invoke('update',{revision:3,id:2,patch:{priority:'urgent'}});
-  assert.equal(edited.structuredContent.board.cards[1].assignee,'Lia');
+  const changed=edited.structuredContent.board;
+  assert.deepEqual([changed.revision,changed.total,changed.cards.length],[4,3,1]);
+  assert.deepEqual([changed.cards[0].id,changed.cards[0].assignee,changed.cards[0].priority],[2,'Lia','urgent']);
   const listed=(await invoke('read',{status:'todo',parent:1,summary:true})).structuredContent.board;
   assert.deepEqual([listed.revision,listed.total,listed.count],[4,3,1]);
   const {updated,...row}=listed.cards[0];
