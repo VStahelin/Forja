@@ -10,8 +10,9 @@ import { idPattern, library, projectPath, projects, root, sourcePattern } from '
 
 export const arquivoDaChave = process.env.FORJA_GOOGLE_ENV || join(homedir(), '.forja', 'google-ai-studio.env');
 // O teste troca o endereço por um servidor local. Outro destino é recusado, porque a chave vai junto.
-const api = /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.FORJA_GOOGLE_TESTE || '') ? process.env.FORJA_GOOGLE_TESTE
-  : 'https://generativelanguage.googleapis.com/v1beta';
+const apiDeTeste = process.env.FORJA_GOOGLE_TESTE;
+if (apiDeTeste && !/^http:\/\/127\.0\.0\.1:\d+$/.test(apiDeTeste)) throw new Error('FORJA_GOOGLE_TESTE precisa ser http://127.0.0.1:<porta>.');
+const api = apiDeTeste || 'https://generativelanguage.googleapis.com/v1beta';
 const modeloPadrao = 'gemini-nano-banana-3';
 // Dólares por imagem no nível pago, conferidos em https://ai.google.dev/gemini-api/docs/pricing em 26/12/2026.
 const precos = { '1K': 0.0336, '2K': 0.0504, '4K': 0.113, '8K': 0.3402 };
@@ -24,14 +25,17 @@ const proporcoes = ['1:1', '1:4', '1:8', '2:3', '3:2', '3:4', '4:1', '4:3', '4:5
 const mimes = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 const uso = `${avisoDeCusto}
 
-Uso: npm run imagem -- <jogo> <pasta/nome> "<prompt>" [opções]
+Uso: npm run imagem -- <jogo> <pasta/nome> "<prompt>" [opções] --gerar
+Sem --gerar no fim, só simula: mostra o pedido e a estimativa, sem cobrar.
+  --prompt-arquivo <a>  lê o prompt de um arquivo de texto, no lugar do "<prompt>". Use para prompt com mais de uma linha
   --transparente        fundo transparente
   --proporcao <l:a>     ${proporcoes.join(', ')} (padrão 1:1)
   --tamanho <t>         1K, 2K, 4K ou 8K (padrão 1K)
   --referencia <arq>    imagem de entrada para editar ou copiar o estilo; repita para até 14
   --modelo <id>         padrão ${modeloPadrao}
-  --simular             mostra o pedido e a estimativa de custo, sem chamar a API e sem cobrar
+  --simular             só simula, mesmo com --gerar
   --forcar              grava por cima
+  --gerar               chama a API e cobra. Precisa ser a última palavra do comando
 Conferir a chave, sem custo: npm run imagem -- --conferir
 Chave: ${arquivoDaChave}`;
 
@@ -48,16 +52,28 @@ export function lerChave() {
 
 export function lerArgumentos(args) {
   const op = { referencias: [], tamanho: '1K', proporcao: '1:1', modelo: modeloPadrao }, livres = [];
+  // No Windows, o npm corta o comando na primeira quebra de linha e perde tudo o que vem depois.
+  // Por isso a cobrança depende da última palavra: se ela chegou, o comando chegou inteiro.
+  const onde = args.indexOf('--gerar');
+  if (onde >= 0 && onde !== args.length - 1) throw new ErroDeUso('Ponha --gerar no fim do comando. Nada foi enviado nem cobrado.');
+  op.gerar = onde >= 0;
+  if (op.gerar) args = args.slice(0, -1);
   for (let i = 0; i < args.length; i++) {
     if (!args[i].startsWith('--')) { livres.push(args[i]); continue; }
     const nome = args[i].slice(2);
     if (['transparente', 'simular', 'forcar', 'conferir'].includes(nome)) { op[nome] = true; continue; }
-    if (!['proporcao', 'tamanho', 'referencia', 'modelo'].includes(nome)) throw new ErroDeUso(`Opção inválida: --${nome}\n${uso}`);
+    if (!['proporcao', 'tamanho', 'referencia', 'modelo', 'prompt-arquivo'].includes(nome)) throw new ErroDeUso(`Opção inválida: --${nome}\n${uso}`);
     const valor = args[++i];
     if (!valor || valor.startsWith('--')) throw new ErroDeUso(`Falta o valor de --${nome}`);
     if (nome === 'referencia') op.referencias.push(valor); else op[nome] = valor;
   }
   if (op.conferir) return op;
+  const arquivo = op['prompt-arquivo'];
+  if (arquivo) {
+    if (livres.length !== 2) throw new ErroDeUso('Use o prompt no comando ou --prompt-arquivo, não os dois.');
+    if (!existsSync(arquivo)) throw new ErroDeUso(`Não achei ${resolve(arquivo)}`);
+    livres.push(readFileSync(arquivo, 'utf8').replace(/^\uFEFF/, '').trim());
+  }
   if (livres.length !== 3) throw new ErroDeUso(uso);
   [op.jogo, op.nome, op.prompt] = livres;
   return conferirOpcoes(op);
@@ -252,10 +268,11 @@ async function principal(args) {
     console.log(`Chave aceita. Modelo disponível: ${m.displayName ?? op.modelo} (${op.modelo})`);
     return;
   }
-  if (op.simular) {
+  if (op.simular || !op.gerar) {
     const pedido = montarPedido(op);
     const resumo = { ...pedido, input: pedido.input.map((p) => (p.data ? { ...p, data: `${p.data.length} caracteres` } : p)) };
-    console.log(`${JSON.stringify(resumo, null, 2)}\nSaída: ${caminhos(op).saida}\n${avisoDeCusto}\nEstimativa: ${dolar(estimativaDe(op))}. Nada foi enviado nem cobrado.`);
+    console.log(`${JSON.stringify(resumo, null, 2)}\nSaída: ${caminhos(op).saida}\n${avisoDeCusto}\nEstimativa: ${dolar(estimativaDe(op))}. Nada foi enviado nem cobrado.\n`
+      + 'Confira se o prompt acima está inteiro. Para gerar e pagar, repita o comando com --gerar no fim. Prompt com mais de uma linha: --prompt-arquivo.');
     return;
   }
   console.error(`${avisoDeCusto}\nEstimativa: ${dolar(estimativaDe(op))}. Gerando…`);

@@ -42,6 +42,16 @@ test('estimativa e custo pelo uso', () => {
   assert.equal(custoPeloUso(null), null);
 });
 
+test('só gera com --gerar no fim, e lê prompt de várias linhas de arquivo', () => {
+  assert.equal(lerArgumentos(['jogo', 'a', 'x']).gerar, false);
+  assert.equal(lerArgumentos(['jogo', 'a', 'x', '--transparente', '--gerar']).gerar, true);
+  assert.throws(() => lerArgumentos(['jogo', 'a', '--gerar', 'x']), /no fim/);
+  const arquivo = join(temp, 'prompt.txt');
+  writeFileSync(arquivo, '\uFEFFlinha um\r\nlinha "dois" 100%\r\n');
+  assert.equal(lerArgumentos(['jogo', 'a', '--prompt-arquivo', arquivo, '--gerar']).prompt, 'linha um\r\nlinha "dois" 100%');
+  assert.throws(() => lerArgumentos(['jogo', 'a', 'x', '--prompt-arquivo', arquivo]), /não os dois/);
+});
+
 test('resposta sem imagem explica o motivo', () => {
   assert.throws(() => lerImagem({ status: 'completed', steps: [{ type: 'model_output', content: [{ type: 'text', text: 'recusado' }] }] }), /recusado/);
 });

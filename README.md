@@ -93,16 +93,19 @@ O logo em pixel art tem uma receita de 64 × 64 no projeto `forge-assets` da bib
 
 A estimativa soma o [preço da imagem](https://ai.google.dev/gemini-api/docs/pricing), conferido em 26/12/2026, e cerca de US$ 0,004 de raciocínio do modelo. Cada referência acrescenta perto de US$ 0,002. O painel mostra a estimativa antes de gerar e o custo depois, calculado pelo uso que o Google informa. O valor final é o da fatura do Google.
 
-São grátis: `--simular`, `--conferir`, `npm run imagem:testar`, `imagem_estimar`, `imagem_listar` e ver ou baixar imagens prontas.
+São grátis: o comando sem `--gerar`, `--conferir`, `npm run imagem:testar`, `imagem_estimar`, `imagem_listar` e ver ou baixar imagens prontas.
 
 Abra [Imagens](http://127.0.0.1:8780/#imagens), escolha o projeto, descreva a imagem e use **Gerar imagem**. O PNG e a receita com o prompt ficam em `generated/projects/<projeto>/2d/assets/ia/` e aparecem também na Biblioteca. Um nome repetido ganha um número. Para editar uma imagem ou seguir um estilo, adicione referências ou use **Usar como referência** numa imagem já gerada.
 
 O mesmo pelo terminal:
 
 ```powershell
-npm run imagem -- meu-jogo icones/pocao "poção vermelha em frasco redondo, pixel art" --transparente
-npm run imagem -- meu-jogo icones/pocao_azul "troque o líquido por azul" --referencia pocao.png --simular
+npm run imagem -- meu-jogo icones/pocao "poção vermelha em frasco redondo, pixel art" --transparente --gerar
+npm run imagem -- meu-jogo icones/pocao_azul "troque o líquido por azul" --referencia pocao.png
+npm run imagem -- meu-jogo cenas/ponte --prompt-arquivo ponte.txt --gerar
 ```
+
+Só cobra com `--gerar` no fim do comando. Sem ele, mostra o pedido e a estimativa. No Windows, o npm corta o comando na primeira quebra de linha: para um prompt com mais de uma linha, salve o texto e use `--prompt-arquivo`.
 
 Agentes usam `imagem_estimar`, `imagem_gerar` (paga) e `imagem_listar` no [MCP `forja-projetos`](#agentes-via-mcp), com o painel aberto ou fechado.
 

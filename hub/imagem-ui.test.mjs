@@ -103,8 +103,32 @@ try {
   await page.getByText('Nenhuma imagem gerada neste projeto ainda.').waitFor();
   const acervoAtual = await (await fetch(url + '/api/library')).json();
   assert.ok(acervoAtual.entries.some((e) => e.project === 'jogo-b' && e.name === 'espada_curta.png'));
-  // MCP: mesmos arquivos, sem o painel. Dois pedidos juntos com o mesmo nome guardam as duas imagens.
+  // Terminal, passando pelo npm de verdade: comando cortado na quebra de linha não pode cobrar.
   falhar = false;
+  const npm = process.env.npm_execpath;
+  assert.ok(npm, 'Rode com npm run imagem:testar.');
+  const terminal = async (...args) => {
+    const filho = spawn(process.execPath, [npm, 'run', '-s', 'imagem', '--', 'jogo-a', ...args], { cwd: root, windowsHide: true, env });
+    let texto = '';
+    for (const canal of [filho.stdout, filho.stderr]) canal.on('data', (b) => { texto += b; });
+    await once(filho, 'close');
+    return texto;
+  };
+  const linhas = 'linha um\nlinha dois', arquivoPrompt = join(tmp, 'prompt.txt');
+  await writeFile(arquivoPrompt, linhas);
+  const jaPedidos = pedidos.length;
+  const [simulado, semGerar] = await Promise.all([terminal('cli/a', linhas, '--simular'), terminal('cli/b', linhas)]);
+  for (const texto of [simulado, semGerar]) assert.match(texto, /Nada foi enviado nem cobrado/);
+  assert.equal(pedidos.length, jaPedidos);
+  await terminal('cli/c', linhas, '--gerar');
+  for (const p of pedidos.slice(jaPedidos)) assert.equal(p.input.at(-1).text, linhas);
+  if (process.platform === 'win32') assert.equal(pedidos.length, jaPedidos);
+  const gerado = await terminal('cli/d', '--prompt-arquivo', arquivoPrompt, '--gerar');
+  assert.match(gerado, /custou cerca de US\$ 0,038/);
+  assert.equal(pedidos.at(-1).input.at(-1).text, linhas);
+  await rm(join(projetos, 'jogo-a/2d/assets/ia/cli'), { recursive: true });
+
+  // MCP: mesmos arquivos, sem o painel. Dois pedidos juntos com o mesmo nome guardam as duas imagens.
   const mcp = new Client({ name: 'teste', version: '1.0.0' });
   await mcp.connect(new StdioClientTransport({ command: process.execPath, args: [join(root, 'hub/kanban-mcp.mjs')], env }));
   try {
