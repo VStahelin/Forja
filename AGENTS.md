@@ -2,6 +2,8 @@
 
 A forja tem três geradores programáticos de assets para jogos e aplicativos: 2D, 3D e áudio. Use o [README](README.md) para abrir o painel e localizar a biblioteca central.
 
+> **Cobra por uso:** `npm run imagem`, a aba Imagens e `imagem_gerar` no MCP. Cada imagem é cobrada na conta do Google do Vitor, de cerca de US$ 0,038 (1K) a US$ 0,344 (8K). Antes de gerar, diga a ele quantas são e quanto devem custar. A estimativa é grátis, com `--simular` ou `imagem_estimar`.
+
 ## O que a Forja tem
 
 Levantado em 22/12/2026. Rode os comandos na raiz da Forja. Skill nova ou comando novo entra aqui com uma linha.
@@ -56,7 +58,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | Guardar áudio do Suno ou do ElevenLabs | `npm run forge -- audio registrar <jogo> <nome> <arquivo> <receita.json>` | Arquivo em `audio/assets/`, com pedido e licença |
 | Testar e medir a Forja Music | `npm run forge -- audio testar` e `audio bench` | Passou ou falhou, e o que mudou nas músicas de referência |
 | Gerar um som retrô | `npm run gerar-som -- <som.json> <saida.wav>`, ou um modelo como `pickupCoin`, `hitHurt` ou `explosion` no lugar do JSON | WAV. Com modelo, sai também o JSON para repetir o mesmo som |
-| Gerar ou editar [imagem por prompt](README.md#imagens-por-prompt) com o Nano Banana 3. Cada imagem é paga | `npm run imagem -- <jogo> <pasta/nome> "<prompt>" --transparente`. Veja antes com `--simular`. No MCP `forja-projetos`: `imagem_gerar` e `imagem_listar` | PNG e receita em `2d/assets/ia/`, também na aba Imagens do painel |
+| Gerar ou editar [imagem por prompt](README.md#imagens-por-prompt) com o Nano Banana 3. **Pago por uso** | `npm run imagem -- <jogo> <pasta/nome> "<prompt>" --transparente`. Veja antes com `--simular`. No MCP `forja-projetos`: `imagem_estimar`, `imagem_gerar` e `imagem_listar` | PNG e receita em `2d/assets/ia/`, também na aba Imagens do painel |
 | Testar a geração de imagem, sem gastar crédito | `npm run imagem:testar` | Passou ou falhou |
 | Alinhar pixel art de IA | `npm run alinhar -- <entrada> <saida> --cores 24` | PNG na grade, com poucas cores |
 | Instalar o [kit Godot](kits/godot/README.md) num jogo | `npm run kit-godot -- <pasta do projeto> --simular` | Lista do que seria copiado. Sem `--simular`, copia e verifica |

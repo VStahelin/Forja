@@ -7,7 +7,7 @@ import { join } from 'node:path';
 const temp = mkdtempSync(join(tmpdir(), 'forja-imagem-'));
 process.env.FORJA_GOOGLE_ENV = join(temp, 'chave.env');
 delete process.env.GEMINI_API_KEY;
-const { lerArgumentos, lerChave, lerImagem, montarPedido } = await import('./imagem.mjs');
+const { custoPeloUso, estimar, lerArgumentos, lerChave, lerImagem, montarPedido } = await import('./imagem.mjs');
 test.after(() => rmSync(temp, { recursive: true, force: true }));
 
 test('chave: falta, BOM, aspas e Windows', () => {
@@ -30,6 +30,16 @@ test('pedido com transparência e referência', () => {
 test('recusa nome fora da pasta, opção e proporção inválidas', () => {
   for (const args of [['jogo', '../fora', 'x'], ['jogo', 'a', 'x', '--nada'], ['jogo', 'a', 'x', '--proporcao', '7:7'], ['jogo', 'a']])
     assert.throws(() => lerArgumentos(args));
+});
+
+test('estimativa e custo pelo uso', () => {
+  assert.equal(estimar({}), 0.0376);
+  assert.equal(estimar({ tamanho: '4K', quantas: 2 }), 0.1204);
+  assert.equal(estimar({ modelo: 'outro' }), null);
+  // Uso devolvido na primeira geração real, em 26/12/2026.
+  const uso = { total_input_tokens: 54, total_output_tokens: 1120, output_tokens_by_modality: [{ modality: 'image', tokens: 1120 }], total_thought_tokens: 516 };
+  assert.equal(custoPeloUso(uso), 0.0376);
+  assert.equal(custoPeloUso(null), null);
 });
 
 test('resposta sem imagem explica o motivo', () => {

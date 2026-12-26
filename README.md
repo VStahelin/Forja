@@ -2,6 +2,9 @@
 
 Painel local para navegar pelo acervo e usar as forjas 2D, 3D e de áudio. Os visualizadores abrem dentro da mesma interface, com os controles de cada gerador.
 
+> [!WARNING]
+> **Gerar imagens por prompt é pago por uso.** A aba Imagens, `npm run imagem` e a ferramenta `imagem_gerar` do MCP cobram cada imagem na conta do Google AI Studio do dono da chave. Veja os valores em [Imagens por prompt](#imagens-por-prompt).
+
 ## Abrir o painel
 
 Na raiz do workspace, execute:
@@ -78,6 +81,20 @@ O logo em pixel art tem uma receita de 64 × 64 no projeto `forge-assets` da bib
 
 ## Imagens por prompt
 
+> [!WARNING]
+> **Pago por uso.** Cada imagem gerada é cobrada, inclusive as que você descartar. Não há nível gratuito.
+
+| Tamanho | Estimativa por imagem |
+| --- | --- |
+| 1K | US$ 0,038 |
+| 2K | US$ 0,054 |
+| 4K | US$ 0,117 |
+| 8K | US$ 0,344 |
+
+A estimativa soma o [preço da imagem](https://ai.google.dev/gemini-api/docs/pricing), conferido em 26/12/2026, e cerca de US$ 0,004 de raciocínio do modelo. Cada referência acrescenta perto de US$ 0,002. O painel mostra a estimativa antes de gerar e o custo depois, calculado pelo uso que o Google informa. O valor final é o da fatura do Google.
+
+São grátis: `--simular`, `--conferir`, `npm run imagem:testar`, `imagem_estimar`, `imagem_listar` e ver ou baixar imagens prontas.
+
 Abra [Imagens](http://127.0.0.1:8780/#imagens), escolha o projeto, descreva a imagem e use **Gerar imagem**. O PNG e a receita com o prompt ficam em `generated/projects/<projeto>/2d/assets/ia/` e aparecem também na Biblioteca. Um nome repetido ganha um número. Para editar uma imagem ou seguir um estilo, adicione referências ou use **Usar como referência** numa imagem já gerada.
 
 O mesmo pelo terminal:
@@ -87,9 +104,9 @@ npm run imagem -- meu-jogo icones/pocao "poção vermelha em frasco redondo, pix
 npm run imagem -- meu-jogo icones/pocao_azul "troque o líquido por azul" --referencia pocao.png --simular
 ```
 
-Agentes usam `imagem_gerar` e `imagem_listar` no [MCP `forja-projetos`](#agentes-via-mcp), com o painel aberto ou fechado.
+Agentes usam `imagem_estimar`, `imagem_gerar` (paga) e `imagem_listar` no [MCP `forja-projetos`](#agentes-via-mcp), com o painel aberto ou fechado.
 
-O modelo é o Nano Banana 3 (`gemini-nano-banana-3`), que não tem nível gratuito. Em 26/12/2026 o [preço](https://ai.google.dev/gemini-api/docs/pricing) era de US$ 0,034 por imagem em 1K, US$ 0,05 em 2K, US$ 0,11 em 4K e US$ 0,34 em 8K. As imagens saem com a marca invisível SynthID do Google.
+O modelo é o Nano Banana 3 (`gemini-nano-banana-3`). As imagens saem com a marca invisível SynthID do Google.
 
 A chave do [Google AI Studio](https://aistudio.google.com/api-keys) fica em `~/.forja/google-ai-studio.env`, fora do repositório, na linha `GEMINI_API_KEY=<chave>`. Para trocar, abra o arquivo, cole a nova e salve. Não precisa reiniciar o painel. Confira sem custo com `npm run imagem -- --conferir`.
 
@@ -125,6 +142,6 @@ O processo local usa stdio e funciona mesmo com o painel fechado. Para registrar
 codex mcp add forja-projetos -- node (Resolve-Path ./hub/kanban-mcp.mjs).Path
 ```
 
-Em outros clientes, use o comando `node` com o caminho absoluto de `hub/kanban-mcp.mjs` como único argumento. As ferramentas são `kanban_list`, `kanban_read`, `kanban_create`, `kanban_update`, `kanban_move`, `kanban_comment`, `kanban_backup`, `kanban_restore`, `imagem_gerar` e `imagem_listar`. Use a revisão mais recente do quadro em cada escrita. Se houver conflito, releia o card antes de aplicar as mudanças. O servidor não executa comandos Git.
+Em outros clientes, use o comando `node` com o caminho absoluto de `hub/kanban-mcp.mjs` como único argumento. As ferramentas são `kanban_list`, `kanban_read`, `kanban_create`, `kanban_update`, `kanban_move`, `kanban_comment`, `kanban_backup`, `kanban_restore`, `imagem_estimar`, `imagem_gerar` e `imagem_listar`. **`imagem_gerar` é paga por uso.** Use a revisão mais recente do quadro em cada escrita. Se houver conflito, releia o card antes de aplicar as mudanças. O servidor não executa comandos Git.
 
 Para testar, rode `npm run quadro:testar` e `node hub/kanban-ui.test.mjs`. O segundo teste usa o Chromium do Playwright ou o executável indicado em `FORGE_BROWSER`. Ambos usam quadros temporários.

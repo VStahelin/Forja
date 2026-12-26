@@ -25,7 +25,7 @@ const google = createServer(async (req, res) => {
   await new Promise((r) => setTimeout(r, 600));
   res.writeHead(falhar ? 429 : 200, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify(falhar ? { error: { message: `Quota exceeded for ${chave}` } }
-    : { status: 'completed', steps: [{ type: 'model_output', content: [{ type: 'image', mime_type: 'image/png', data: png.toString('base64') }] }] }));
+    : { status: 'completed', usage: { total_input_tokens: 54, total_output_tokens: 1120, output_tokens_by_modality: [{ modality: 'image', tokens: 1120 }], total_thought_tokens: 516 }, steps: [{ type: 'model_output', content: [{ type: 'image', mime_type: 'image/png', data: png.toString('base64') }] }] }));
 });
 google.listen(0, '127.0.0.1');
 await once(google, 'listening');
@@ -60,13 +60,23 @@ try {
   await page.getByLabel('O que gerar').fill('Espada curta, pixel art');
   await page.getByLabel('Pasta e nome').fill('Ícones/Espada Curta');
   await page.getByLabel('Fundo transparente').check();
+  // A cobrança aparece antes de gerar, e a estimativa acompanha tamanho e referências.
+  await page.getByText('Esta aba cobra por uso.').waitFor();
+  const custo = page.locator('.im-cost strong');
+  assert.match(await custo.textContent(), /US\$ 0,038/);
+  await page.locator('[name=size]').selectOption('4K');
+  assert.match(await custo.textContent(), /US\$ 0,117/);
+  await page.locator('[name=size]').selectOption('1K');
   await page.getByLabel('Imagens de referência').setInputFiles({ name: 'ref.png', mimeType: 'image/png', buffer: png });
   await page.locator('.im-refs li').waitFor();
+  assert.match(await custo.textContent(), /US\$ 0,039/);
+  await foto('imagens-antes');
   const gerar = page.getByRole('button', { name: 'Gerar imagem' });
   await gerar.click();
   await page.getByRole('button', { name: 'Gerando…' }).waitFor();
   assert.equal((await enviar({ jogo: 'jogo-a', prompt: 'x' })).status, 409);
   await page.locator('.im-info strong', { hasText: 'icones/espada_curta' }).waitFor();
+  await page.locator('.im-info', { hasText: 'Custou cerca de US$ 0,038' }).waitFor();
   const pasta = join(projetos, 'jogo-b/2d/assets/ia/icones');
   assert.deepEqual(await readFile(join(pasta, 'espada_curta.png')), png);
   assert.ok(!existsSync(join(projetos, 'jogo-a/2d')));
@@ -107,6 +117,10 @@ try {
     const lista = await chamar('imagem_listar', { jogo: 'jogo-a' });
     assert.equal(lista.structuredContent.imagens.length, 2);
     const antes = pedidos.length;
+    const estimativa = await chamar('imagem_estimar', { tamanho: '2K', quantidade: 10 });
+    assert.equal(estimativa.structuredContent.estimativa_total_usd, 0.544);
+    assert.equal(lista.structuredContent.imagens[0].custo_usd, 0.0376);
+    assert.match((await mcp.listTools()).tools.find((t) => t.name === 'imagem_gerar').description, /^PAGO POR USO/);
     for (const ruim of [{ ...pedido, jogo: 'nao-existe' }, { ...pedido, referencias: ['x.png'] }, { ...pedido, tamanho: '9K' }])
       assert.ok((await chamar('imagem_gerar', ruim)).isError);
     assert.equal(pedidos.length, antes);

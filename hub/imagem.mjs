@@ -15,15 +15,22 @@ const api = /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.FORJA_GOOGLE_TESTE ||
 const modeloPadrao = 'gemini-nano-banana-3';
 // Dólares por imagem no nível pago, conferidos em https://ai.google.dev/gemini-api/docs/pricing em 26/12/2026.
 const precos = { '1K': 0.0336, '2K': 0.0504, '4K': 0.113, '8K': 0.3402 };
+// Dólares por token no mesmo preço: entrada, texto e raciocínio, imagem.
+const porToken = { entrada: 1.5e-6, texto: 7.5e-6, imagem: 30e-6 };
+// Extras da estimativa: raciocínio do modelo (516 tokens na primeira geração real) e até 1.120 tokens por referência.
+const extras = { raciocinio: 0.004, referencia: 1120 * porToken.entrada };
+export const avisoDeCusto = 'PAGO POR USO: cada imagem gerada é cobrada na conta do Google AI Studio do dono da chave. Não há nível gratuito.';
 const proporcoes = ['1:1', '1:4', '1:8', '2:3', '3:2', '3:4', '4:1', '4:3', '4:5', '5:4', '8:1', '9:16', '16:9', '21:9'];
 const mimes = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
-const uso = `Uso: npm run imagem -- <jogo> <pasta/nome> "<prompt>" [opções]
+const uso = `${avisoDeCusto}
+
+Uso: npm run imagem -- <jogo> <pasta/nome> "<prompt>" [opções]
   --transparente        fundo transparente
   --proporcao <l:a>     ${proporcoes.join(', ')} (padrão 1:1)
   --tamanho <t>         1K, 2K, 4K ou 8K (padrão 1K)
   --referencia <arq>    imagem de entrada para editar ou copiar o estilo; repita para até 14
   --modelo <id>         padrão ${modeloPadrao}
-  --simular             mostra o pedido e o custo, sem chamar a API
+  --simular             mostra o pedido e a estimativa de custo, sem chamar a API e sem cobrar
   --forcar              grava por cima
 Conferir a chave, sem custo: npm run imagem -- --conferir
 Chave: ${arquivoDaChave}`;
@@ -120,7 +127,17 @@ const caminhos = (op) => {
   const saida = join(projectPath(op.jogo, '2d'), 'assets', 'ia', `${op.nome}.png`);
   return { saida, receita: saida.replace(/\.png$/, '.json') };
 };
-const custoDe = (op) => (op.modelo === modeloPadrao ? precos[op.tamanho] : null);
+export const estimar = ({ modelo = modeloPadrao, tamanho = '1K', quantas = 0 }) => (modelo === modeloPadrao
+  ? Number((precos[tamanho] + extras.raciocinio + quantas * extras.referencia).toFixed(4)) : null);
+const estimativaDe = (op) => estimar({ ...op, quantas: (op.imagens ?? op.referencias).length });
+// Custo pelo uso que o Google devolve na resposta. A fatura do Google é a referência final.
+export function custoPeloUso(uso, modelo = modeloPadrao) {
+  if (modelo !== modeloPadrao || !Number.isFinite(uso?.total_output_tokens)) return null;
+  const imagem = (uso.output_tokens_by_modality ?? []).filter((m) => m.modality === 'image').reduce((s, m) => s + m.tokens, 0);
+  return Number(((uso.total_input_tokens ?? 0) * porToken.entrada + imagem * porToken.imagem
+    + (uso.total_output_tokens - imagem + (uso.total_thought_tokens ?? 0)) * porToken.texto).toFixed(4));
+}
+const dolar = (v) => (v === null ? 'preço não cadastrado para este modelo' : `cerca de US$ ${v.toFixed(3).replace('.', ',')}`);
 
 async function gerar(op) {
   let { saida, receita } = caminhos(op);
@@ -140,16 +157,16 @@ async function gerar(op) {
       const local = relative(root, resolve(r));
       return local.startsWith('..') || /^[a-z]:/i.test(local) ? basename(r) : local.replaceAll('\\', '/');
     }),
-    gerado_em: new Date().toISOString(), custo_estimado_usd: custoDe(op), uso: resposta.usage ?? null,
+    gerado_em: new Date().toISOString(), custo_estimado_usd: estimativaDe(op), custo_usd: custoPeloUso(resposta.usage, op.modelo), uso: resposta.usage ?? null,
   }, null, 2) + '\n');
-  return { ...imagem, saida, receita };
+  return { ...imagem, saida, receita, custo: custoPeloUso(resposta.usage, op.modelo) };
 }
 
 // Daqui até principal: usado pela aba Imagens do painel e pelo MCP.
 export function estadoDoPainel() {
   let pronta = true, aviso = '';
   try { lerChave(); } catch (e) { pronta = false; aviso = e.message; }
-  return { pronta, aviso, modelo: modeloPadrao, precos, proporcoes };
+  return { pronta, aviso, modelo: modeloPadrao, precos, extras, avisoDeCusto, proporcoes };
 }
 
 export function listarImagens(jogo) {
@@ -162,6 +179,7 @@ export function listarImagens(jogo) {
     try { ficha = JSON.parse(readFileSync(arquivo.replace(/\.png$/, '.json'), 'utf8')); } catch { /* Imagem sem receita continua na lista. */ }
     const mtime = statSync(arquivo).mtimeMs;
     return { nome: f.replaceAll('\\', '/').replace(/\.png$/, ''), mtime, prompt: ficha.prompt ?? '', proporcao: ficha.proporcao, tamanho: ficha.tamanho, transparente: ficha.transparente,
+      custo_usd: ficha.custo_usd ?? custoPeloUso(ficha.uso, ficha.modelo) ?? ficha.custo_estimado_usd ?? null,
       url: '/media/' + relative(library, arquivo).split(/[\\/]/).map(encodeURIComponent).join('/') + `?v=${Math.round(mtime)}` };
   }).sort((a, b) => b.mtime - a.mtime);
 }
@@ -180,14 +198,27 @@ export async function gerarNoPainel(dados) {
     imagens: imagens.map((i) => ({ ...i, nome: basename(i.nome) })) };
   if (op.imagens.length > 14) throw new ErroDeUso('O modelo aceita até 14 referências.');
   conferirOpcoes(op);
-  const { largura, altura, alfa, saida } = await gerar(op);
-  return { nome: op.nome, largura, altura, alfa, arquivo: saida, custo_estimado_usd: custoDe(op) };
+  const { largura, altura, alfa, saida, custo } = await gerar(op);
+  return { nome: op.nome, largura, altura, alfa, arquivo: saida, custo_usd: custo ?? estimativaDe(op) };
 }
 
 const jogoMcp = z.string().regex(idPattern).describe('ID do projeto da Forja, por exemplo medieval-runner');
 export const comandosMcp = {
+  imagem_estimar: {
+    descricao: 'GRÁTIS. Estimar quanto imagem_gerar vai cobrar, em dólares, sem chamar o Google. Use antes de gerar e informe o valor ao usuário.',
+    entrada: {
+      tamanho: z.enum(Object.keys(precos)).default('1K'),
+      referencias: z.number().int().min(0).max(14).default(0).describe('Quantas imagens de referência'),
+      quantidade: z.number().int().min(1).max(100).default(1).describe('Quantas imagens serão geradas'),
+    },
+    leitura: true,
+    executar: async ({ tamanho, referencias, quantidade }) => {
+      const cada = estimar({ tamanho, quantas: referencias });
+      return { aviso: avisoDeCusto, estimativa_por_imagem_usd: cada, estimativa_total_usd: Number((cada * quantidade).toFixed(4)) };
+    },
+  },
   imagem_gerar: {
-    descricao: 'Gerar ou editar uma imagem por prompt com o Nano Banana 3 e salvar em 2d/assets/ia do projeto. Cada chamada é cobrada na conta do Google do usuário (1K cerca de US$ 0,034; 2K 0,05; 4K 0,11; 8K 0,34): gere só o que foi pedido e não repita sozinho. Devolve o caminho do PNG.',
+    descricao: `${avisoDeCusto} Estimativa por imagem: ${Object.keys(precos).map((t) => `${t} ${dolar(estimar({ tamanho: t })).replace('cerca de ', '')}`).join('; ')}. Antes de chamar, diga ao usuário quantas imagens são e quanto devem custar. Gere só o que ele pediu e não repita sozinho. Gera ou edita uma imagem por prompt com o Nano Banana 3, salva em 2d/assets/ia do projeto e devolve o caminho do PNG e o custo.`,
     entrada: {
       jogo: jogoMcp,
       prompt: z.string().trim().min(1).max(20000).describe('O que a imagem deve mostrar'),
@@ -206,7 +237,7 @@ export const comandosMcp = {
     }) }),
   },
   imagem_listar: {
-    descricao: 'Listar as imagens geradas por prompt num projeto, com o prompt e o caminho de cada uma. Sem custo.',
+    descricao: 'Listar as imagens geradas por prompt num projeto, com o prompt, o caminho e o custo de cada uma. GRÁTIS.',
     entrada: { jogo: jogoMcp },
     leitura: true,
     executar: async ({ jogo }) => ({ imagens: listarImagens(jogo).map(({ url, mtime, ...i }) => ({ ...i,
@@ -221,16 +252,15 @@ async function principal(args) {
     console.log(`Chave aceita. Modelo disponível: ${m.displayName ?? op.modelo} (${op.modelo})`);
     return;
   }
-  const custo = custoDe(op);
-  const preco = custo ? `cerca de US$ ${custo}` : 'preço não cadastrado para este modelo';
   if (op.simular) {
     const pedido = montarPedido(op);
     const resumo = { ...pedido, input: pedido.input.map((p) => (p.data ? { ...p, data: `${p.data.length} caracteres` } : p)) };
-    console.log(`${JSON.stringify(resumo, null, 2)}\nSaída: ${caminhos(op).saida}\nCusto: ${preco}. Nada foi enviado.`);
+    console.log(`${JSON.stringify(resumo, null, 2)}\nSaída: ${caminhos(op).saida}\n${avisoDeCusto}\nEstimativa: ${dolar(estimativaDe(op))}. Nada foi enviado nem cobrado.`);
     return;
   }
-  const { saida, receita, largura, altura, alfa } = await gerar(op);
-  console.log(`${saida}\n${largura}x${altura} · ${alfa ? 'com' : 'sem'} canal alfa · ${preco}\nReceita: ${receita}`);
+  console.error(`${avisoDeCusto}\nEstimativa: ${dolar(estimativaDe(op))}. Gerando…`);
+  const { saida, receita, largura, altura, alfa, custo } = await gerar(op);
+  console.log(`${saida}\n${largura}x${altura} · ${alfa ? 'com' : 'sem'} canal alfa · custou ${dolar(custo ?? estimativaDe(op))}\nReceita: ${receita}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

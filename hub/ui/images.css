@@ -12,7 +12,13 @@
 .im-refs li { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
 .im-refs img { width: 36px; height: 36px; object-fit: contain; background: var(--bg); border-radius: 5px; }
 .im-refs span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.im-cost { margin: 0; font-size: .84rem; }
+.im-paid { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 3px 9px; border: 1px solid #a8863a; border-radius: 100px; background: #33290f; color: #ffd479; font-size: .78rem; font-weight: 650; letter-spacing: 0; }
+.im-notice { margin-bottom: 18px; padding: 11px 15px; border: 1px solid #a8863a; border-radius: var(--radius); background: #2a2314; }
+.im-notice strong { color: #ffd479; }
+.im-cost { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border: 1px solid #a8863a; border-radius: 7px; background: #2a2314; font-size: .9rem; }
+.im-cost strong { color: #ffd479; }
+.im-cost small { grid-column: 1 / -1; color: var(--muted); }
+.im-info small, .im-title small { color: var(--muted); font-weight: 400; font-size: .87rem; }
 .im-stage { display: grid; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
 .im-stage > img { justify-self: stretch; width: 100%; height: min(56vh, 560px); object-fit: contain; padding: 12px; background: #13181e conic-gradient(#1b2129 25%, transparent 0 50%, #1b2129 0 75%, transparent 0) 0 0 / 18px 18px; }
 .im-info { display: grid; gap: 9px; padding: 13px 15px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
