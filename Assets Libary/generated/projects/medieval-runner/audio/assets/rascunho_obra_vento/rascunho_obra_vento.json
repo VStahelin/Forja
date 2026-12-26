@@ -1,0 +1,80 @@
+{
+ "titulo": "Rascunho 3 da Obra: vento no desfiladeiro",
+ "tipo": "musica",
+ "tags": [
+  "rascunho",
+  "run",
+  "ato 2",
+  "obra",
+  "viva",
+  "corrida"
+ ],
+ "bpm": 138.0,
+ "compasso": "4/4",
+ "compassos": 32,
+ "tom": "e dorico",
+ "segundos": 55.652,
+ "loop": true,
+ "camadas": [
+  "melodia",
+  "passo",
+  "tambor"
+ ],
+ "instrumentos": [
+  "adufe",
+  "contrabaixo",
+  "flauta_doce_contralto",
+  "violino_solo",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "rascunho_obra_vento.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 55.652,
+    "lufs": -18.0,
+    "pico_db": -3.7,
+    "emenda": 0.06,
+    "mono": 0.67
+   }
+  },
+  {
+   "arquivo": "rascunho_obra_vento__melodia.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 55.652,
+    "lufs": -22.2,
+    "pico_db": -9.8,
+    "emenda": 0.08,
+    "mono": 0.75
+   }
+  },
+  {
+   "arquivo": "rascunho_obra_vento__passo.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 55.652,
+    "lufs": -21.5,
+    "pico_db": -5.9,
+    "emenda": 0.03,
+    "mono": 0.51
+   }
+  },
+  {
+   "arquivo": "rascunho_obra_vento__tambor.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 55.652,
+    "lufs": -25.3,
+    "pico_db": -5.3,
+    "emenda": 0.01,
+    "mono": 0.97
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "c2b825271e6c842e693a4c66133b6047b810f8f3"
+}

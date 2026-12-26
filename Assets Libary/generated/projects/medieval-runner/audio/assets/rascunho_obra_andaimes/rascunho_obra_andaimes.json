@@ -1,0 +1,71 @@
+{
+ "titulo": "Rascunho 2 da Obra: nos andaimes",
+ "tipo": "musica",
+ "tags": [
+  "rascunho",
+  "run",
+  "ato 2",
+  "obra",
+  "tensa",
+  "suspense"
+ ],
+ "bpm": 126.0,
+ "compasso": "3/4",
+ "compassos": 40,
+ "tom": "f# menor",
+ "segundos": 57.143,
+ "loop": true,
+ "camadas": [
+  "passo",
+  "melodia"
+ ],
+ "instrumentos": [
+  "adufe",
+  "contrabaixo",
+  "fagote",
+  "harpa",
+  "violas"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "rascunho_obra_andaimes.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 57.143,
+    "lufs": -18.0,
+    "pico_db": -4.5,
+    "emenda": 0.34,
+    "mono": 0.79
+   }
+  },
+  {
+   "arquivo": "rascunho_obra_andaimes__passo.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 57.143,
+    "lufs": -19.8,
+    "pico_db": -4.9,
+    "emenda": 0.15,
+    "mono": 0.86
+   }
+  },
+  {
+   "arquivo": "rascunho_obra_andaimes__melodia.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 57.143,
+    "lufs": -21.7,
+    "pico_db": -11.1,
+    "emenda": 0.47,
+    "mono": 0.68
+   }
+  }
+ ],
+ "avisos": [
+  "harpa: notas fora de f# menor: f",
+  "violas: notas fora de f# menor: f"
+ ],
+ "partitura_sha1": "db4be87295245604cfa5bff35f7dc4225ea6cca5"
+}

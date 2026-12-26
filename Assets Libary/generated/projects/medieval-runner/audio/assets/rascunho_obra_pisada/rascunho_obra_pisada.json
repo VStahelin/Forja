@@ -1,0 +1,68 @@
+{
+ "titulo": "Rascunho 1 da Obra: a pisada",
+ "tipo": "musica",
+ "tags": [
+  "rascunho",
+  "run",
+  "ato 2",
+  "obra",
+  "canto de trabalho"
+ ],
+ "bpm": 96.0,
+ "compasso": "4/4",
+ "compassos": 24,
+ "tom": "a dorico",
+ "segundos": 60.0,
+ "loop": true,
+ "camadas": [
+  "canto",
+  "pisada"
+ ],
+ "instrumentos": [
+  "bumbo",
+  "contrabaixo",
+  "trompa",
+  "tronco",
+  "violas",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "rascunho_obra_pisada.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 60.0,
+    "lufs": -18.0,
+    "pico_db": -4.4,
+    "emenda": 0.33,
+    "mono": 0.67
+   }
+  },
+  {
+   "arquivo": "rascunho_obra_pisada__canto.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 60.0,
+    "lufs": -19.4,
+    "pico_db": -6.4,
+    "emenda": 0.3,
+    "mono": 0.54
+   }
+  },
+  {
+   "arquivo": "rascunho_obra_pisada__pisada.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 60.0,
+    "lufs": -23.1,
+    "pico_db": -5.6,
+    "emenda": 0.1,
+    "mono": 0.92
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "d103051cb4fbcaf4ef5a423e7a1c8f764cea9be0"
+}
