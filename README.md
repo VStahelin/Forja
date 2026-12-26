@@ -87,6 +87,8 @@ npm run imagem -- meu-jogo icones/pocao "poção vermelha em frasco redondo, pix
 npm run imagem -- meu-jogo icones/pocao_azul "troque o líquido por azul" --referencia pocao.png --simular
 ```
 
+Agentes usam `imagem_gerar` e `imagem_listar` no [MCP `forja-projetos`](#agentes-via-mcp), com o painel aberto ou fechado.
+
 O modelo é o Nano Banana 3 (`gemini-nano-banana-3`), que não tem nível gratuito. Em 26/12/2026 o [preço](https://ai.google.dev/gemini-api/docs/pricing) era de US$ 0,034 por imagem em 1K, US$ 0,05 em 2K, US$ 0,11 em 4K e US$ 0,34 em 8K. As imagens saem com a marca invisível SynthID do Google.
 
 A chave do [Google AI Studio](https://aistudio.google.com/api-keys) fica em `~/.forja/google-ai-studio.env`, fora do repositório, na linha `GEMINI_API_KEY=<chave>`. Para trocar, abra o arquivo, cole a nova e salve. Não precisa reiniciar o painel. Confira sem custo com `npm run imagem -- --conferir`.
@@ -123,6 +125,6 @@ O processo local usa stdio e funciona mesmo com o painel fechado. Para registrar
 codex mcp add forja-projetos -- node (Resolve-Path ./hub/kanban-mcp.mjs).Path
 ```
 
-Em outros clientes, use o comando `node` com o caminho absoluto de `hub/kanban-mcp.mjs` como único argumento. As ferramentas são `kanban_list`, `kanban_read`, `kanban_create`, `kanban_update`, `kanban_move`, `kanban_comment`, `kanban_backup` e `kanban_restore`. Use a revisão mais recente do quadro em cada escrita. Se houver conflito, releia o card antes de aplicar as mudanças. O servidor não executa comandos Git.
+Em outros clientes, use o comando `node` com o caminho absoluto de `hub/kanban-mcp.mjs` como único argumento. As ferramentas são `kanban_list`, `kanban_read`, `kanban_create`, `kanban_update`, `kanban_move`, `kanban_comment`, `kanban_backup`, `kanban_restore`, `imagem_gerar` e `imagem_listar`. Use a revisão mais recente do quadro em cada escrita. Se houver conflito, releia o card antes de aplicar as mudanças. O servidor não executa comandos Git.
 
 Para testar, rode `npm run quadro:testar` e `node hub/kanban-ui.test.mjs`. O segundo teste usa o Chromium do Playwright ou o executável indicado em `FORGE_BROWSER`. Ambos usam quadros temporários.

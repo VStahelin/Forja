@@ -1,4 +1,4 @@
-// Aba Imagens de ponta a ponta com um Google falso. Não usa a chave real nem gasta crédito.
+// Aba Imagens e MCP de ponta a ponta com um Google falso. Não usa a chave real nem gasta crédito.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -8,6 +8,8 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { forge2d, library, root } from './workspace.mjs';
 
 const { chromium } = createRequire(join(forge2d, 'package.json'))('playwright');
@@ -91,11 +93,32 @@ try {
   await page.getByText('Nenhuma imagem gerada neste projeto ainda.').waitFor();
   const acervoAtual = await (await fetch(url + '/api/library')).json();
   assert.ok(acervoAtual.entries.some((e) => e.project === 'jogo-b' && e.name === 'espada_curta.png'));
+  // MCP: mesmos arquivos, sem o painel. Dois pedidos juntos com o mesmo nome guardam as duas imagens.
+  falhar = false;
+  const mcp = new Client({ name: 'teste', version: '1.0.0' });
+  await mcp.connect(new StdioClientTransport({ command: process.execPath, args: [join(root, 'hub/kanban-mcp.mjs')], env }));
+  try {
+    const chamar = (name, args) => mcp.callTool({ name, arguments: args });
+    const pedido = { jogo: 'jogo-a', prompt: 'poção', nome: 'pocao', transparente: true, referencias: [join(pasta, 'espada_curta.png')] };
+    const feitas = await Promise.all([chamar('imagem_gerar', pedido), chamar('imagem_gerar', pedido)]);
+    assert.deepEqual(feitas.map((f) => f.structuredContent?.nome).sort(), ['pocao', 'pocao_2'], JSON.stringify(feitas));
+    for (const f of feitas) assert.deepEqual(await readFile(f.structuredContent.arquivo), png);
+    assert.equal(pedidos.at(-1).input[0].type, 'image');
+    const lista = await chamar('imagem_listar', { jogo: 'jogo-a' });
+    assert.equal(lista.structuredContent.imagens.length, 2);
+    const antes = pedidos.length;
+    for (const ruim of [{ ...pedido, jogo: 'nao-existe' }, { ...pedido, referencias: ['x.png'] }, { ...pedido, tamanho: '9K' }])
+      assert.ok((await chamar('imagem_gerar', ruim)).isError);
+    assert.equal(pedidos.length, antes);
+    falhar = true;
+    const erro = await chamar('imagem_gerar', pedido);
+    assert.ok(erro.isError && /429/.test(erro.content[0].text) && !JSON.stringify(erro).includes(chave));
+  } finally { await mcp.close(); }
   await page.setViewportSize({ width: 390, height: 844 });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await foto('imagens-celular');
   assert.deepEqual(erros, []);
-  console.log('Aba Imagens OK.');
+  console.log('Aba Imagens e MCP OK.');
 } finally {
   await browser?.close();
   if (child.connected) child.disconnect();

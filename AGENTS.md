@@ -56,7 +56,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | Guardar áudio do Suno ou do ElevenLabs | `npm run forge -- audio registrar <jogo> <nome> <arquivo> <receita.json>` | Arquivo em `audio/assets/`, com pedido e licença |
 | Testar e medir a Forja Music | `npm run forge -- audio testar` e `audio bench` | Passou ou falhou, e o que mudou nas músicas de referência |
 | Gerar um som retrô | `npm run gerar-som -- <som.json> <saida.wav>`, ou um modelo como `pickupCoin`, `hitHurt` ou `explosion` no lugar do JSON | WAV. Com modelo, sai também o JSON para repetir o mesmo som |
-| Gerar ou editar [imagem por prompt](README.md#imagens-por-prompt) com o Nano Banana 3. Cada imagem é paga | `npm run imagem -- <jogo> <pasta/nome> "<prompt>" --transparente`. Veja antes com `--simular` | PNG e receita em `2d/assets/ia/`, também na aba Imagens do painel |
+| Gerar ou editar [imagem por prompt](README.md#imagens-por-prompt) com o Nano Banana 3. Cada imagem é paga | `npm run imagem -- <jogo> <pasta/nome> "<prompt>" --transparente`. Veja antes com `--simular`. No MCP `forja-projetos`: `imagem_gerar` e `imagem_listar` | PNG e receita em `2d/assets/ia/`, também na aba Imagens do painel |
 | Testar a geração de imagem, sem gastar crédito | `npm run imagem:testar` | Passou ou falhou |
 | Alinhar pixel art de IA | `npm run alinhar -- <entrada> <saida> --cores 24` | PNG na grade, com poucas cores |
 | Instalar o [kit Godot](kits/godot/README.md) num jogo | `npm run kit-godot -- <pasta do projeto> --simular` | Lista do que seria copiado. Sem `--simular`, copia e verifica |

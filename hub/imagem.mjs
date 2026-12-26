@@ -3,8 +3,9 @@
 // A chave vem de GEMINI_API_KEY ou de ~/.forja/google-ai-studio.env. Ela nunca é impressa nem gravada na receita.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { basename, dirname, extname, join, relative, resolve } from 'node:path';
+import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { z } from 'zod';
 import { idPattern, library, projectPath, projects, root, sourcePattern } from './workspace.mjs';
 
 export const arquivoDaChave = process.env.FORJA_GOOGLE_ENV || join(homedir(), '.forja', 'google-ai-studio.env');
@@ -122,10 +123,15 @@ const caminhos = (op) => {
 const custoDe = (op) => (op.modelo === modeloPadrao ? precos[op.tamanho] : null);
 
 async function gerar(op) {
-  const { saida, receita } = caminhos(op);
-  if (!op.forcar) for (const f of [saida, receita]) if (existsSync(f)) throw new ErroDeUso(`Já existe ${f}. Troque o nome ou use --forcar.`);
+  let { saida, receita } = caminhos(op);
+  if (!op.forcar && !op.numerar) for (const f of [saida, receita]) if (existsSync(f)) throw new ErroDeUso(`Já existe ${f}. Troque o nome ou use --forcar.`);
   const resposta = await chamar('/interactions', montarPedido(op));
   const imagem = lerImagem(resposta);
+  // Escolhe o número só na hora de gravar: dois pedidos simultâneos com o mesmo nome não se apagam.
+  for (let n = 2, base = op.nome; op.numerar && (existsSync(saida) || existsSync(receita)); n++) {
+    op.nome = `${base}_${n}`;
+    ({ saida, receita } = caminhos(op));
+  }
   mkdirSync(dirname(saida), { recursive: true });
   writeFileSync(saida, imagem.bytes);
   writeFileSync(receita, JSON.stringify({
@@ -139,7 +145,7 @@ async function gerar(op) {
   return { ...imagem, saida, receita };
 }
 
-// Daqui até principal: usado pela aba Imagens do painel.
+// Daqui até principal: usado pela aba Imagens do painel e pelo MCP.
 export function estadoDoPainel() {
   let pronta = true, aviso = '';
   try { lerChave(); } catch (e) { pronta = false; aviso = e.message; }
@@ -169,19 +175,44 @@ export async function gerarNoPainel(dados) {
     || !Array.isArray(imagens) || imagens.some((i) => !i || typeof i.nome !== 'string' || typeof i.data !== 'string' || !Object.values(mimes).includes(i.mime)))
     throw new ErroDeUso('Dados da imagem inválidos.');
   const base = nome.split('/').map(limpar).filter(Boolean).join('/').slice(0, 120) || limpar(prompt).slice(0, 40) || 'imagem';
-  const op = { jogo, prompt: prompt.trim(), tamanho, proporcao, transparente: transparente === true, modelo: modeloPadrao, referencias: [],
+  // Painel e MCP nunca gravam por cima: nome repetido ganha um número.
+  const op = { jogo, nome: base, numerar: true, prompt: prompt.trim(), tamanho, proporcao, transparente: transparente === true, modelo: modeloPadrao, referencias: [],
     imagens: imagens.map((i) => ({ ...i, nome: basename(i.nome) })) };
   if (op.imagens.length > 14) throw new ErroDeUso('O modelo aceita até 14 referências.');
-  // O painel nunca grava por cima: nome repetido ganha um número.
-  for (let n = 1; ; n++) {
-    op.nome = n === 1 ? base : `${base}_${n}`;
-    const { saida, receita } = caminhos(op);
-    if (!existsSync(saida) && !existsSync(receita)) break;
-  }
   conferirOpcoes(op);
-  const { largura, altura, alfa } = await gerar(op);
-  return { nome: op.nome, largura, altura, alfa };
+  const { largura, altura, alfa, saida } = await gerar(op);
+  return { nome: op.nome, largura, altura, alfa, arquivo: saida, custo_estimado_usd: custoDe(op) };
 }
+
+const jogoMcp = z.string().regex(idPattern).describe('ID do projeto da Forja, por exemplo medieval-runner');
+export const comandosMcp = {
+  imagem_gerar: {
+    descricao: 'Gerar ou editar uma imagem por prompt com o Nano Banana 3 e salvar em 2d/assets/ia do projeto. Cada chamada é cobrada na conta do Google do usuário (1K cerca de US$ 0,034; 2K 0,05; 4K 0,11; 8K 0,34): gere só o que foi pedido e não repita sozinho. Devolve o caminho do PNG.',
+    entrada: {
+      jogo: jogoMcp,
+      prompt: z.string().trim().min(1).max(20000).describe('O que a imagem deve mostrar'),
+      nome: z.string().max(120).optional().describe('Pasta e nome, por exemplo icones/pocao. Nome repetido ganha um número'),
+      proporcao: z.enum(proporcoes).default('1:1'),
+      tamanho: z.enum(Object.keys(precos)).default('1K'),
+      transparente: z.boolean().default(false),
+      referencias: z.array(z.string()).max(14).default([]).describe('Caminhos absolutos de PNG, JPG ou WebP para editar ou copiar o estilo'),
+    },
+    leitura: false,
+    executar: ({ referencias, ...dados }) => gerarNoPainel({ ...dados, imagens: referencias.map((arquivo) => {
+      const mime = mimes[extname(arquivo).toLowerCase()];
+      if (!mime) throw new ErroDeUso(`Referência precisa ser PNG, JPG ou WebP: ${arquivo}`);
+      if (!isAbsolute(arquivo) || !existsSync(arquivo)) throw new ErroDeUso(`Não achei ${arquivo}. Use o caminho absoluto.`);
+      return { nome: basename(arquivo), mime, data: readFileSync(arquivo).toString('base64') };
+    }) }),
+  },
+  imagem_listar: {
+    descricao: 'Listar as imagens geradas por prompt num projeto, com o prompt e o caminho de cada uma. Sem custo.',
+    entrada: { jogo: jogoMcp },
+    leitura: true,
+    executar: async ({ jogo }) => ({ imagens: listarImagens(jogo).map(({ url, mtime, ...i }) => ({ ...i,
+      arquivo: caminhos({ jogo, nome: i.nome }).saida, gerada_em: new Date(mtime).toISOString() })) }),
+  },
+};
 
 async function principal(args) {
   const op = lerArgumentos(args);
