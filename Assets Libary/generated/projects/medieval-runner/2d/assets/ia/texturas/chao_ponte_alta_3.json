@@ -1,0 +1,42 @@
+{
+  "ferramenta": "forja-imagem",
+  "modelo": "gemini-nano-banana-3",
+  "prompt": "Create ONE flat, top-down, seamless albedo texture of an old medieval stone bridge roadway, for a stylized dark fantasy game.\r\n\r\nTHIS IS A NEW DESIGN, NOT AN EDIT. Invent every stone and its position from scratch.\r\n\r\nREFERENCES\r\nImage 1 is a palette of material swatches: twelve tiny unrelated scraps of our stone, joint and moss, rotated at random on white. It is NOT a layout. Take from it only the stone colours, the joint colour, the clean edges and the hand-painted finish. No scrap may appear in your image, not even once. Never draw the white background.\r\nThe game is a dark medieval fantasy with chunky low poly models, on a cold night with amber lanterns. This is only context: do not draw the scene or its light.\r\n\r\nSCALE\r\nThe image is 7 meters wide and 28 meters tall, so 1 meter is one seventh of the image width. Fit 5 to 8 stones across the width and about 26 to 32 uneven courses from top to bottom. A typical stone is only 130 to 230 pixels wide in this image, and there are about 170 to 200 separate stones in total. Every part of the road is different: the top, the middle and the bottom each have their own stones, and no group of stones appears twice anywhere, not even mirrored or resized.\r\n\r\nSUBJECT\r\nThe full width of a bridge road, 7 meters wide and 28 meters long, seen exactly from above. The road runs vertically, from the bottom edge to the top edge. The same paving fills the image from the very left edge to the very right edge: the stones there are simply cut by the image, with no strip, row, line or change of pattern along the sides.\r\n\r\nSTONES\r\n- Large worn slabs, hand cut, fitted together like an old Roman road: square, tall, wide, L-shaped, wedge-shaped and five-sided stones mixed at random and locked into each other. Sizes vary a lot, from 0.4 to 1.7 m, and big stones sit beside small ones.\r\n- It must NOT look like a brick wall or a masonry wall: no rows, no courses, no layers. Follow any joint across the road and it must bump into the side of a taller stone after one or two stones and turn. Many stones are taller than wide.\r\n- Edges are slightly crooked, corners are rounded by wear, a few are chipped.\r\n- About one slab in ten is cracked in two or three pieces. Two or three places along the road were repaired long ago with a small cluster of 6 to 12 rounded, uneven cobbles of different sizes, never a checkerboard of little squares. Every crack is different, and no cracked stone is lighter than its neighbours. A few slabs have sunk and hold more dirt.\r\n- Joints are thin and irregular: tight in some places, wide and filled with packed earth in others. They are dark warm grey-brown, never pure black, never a uniform outline.\r\n\r\nWEAR\r\n- The middle of the road is slightly lighter and smoother, polished by centuries of carts and boots. The wear is broad and soft, without wheel tracks or stripes.\r\n- Toward the left and right sides the stones get slightly dirtier, with more earth in the joints. Same stones, same sizes.\r\n- Muted olive moss grows only out of the joints, mostly near the sides, in small soft irregular patches that fade over the stone. It covers less than 8 percent of the image.\r\n- Broad, soft damp stains and dust cross several stones at once, so the slabs feel like one old surface and not separate tiles. These stains are faint, never dark clouds.\r\n\r\nCOLOUR\r\nDesaturated, medium value. Stones between #5f5e5a and #8f8b82, a mix of neutral grey and slightly warm grey, with one in eight a little more beige. Joints around #3a352e. Moss around #555b3c. No blue, no orange, no saturated colour, no pure white, no pure black. Average of the whole image close to #6a6964.\r\n\r\nSTYLE\r\nHigh-resolution hand-painted game texture, the kind made for a stylized fantasy game: large readable shapes first, then fine painted detail inside them. Each stone has two or three broad tonal patches with soft but defined brush edges, a thin lighter worn rim along parts of its border, a few tiny pits, small chips at the corners and gentle mineral mottling. The earth in the joints shows small grains and a few tiny pebbles. The detail is even: every stone, joint and moss patch is equally sharp from corner to corner of the image. Stone borders are clean, continuous, smooth curves. Painted, not photorealistic, not a photo scan, no cartoon outlines, no noisy speckle.\r\n\r\nRESOLUTION\r\nThis texture is used at full size, seen from close up, with the camera one or two meters above the ground. Paint it at the native resolution of the image. Forbidden: visible pixels, pixel art, blocks, mosaic, stair-stepped or jagged edges, blur, out-of-focus areas, upscaled look, compression artifacts, and any area with a different resolution or sharpness from the rest.\r\n\r\nLIGHT\r\nPure albedo. Completely even, neutral light. No cast shadows, no highlights, no bevel or emboss effect, no ambient occlusion painted around each stone, no wet reflections, no vignette, no gradient from top to bottom.\r\n\r\nTILING\r\nThe top and bottom edges must connect perfectly: stones cut by the top edge continue at the bottom edge. Keep the density, brightness and colour constant along the whole length. No unique landmark that would reveal the repetition: no single very dark or very light slab, no large moss patch.\r\n\r\nFORBIDDEN\r\nPerspective, horizon, curb, sidewalk, side strips, edging stones, wall, grass tufts, puddles, leaves, objects, characters, text, border, frame, watermark, multiple samples, white gaps, collage.\r\n\r\nFill the whole image with the road surface.",
+  "proporcao": "1:4",
+  "tamanho": "2K",
+  "transparente": false,
+  "referencias": [
+    "retalhos_de_material.png"
+  ],
+  "gerado_em": "2026-12-26T14:24:34.694Z",
+  "estimativa_usd": [
+    0.0561,
+    0.0821
+  ],
+  "custo_usd": 0.0762,
+  "uso": {
+    "total_tokens": 7087,
+    "total_input_tokens": 2458,
+    "input_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      },
+      {
+        "modality": "text",
+        "tokens": 1338
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1680,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1680
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2949,
+    "initial_input_tokens": 2458
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "ferramenta": "forja-imagem",
+  "modelo": "gemini-nano-banana-3",
+  "prompt": "Create ONE flat, top-down, seamless albedo texture of an old medieval stone bridge roadway, for the dark fantasy game Medieval Runner Battle.",
+  "proporcao": "1:1",
+  "tamanho": "1K",
+  "transparente": false,
+  "referencias": [],
+  "gerado_em": "2026-12-26T13:58:31.035Z",
+  "custo_estimado_usd": 0.0376,
+  "custo_usd": 0.0397,
+  "uso": {
+    "total_tokens": 1951,
+    "total_input_tokens": 30,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 30
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 801,
+    "initial_input_tokens": 30
+  }
+}

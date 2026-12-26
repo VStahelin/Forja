@@ -1,0 +1,41 @@
+{
+  "ferramenta": "forja-imagem",
+  "modelo": "gemini-nano-banana-3",
+  "prompt": "Create ONE flat, top-down, seamless albedo texture of an old medieval stone bridge roadway, for the dark fantasy game Medieval Runner Battle.\n\nREFERENCES\nImage 1 is our current floor seen from above: match its stone palette, stone scale and hand-painted softness, but do NOT copy its layout.\nImages 2 and 3 are in-game screenshots: use them only to understand the world where the texture will be seen (PlayStation-era low poly, soft painterly low-res textures, cold night, amber lanterns). Do not draw the scene, the light or the perspective.\n\nSUBJECT\nThe full width of a bridge road, 7 meters wide and 28 meters long, seen exactly from above. The road runs vertically, from the bottom edge to the top edge. The left and right edges of the image are the two borders of the road.\n\nSTONES\n- Large worn slabs, hand cut, laid in loose courses across the road. Sizes vary a lot: most between 0.7 and 1.6 m, so about 5 to 8 stones fit across the width. No two neighbours have the same size.\n- Edges are slightly crooked, corners are rounded by wear, a few are chipped. No perfect rectangles, no continuous straight line crossing the road, no brick pattern, no grid.\n- About one slab in ten is cracked in two or three pieces. Two or three places along the road were repaired long ago with a cluster of small cobbles that fits naturally into the gap. A few slabs have sunk and hold more dirt.\n- Joints are thin and irregular: tight in some places, wide and filled with packed earth in others. They are dark warm grey-brown, never pure black, never a uniform outline.\n\nWEAR\n- The middle of the road is slightly lighter and smoother, polished by centuries of carts and boots. The wear is broad and soft, without wheel tracks or stripes.\n- The two borders are dirtier, with more earth between the stones.\n- Muted olive moss grows only out of the joints, mostly near the borders, in small soft irregular patches that fade over the stone. It covers less than 8 percent of the image.\n- Broad, soft damp stains and dust cross several stones at once, so the slabs feel like one old surface and not separate tiles.\n\nCOLOUR\nDesaturated, medium value. Stones between #5f5e5a and #8f8b82, a mix of neutral grey and slightly warm grey, with one in eight a little more beige. Joints around #3a352e. Moss around #555b3c. No blue, no orange, no saturated colour, no pure white, no pure black. Average of the whole image close to #6a6964.\n\nSTYLE\nSoft hand-painted game texture with large readable shapes. Each stone has two or three broad tonal patches and very little fine detail, because the image will be reduced to 20 pixels per meter: anything smaller than 5 cm disappears. The result must read clearly when it is only 140 pixels wide. Not photorealistic, not a photo scan, no cartoon outlines, no brush strokes, no grain, no speckled noise, no visible pixel grid.\n\nLIGHT\nPure albedo. Completely even, neutral light. No cast shadows, no highlights, no bevel or emboss effect, no ambient occlusion painted around each stone, no wet reflections, no vignette, no gradient from top to bottom.\n\nTILING\nThe top and bottom edges must connect perfectly: stones cut by the top edge continue at the bottom edge. Keep the density, brightness and colour constant along the whole length. No unique landmark that would reveal the repetition.\n\nFORBIDDEN\nPerspective, horizon, curb, sidewalk, wall, grass tufts, puddles, leaves, objects, characters, text, border, frame, watermark, multiple samples.\n\nFill the whole image with the road surface.",
+  "proporcao": "1:4",
+  "tamanho": "1K",
+  "transparente": false,
+  "referencias": [
+    "1_pista_atual.png",
+    "2_ponte_atual.png",
+    "3_ato1.png"
+  ],
+  "gerado_em": "2026-12-26T13:59:25.786Z",
+  "custo_estimado_usd": 0.0426,
+  "custo_usd": 0.0698,
+  "uso": {
+    "total_tokens": 9292,
+    "total_input_tokens": 4188,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 828
+      },
+      {
+        "modality": "image",
+        "tokens": 3360
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 3984,
+    "initial_input_tokens": 4188
+  }
+}
