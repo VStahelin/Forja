@@ -1,0 +1,160 @@
+// Imagens: gera por prompt com o Nano Banana e salva no projeto escolhido.
+const ratios = { '1:1': 'Quadrada', '16:9': 'Paisagem', '9:16': 'Retrato', '21:9': 'Panorâmica' };
+const money = value => `US$ ${value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 3 })}`;
+
+export async function mount(target, { api, post, esc, svg, announce, signal, projects, saved }) {
+  const info = await api('/api/images', { signal });
+  const remembered = localStorage.getItem('forge-image-project');
+  let project = projects.includes(remembered) ? remembered : '';
+  let images = [];
+  let chosen = '';
+  let references = []; // { nome, mime, data, url }
+  let busy = info.gerando;
+
+  target.innerHTML = `
+    <div class="page-head"><div><h1>Imagens</h1><p class="sub">Descreva a imagem, escolha o projeto e gere. O arquivo já fica salvo nele.</p></div></div>
+    ${info.pronta ? '' : `<p class="im-warning" role="alert">${esc(info.aviso)}</p>`}
+    <div class="im-layout">
+      <form class="panel im-form">
+        <label>Projeto <select name="project" required><option value="">Escolha o projeto</option>
+          ${projects.map(id => `<option${id === project ? ' selected' : ''}>${esc(id)}</option>`).join('')}</select></label>
+        <label>O que gerar <textarea name="prompt" rows="6" required placeholder="Ex.: ícone de poção vermelha em frasco redondo de vidro, rolha com corda, pixel art, sem texto"></textarea></label>
+        <label>Pasta e nome <input name="name" placeholder="Ex.: icones/pocao (opcional)" autocomplete="off"></label>
+        <div class="im-pair">
+          <label>Proporção <select name="ratio">${info.proporcoes.map(value => `<option value="${value}">${value}${ratios[value] ? ` · ${ratios[value]}` : ''}</option>`).join('')}</select></label>
+          <label>Tamanho <select name="size">${Object.keys(info.precos).map(value => `<option>${value}</option>`).join('')}</select></label>
+        </div>
+        <label class="im-check"><input type="checkbox" name="transparent"> Fundo transparente</label>
+        <label>Imagens de referência <input type="file" name="files" accept="image/png,image/jpeg,image/webp" multiple></label>
+        <ul class="im-refs" aria-label="Referências escolhidas"></ul>
+        <button class="btn primary" type="submit"></button>
+        <p class="sub im-cost"></p>
+      </form>
+      <div class="im-results">
+        <section class="im-stage" aria-live="polite"></section>
+        <h2 class="im-title"></h2>
+        <div class="grid im-grid"></div>
+      </div>
+    </div>`;
+  const form = target.querySelector('form');
+  const field = form.elements;
+  const stage = target.querySelector('.im-stage');
+
+  function drawForm() {
+    const submit = form.querySelector('[type=submit]');
+    submit.disabled = busy || !info.pronta;
+    submit.innerHTML = busy ? 'Gerando…' : `${svg('spark')} Gerar imagem`;
+    form.querySelector('.im-cost').textContent = `Cerca de ${money(info.precos[field.size.value])} por imagem, cobrado na sua conta do Google.`;
+    form.querySelector('.im-refs').innerHTML = references.map((item, index) =>
+      `<li><img src="${esc(item.url)}" alt=""><span>${esc(item.nome)}</span><button type="button" class="btn icon-only" data-drop="${index}" aria-label="Tirar ${esc(item.nome)}">${svg('close')}</button></li>`).join('');
+  }
+
+  function drawResults() {
+    const image = images.find(item => item.nome === chosen);
+    stage.innerHTML = busy ? '<p class="im-wait">Gerando a imagem. Costuma levar menos de um minuto.</p>'
+      : image ? `<img src="${esc(image.url)}" alt="${esc(image.prompt || image.nome)}">
+        <div class="im-info"><strong>${esc(image.nome)}</strong>${image.prompt ? `<p>${esc(image.prompt)}</p>` : ''}
+          <div class="actions"><a class="btn" href="${esc(image.url)}&download=1" download>Baixar</a>
+          <button type="button" class="btn" data-use>Usar como referência</button>
+          ${image.prompt ? '<button type="button" class="btn" data-repeat>Repetir o pedido</button>' : ''}</div></div>`
+      : '<p class="im-wait">A imagem gerada aparece aqui.</p>';
+    target.querySelector('.im-title').textContent = project ? `Geradas em ${project}` : '';
+    target.querySelector('.im-grid').innerHTML = images.map(item => `<button type="button" class="asset" data-image="${esc(item.nome)}" aria-pressed="${item.nome === chosen}">
+      <div class="thumb"><img loading="lazy" alt="" src="${esc(item.url)}"></div><div class="asset-info"><strong>${esc(item.nome)}</strong></div></button>`).join('')
+      || (project ? '<p class="empty">Nenhuma imagem gerada neste projeto ainda.</p>' : '');
+  }
+
+  async function load(select) {
+    const asked = project;
+    const data = asked ? await api('/api/images?' + new URLSearchParams({ project: asked }), { signal }) : { imagens: [] };
+    if (signal.aborted || asked !== project) return;
+    images = data.imagens;
+    chosen = images.some(item => item.nome === select) ? select : images[0]?.nome || '';
+    drawResults();
+    return data;
+  }
+
+  const readFile = (blob, nome) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error(`Não foi possível ler ${nome}.`));
+    reader.onload = () => resolve({ nome, mime: blob.type, data: reader.result.split(',')[1], url: reader.result });
+    reader.readAsDataURL(blob);
+  });
+  async function addReferences(files) {
+    for (const { blob, nome } of files) {
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(blob.type)) announce(`${nome}: use PNG, JPG ou WebP.`);
+      else if (references.length >= 14) { announce('São até 14 referências.'); break; }
+      else if (references.reduce((sum, item) => sum + item.data.length, 0) + blob.size * 4 / 3 > 40e6) { announce('As referências somam mais de 30 MB.'); break; }
+      else references.push(await readFile(blob, nome));
+    }
+    drawForm();
+  }
+
+  form.addEventListener('change', async event => {
+    try {
+      if (event.target === field.project) {
+        project = field.project.value;
+        localStorage.setItem('forge-image-project', project);
+        images = []; chosen = '';
+        drawResults();
+        await load();
+      } else if (event.target === field.files) {
+        const files = [...field.files.files].map(blob => ({ blob, nome: blob.name }));
+        field.files.value = '';
+        await addReferences(files);
+      } else drawForm();
+    } catch (error) { if (!signal.aborted) announce(error.message); }
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (busy) return;
+    busy = true;
+    drawForm(); drawResults();
+    const destination = project;
+    let failure = '';
+    try {
+      const done = await post('/api/images', { jogo: destination, prompt: field.prompt.value, nome: field.name.value, tamanho: field.size.value,
+        proporcao: field.ratio.value, transparente: field.transparent.checked, imagens: references.map(({ nome, mime, data }) => ({ nome, mime, data })) });
+      announce(`${done.nome} salva em ${destination}.`);
+      saved();
+      busy = false;
+      if (project === destination && !signal.aborted) await load(done.nome);
+    } catch (error) { failure = error.message; }
+    busy = false;
+    if (signal.aborted) return;
+    drawForm(); drawResults();
+    if (failure) stage.innerHTML = `<p class="im-warning" role="alert">${esc(failure)}</p>`;
+  });
+
+  target.addEventListener('click', async event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const image = images.find(item => item.nome === chosen);
+    if (button.dataset.image) { chosen = button.dataset.image; drawResults(); }
+    else if (button.dataset.drop) { references.splice(Number(button.dataset.drop), 1); drawForm(); }
+    else if ('use' in button.dataset) {
+      try { await addReferences([{ blob: await (await fetch(image.url)).blob(), nome: `${image.nome.split('/').at(-1)}.png` }]); }
+      catch (error) { announce(error.message); }
+    } else if ('repeat' in button.dataset) {
+      field.prompt.value = image.prompt;
+      field.name.value = image.nome;
+      field.ratio.value = image.proporcao || '1:1';
+      field.size.value = image.tamanho || '1K';
+      field.transparent.checked = !!image.transparente;
+      drawForm();
+      field.prompt.focus();
+    }
+  });
+
+  drawForm();
+  drawResults();
+  await load();
+  // Uma geração pedida antes de sair da aba continua no servidor: espera e mostra.
+  while (busy && !signal.aborted) {
+    await new Promise(resolve => setTimeout(resolve, 2500));
+    if (signal.aborted) return;
+    const state = await api('/api/images', { signal }).catch(() => null);
+    if (state && !state.gerando) { busy = false; drawForm(); await load(); drawResults(); }
+  }
+}

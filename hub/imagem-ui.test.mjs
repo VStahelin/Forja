@@ -1,0 +1,105 @@
+// Aba Imagens de ponta a ponta com um Google falso. Não usa a chave real nem gasta crédito.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { existsSync } from 'node:fs';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { forge2d, library, root } from './workspace.mjs';
+
+const { chromium } = createRequire(join(forge2d, 'package.json'))('playwright');
+const chave = 'chave-de-teste-123';
+const png = await readFile(join(library, 'generated/projects/medieval-runner/2d/assets/ICO_Icon_Sword_01.png'));
+const pedidos = [];
+let falhar = false;
+const google = createServer(async (req, res) => {
+  let texto = '';
+  for await (const parte of req) texto += parte;
+  assert.equal(req.headers['x-goog-api-key'], chave);
+  pedidos.push(JSON.parse(texto));
+  await new Promise((r) => setTimeout(r, 600));
+  res.writeHead(falhar ? 429 : 200, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify(falhar ? { error: { message: `Quota exceeded for ${chave}` } }
+    : { status: 'completed', steps: [{ type: 'model_output', content: [{ type: 'image', mime_type: 'image/png', data: png.toString('base64') }] }] }));
+});
+google.listen(0, '127.0.0.1');
+await once(google, 'listening');
+
+const tmp = await mkdtemp(join(tmpdir(), 'forja-imagens-'));
+const acervo = join(tmp, 'lib'), projetos = join(acervo, 'generated', 'projects');
+for (const id of ['jogo-a', 'jogo-b']) await mkdir(join(projetos, id), { recursive: true });
+await writeFile(join(tmp, 'chave.env'), `GEMINI_API_KEY=${chave}\n`);
+const env = { ...process.env, ASSET_LIBRARY_ROOT: acervo, FORGE_PORT: '0', FORJA_GOOGLE_ENV: join(tmp, 'chave.env'), FORJA_GOOGLE_TESTE: `http://127.0.0.1:${google.address().port}` };
+delete env.GEMINI_API_KEY;
+const child = spawn(process.execPath, ['hub/server.mjs'], { cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'inherit', 'ipc'], env });
+const exit = once(child, 'exit');
+let browser;
+try {
+  const url = await new Promise((yes, no) => {
+    const timer = setTimeout(() => no(Error('Servidor indisponível')), 30000);
+    child.stdout.on('data', (b) => { const o = String(b).match(/http:\/\/127.0.0.1:\d+/)?.[0]; if (o) { clearTimeout(timer); yes(o); } });
+  });
+  const enviar = (dados) => fetch(url + '/api/images', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) });
+  for (const ruim of [{ jogo: 'nao-existe', prompt: 'x' }, { jogo: '../fora', prompt: 'x' }, { jogo: 'jogo-a', prompt: ' ' }, { jogo: 'jogo-a', prompt: 'x', tamanho: '9K' }])
+    assert.equal((await enviar(ruim)).status, 400);
+  assert.equal(pedidos.length, 0);
+
+  browser = await chromium.launch({ headless: true, ...(process.env.FORGE_BROWSER ? { executablePath: process.env.FORGE_BROWSER } : {}) });
+  const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+  const erros = [];
+  page.on('pageerror', (e) => erros.push(e.message));
+  page.setDefaultTimeout(8000);
+  const foto = async (nome) => { if (process.env.IM_SHOTS) await page.screenshot({ path: join(process.env.IM_SHOTS, nome + '.png') }); };
+  await page.goto(url + '/#imagens');
+  await page.locator('[name=project]').selectOption('jogo-b');
+  await page.getByLabel('O que gerar').fill('Espada curta, pixel art');
+  await page.getByLabel('Pasta e nome').fill('Ícones/Espada Curta');
+  await page.getByLabel('Fundo transparente').check();
+  await page.getByLabel('Imagens de referência').setInputFiles({ name: 'ref.png', mimeType: 'image/png', buffer: png });
+  await page.locator('.im-refs li').waitFor();
+  const gerar = page.getByRole('button', { name: 'Gerar imagem' });
+  await gerar.click();
+  await page.getByRole('button', { name: 'Gerando…' }).waitFor();
+  assert.equal((await enviar({ jogo: 'jogo-a', prompt: 'x' })).status, 409);
+  await page.locator('.im-info strong', { hasText: 'icones/espada_curta' }).waitFor();
+  const pasta = join(projetos, 'jogo-b/2d/assets/ia/icones');
+  assert.deepEqual(await readFile(join(pasta, 'espada_curta.png')), png);
+  assert.ok(!existsSync(join(projetos, 'jogo-a/2d')));
+  assert.equal(pedidos[0].response_format.background, 'transparent');
+  assert.equal(pedidos[0].input[0].data, png.toString('base64'));
+  const receita = await readFile(join(pasta, 'espada_curta.json'), 'utf8');
+  assert.equal(JSON.parse(receita).prompt, 'Espada curta, pixel art');
+  assert.ok(!receita.includes(chave));
+  await foto('imagens');
+
+  // Mesmo nome ganha número. A falha aparece sem a chave e não grava nada.
+  await gerar.click();
+  await page.locator('.im-info strong', { hasText: 'espada_curta_2' }).waitFor();
+  falhar = true;
+  await gerar.click();
+  const aviso = page.locator('.im-stage .im-warning');
+  await aviso.waitFor();
+  assert.match(await aviso.textContent(), /429/);
+  assert.ok(!(await page.content()).includes(chave));
+  assert.ok(!existsSync(join(pasta, 'espada_curta_3.png')));
+
+  // A imagem também aparece na biblioteca, e trocar de projeto troca a lista.
+  await page.locator('[name=project]').selectOption('jogo-a');
+  await page.getByText('Nenhuma imagem gerada neste projeto ainda.').waitFor();
+  const acervoAtual = await (await fetch(url + '/api/library')).json();
+  assert.ok(acervoAtual.entries.some((e) => e.project === 'jogo-b' && e.name === 'espada_curta.png'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await foto('imagens-celular');
+  assert.deepEqual(erros, []);
+  console.log('Aba Imagens OK.');
+} finally {
+  await browser?.close();
+  if (child.connected) child.disconnect();
+  await exit;
+  google.close();
+  await rm(tmp, { recursive: true, force: true });
+}

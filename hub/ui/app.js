@@ -11,6 +11,7 @@ const icons = {
   board: 'M3 4h18v16H3zM9 4v16m6-16v16M5 8h2m4 0h2m4 0h2M5 12h2m6 0h-2',
   forge: 'M12 2 3 7v10l9 5 9-5V7L12 2Zm0 10L3 7m9 5 9-5m-9 5v10m-4-8 4 2 4-2',
   library: 'M4 5h4v15H4zm6 0h4v15h-4zM17 5l4 14-4 1-3-14z',
+  spark: 'M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4m-2-2h4M19 17v4m-2-2h4',
   image: 'M4 4h16v16H4zm0 13 5-5 4 4 3-3 4 4m-5-8h.01',
   box: 'M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 9 8-5M4 7l8 5v9',
   play: 'm9 5 11 7-11 7z',
@@ -48,7 +49,7 @@ const categoryDescriptions = {
   '@generated': 'Saídas das duas forjas reunidas por projeto.',
 };
 const state = {
-  screen: ['2d', '3d', 'audio', 'projetos'].includes(location.hash.slice(1).split('/')[0]) ? location.hash.slice(1).split('/')[0] : 'library',
+  screen: ['2d', '3d', 'audio', 'imagens', 'projetos'].includes(location.hash.slice(1).split('/')[0]) ? location.hash.slice(1).split('/')[0] : 'library',
   entries: [], categories: [], work: { projects: [], two: [], three: [], origins: {} },
   category: localStorage.getItem('forge-category') || '', origin: '', pack: '', search: '', layout: 'grid', file: '', playing: '', auxiliary: false,
   modelDetail: '', modelPreview: '',
@@ -61,6 +62,7 @@ let animationController;
 let galleryObserver;
 let audioController;
 let boardController;
+let imagesController;
 
 function esc(value = '') {
   return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
@@ -105,6 +107,7 @@ function renderSidebar() {
       ${navButton('Forja 2D', 'image', '2d')}
       ${navButton('Forja 3D', 'box', '3d')}
       ${navButton('Forja Music', 'sound', 'audio')}
+      ${navButton('Imagens', 'spark', 'imagens')}
       ${navButton('Projetos', 'board', 'projetos')}
     </nav>`;
 }
@@ -112,6 +115,7 @@ function renderSidebar() {
 function render() {
   audioController?.abort();
   boardController?.abort();
+  imagesController?.abort();
   renderSidebar();
   if (state.screen === 'library') renderLibrary();
   else {
@@ -129,7 +133,8 @@ function render() {
       import('/kanban.js').then(({ mount }) => {
         if (!signal.aborted) return mount(target, { post, esc, svg, announce, signal });
       }).catch(error => { if (!signal.aborted) target.textContent = error.message; });
-    } else if (state.screen === 'audio') renderAudio();
+    } else if (state.screen === 'imagens') renderImages();
+    else if (state.screen === 'audio') renderAudio();
     else renderWorkbench();
   }
 }
@@ -545,6 +550,19 @@ function renderAudio() {
   import('/audio.js').catch(() => { throw new Error('O painel foi atualizado e precisa reiniciar. Feche a janela em que ele roda, use npm start de novo e recarregue esta página.'); })
     .then(({ audioForge }) => { if (!signal.aborted) return audioForge(target, { api, post, esc, svg, announce, entries: state.entries }, signal); })
     .catch(error => { if (!signal.aborted) target.textContent = error.message; });
+}
+
+function renderImages() {
+  imagesController = new AbortController();
+  const { signal } = imagesController;
+  audio.pause();
+  transport.hidden = true;
+  main.innerHTML = '<div class="page"><p class="loading">Abrindo imagens…</p></div>';
+  const target = main.firstElementChild;
+  import('/images.js').then(({ mount }) => {
+    if (!signal.aborted) return mount(target, { api, post, esc, svg, announce, signal, projects: state.work.projects,
+      saved: () => refresh().catch(() => {}) });
+  }).catch(error => { if (!signal.aborted) target.textContent = error.message; });
 }
 
 function renderWorkbench() {

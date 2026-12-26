@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { startEngines } from './engines.mjs';
 import { execute as kanban } from './kanban.mjs';
 import { audioState } from './audio.mjs';
+import { estadoDoPainel, gerarNoPainel, listarImagens } from './imagem.mjs';
 import { getCategories, httpError, importFile, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
 import { forge3d, idPattern, launch, library, projects, projectPath, sourcePattern } from './workspace.mjs';
 
@@ -22,6 +23,8 @@ const files = {
   '/media-tools.js': [join(ui, 'media-tools.js'), 'text/javascript'],
   '/animations.js': [join(ui, 'animations.js'), 'text/javascript'],
   '/audio.js': [join(ui, 'audio.js'), 'text/javascript'],
+  '/images.js': [join(ui, 'images.js'), 'text/javascript'],
+  '/images.css': [join(ui, 'images.css'), 'text/css'],
   '/vendor/three.min.js': [join(forge3d, 'Tools/viewer/vendor/three.min.js'), 'text/javascript'],
   '/vendor/GLTFLoader.js': [join(forge3d, 'Tools/viewer/vendor/GLTFLoader.js'), 'text/javascript'],
   '/vendor/OrbitControls.js': [join(forge3d, 'Tools/viewer/vendor/OrbitControls.js'), 'text/javascript'],
@@ -39,14 +42,14 @@ function json(response, value, status = 200) {
   response.end(JSON.stringify(value));
 }
 
-async function body(request) {
+async function body(request, limit = 65536) {
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers['content-type'] || '')) {
     throw httpError(415, 'Envie os dados como JSON.');
   }
   let data = '';
   for await (const chunk of request.setEncoding('utf8')) {
     data += chunk;
-    if (data.length > 65536) throw httpError(413, 'Dados do comando acima do limite.');
+    if (data.length > limit) throw httpError(413, 'Dados do comando acima do limite.');
   }
   try {
     const value = JSON.parse(data);
@@ -143,6 +146,13 @@ async function job(input) {
   } finally { running.delete(key); }
 }
 
+// Uma geração por vez: cada chamada é paga, e um clique repetido não pode cobrar duas.
+async function generateImage(input) {
+  if (running.has('image')) throw httpError(409, 'Já existe uma imagem sendo gerada. Espere terminar.');
+  running.add('image');
+  try { return await gerarNoPainel(input); } finally { running.delete('image'); }
+}
+
 async function workbench() {
   const [two, three, projectFolders] = await Promise.all([
     run('2d', ['list', '--json']),
@@ -187,6 +197,11 @@ const server = createServer(async (request, response) => {
       return json(response, await kanban(action, args));
     }
     if (method === 'GET' && url.pathname === '/api/audio') return json(response, await audioState());
+    if (method === 'GET' && url.pathname === '/api/images') {
+      const project = url.searchParams.get('project');
+      return json(response, { ...estadoDoPainel(), gerando: running.has('image'), imagens: project ? listarImagens(project) : [] });
+    }
+    if (method === 'POST' && url.pathname === '/api/images') return json(response, await generateImage(await body(request, 60 * 1024 * 1024)), 201);
     if (method === 'POST' && url.pathname === '/api/job') return json(response, await job(await body(request)));
     if (method === 'PUT' && url.pathname === '/api/import') {
       return json(response, await importFile(url.searchParams.get('path'), request), 201);

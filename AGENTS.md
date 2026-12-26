@@ -56,6 +56,8 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | Guardar áudio do Suno ou do ElevenLabs | `npm run forge -- audio registrar <jogo> <nome> <arquivo> <receita.json>` | Arquivo em `audio/assets/`, com pedido e licença |
 | Testar e medir a Forja Music | `npm run forge -- audio testar` e `audio bench` | Passou ou falhou, e o que mudou nas músicas de referência |
 | Gerar um som retrô | `npm run gerar-som -- <som.json> <saida.wav>`, ou um modelo como `pickupCoin`, `hitHurt` ou `explosion` no lugar do JSON | WAV. Com modelo, sai também o JSON para repetir o mesmo som |
+| Gerar ou editar [imagem por prompt](README.md#imagens-por-prompt) com o Nano Banana 3. Cada imagem é paga | `npm run imagem -- <jogo> <pasta/nome> "<prompt>" --transparente`. Veja antes com `--simular` | PNG e receita em `2d/assets/ia/`, também na aba Imagens do painel |
+| Testar a geração de imagem, sem gastar crédito | `npm run imagem:testar` | Passou ou falhou |
 | Alinhar pixel art de IA | `npm run alinhar -- <entrada> <saida> --cores 24` | PNG na grade, com poucas cores |
 | Instalar o [kit Godot](kits/godot/README.md) num jogo | `npm run kit-godot -- <pasta do projeto> --simular` | Lista do que seria copiado. Sem `--simular`, copia e verifica |
 | Trazer projetos antigos para a biblioteca | `npm run adopt` | Cópias em `generated/projects/` |
@@ -97,6 +99,8 @@ Teste, balanceamento e chefes do Medieval Runner Battle: `../Medieval Runner Bat
 Todo asset feito para um jogo passa pela skill [`ciclo-de-vida`](.agents/skills/ciclo-de-vida/SKILL.md): ficha, geração, validação por script, validação visual, loop de até 5 correções e revisão do Vitor. As regras de estilo de cada jogo ficam no perfil em `Assets Libary/generated/projects/<jogo>/perfil/` (`perfil.md` e `regras.json`). Sem perfil, crie um antes de gerar. Valide com `npm run validar -- <jogo> <arquivo> --tipo <tipo>`. Visão geral em [docs/ciclo-de-vida](docs/ciclo-de-vida/README.md).
 
 ## Imagem de IA que vira pixel art
+
+O que sai de `npm run imagem` ou da aba Imagens é matéria-prima, guardada em `2d/assets/ia/`. Gere só o que foi pedido, porque cada chamada é cobrada na conta do Vitor. A chave fica fora do repositório: não a copie para arquivo, log, receita ou card.
 
 Para textura, ícone ou moldura gerada por IA, use a skill [`alinhar-pixel-art`](.agents/skills/alinhar-pixel-art/SKILL.md) antes do ciclo de vida. Ela coloca a imagem numa grade real e reduz as cores: `npm run alinhar -- <entrada> <saida> --cores 24`.
 

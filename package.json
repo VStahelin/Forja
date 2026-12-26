@@ -19,7 +19,9 @@
     "validar-glb": "node hub/ferramentas.mjs validar-glb",
     "inspecionar-glb": "node hub/ferramentas.mjs inspecionar-glb",
     "comparar-prints": "node hub/ferramentas.mjs comparar-prints",
-    "gerar-som": "node hub/ferramentas.mjs gerar-som"
+    "gerar-som": "node hub/ferramentas.mjs gerar-som",
+    "imagem": "node hub/imagem.mjs",
+    "imagem:testar": "node --test hub/imagem.test.mjs && node hub/imagem-ui.test.mjs"
   },
   "devDependencies": {
     "@gltf-transform/cli": "4.5.1",

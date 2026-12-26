@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const temp = mkdtempSync(join(tmpdir(), 'forja-imagem-'));
+process.env.FORJA_GOOGLE_ENV = join(temp, 'chave.env');
+delete process.env.GEMINI_API_KEY;
+const { lerArgumentos, lerChave, lerImagem, montarPedido } = await import('./imagem.mjs');
+test.after(() => rmSync(temp, { recursive: true, force: true }));
+
+test('chave: falta, BOM, aspas e Windows', () => {
+  assert.throws(lerChave, /Falta a chave/);
+  writeFileSync(process.env.FORJA_GOOGLE_ENV, '\uFEFF# nota\r\nGEMINI_API_KEY="abc.123"\r\n');
+  assert.equal(lerChave(), 'abc.123');
+  writeFileSync(process.env.FORJA_GOOGLE_ENV, 'GEMINI_API_KEY=\n');
+  assert.throws(lerChave, /Falta a chave/);
+});
+
+test('pedido com transparência e referência', () => {
+  const ref = join(temp, 'ref.png');
+  writeFileSync(ref, 'x');
+  const p = montarPedido(lerArgumentos(['jogo', 'icones/pocao', 'uma poção', '--transparente', '--tamanho', '2k', '--referencia', ref]));
+  assert.equal(p.response_format.background, 'transparent');
+  assert.equal(p.response_format.image_size, '2K');
+  assert.deepEqual(p.input.map((i) => i.type), ['image', 'text']);
+});
+
+test('recusa nome fora da pasta, opção e proporção inválidas', () => {
+  for (const args of [['jogo', '../fora', 'x'], ['jogo', 'a', 'x', '--nada'], ['jogo', 'a', 'x', '--proporcao', '7:7'], ['jogo', 'a']])
+    assert.throws(() => lerArgumentos(args));
+});
+
+test('resposta sem imagem explica o motivo', () => {
+  assert.throws(() => lerImagem({ status: 'completed', steps: [{ type: 'model_output', content: [{ type: 'text', text: 'recusado' }] }] }), /recusado/);
+});
