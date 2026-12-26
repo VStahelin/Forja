@@ -42,14 +42,14 @@ export async function mount(target, { api, post, esc, svg, announce, signal, pro
   const field = form.elements;
   const stage = target.querySelector('.im-stage');
 
-  const estimate = () => info.precos[field.size.value] + info.extras.raciocinio + references.length * info.extras.referencia;
+  const estimate = reasoning => info.precos[field.size.value] + reasoning + references.length * info.extras.referencia;
 
   function drawForm() {
     const submit = form.querySelector('[type=submit]');
     submit.disabled = busy || !info.pronta;
-    submit.innerHTML = busy ? 'Gerando…' : `${svg('spark')} Gerar imagem · ${money(estimate())}`;
-    form.querySelector('.im-cost').innerHTML = `<span>Estimativa desta imagem</span><strong>cerca de ${money(estimate())}</strong>
-      <small>Tamanho ${esc(field.size.value)}${references.length ? `, ${references.length} ${references.length === 1 ? 'referência' : 'referências'}` : ''} e raciocínio do modelo. O valor final pode variar um pouco.</small>`;
+    submit.innerHTML = busy ? 'Gerando…' : `${svg('spark')} Gerar imagem · até ${money(estimate(info.extras.raciocinioMaximo))}`;
+    form.querySelector('.im-cost').innerHTML = `<span>Estimativa desta imagem</span><strong>${money(estimate(info.extras.raciocinio))} a ${money(estimate(info.extras.raciocinioMaximo)).slice(4)}</strong>
+      <small>Tamanho ${esc(field.size.value)}${references.length ? `, ${references.length} ${references.length === 1 ? 'referência' : 'referências'}` : ''} e raciocínio do modelo. Pedido complexo ou com referências costuma ficar perto do valor maior.</small>`;
     form.querySelector('.im-refs').innerHTML = references.map((item, index) =>
       `<li><img src="${esc(item.url)}" alt=""><span>${esc(item.nome)}</span><button type="button" class="btn icon-only" data-drop="${index}" aria-label="Tirar ${esc(item.nome)}">${svg('close')}</button></li>`).join('');
   }
@@ -123,7 +123,7 @@ export async function mount(target, { api, post, esc, svg, announce, signal, pro
     try {
       const done = await post('/api/images', { jogo: destination, prompt: field.prompt.value, nome: field.name.value, tamanho: field.size.value,
         proporcao: field.ratio.value, transparente: field.transparent.checked, imagens: references.map(({ nome, mime, data }) => ({ nome, mime, data })) });
-      announce(`${done.nome} salva em ${destination}. Custou cerca de ${money(done.custo_usd)}.`);
+      announce(`${done.nome} salva em ${destination}.${done.custo_usd == null ? '' : ` Custou cerca de ${money(done.custo_usd)}.`}`);
       saved();
       busy = false;
       if (project === destination && !signal.aborted) await load(done.nome);

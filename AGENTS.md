@@ -2,7 +2,7 @@
 
 A forja tem três geradores programáticos de assets para jogos e aplicativos: 2D, 3D e áudio. Use o [README](README.md) para abrir o painel e localizar a biblioteca central.
 
-> **Cobra por uso:** `npm run imagem`, a aba Imagens e `imagem_gerar` no MCP. Cada imagem é cobrada na conta do Google do Vitor, de cerca de US$ 0,038 (1K) a US$ 0,344 (8K). Antes de gerar, diga a ele quantas são e quanto devem custar. A estimativa é grátis, rodando o comando sem `--gerar`, ou com `imagem_estimar`.
+> **Cobra por uso:** `npm run imagem`, a aba Imagens e `imagem_gerar` no MCP. Cada imagem é cobrada na conta do Google do Vitor, de US$ 0,038 a 0,064 em 1K e até US$ 0,370 em 8K. Antes de gerar, diga a ele quantas são e quanto devem custar. A estimativa é grátis, rodando o comando sem `--gerar`, ou com `imagem_estimar`.
 
 ## O que a Forja tem
 

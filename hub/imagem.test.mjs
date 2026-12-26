@@ -33,8 +33,8 @@ test('recusa nome fora da pasta, opção e proporção inválidas', () => {
 });
 
 test('estimativa e custo pelo uso', () => {
-  assert.equal(estimar({}), 0.0376);
-  assert.equal(estimar({ tamanho: '4K', quantas: 2 }), 0.1204);
+  assert.deepEqual(estimar({}), [0.0376, 0.0636]);
+  assert.deepEqual(estimar({ tamanho: '4K', quantas: 2 }), [0.1204, 0.1464]);
   assert.equal(estimar({ modelo: 'outro' }), null);
   // Uso devolvido na primeira geração real, em 26/12/2026.
   const uso = { total_input_tokens: 54, total_output_tokens: 1120, output_tokens_by_modality: [{ modality: 'image', tokens: 1120 }], total_thought_tokens: 516 };

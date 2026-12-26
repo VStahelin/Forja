@@ -86,12 +86,12 @@ O logo em pixel art tem uma receita de 64 × 64 no projeto `forge-assets` da bib
 
 | Tamanho | Estimativa por imagem |
 | --- | --- |
-| 1K | US$ 0,038 |
-| 2K | US$ 0,054 |
-| 4K | US$ 0,117 |
-| 8K | US$ 0,344 |
+| 1K | US$ 0,038 a 0,064 |
+| 2K | US$ 0,054 a 0,080 |
+| 4K | US$ 0,117 a 0,143 |
+| 8K | US$ 0,344 a 0,370 |
 
-A estimativa soma o [preço da imagem](https://ai.google.dev/gemini-api/docs/pricing), conferido em 26/12/2026, e cerca de US$ 0,004 de raciocínio do modelo. Cada referência acrescenta perto de US$ 0,002. O painel mostra a estimativa antes de gerar e o custo depois, calculado pelo uso que o Google informa. O valor final é o da fatura do Google.
+A estimativa soma o [preço da imagem](https://ai.google.dev/gemini-api/docs/pricing), conferido em 26/12/2026, e de US$ 0,004 a 0,03 de raciocínio do modelo, a faixa medida nas primeiras gerações. Cada referência acrescenta perto de US$ 0,002, e pedidos com referência costumam ficar perto do valor maior. O painel mostra a estimativa antes de gerar e o custo depois, calculado pelo uso que o Google informa. O valor final é o da fatura do Google.
 
 São grátis: o comando sem `--gerar`, `--conferir`, `npm run imagem:testar`, `imagem_estimar`, `imagem_listar` e ver ou baixar imagens prontas.
 

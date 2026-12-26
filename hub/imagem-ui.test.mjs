@@ -63,13 +63,13 @@ try {
   // A cobrança aparece antes de gerar, e a estimativa acompanha tamanho e referências.
   await page.getByText('Esta aba cobra por uso.').waitFor();
   const custo = page.locator('.im-cost strong');
-  assert.match(await custo.textContent(), /US\$ 0,038/);
+  assert.match(await custo.textContent(), /US\$ 0,038 a 0,064/);
   await page.locator('[name=size]').selectOption('4K');
-  assert.match(await custo.textContent(), /US\$ 0,117/);
+  assert.match(await custo.textContent(), /US\$ 0,117 a 0,143/);
   await page.locator('[name=size]').selectOption('1K');
   await page.getByLabel('Imagens de referência').setInputFiles({ name: 'ref.png', mimeType: 'image/png', buffer: png });
   await page.locator('.im-refs li').waitFor();
-  assert.match(await custo.textContent(), /US\$ 0,039/);
+  assert.match(await custo.textContent(), /US\$ 0,039 a 0,065/);
   await foto('imagens-antes');
   const gerar = page.getByRole('button', { name: 'Gerar imagem' });
   await gerar.click();
@@ -142,7 +142,7 @@ try {
     assert.equal(lista.structuredContent.imagens.length, 2);
     const antes = pedidos.length;
     const estimativa = await chamar('imagem_estimar', { tamanho: '2K', quantidade: 10 });
-    assert.equal(estimativa.structuredContent.estimativa_total_usd, 0.544);
+    assert.deepEqual(estimativa.structuredContent.total_usd, { minimo: 0.544, maximo: 0.804 });
     assert.equal(lista.structuredContent.imagens[0].custo_usd, 0.0376);
     assert.match((await mcp.listTools()).tools.find((t) => t.name === 'imagem_gerar').description, /^PAGO POR USO/);
     for (const ruim of [{ ...pedido, jogo: 'nao-existe' }, { ...pedido, referencias: ['x.png'] }, { ...pedido, tamanho: '9K' }])
