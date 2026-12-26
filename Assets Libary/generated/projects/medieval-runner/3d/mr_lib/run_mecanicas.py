@@ -1,9 +1,9 @@
-"""Peças das novas mecânicas da run (23/12/2026): portal maldito, estandarte de desafio, especiais da Maga e do
+"""Peças das novas mecânicas da run (23/12/2026): portal maldito, especiais da Maga e do
 Paladino e as formas evoluídas das seis armas da run.
 
-Metros, 32 px/m. Portal e estandarte: base no chão, frente +Z. O portal tem a abertura dos atuais (2,0 x 2,8 m).
+Metros, 32 px/m. Portal: base no chão, frente +Z. O portal tem a abertura dos atuais (2,0 x 2,8 m).
 Projéteis: centrados na origem, ponta para -Z e rastro em +Z. A lança de luz tem a origem na ponta, virada para baixo.
-O corvo separa AsaL e AsaR com os mesmos pivôs do corvo comum (peca_run.gd); o estandarte separa Bandeira.
+O corvo separa AsaL e AsaR com os mesmos pivôs do corvo comum (peca_run.gd). O estandarte do desafio está em estandarte_desafio.py.
 """
 from __future__ import annotations
 
@@ -72,39 +72,6 @@ def portal_maldito(k):
         cravo(k, 'gut', (s * 0.655, 3.86, 0.26), (s * 0.56, 4.18, 0.26), 0.055)
         cranio(k, (s * 1.04, 0.40, 0.44), 0.095, None)
     cranio(k, (0, 3.30, 0.26), 0.255, 'magia')
-
-
-def estandarte_desafio(k):
-    k.part = 'Mastro'
-    tronco(k, 'trim', (0, 0), 0.0, 0.16, 0.46, 0.40, 8)
-    tronco(k, 'base', (0, 0), 0.16, 0.32, 0.31, 0.25, 8)
-    k.aabb('oak', -0.055, 0.055, 0.30, 3.30, -0.055, 0.055)
-    for y in (0.36, 1.20, 3.16):
-        k.aabb('brass', -0.075, 0.075, y, y + 0.08, -0.075, 0.075)
-    gema(k, 'steel', (0, 3.46, 0), 0.34, 0.16, 0.11)
-    k.beam3('oak', (-0.72, 2.98, 0.085), (0.72, 2.98, 0.085), Z, 0.075, 0.070)
-    for s in (-1, 1):
-        gema(k, 'brass', (s * 0.76, 2.98, 0.085), 0.075, 0.075, 0.070)
-        # Tochas nas pontas: a peça precisa aparecer na pista escura.
-        k.aabb('iron', s * 0.50, s * 0.62, 3.02, 3.12, 0.025, 0.145)
-        cravo(k, 'fire', (s * 0.56, 3.11, 0.085), (s * 0.58, 3.42, 0.085), 0.058)
-        # Machados cravados na base.
-        k.beam3('oak', (s * 0.10, 0.28, 0.20), (s * 0.50, 1.02, 0.24), Z, 0.050, 0.045)
-        k.prism('steel', [(s * 0.36, 0.95, 0.222), (s * 0.52, 0.84, 0.222), (s * 0.76, 0.98, 0.222), (s * 0.56, 1.22, 0.222)], (0, 0, 0.042))
-    k.part = 'Bandeira'
-    z = 0.145
-    k.aabb('red', -0.56, 0.56, 2.80, 3.03, z, z + 0.026)
-    k.aabb('pena', -0.52, 0.52, 1.72, 2.805, z + 0.002, z + 0.022)
-    for s in (-1, 1):
-        k.aabb('red', s * 0.47, s * 0.56, 1.66, 2.80, z - 0.002, z + 0.030)
-    for i, h in enumerate((0.36, 0.24, 0.42, 0.22, 0.34)):
-        x = -0.448 + 0.224 * i
-        k.prism('red', [(x - 0.110, 1.725, z + 0.004), (x + 0.110, 1.725, z + 0.004), (x + 0.02, 1.725 - h, z + 0.004)], (0, 0, 0.024))
-    # Emblema: duas espadas cruzadas sob uma estrela.
-    for s in (-1, 1):
-        k.beam3('navy', (-s * 0.27, 1.90, z + 0.032 + 0.007 * s), (s * 0.27, 2.52, z + 0.032 + 0.007 * s), Z, 0.085, 0.012)
-        k.beam3('red', (-s * 0.30, 2.08, z + 0.052 + 0.007 * s), (-s * 0.12, 1.92, z + 0.052 + 0.007 * s), Z, 0.060, 0.012)
-    k.obox('ouro', (0, 2.62, z + 0.034), gira('z', 45), (0.085, 0.085, 0.012))
 
 
 def bola_fogo(k):
@@ -259,7 +226,7 @@ def frasco_praga(k):
         k.obox('veneno', (x, y, z), gira('y', 30), (t, t, t))
 
 
-PECAS = dict(portal_maldito=portal_maldito, estandarte_desafio=estandarte_desafio, bola_fogo=bola_fogo, martelo_julgamento=martelo_julgamento,
+PECAS = dict(portal_maldito=portal_maldito, bola_fogo=bola_fogo, martelo_julgamento=martelo_julgamento,
              pedra_trovao=pedra_trovao, barril_incendiario=barril_incendiario, mangual_triplo=mangual_triplo, lanca_luz=lanca_luz,
              corvo_revoada=corvo_revoada, frasco_praga=frasco_praga)
 

@@ -1,4 +1,4 @@
-"""Receita do modelo: mr_lib/run_mecanicas.py."""
+"""Receita do modelo: mr_lib/estandarte_desafio.py."""
 from pathlib import Path
 import sys
 
@@ -15,7 +15,7 @@ ASSET_BUILD_GEOMETRY = 'recipe'
 def build_model():
     paths = recipe_paths(__file__)
     sys.path.insert(0, str(paths.project))
-    from mr_lib.run_mecanicas import build
+    from mr_lib.estandarte_desafio import build
     return build(paths.model.parent.name)
 
 
