@@ -1,0 +1,3 @@
+Viela de roda (hurdy-gurdy) da Forja Music
+Feita por código em forja-music/musica/viela.py, sem gravação de terceiros.
+Pode ser usada em jogo comercial.

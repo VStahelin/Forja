@@ -1,0 +1,83 @@
+{
+ "titulo": "Roda e Névoa",
+ "tipo": "musica",
+ "tags": [
+  "viela de roda",
+  "hurdy-gurdy",
+  "dança",
+  "folk",
+  "névoa"
+ ],
+ "bpm": 112.0,
+ "compasso": "4/4",
+ "compassos": 60,
+ "tom": "g dorico",
+ "segundos": 128.571,
+ "loop": true,
+ "camadas": [
+  "roda",
+  "tambor",
+  "cordas"
+ ],
+ "instrumentos": [
+  "adufe",
+  "bumbo",
+  "viela_bordao",
+  "viela_cachorro",
+  "viela_de_roda",
+  "violinos",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "roda_e_nevoa.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 128.571,
+    "lufs": -17.1,
+    "pico_db": -1.2,
+    "emenda": 0.05,
+    "mono": 0.81
+   }
+  },
+  {
+   "arquivo": "roda_e_nevoa__roda.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 128.571,
+    "lufs": -18.1,
+    "pico_db": -3.1,
+    "emenda": 0.02,
+    "mono": 0.87
+   }
+  },
+  {
+   "arquivo": "roda_e_nevoa__tambor.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 128.571,
+    "lufs": -25.1,
+    "pico_db": -7.9,
+    "emenda": 0.24,
+    "mono": 0.91
+   }
+  },
+  {
+   "arquivo": "roda_e_nevoa__cordas.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 128.571,
+    "lufs": -23.8,
+    "pico_db": -7.9,
+    "emenda": 0.09,
+    "mono": 0.49
+   }
+  }
+ ],
+ "avisos": [
+  "violoncelos: notas fora de g dorico: d#"
+ ],
+ "partitura_sha1": "aa455d42df67e080f992c508104e81d8564f24d9"
+}

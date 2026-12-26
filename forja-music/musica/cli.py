@@ -17,6 +17,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 BIBLIOTECA = Path(os.environ.get("ASSET_LIBRARY_ROOT") or next((p for p in (RAIZ / "Assets Library", RAIZ / "Assets Libary") if p.exists()), RAIZ / "Assets Libary"))
 PROJETOS = Path(os.environ.get("FORGE_PROJECTS_ROOT") or BIBLIOTECA / "generated" / "projects")
 INSTRUMENTOS = Path(os.environ.get("FORGE_INSTRUMENTOS") or RAIZ / BIBLIOTECA.name / "Sounds" / "versilian_instrumentos")
+PROPRIOS = INSTRUMENTOS.parent / "forja_viela_de_roda"  # instrumentos feitos por código
 HISTORICO = BIBLIOTECA / ".forja-audio.jsonl"
 ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,79}$")
 
@@ -88,7 +89,7 @@ def tocar(jogo: str, nome: str, wav: bool = False, andamento=lambda *a, **k: Non
     t0, m = time.time(), _abrir(receita)
     marca = hashlib.sha1(receita.read_text(encoding="utf-8").encode()).hexdigest()
     andamento("tocando os instrumentos")
-    r = renderizar(m, Banco(INSTRUMENTOS))
+    r = renderizar(m, Banco(INSTRUMENTOS, PROPRIOS))
     pasta = _projeto(jogo) / "assets" / nome
     pasta.mkdir(parents=True, exist_ok=True)
     andamento("gravando os arquivos")
@@ -197,7 +198,7 @@ def _executar(a, andamento) -> int:
         elif a.acao == "instrumentos":
             from .instrumentos import Banco
             nomes = "c c# d d# e f f# g g# a a# b".split()
-            banco = Banco(INSTRUMENTOS)
+            banco = Banco(INSTRUMENTOS, PROPRIOS)
             for n in banco.nomes():
                 i = banco[n]
                 arts = ", ".join(i.info["articulacoes"])

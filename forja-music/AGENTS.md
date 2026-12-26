@@ -59,6 +59,7 @@ Assets Libary/generated/projects/<jogo>/audio/
   source/<nome>.py          partitura
   assets/<nome>/            <nome>.ogg, <nome>__<camada>.ogg, .mid, .json
 Assets Libary/Sounds/versilian_instrumentos/   44 instrumentos gravados, CC0
+Assets Libary/Sounds/forja_viela_de_roda/      hurdy-gurdy feita por código (musica/viela.py): melodia, bordão e cachorro
 forja-music/musica/    o motor
 ```
 

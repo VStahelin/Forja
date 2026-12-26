@@ -5,33 +5,27 @@
   "chefe",
   "ato 2",
   "stonepass",
-  "máquina",
   "pesada",
-  "fogo"
+  "luta"
  ],
- "bpm": 138.0,
- "compasso": "5/4",
- "compassos": 44,
- "tom": "e frigio",
- "segundos": 95.652,
+ "bpm": 132.0,
+ "compasso": "4/4",
+ "compassos": 56,
+ "tom": "a menor",
+ "segundos": 101.818,
  "loop": true,
  "camadas": [
-  "maquina",
   "canto",
+  "maquina",
   "estaca"
  ],
  "instrumentos": [
   "bigorna",
   "bumbo",
   "contrabaixo",
-  "ferro",
-  "gongo",
-  "tons",
   "trombone",
-  "trombone_marcado",
   "trompa",
-  "trompete",
-  "tuba",
+  "tronco",
   "violinos_tremolo",
   "violoncelos"
  ],
@@ -42,54 +36,51 @@
    "arquivo": "chefe_breu.ogg",
    "falhas": [],
    "medidas": {
-    "segundos": 95.652,
-    "lufs": -17.2,
-    "pico_db": -1.1,
-    "emenda": 0.05,
-    "mono": 0.77
-   }
-  },
-  {
-   "arquivo": "chefe_breu__maquina.ogg",
-   "falhas": [],
-   "medidas": {
-    "segundos": 95.652,
-    "lufs": -21.6,
-    "pico_db": -6.4,
-    "emenda": 0.1,
-    "mono": 0.8
+    "segundos": 101.818,
+    "lufs": -17.0,
+    "pico_db": -3.6,
+    "emenda": 0.01,
+    "mono": 0.65
    }
   },
   {
    "arquivo": "chefe_breu__canto.ogg",
    "falhas": [],
    "medidas": {
-    "segundos": 95.652,
-    "lufs": -21.7,
-    "pico_db": -8.3,
-    "emenda": 0.12,
-    "mono": 0.59
+    "segundos": 101.818,
+    "lufs": -20.8,
+    "pico_db": -5.2,
+    "emenda": 0.07,
+    "mono": 0.45
+   }
+  },
+  {
+   "arquivo": "chefe_breu__maquina.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 101.818,
+    "lufs": -20.8,
+    "pico_db": -6.9,
+    "emenda": 0.1,
+    "mono": 0.7
    }
   },
   {
    "arquivo": "chefe_breu__estaca.ogg",
    "falhas": [],
    "medidas": {
-    "segundos": 95.652,
-    "lufs": -21.2,
-    "pico_db": -0.4,
-    "emenda": 0.02,
-    "mono": 0.86
+    "segundos": 101.818,
+    "lufs": -23.3,
+    "pico_db": -6.0,
+    "emenda": 0.0,
+    "mono": 0.91
    }
   }
  ],
  "avisos": [
-  "tuba: notas fora de e frigio: a#",
-  "contrabaixo: notas fora de e frigio: a#",
-  "trombone_marcado: notas fora de e frigio: a#",
-  "violoncelos: notas fora de e frigio: a#",
-  "trompete: notas fora de e frigio: a#",
-  "violinos_tremolo: notas fora de e frigio: a#"
+  "trombone: notas fora de a menor: g#",
+  "trompas: notas fora de a menor: g#",
+  "violinos: notas fora de a menor: g#"
  ],
- "partitura_sha1": "ab9820a2093f97f6f9cd2bccf7016d384a77d0cc"
+ "partitura_sha1": "310491f87674a1d616f8b44577101232f292e6fb"
 }

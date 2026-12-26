@@ -1,0 +1,112 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.09,
+ "origem": [
+  "forja-music/musica/viela.py"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_49_1.flac",
+    "forca": 1.0,
+    "midi": 49
+   },
+   {
+    "arq": "sustenta_51_1.flac",
+    "forca": 1.0,
+    "midi": 51
+   },
+   {
+    "arq": "sustenta_53_1.flac",
+    "forca": 1.0,
+    "midi": 53
+   },
+   {
+    "arq": "sustenta_55_1.flac",
+    "forca": 1.0,
+    "midi": 55
+   },
+   {
+    "arq": "sustenta_57_1.flac",
+    "forca": 1.0,
+    "midi": 57
+   },
+   {
+    "arq": "sustenta_59_1.flac",
+    "forca": 1.0,
+    "midi": 59
+   },
+   {
+    "arq": "sustenta_61_1.flac",
+    "forca": 1.0,
+    "midi": 61
+   },
+   {
+    "arq": "sustenta_63_1.flac",
+    "forca": 1.0,
+    "midi": 63
+   },
+   {
+    "arq": "sustenta_65_1.flac",
+    "forca": 1.0,
+    "midi": 65
+   },
+   {
+    "arq": "sustenta_67_1.flac",
+    "forca": 1.0,
+    "midi": 67
+   },
+   {
+    "arq": "sustenta_69_1.flac",
+    "forca": 1.0,
+    "midi": 69
+   },
+   {
+    "arq": "sustenta_71_1.flac",
+    "forca": 1.0,
+    "midi": 71
+   },
+   {
+    "arq": "sustenta_73_1.flac",
+    "forca": 1.0,
+    "midi": 73
+   },
+   {
+    "arq": "sustenta_75_1.flac",
+    "forca": 1.0,
+    "midi": 75
+   },
+   {
+    "arq": "sustenta_77_1.flac",
+    "forca": 1.0,
+    "midi": 77
+   },
+   {
+    "arq": "sustenta_79_1.flac",
+    "forca": 1.0,
+    "midi": 79
+   },
+   {
+    "arq": "sustenta_81_1.flac",
+    "forca": 1.0,
+    "midi": 81
+   },
+   {
+    "arq": "sustenta_83_1.flac",
+    "forca": 1.0,
+    "midi": 83
+   },
+   {
+    "arq": "sustenta_85_1.flac",
+    "forca": 1.0,
+    "midi": 85
+   },
+   {
+    "arq": "sustenta_87_1.flac",
+    "forca": 1.0,
+    "midi": 87
+   }
+  ]
+ }
+}

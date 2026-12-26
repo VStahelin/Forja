@@ -6,29 +6,26 @@
   "ato 2",
   "stonepass",
   "obra",
-  "trabalho",
-  "sóbria"
+  "canto de trabalho"
  ],
- "bpm": 126.0,
- "compasso": "7/8",
- "compassos": 96,
- "tom": "e frigio",
+ "bpm": 96.0,
+ "compasso": "4/4",
+ "compassos": 64,
+ "tom": "a dorico",
  "segundos": 160.0,
  "loop": true,
  "camadas": [
-  "maquina",
   "canto",
-  "oficina"
+  "pisada"
  ],
  "instrumentos": [
   "bigorna",
   "bumbo",
   "contrabaixo",
-  "trombone",
+  "fagote",
   "trompa",
   "tronco",
-  "tuba",
-  "violinos",
+  "violas",
   "violoncelos"
  ],
  "origem": "codigo",
@@ -40,20 +37,9 @@
    "medidas": {
     "segundos": 160.0,
     "lufs": -18.0,
-    "pico_db": -2.3,
-    "emenda": 0.15,
-    "mono": 0.66
-   }
-  },
-  {
-   "arquivo": "ato_obra__maquina.ogg",
-   "falhas": [],
-   "medidas": {
-    "segundos": 160.0,
-    "lufs": -20.5,
-    "pico_db": -3.6,
-    "emenda": 0.01,
-    "mono": 0.78
+    "pico_db": -3.7,
+    "emenda": 0.11,
+    "mono": 0.68
    }
   },
   {
@@ -61,24 +47,26 @@
    "falhas": [],
    "medidas": {
     "segundos": 160.0,
-    "lufs": -21.5,
-    "pico_db": -8.7,
-    "emenda": 0.7,
-    "mono": 0.41
+    "lufs": -19.4,
+    "pico_db": -5.1,
+    "emenda": 0.1,
+    "mono": 0.54
    }
   },
   {
-   "arquivo": "ato_obra__oficina.ogg",
+   "arquivo": "ato_obra__pisada.ogg",
    "falhas": [],
    "medidas": {
     "segundos": 160.0,
-    "lufs": -25.5,
-    "pico_db": -4.8,
-    "emenda": 0.0,
-    "mono": 0.92
+    "lufs": -22.8,
+    "pico_db": -5.6,
+    "emenda": 0.03,
+    "mono": 0.93
    }
   }
  ],
- "avisos": [],
- "partitura_sha1": "366ef5143885b1b177f3f5a095156db54dffe924"
+ "avisos": [
+  "contrabaixo: notas fora de a dorico: f"
+ ],
+ "partitura_sha1": "114fd96722db3ea7d956c9d74eccc5ae4ec1c7ba"
 }

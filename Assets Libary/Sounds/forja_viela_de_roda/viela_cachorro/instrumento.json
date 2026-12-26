@@ -1,0 +1,102 @@
+{
+ "tipo": "pincado",
+ "soltura": 0.08,
+ "origem": [
+  "forja-music/musica/viela.py"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "tranco": [
+   {
+    "arq": "tranco_43_1.flac",
+    "forca": 1.0,
+    "midi": 43
+   },
+   {
+    "arq": "tranco_43_2.flac",
+    "forca": 1.0,
+    "midi": 43
+   },
+   {
+    "arq": "tranco_46_1.flac",
+    "forca": 1.0,
+    "midi": 46
+   },
+   {
+    "arq": "tranco_46_2.flac",
+    "forca": 1.0,
+    "midi": 46
+   },
+   {
+    "arq": "tranco_49_1.flac",
+    "forca": 1.0,
+    "midi": 49
+   },
+   {
+    "arq": "tranco_49_2.flac",
+    "forca": 1.0,
+    "midi": 49
+   },
+   {
+    "arq": "tranco_52_1.flac",
+    "forca": 1.0,
+    "midi": 52
+   },
+   {
+    "arq": "tranco_52_2.flac",
+    "forca": 1.0,
+    "midi": 52
+   },
+   {
+    "arq": "tranco_55_1.flac",
+    "forca": 1.0,
+    "midi": 55
+   },
+   {
+    "arq": "tranco_55_2.flac",
+    "forca": 1.0,
+    "midi": 55
+   },
+   {
+    "arq": "tranco_58_1.flac",
+    "forca": 1.0,
+    "midi": 58
+   },
+   {
+    "arq": "tranco_58_2.flac",
+    "forca": 1.0,
+    "midi": 58
+   },
+   {
+    "arq": "tranco_61_1.flac",
+    "forca": 1.0,
+    "midi": 61
+   },
+   {
+    "arq": "tranco_61_2.flac",
+    "forca": 1.0,
+    "midi": 61
+   },
+   {
+    "arq": "tranco_64_1.flac",
+    "forca": 1.0,
+    "midi": 64
+   },
+   {
+    "arq": "tranco_64_2.flac",
+    "forca": 1.0,
+    "midi": 64
+   },
+   {
+    "arq": "tranco_67_1.flac",
+    "forca": 1.0,
+    "midi": 67
+   },
+   {
+    "arq": "tranco_67_2.flac",
+    "forca": 1.0,
+    "midi": 67
+   }
+  ]
+ }
+}

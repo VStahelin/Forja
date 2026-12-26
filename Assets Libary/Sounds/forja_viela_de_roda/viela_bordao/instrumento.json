@@ -1,0 +1,62 @@
+{
+ "tipo": "sustentado",
+ "soltura": 0.35,
+ "origem": [
+  "forja-music/musica/viela.py"
+ ],
+ "licenca": "CC0-1.0",
+ "articulacoes": {
+  "sustenta": [
+   {
+    "arq": "sustenta_36_1.flac",
+    "forca": 1.0,
+    "midi": 36
+   },
+   {
+    "arq": "sustenta_39_1.flac",
+    "forca": 1.0,
+    "midi": 39
+   },
+   {
+    "arq": "sustenta_42_1.flac",
+    "forca": 1.0,
+    "midi": 42
+   },
+   {
+    "arq": "sustenta_45_1.flac",
+    "forca": 1.0,
+    "midi": 45
+   },
+   {
+    "arq": "sustenta_48_1.flac",
+    "forca": 1.0,
+    "midi": 48
+   },
+   {
+    "arq": "sustenta_51_1.flac",
+    "forca": 1.0,
+    "midi": 51
+   },
+   {
+    "arq": "sustenta_54_1.flac",
+    "forca": 1.0,
+    "midi": 54
+   },
+   {
+    "arq": "sustenta_57_1.flac",
+    "forca": 1.0,
+    "midi": 57
+   },
+   {
+    "arq": "sustenta_60_1.flac",
+    "forca": 1.0,
+    "midi": 60
+   },
+   {
+    "arq": "sustenta_63_1.flac",
+    "forca": 1.0,
+    "midi": 63
+   }
+  ]
+ }
+}
