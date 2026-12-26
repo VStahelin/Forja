@@ -145,6 +145,6 @@ O processo local usa stdio e funciona mesmo com o painel fechado. Para registrar
 codex mcp add forja-projetos -- node (Resolve-Path ./hub/kanban-mcp.mjs).Path
 ```
 
-Em outros clientes, use o comando `node` com o caminho absoluto de `hub/kanban-mcp.mjs` como único argumento. As ferramentas são `kanban_list`, `kanban_read`, `kanban_create`, `kanban_update`, `kanban_move`, `kanban_comment`, `kanban_backup`, `kanban_restore`, `imagem_estimar`, `imagem_gerar` e `imagem_listar`. **`imagem_gerar` é paga por uso.** Use a revisão mais recente do quadro em cada escrita. Se houver conflito, releia o card antes de aplicar as mudanças. O servidor não executa comandos Git.
+Em outros clientes, use o comando `node` com o caminho absoluto de `hub/kanban-mcp.mjs` como único argumento. As ferramentas são `kanban_list`, `kanban_read`, `kanban_create`, `kanban_update`, `kanban_move`, `kanban_comment`, `kanban_backup`, `kanban_restore`, `imagem_estimar`, `imagem_gerar` e `imagem_listar`. **`imagem_gerar` é paga por uso.** No `kanban_read`, use `status`, `parent` ou `ids` para receber só parte do quadro e `summary: true` para uma linha por card. Sem filtro, vem o quadro inteiro. Use a revisão mais recente do quadro em cada escrita. Se houver conflito, releia o card antes de aplicar as mudanças. O servidor não executa comandos Git.
 
 Para testar, rode `npm run quadro:testar` e `node hub/kanban-ui.test.mjs`. O segundo teste usa o Chromium do Playwright ou o executável indicado em `FORGE_BROWSER`. Ambos usam quadros temporários.

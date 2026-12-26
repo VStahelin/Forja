@@ -26,7 +26,12 @@ const board = z.strictObject({ format: z.literal(1), project, revision: z.number
 const base = { project };
 const change = { project, revision: z.number().int().nonnegative() };
 export const commands = {
-  list: z.strictObject({}), read: z.strictObject(base),
+  list: z.strictObject({}),
+  read: z.strictObject({ ...base,
+    status: status.optional().describe('Só os cards desta coluna: todo (a fazer), doing (fazendo), review (em revisão) ou done (feito).'),
+    ids: z.array(id).min(1).max(50).optional().describe('Só os cards com estes números.'),
+    parent: id.optional().describe('Só os filhos diretos deste card.'),
+    summary: z.boolean().optional().describe('true devolve cada card em uma linha, sem descrição e com o total de comentários.') }),
   create: z.strictObject({ ...change, card: fields }),
   update: z.strictObject({ ...change, id, patch: z.strictObject({
     title: text.max(180).optional(), type: z.enum(['epic','task','subtask']).optional(),
@@ -102,6 +107,18 @@ async function backupPath(name, create) {
   if (stat && !stat.isFile()) fail('Caminho de backup inválido.');
   return path;
 }
+// Leitura parcial: devolve só o que foi pedido, para a resposta caber na conversa do agente.
+function select(b, { status, ids, parent, summary }) {
+  const titles = new Map(b.cards.map(c => [c.id, c.title]));
+  const cards = b.cards.filter(c => (!status || c.status === status) &&
+    (!ids || ids.includes(c.id)) && (!parent || c.parent === parent));
+  return { ...b, total: b.cards.length, count: cards.length, cards: !summary ? cards : cards.map(c => ({
+    id: c.id, title: c.title, type: c.type, status: c.status, priority: c.priority, updated: c.updated,
+    ...(c.parent && { parent: c.parent, parentTitle: titles.get(c.parent) }),
+    ...(c.assignee && { assignee: c.assignee }), ...(c.archived && { archived: true }),
+    ...(c.comments.length && { comments: c.comments.length }),
+  })) };
+}
 export async function execute(action, args) {
   if (!Object.hasOwn(commands, action)) fail('Comando inválido.');
   const input = parse(commands[action], args);
@@ -114,7 +131,10 @@ export async function execute(action, args) {
   const name = input.project, path = join(home, name + '.json');
   const load = async () => validate(await read(path,{format:1,project:name,revision:0,next:1,cards:[]}),name);
   const result = async b => ({ board:b, linked:!!(await read(connection(name))) });
-  if (action === 'read') return result(await load());
+  if (action === 'read') {
+    const b = await load(), { project: _, ...filters } = input;
+    return result(Object.values(filters).some(Boolean) ? select(b, filters) : b);
+  }
   const release = await lockfile.lock(path,{realpath:false,retries:{retries:8,minTimeout:30,maxTimeout:300}});
   try {
     let b = await load();

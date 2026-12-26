@@ -31,6 +31,14 @@ test('Kanban local, concorrência, MCP e restauração', async t => {
   await assert.rejects(run('update',3,{id:1,patch:{archived:true}}));
   const edited=await invoke('update',{revision:3,id:2,patch:{priority:'urgent'}});
   assert.equal(edited.structuredContent.board.cards[1].assignee,'Lia');
+  const listed=(await invoke('read',{status:'todo',parent:1,summary:true})).structuredContent.board;
+  assert.deepEqual([listed.revision,listed.total,listed.count],[4,3,1]);
+  const {updated,...row}=listed.cards[0];
+  assert.deepEqual(row,{id:2,title:'Tarefa',type:'task',status:'todo',priority:'urgent',parent:1,parentTitle:'Épico',assignee:'Lia'});
+  assert.deepEqual((await invoke('read',{status:'review'})).structuredContent.board.cards,[]);
+  const chosen=(await invoke('read',{ids:[2]})).structuredContent.board.cards;
+  assert.deepEqual(chosen.map(c=>[c.id,c.description]),[[2,'**OK**']]);
+  assert.equal((await invoke('read',{status:'outra'})).isError,true);
   await run('move',4,{id:3,status:'todo',before:1});
   const race=await Promise.allSettled([1,2].map(id=>run('comment',5,{id,author:'Ana',body:'**Olá**'})));
   assert.equal(race.filter(r=>r.status==='fulfilled').length,1);
