@@ -27,10 +27,8 @@
   "chicote",
   "contrabaixo",
   "cordas_dedilhadas",
-  "corrente",
   "fagote",
   "flauta_doce_soprano",
-  "pandeiro",
   "tamanco",
   "violinos_pizz"
  ],
@@ -53,8 +51,8 @@
    "falhas": [],
    "medidas": {
     "segundos": 153.962,
-    "lufs": -21.0,
-    "pico_db": -8.2,
+    "lufs": -20.8,
+    "pico_db": -8.0,
     "emenda": 0.02,
     "mono": 0.84
    }
@@ -64,9 +62,9 @@
    "falhas": [],
    "medidas": {
     "segundos": 153.962,
-    "lufs": -23.5,
+    "lufs": -23.3,
     "pico_db": -8.1,
-    "emenda": 0.09,
+    "emenda": 0.06,
     "mono": 0.85
    }
   },
@@ -75,10 +73,10 @@
    "falhas": [],
    "medidas": {
     "segundos": 153.962,
-    "lufs": -24.5,
-    "pico_db": -4.5,
-    "emenda": 0.07,
-    "mono": 0.88
+    "lufs": -25.1,
+    "pico_db": -4.1,
+    "emenda": 0.03,
+    "mono": 0.89
    }
   }
  ],
@@ -87,5 +85,5 @@
   "charamela: notas fora de g mixolidio: c#, a#",
   "violinos_pizz: notas fora de g mixolidio: f#, a#"
  ],
- "partitura_sha1": "f2b6edb0f38d2d48be9c50fcbff28dedf1f4a300"
+ "partitura_sha1": "b913ee3d7a0b77da86f1ce1e2fea6391049d5b7a"
 }

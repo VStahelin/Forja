@@ -6,8 +6,8 @@
   "ato 2",
   "stonepass",
   "obra",
-  "pesada",
-  "trabalho"
+  "trabalho",
+  "sóbria"
  ],
  "bpm": 126.0,
  "compasso": "7/8",
@@ -24,16 +24,10 @@
   "bigorna",
   "bumbo",
   "contrabaixo",
-  "corrente",
-  "ferro",
-  "tons",
   "trombone",
-  "trombone_marcado",
   "trompa",
-  "trompete",
   "tronco",
   "tuba",
-  "violas_tremolo",
   "violinos",
   "violoncelos"
  ],
@@ -46,9 +40,9 @@
    "medidas": {
     "segundos": 160.0,
     "lufs": -18.0,
-    "pico_db": -1.1,
-    "emenda": 0.0,
-    "mono": 0.76
+    "pico_db": -2.3,
+    "emenda": 0.15,
+    "mono": 0.66
    }
   },
   {
@@ -56,10 +50,10 @@
    "falhas": [],
    "medidas": {
     "segundos": 160.0,
-    "lufs": -23.0,
+    "lufs": -20.5,
     "pico_db": -3.6,
-    "emenda": 0.02,
-    "mono": 0.84
+    "emenda": 0.01,
+    "mono": 0.78
    }
   },
   {
@@ -67,10 +61,10 @@
    "falhas": [],
    "medidas": {
     "segundos": 160.0,
-    "lufs": -22.8,
-    "pico_db": -8.6,
-    "emenda": 0.15,
-    "mono": 0.4
+    "lufs": -21.5,
+    "pico_db": -8.7,
+    "emenda": 0.7,
+    "mono": 0.41
    }
   },
   {
@@ -78,13 +72,13 @@
    "falhas": [],
    "medidas": {
     "segundos": 160.0,
-    "lufs": -21.8,
-    "pico_db": -2.2,
-    "emenda": 0.07,
-    "mono": 0.9
+    "lufs": -25.5,
+    "pico_db": -4.8,
+    "emenda": 0.0,
+    "mono": 0.92
    }
   }
  ],
  "avisos": [],
- "partitura_sha1": "244a28e97a3cf46d18257761ccb063f09b20f580"
+ "partitura_sha1": "366ef5143885b1b177f3f5a095156db54dffe924"
 }

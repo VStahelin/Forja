@@ -22,10 +22,10 @@ flauta = m.trilha("flauta", "flauta_doce_soprano", camada="melodia", volume=-6, 
 baixo = m.trilha("contrabaixo", "contrabaixo", camada="passo", volume=0, sala=.12, articulacao="pizz")
 cordas = m.trilha("cordas", "cordas_dedilhadas", camada="passo", volume=-8, pan=-.45, sala=.2)
 pizz = m.trilha("violinos_pizz", "violinos_pizz", camada="passo", volume=-9, pan=.4, sala=.25)
-pandeiro = m.trilha("pandeiro", "pandeiro", camada="batida", volume=-3, pan=.3, sala=.2)
+# Sem guizos nem corrente: o Vitor não gostou do chocalho. O contratempo é na pele do adufe.
+contratempo = m.trilha("contratempo", "adufe", camada="batida", volume=-2, pan=.3, sala=.2)
 tamanco = m.trilha("tamanco", "tamanco", camada="batida", volume=1, pan=-.3, sala=.22)
 adufe = m.trilha("adufe", "adufe", camada="batida", volume=2, sala=.18)
-corrente = m.trilha("moedas", "corrente", camada="batida", volume=0, pan=.5, sala=.3)
 catraca = m.trilha("catraca", "catraca", camada="batida", volume=0, pan=-.5, sala=.3)
 chicote = m.trilha("chicote", "chicote", camada="batida", volume=-3, pan=.1, sala=.35)
 
@@ -72,11 +72,9 @@ for k, parte in enumerate(FORMA):
         passo(c, ["G", "G", "F", "F", "C", "C", "D", "G"], False)
         chicote.bate(c + 1, "normal", "X.....|......", .5, .8, vezes=4)
     # batida: cada parte tem a sua
-    pandeiro.bate(c, "normal", {"A": "o.xX.x", "B": "X.xX.x", "C": "...x..", "D": "o..o.."}[parte], .5, .8, vezes=8)
+    contratempo.bate(c, "agudo", {"A": "o.xX.x", "B": "X.xX.x", "C": "...x..", "D": "o..o.."}[parte], .5, .8, vezes=8)
     tamanco.bate(c, "seco", {"A": "x..ox.", "B": "x.ox.o", "C": "x.x.xo", "D": "..x..x"}[parte], .5, .75, vezes=8)
     adufe.bate(c, "grave", {"A": "X..o..", "B": "X..x..", "C": "x.....", "D": "X....."}[parte], .5, .8, vezes=8)
-    if parte in "CD":
-        corrente.bate(c, "normal", "...o..|x....o", .5, .8, vezes=4)
     if k % 2:
         catraca.bate(c + 7, "normal", "...x..", .5, .7)
     if parte in "AB":
