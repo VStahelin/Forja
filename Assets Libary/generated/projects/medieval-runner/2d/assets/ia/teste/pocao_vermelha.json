@@ -1,0 +1,32 @@
+{
+  "ferramenta": "forja-imagem",
+  "modelo": "gemini-nano-banana-3",
+  "prompt": "Medieval fantasy game icon of a round glass health potion filled with glowing red liquid, cork stopper tied with rope, dark iron band, chunky pixel art style with a limited warm palette, crisp silhouette, centered, isolated on a transparent background, no text, no drop shadow",
+  "proporcao": "1:1",
+  "tamanho": "1K",
+  "transparente": true,
+  "referencias": [],
+  "gerado_em": "2026-12-26T13:18:49.532Z",
+  "custo_estimado_usd": 0.0336,
+  "uso": {
+    "total_tokens": 1690,
+    "total_input_tokens": 54,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 54
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 516,
+    "initial_input_tokens": 54
+  }
+}
