@@ -53,3 +53,5 @@ Estados: A fazer, Conceito, Gerado, Na cena, Testado.
 [Plantas da botânica](lotes/2026-12-24-botanica.md) · 12 plantas, a casa sem as ervas antigas e o interior com 21 peças e a NPC · No jogo, falta ligar o interior · aguardando revisão do Vitor
 
 [Necromante](lotes/2026-12-24-necromante.md) · herói, pá, lanterna e caixão · Modelo no jogo, fora da escolha de heróis · aguardando revisão do Vitor
+
+[Abertura, reino e peças da corrida](lotes/2026-12-27-abertura-reino.md) · 52 modelos e uma imagem da vila · Exportações parciais do Credor na segunda versão

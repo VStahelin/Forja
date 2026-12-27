@@ -120,6 +120,92 @@ def vara_pedagio(k):
             b('red', (-1.6 - 0.2 * i, y - 1.0 + 1.6 * i, 0.2 * (i - 1)), (2.6 - 0.5 * i, 1.3, 0.35), (0, 8 * i, -14 + 9 * i))
 
 
+def _parte(k, nome):
+    """O nome da parte vai no fim do nome de cada caixa: o Godot separa por ele (peca_run.gd, PIVOS)."""
+    if not hasattr(k, 'parte'):
+        original = k.b.add_mesh
+        k.b.add_mesh = lambda n, *a, **q: original(n + ('_' + k.parte if k.parte else ''), *a, **q)
+    k.parte = nome
+
+
+def poste_pedagio(k):
+    """Poste da cancela do cobrador: duas forquilhas com o eixo a 0,95 m, base de pedra e a alavanca do lado de fora (+X)."""
+    b = Em(k, k.joint('Poste', 'root', (0, 0, 0)))
+    _parte(k, '')
+    for i, (x, z, t, h) in enumerate(((-2.3, 2.6, 4.6, 4.4), (2.4, 2.4, 4.2, 5.2), (2.2, -2.5, 4.8, 4.0), (-2.5, -2.4, 4.4, 5.0), (0.2, 3.9, 3.6, 3.0), (-0.3, -3.9, 3.8, 3.2))):
+        b('pedra' if i % 2 else 'pedrac', (x, h / 2 - 0.4, z), (t, h, t * 0.86), (3 * (-1) ** i, 11 * (i % 3) - 9, 3 * (-1) ** (i // 2)))
+    b('pedra', (0, 1.8, 0), (6.4, 4.6, 6.4), (0, 4, 0))
+    for s in (-1, 1):
+        z = s * 2.5
+        b('carv', (0, 9.6, z), (3.4, 19.4, 1.8), (0, 0, 0.8 * s))
+        b('carvc', (0, 13.6, s * 3.5), (2.2, 7.2, 0.7), (0, 0, 0.8 * s))
+        b('iron', (0, 19.4, z), (4.0, 1.1, 2.5))
+        b('steel', (0, 20.6, z), (1.5, 1.8, 1.5), (0, 45, 0))
+        b('iron', (0, 6.6, z), (3.9, 1.3, 2.3))
+        for g in (0, 45, 90, 135):
+            b('iron', (0, 15.2, s * 4.0), fatia((3.6, 3.6, 0.8), 2), (0, 0, g))
+        b('brass', (0, 15.2, s * 4.6), (1.5, 1.5, 0.7), (0, 0, 45))
+    b('steel', (0, 15.2, 0), (1.1, 1.1, 8.4), (0, 0, 45))
+    b('carvc', (0, 5.6, 0), (3.0, 1.6, 3.4))
+    # aviso do pedágio na forquilha da frente, virado para quem chega
+    b('red', (0, 11.0, 4.0), (3.0, 3.2, 0.5), (0, 0, 3))
+    for g in (0, 45, 90, 135):
+        b('ouro', (0, 11.0, 4.4), fatia((2.3, 2.3, 0.4), 2), (0, 0, g))
+    # caixa da alavanca, com o rasgo e a corda que sobe até o eixo
+    b('carvc', (3.0, 3.4, -2.6), (3.2, 4.6, 3.6), (0, 0, -2))
+    b('iron', (3.0, 5.7, -2.6), (3.6, 0.7, 4.0), (0, 0, -2))
+    b('leather', (1.9, 10.6, -4.0), (0.6, 9.6, 0.6), (0, 0, 9))
+    _parte(k, 'Alavanca')
+    b('iron', (3.0, 8.0, -2.6), (0.9, 5.6, 0.9))
+    b('steel', (3.0, 5.2, -2.6), (1.7, 1.7, 1.9), (0, 0, 45))
+    b('leather', (3.0, 11.2, -2.6), (1.3, 3.0, 1.3))
+    b('brass', (3.0, 13.0, -2.6), (1.7, 1.2, 1.7), (0, 45, 0))
+
+
+def vara_posto(k):
+    """A vara listrada do poste, com o eixo na origem e a ponta para cima: 4,7 m e contrapeso curto. Quebra em três:
+    o toco (Corpo) fica no eixo, Meio e Ponta voam."""
+    b = Em(k, k.joint('Vara', 'root', (0, 0, 0)))
+
+    def lascas(y, s):
+        for i in range(4):
+            b('wood', (0.5 * (i % 2 * 2 - 1), y + s * (0.7 + 0.35 * i), 0.45 * (i // 2 * 2 - 1)), (0.7, 2.6 + 0.5 * i, 0.7), (5 * (i - 1.5), 0, 6 * (1.5 - i)))
+
+    def listras(de, ate, n, cor):
+        h = (ate - de) / n
+        for i in range(n):
+            y = de + h * (i + 0.5)
+            t = 2.5 - 0.011 * y
+            b('red' if (i + cor) % 2 else 'cal', (0.1 * (-1) ** i, y, 0), (t, h * 1.01, t), (0, 0, 0.4 * (-1) ** i))
+
+    _parte(k, '')
+    b('carv', (0, 0.6, 0), (2.9, 7.6, 2.5))
+    b('steel', (0, 0, 0), (2.2, 2.2, 3.0), (0, 0, 45))
+    for g in (0, 45, 90, 135):
+        b('iron', (0, -5.0, 0), fatia((4.2, 3.6, 3.0), 1), (0, g, 0))
+    b('steel', (0, -3.0, 0), (3.1, 0.7, 2.9))
+    listras(4.4, 10.0, 1, 1)
+    lascas(10.0, 1)
+    _parte(k, 'Meio')
+    listras(10.0, 40.0, 5, 0)
+    lascas(10.0, -1)
+    lascas(40.0, 1)
+    for y in (12.0, 38.0):
+        b('iron', (0, y, 0), (2.9, 1.1, 2.9))
+    for g in (0, 45, 90, 135):
+        b('ouro', (0, 25.0, 1.7), fatia((5.0, 5.0, 0.7), 2), (0, 0, g))
+    b('brass', (0, 25.0, 2.2), (1.9, 1.9, 0.5), (0, 0, 45))
+    _parte(k, 'Ponta')
+    listras(40.0, 71.0, 5, 1)
+    lascas(40.0, -1)
+    b('iron', (0, 55.0, 0), (2.5, 1.1, 2.5))
+    b('iron', (0, 71.8, 0), (2.7, 2.4, 2.7), (0, 45, 0))
+    b('steel', (0, 74.0, 0), (1.1, 2.6, 1.1), (0, 45, 0))
+    for y in (47.0, 63.0):
+        for i in range(3):
+            b('red', (-1.5 - 0.2 * i, y - 1.0 + 1.6 * i, 0.2 * (i - 1)), (2.6 - 0.5 * i, 1.3, 0.35), (0, 8 * i, -14 + 9 * i))
+
+
 # ---------------------------------------------------------------- cancela
 def _poste(b, s, alto=25.0):
     x = s * 16.6
@@ -657,6 +743,7 @@ def anima_tombada(editor):
 
 
 PECAS = dict(prop_run_saco_comida_01=saco_comida, prop_run_chapeu_cobrador_01=chapeu_cobrador, prop_run_vara_pedagio_01=vara_pedagio,
+             prop_run_poste_pedagio_01=poste_pedagio, prop_run_vara_posto_01=vara_posto,
              prop_run_cancela_01=cancela, prop_run_cancela_quebrada_01=cancela_quebrada, prop_run_posto_caldo_01=posto_caldo,
              prop_run_posto_amolar_01=posto_amolar, prop_run_assado_01=assado, prop_run_frasco_cura_01=frasco_cura,
              prop_carroca_forte_01=forte, prop_carroca_forte_tombada_01=tombada, char_inimigo_cocheiro_01=cocheiro)
