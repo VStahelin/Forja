@@ -1,0 +1,36 @@
+{
+  "ferramenta": "forja-imagem",
+  "modelo": "gemini-nano-banana-3",
+  "prompt": "Video game title logo, isolated on a plain empty background, centered. Exact text, two lines: the large main line reads \"DAWNBOUND\" and the small line under it reads \"THE KING'S DEBT\". Spell both exactly, no other text. The main word is a real low-poly 3D model built from many rectangular blocks, seen from slightly below with visible thick sides: chunky medieval letters with square serifs, made of stacked and overlapping boxes of different sizes, flat planes and hard edges, no curves. Low resolution pixel art texture with visible square pixels on every face. Material: worn old gold on the front faces, dark brown-red dragon scales made of overlapping square plates covering the lower third of the letters, and one heavy chain of square iron links wrapped around the first and last letters. The subtitle is made of small flat gold blocks, wide spacing, very legible. Warm key light from the upper left, cool blue shadow side. Strong silhouette, readable when small. No characters, no scenery, no frame, no watermark.",
+  "proporcao": "16:9",
+  "tamanho": "1K",
+  "transparente": true,
+  "referencias": [],
+  "gerado_em": "2026-12-27T17:09:16.711Z",
+  "estimativa_usd": [
+    0.0376,
+    0.0636
+  ],
+  "custo_usd": 0.0405,
+  "uso": {
+    "total_tokens": 2214,
+    "total_input_tokens": 216,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 216
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 878,
+    "initial_input_tokens": 216
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "ferramenta": "forja-imagem",
+  "modelo": "gemini-nano-banana-3",
+  "prompt": "Video game title logo, an emblem, front view, centered, isolated on a plain empty background. Exact text, two lines: the large main line reads \"DAWNBOUND\" and the small line under it reads \"THE KING'S DEBT\". Spell both exactly, no other text. Behind and above the word stands a compact castle gatehouse: a wide stone arch with a raised iron portcullis between two short square crenellated towers, blocky and simple like carved toy blocks. Through the arch a golden sun rises, its light filling the opening. The main word crosses the whole emblem in front of the base of the towers, wider than the gatehouse, in original heavy medieval lettering of pale gold with a thick dark outline, no letter covered. The subtitle sits below on plain dark space in clean gold capitals with wide spacing, very legible. Blue-grey stone, warm gold light. Detailed hand-painted, slightly pixelated texture. Compact strong silhouette, readable when small. No characters, no landscape, no watermark.",
+  "proporcao": "16:9",
+  "tamanho": "1K",
+  "transparente": true,
+  "referencias": [],
+  "gerado_em": "2026-12-27T17:08:55.935Z",
+  "estimativa_usd": [
+    0.0376,
+    0.0636
+  ],
+  "custo_usd": 0.0437,
+  "uso": {
+    "total_tokens": 2634,
+    "total_input_tokens": 212,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 212
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1302,
+    "initial_input_tokens": 212
+  }
+}

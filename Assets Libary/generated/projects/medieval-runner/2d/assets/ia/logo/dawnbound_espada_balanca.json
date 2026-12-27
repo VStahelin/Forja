@@ -1,0 +1,36 @@
+{
+  "ferramenta": "forja-imagem",
+  "modelo": "gemini-nano-banana-3",
+  "prompt": "Video game title logo, front view, centered, isolated on a plain empty background. Exact text, two lines: the large main line reads \"DAWNBOUND\" and the small line under it reads \"THE KING'S DEBT\". Spell both exactly, no other text. A broad medieval sword stands vertically, point down, exactly at the center, passing behind the middle letter of the main word so that every letter stays complete and readable. The sword's wide crossguard above the word is the beam of a weighing scale: from its left end hangs a pan heaped with gold coins, from its right end hangs a pan with a king's crown, and the coin side hangs lower, heavier. The pans hang above the word and never cover a letter. The sword's tip ends just below the subtitle, behind it. Original heavy medieval lettering in polished steel with worn gold edges and thick dark outline. The subtitle is clean gold capitals with wide spacing, very legible. Detailed hand-painted, slightly pixelated texture. Strong symmetrical silhouette, readable when small. No characters, no scenery, no frame, no watermark.",
+  "proporcao": "16:9",
+  "tamanho": "1K",
+  "transparente": true,
+  "referencias": [],
+  "gerado_em": "2026-12-27T17:09:07.706Z",
+  "estimativa_usd": [
+    0.0376,
+    0.0636
+  ],
+  "custo_usd": 0.0461,
+  "uso": {
+    "total_tokens": 2969,
+    "total_input_tokens": 229,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 229
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1620,
+    "initial_input_tokens": 229
+  }
+}

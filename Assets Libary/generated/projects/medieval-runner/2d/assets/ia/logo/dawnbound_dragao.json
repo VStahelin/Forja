@@ -1,0 +1,36 @@
+{
+  "ferramenta": "forja-imagem",
+  "modelo": "gemini-nano-banana-3",
+  "prompt": "Video game title logo, front view, centered, isolated on a plain empty background. Exact text, two lines: the large main line reads \"DAWNBOUND\" and the small line under it reads \"THE KING'S DEBT\". Spell both exactly, no other text. Original heavy medieval lettering, square and blocky, dark forged iron with a burning ember glow in the cracks and golden top edges, like dawn light hitting them. A blocky, square-shaped dark red-brown dragon curls behind the word: its horned square head rests over the top right end of the word, one amber eye open, and its tail comes out under the left end; it never covers a letter. A small broken golden crown hangs from one of its horns. The subtitle is clean gold capital letters with wide spacing, very legible. Detailed hand-painted, slightly pixelated texture. Strong simple silhouette, readable when small. No scenery, no frame, no watermark.",
+  "proporcao": "16:9",
+  "tamanho": "1K",
+  "transparente": true,
+  "referencias": [],
+  "gerado_em": "2026-12-27T16:35:43.182Z",
+  "estimativa_usd": [
+    0.0376,
+    0.0636
+  ],
+  "custo_usd": 0.0542,
+  "uso": {
+    "total_tokens": 4028,
+    "total_input_tokens": 195,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 195
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 2713,
+    "initial_input_tokens": 195
+  }
+}

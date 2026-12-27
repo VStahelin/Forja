@@ -1,0 +1,36 @@
+{
+  "ferramenta": "forja-imagem",
+  "modelo": "gemini-nano-banana-3",
+  "prompt": "Video game title logo, front view, centered, isolated on a plain empty background. Exact text, two lines: the large main line reads \"DAWNBOUND\" and the smaller line under it reads \"THE KING'S DEBT\". Spell both exactly, no other text. Original heavy medieval lettering, blocky and square, made of pale carved stone with gold leaf worn off at the corners, cracked, with straight planes and strong shadows. The letter O in the middle of the main word is replaced by a big round red wax seal, still read clearly as the letter O, stamped with a small crown whose points are sun rays. The subtitle is written on a narrow torn strip of old parchment, a contract, in dark ink capital letters, very legible. Detailed hand-painted, slightly pixelated texture. Strong simple silhouette, readable when small. No characters, no scenery, no frame, no watermark.",
+  "proporcao": "16:9",
+  "tamanho": "1K",
+  "transparente": true,
+  "referencias": [],
+  "gerado_em": "2026-12-27T16:35:24.536Z",
+  "estimativa_usd": [
+    0.0376,
+    0.0636
+  ],
+  "custo_usd": 0.043,
+  "uso": {
+    "total_tokens": 2525,
+    "total_input_tokens": 185,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 185
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1220,
+    "initial_input_tokens": 185
+  }
+}
