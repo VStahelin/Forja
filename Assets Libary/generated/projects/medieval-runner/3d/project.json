@@ -5365,46 +5365,35 @@
       },
       "default_variant": "default"
     },
-    "char_credor_focinho_02": {
-      "name": "char_credor_focinho_02",
-      "model": "assets/char_credor_focinho_02/model.bbmodel",
-      "scripts": "scripts/char_credor_focinho_02",
+    "char_credor_dragao_01": {
+      "name": "char_credor_dragao_01",
+      "model": "assets/char_credor_dragao_01/model.bbmodel",
+      "scripts": "scripts/char_credor_dragao_01",
       "variants": {
         "default": {
-          "path": "assets/char_credor_focinho_02/texture.png"
+          "path": "assets/char_credor_dragao_01/texture.png"
         }
       },
       "default_variant": "default"
     },
-    "char_credor_pata_02": {
-      "name": "char_credor_pata_02",
-      "model": "assets/char_credor_pata_02/model.bbmodel",
-      "scripts": "scripts/char_credor_pata_02",
+    "prop_abertura_corvo_01": {
+      "name": "prop_abertura_corvo_01",
+      "model": "assets/prop_abertura_corvo_01/model.bbmodel",
+      "scripts": "scripts/prop_abertura_corvo_01",
       "variants": {
         "default": {
-          "path": "assets/char_credor_pata_02/texture.png"
+          "path": "assets/prop_abertura_corvo_01/texture.png"
         }
       },
       "default_variant": "default"
     },
-    "char_credor_olho_02": {
-      "name": "char_credor_olho_02",
-      "model": "assets/char_credor_olho_02/model.bbmodel",
-      "scripts": "scripts/char_credor_olho_02",
+    "char_credor_dragao_02": {
+      "name": "char_credor_dragao_02",
+      "model": "assets/char_credor_dragao_02/model.bbmodel",
+      "scripts": "scripts/char_credor_dragao_02",
       "variants": {
         "default": {
-          "path": "assets/char_credor_olho_02/texture.png"
-        }
-      },
-      "default_variant": "default"
-    },
-    "char_credor_corpo_02": {
-      "name": "char_credor_corpo_02",
-      "model": "assets/char_credor_corpo_02/model.bbmodel",
-      "scripts": "scripts/char_credor_corpo_02",
-      "variants": {
-        "default": {
-          "path": "assets/char_credor_corpo_02/texture.png"
+          "path": "assets/char_credor_dragao_02/texture.png"
         }
       },
       "default_variant": "default"
@@ -5618,39 +5607,6 @@
       },
       "default_variant": "default"
     },
-    "char_credor_olho_01": {
-      "name": "char_credor_olho_01",
-      "model": "assets/char_credor_olho_01/model.bbmodel",
-      "scripts": "scripts/char_credor_olho_01",
-      "variants": {
-        "default": {
-          "path": "assets/char_credor_olho_01/texture.png"
-        }
-      },
-      "default_variant": "default"
-    },
-    "char_credor_pata_01": {
-      "name": "char_credor_pata_01",
-      "model": "assets/char_credor_pata_01/model.bbmodel",
-      "scripts": "scripts/char_credor_pata_01",
-      "variants": {
-        "default": {
-          "path": "assets/char_credor_pata_01/texture.png"
-        }
-      },
-      "default_variant": "default"
-    },
-    "char_credor_focinho_01": {
-      "name": "char_credor_focinho_01",
-      "model": "assets/char_credor_focinho_01/model.bbmodel",
-      "scripts": "scripts/char_credor_focinho_01",
-      "variants": {
-        "default": {
-          "path": "assets/char_credor_focinho_01/texture.png"
-        }
-      },
-      "default_variant": "default"
-    },
     "prop_carroca_trigo_01": {
       "name": "prop_carroca_trigo_01",
       "model": "assets/prop_carroca_trigo_01/model.bbmodel",
@@ -5691,17 +5647,6 @@
       "variants": {
         "default": {
           "path": "assets/env_arvore_seca_01/texture.png"
-        }
-      },
-      "default_variant": "default"
-    },
-    "char_credor_corpo_01": {
-      "name": "char_credor_corpo_01",
-      "model": "assets/char_credor_corpo_01/model.bbmodel",
-      "scripts": "scripts/char_credor_corpo_01",
-      "variants": {
-        "default": {
-          "path": "assets/char_credor_corpo_01/texture.png"
         }
       },
       "default_variant": "default"

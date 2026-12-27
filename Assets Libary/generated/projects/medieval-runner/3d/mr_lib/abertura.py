@@ -103,7 +103,7 @@ def eulalia(k):
 
 def livro(k):
     """Livro de registro de Corvalto. Juntas Capa_E e Capa_D na lombada; em repouso está aberto para +Y, com a lombada em -Y.
-    Fecha girando Capa_E em Z -88 e Capa_D em Z 88."""
+    Fecha girando Capa_E em Z 83 e Capa_D em Z -83: as páginas se encontram e o couro fica por fora."""
     b0 = Em(k, k.joint('Lombada', 'root', (0, 0, 0)))
     b0('leather', (0, -0.15, 0), (1.5, 0.45, 7.6))
     for z in (-2.7, 0, 2.7):
