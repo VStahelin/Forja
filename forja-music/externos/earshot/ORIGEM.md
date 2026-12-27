@@ -1,0 +1,7 @@
+# earshot 1.0.0
+
+Cópia de [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot), [613c86743cc912c1dbbbf7a8c54ac472184b5b05](https://github.com/Leonxlnx/earshot/tree/613c86743cc912c1dbbbf7a8c54ac472184b5b05), de 19/12/2026. Código de Leon Lin sob [MIT](LICENSE). Segundo o autor, as gravações usadas para extrair os parâmetros são CC0. Créditos de [efeitos](earshot/data/resyn/CREDITS.md), [texturas](earshot/data/textures/CREDITS.md), [notas](earshot/data/notes/CREDITS.md) e [bateria](earshot/data/drums/CREDITS.md).
+
+Para atualizar, baixe o novo commit em pasta temporária, confira a licença, os créditos, as dependências e as chamadas externas em `llm.py`, `gallery.py`, `brief.py` e `sounds/atlas.py`. Exporte com `git archive` apenas `earshot/`, `LICENSE`, `README.md`, `pyproject.toml`, `skills/earshot/` e os guias `docs/{SFX,MAKE,BUILD,LIMITS}.md`. Substitua esse conjunto integralmente, sem editar o código externo. Ficam fora .git, eval, tests, mídia e demais documentos e ferramentas. Links externos ao recorte podem apontar para arquivos só presentes no GitHub.
+
+Atualize este documento, o commit em `../../musica/criar.py` e as dependências em `../../requirements.txt`. Rode `npm run forge -- audio testar`, pesquise no catálogo, gere variações e confira as receitas. A integração usa geração, busca, receitas, ressíntese e comparação locais. A análise semântica só usa modelos já disponíveis. Não habilite downloads automáticos, upload ou serviços pagos.

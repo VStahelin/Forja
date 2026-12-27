@@ -1,6 +1,6 @@
 # Forja Music: comece aqui
 
-Esta forja faz música por código, vozes de teste e edição de áudio pronto, e guarda o que veio do Suno e do ElevenLabs. Leia esta página e abra só o documento do seu pedido.
+Esta forja faz música por código, vozes de teste, efeitos locais, edição de gravações e mixagem de cenas, e guarda o que veio do Suno e do ElevenLabs. Leia esta página e abra só o documento do seu pedido.
 
 ## Para onde ir
 
@@ -8,6 +8,9 @@ Esta forja faz música por código, vozes de teste e edição de áudio pronto, 
 | --- | --- | --- |
 | Música de fundo, melodia, trilha em camadas | Partitura em código | [docs/musica.md](docs/musica.md) |
 | Música medieval | O mesmo motor, com danças, acordes e climas prontos | [docs/medieval.md](docs/medieval.md) |
+| Criar efeito local por descrição em inglês ou buscar no catálogo | `criar` (earshot) | [docs/criar-efeitos.md](docs/criar-efeitos.md) |
+| Sobrepor efeitos, ressintetizar uma gravação, compor ou comparar sons | `editar --earshot`, `remodelar`, `construir`, `comparar` e `analisar` | [Sonoplastia](docs/sonoplastia.md) |
+| Misturar uma cena e separar a voz para dublagem | `mesa` | [docs/mesa.md](docs/mesa.md) |
 | Mudar um áudio que já existe, ou fazer variações dele | `editar` | [docs/editar.md](docs/editar.md) |
 | Qualquer fala por IA, antes de gerar | Ficha de direção: como cada frase começa e termina | [docs/direcao-de-voz.md](docs/direcao-de-voz.md) |
 | Fala de teste ou de NPC de passagem | Voz local | [docs/vozes.md](docs/vozes.md) |
@@ -19,6 +22,8 @@ Esta forja faz música por código, vozes de teste e edição de áudio pronto, 
 | Mexer no motor | Rode `bench` antes e depois | [Mudar o motor](#mudar-o-motor) |
 
 Suno e ElevenLabs seguem sendo a escolha para o resultado final de canto e voz. O código complementa: trilha em camadas, loop exato, uma nota que muda sem refazer o resto, e áudio que pode ser vendido sem assinatura.
+
+Para sonoplastia, procure no acervo, crie o que falta, edite, misture, confira e entregue para o Vitor ouvir. Em lugar aberto, mantenha a voz sem reverberação.
 
 ## Regras que valem sempre
 
@@ -41,6 +46,12 @@ Rode na raiz da Forja, com `npm run forge -- audio` na frente. Os caminhos valem
 | `lista <jogo>` | Mostra o que o jogo tem, com origem e licença |
 | `instrumentos` | Lista os instrumentos, até onde cada um vai e os jeitos de tocar |
 | `conferir <arquivos>` | Mede qualquer OGG, WAV ou FLAC. Som que não repete: `--sem-loop` |
+| `criar "large bird wings flapping" asa.wav --variacoes 2` | Gera efeitos e receitas. Pesquise com `criar --procurar "wings"` |
+| `editar entrada.wav mix.wav --earshot horse/trot -5 0.1` | Sobrepõe efeito por ID, ganho e atraso |
+| `remodelar livro.wav grande.wav --tipo modal --ajuste size 1.2` | Extrai modelo reutilizável e sintetiza uma variação |
+| `construir "horse in panic" patio.wav --parte "horse trot" --parte "horse neighing"` | Cria efeito composto e receita editável |
+| `comparar a.wav b.wav` ou `analisar a.wav` | Mede diferenças acústicas ou descreve com modelos locais opcionais |
+| `mesa cena.json cena.ogg` | Mistura a cena e exporta barramentos, cama sem voz quando aplicável e ficha |
 | `editar <entrada> <saida> ...` | Muda um áudio e grava em outro arquivo |
 | `direcao "texto"` | Mostra como cada frase vai ser dita e o texto pronto para o ElevenLabs. `--salvar` grava a ficha |
 | `falar <texto ou ficha.json> <saida>` | Rascunho com a voz local, que não segue a direção. Antes, uma vez: `instalar-voz` |

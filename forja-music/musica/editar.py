@@ -105,9 +105,16 @@ def aplicar(x: np.ndarray, r: dict) -> np.ndarray:
     if "sala" in r:
         nome, quanto = r["sala"] if isinstance(r["sala"], (list, tuple)) else (r["sala"], .35)
         x = _sala(x, nome, float(quanto))
-    if "misturar" in r:  # [[arquivo, dB, atraso em s], ...]
-        for arq, vol, atraso in r["misturar"]:
-            o = ler(Path(arq)) * db(float(vol))
+    for fonte in ("misturar", "earshot"):
+        for arq, vol, atraso in r.get(fonte, []):
+            if float(atraso) < 0:
+                raise ValueError("o atraso não pode ser negativo")
+            if fonte == "earshot":
+                from .sonoplastia import camada
+                o = camada(arq)
+            else:
+                o = ler(Path(arq))
+            o = o * db(float(vol))
             i = int(float(atraso) * TAXA)
             if x.shape[1] != o.shape[1]:
                 x, o = (np.repeat(v, 2, axis=1) if v.shape[1] == 1 else v for v in (x, o))
@@ -157,7 +164,7 @@ def _sala(x: np.ndarray, nome: str, quanto: float) -> np.ndarray:
 
 
 OPCOES = ["cortar", "aparar", "inverter", "tom", "tom_fixo", "velocidade", "graves", "agudos", "corta_graves",
-          "corta_agudos", "sujeira", "distancia", "sala", "misturar", "mono", "loop", "entrada", "saida", "volume", "lufs", "pico"]
+          "corta_agudos", "sujeira", "distancia", "sala", "misturar", "earshot", "mono", "loop", "entrada", "saida", "volume", "lufs", "pico"]
 
 
 def gravar(caminho: Path, x: np.ndarray) -> None:
@@ -190,15 +197,21 @@ def editar(entrada: Path, saida: Path, receita: dict, variacoes: int = 0, forcar
             r["agudos"] = round(r.get("agudos", 0) + float(rng.uniform(-2.5, 2.5)), 1)
             r["graves"] = round(r.get("graves", 0) + float(rng.uniform(-1.5, 1.5)), 1)
             trabalhos.append((saida.with_name(f"{saida.stem}_{i + 1}{saida.suffix}"), r))
-    ocupados = [str(s) for s, _ in trabalhos if s.exists()]
+    if any(s.resolve() == entrada.resolve() for s, _ in trabalhos):
+        raise ValueError("uma variação substituiria o original")
+    ocupados = [str(p) for s, _ in trabalhos for p in (s, s.with_suffix(".edicao.json")) if p.exists()]
     if ocupados and not forcar:
         raise ValueError(f"já existe {', '.join(ocupados)}. Use --forcar para gravar por cima")
     saida.parent.mkdir(parents=True, exist_ok=True)
     for destino, r in trabalhos:
         y = aplicar(x, r)
         gravar(destino, y)
+        ficha = {"origem": entrada.name, "mudancas": r}
+        if r.get("earshot"):
+            from .criar import COMMIT
+            ficha.update(earshot=COMMIT, semente=0, licenca="Mantém a licença da entrada. Fontes earshot CC0 segundo o autor.")
         destino.with_suffix(".edicao.json").write_text(
-            json.dumps({"origem": entrada.name, "mudancas": r}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            json.dumps(ficha, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"{destino.name} · {len(y) / TAXA:.2f} s · pico {20 * np.log10(pico_real(y) + 1e-9):.1f} dB · {r}")
         feitos.append(destino)
     return feitos

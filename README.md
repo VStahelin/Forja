@@ -51,6 +51,18 @@ Um clique em um cartão de modelo carrega a prévia e os metadados à direita. *
 
 **Forja Music** é um player com as músicas, vozes e efeitos dos jogos e do acervo. Busque ou filtre por tag, como taverna, calma ou Suno. Clique no nome de uma música para ver o detalhe: partitura, conferência e camadas, que ligam e desligam com ela tocando. **Andamento** mostra o que o agente está gerando naquele momento.
 
+## Sonoplastia e serviços locais
+
+O `npm start` inicia o painel e os visualizadores 2D e 3D. A biblioteca, o quadro de projetos, as imagens e a aba Music usam o servidor do painel. Os comandos de áudio executam o Python sob demanda e funcionam com o painel fechado. O [MCP de projetos](#agentes-via-mcp) é iniciado pelo cliente de agentes. O Blender e seu complemento são independentes.
+
+Após [instalar a Forja Music](forja-music/README.md#instalar), procure no acervo, [crie o efeito](forja-music/docs/criar-efeitos.md), [edite a gravação](forja-music/docs/sonoplastia.md) e [misture a cena](forja-music/docs/mesa.md). Os controles avançados ficam na linha de comando.
+
+```powershell
+npm run forge -- audio criar "a horse neighing" cavalo.wav
+npm run forge -- audio editar cavalo.wav patio.wav --earshot horse/trot -5 0.05 --pico -3
+npm run forge -- audio conferir patio.wav --sem-loop
+```
+
 ## Comandos para agentes
 
 A lista completa de skills, comandos e acervo está em [O que a Forja tem](AGENTS.md#o-que-a-forja-tem).

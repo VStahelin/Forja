@@ -16,6 +16,7 @@ from musica.conferir import conferir
 from musica.editar import aplicar, editar, gravar
 from musica.instrumentos import TAXA, Banco
 from musica.medieval import DANCAS, acompanhar, graus, percussao, segunda_voz
+from musica.mesa import abaixar_com, comprimir, misturar, montar
 from musica.midi import salvar
 from musica.partitura import ErroDePartitura
 from musica.registro import registrar
@@ -187,6 +188,113 @@ class Registro(unittest.TestCase):
             self.assertTrue(rec(**base, plano="grátis", pode_vender=False).exists())
             with self.assertRaisesRegex(ValueError, "já existe"):
                 rec(**base, plano="grátis", pode_vender=False)
+
+
+class Mesa(unittest.TestCase):
+    def setUp(self):
+        self.pasta = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        fala = np.vstack([np.zeros((TAXA, 1)), tom(300, 1), np.zeros((2 * TAXA, 1))])
+        for nome, x in {"fala": fala, "fundo": tom(150, 1, .1)}.items():
+            gravar(self.pasta / f"{nome}.wav", x)
+
+    def cena(self, **muda):
+        c = {"segundos": 4, "barramentos": {"musica": {"abaixa_com": "voz", "abaixa_db": 12}},
+             "faixas": [{"arquivo": "fala.wav", "barramento": "voz"},
+                        {"arquivo": "fundo.wav", "barramento": "musica", "ate": 4}]} | muda
+        p = self.pasta / "cena.json"
+        p.write_text(json.dumps(c), encoding="utf-8")
+        return p
+
+    def test_mistura_grava_pistas_e_cama_sem_voz(self):
+        feitos = {p.name for p in misturar(self.cena(lufs=-18), self.pasta / "s.wav")}
+        self.assertEqual(feitos, {"s.wav", "s__voz.wav", "s__musica.wav", "s__cama.wav"})
+        ficha = json.loads((self.pasta / "s.mesa.json").read_text(encoding="utf-8"))
+        self.assertAlmostEqual(ficha["lufs"], -18, delta=.5)
+        self.assertEqual(ficha["segundos"], 4)
+
+    def test_musica_abaixa_so_durante_a_fala(self):
+        pistas, _ = montar(json.loads(self.cena().read_text()), self.pasta)
+        m = abaixar_com(pistas["musica"], pistas["voz"], 12)
+        rms = lambda x, a: np.sqrt((x[int(a * TAXA):int((a + .3) * TAXA)] ** 2).mean())
+        self.assertAlmostEqual(20 * np.log10(rms(m, 1.5) / rms(pistas["musica"], 1.5)), -12, delta=1)
+        self.assertAlmostEqual(20 * np.log10(rms(m, .2) / rms(pistas["musica"], .2)), 0, delta=.5)
+
+    def test_compressor_segura_so_o_que_passa(self):
+        alto, baixo = np.repeat(tom(300, 1, .8), 2, axis=1), np.repeat(tom(300, 1, .01), 2, axis=1)
+        self.assertLess(np.abs(comprimir(alto, -20, 4)[TAXA // 2:]).max(), .4)
+        np.testing.assert_allclose(comprimir(baixo, -20, 4), baixo, atol=1e-6)
+
+    def test_erros_explicam(self):
+        with self.assertRaisesRegex(ValueError, "não achei"):
+            misturar(self.cena(faixas=[{"arquivo": "nada.wav"}], barramentos={}), self.pasta / "s.wav")
+        with self.assertRaisesRegex(ValueError, "fora da cena"):
+            misturar(self.cena(faixas=[{"arquivo": "fala.wav", "em": 9}], barramentos={}), self.pasta / "s.wav")
+        with self.assertRaisesRegex(ValueError, "campo desconhecido"):
+            misturar(self.cena(faixas=[{"arquivo": "fala.wav", "volumi": 9}], barramentos={}), self.pasta / "s.wav")
+
+
+    def test_edicao_relativa_e_ficha_protegida(self):
+        receita = self.cena(barramentos={}, faixas=[{"arquivo": "fala.wav",
+                            "edicao": {"misturar": [["fundo.wav", -6, 0]]}}])
+        saida = self.pasta / "teste.wav"
+        saida.with_suffix(".mesa.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "já existe"):
+            misturar(receita, saida)
+        self.assertFalse(saida.exists())
+
+
+class Efeitos(unittest.TestCase):
+    def test_variacoes_e_receitas(self):
+        from musica.criar import criar
+        pasta = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        pedido = "a book slamming shut"
+        arquivos = criar(pedido, pasta / "livro.wav", 2, 7)
+        self.assertEqual([p.name for p in arquivos], ["livro_1.wav", "livro_2.wav"])
+        for i, p in enumerate(arquivos):
+            ficha = json.loads(p.with_suffix(".criar.json").read_text(encoding="utf-8"))
+            self.assertEqual(ficha["pedido"], pedido)
+            self.assertEqual(ficha["som"], "book/shut")
+            self.assertEqual(ficha["semente"], 7 + i)
+            self.assertEqual(sf.info(p).samplerate, TAXA)
+        with self.assertRaisesRegex(ValueError, "já existe"):
+            criar(pedido, arquivos[0])
+
+
+class Sonoplastia(unittest.TestCase):
+    def setUp(self):
+        self.pasta = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.base = self.pasta / "base.wav"
+        gravar(self.base, tom(300, .25, .1))
+
+    def rodar(self, *args):
+        self.assertEqual(main(list(map(str, args))), 0)
+
+    def test_camada_com_atraso_e_repeticao(self):
+        antes = self.base.read_bytes()
+        a, b = self.pasta / "a.wav", self.pasta / "b.wav"
+        self.rodar("editar", self.base, a, "--earshot", "book/shut", -6, .4)
+        self.rodar("editar", self.base, b, "--receita", a.with_suffix(".edicao.json"))
+        self.assertEqual(antes, self.base.read_bytes())
+        self.assertEqual(a.read_bytes(), b.read_bytes())
+        x, taxa = sf.read(a)
+        self.assertTrue(np.any(x[int(.4 * taxa):]))
+        self.assertFalse(np.any(x[int(.3 * taxa):int(.39 * taxa)]))
+
+    def test_modelo_reutilizavel(self):
+        a, b = self.pasta / "a.wav", self.pasta / "b.wav"
+        self.rodar("remodelar", self.base, a, "--tipo", "spectral", "--ajuste", "length", 1.1)
+        self.rodar("remodelar", a.with_suffix(".modelo.json"), b, "--ajuste", "length", 1.1)
+        self.assertEqual(a.read_bytes(), b.read_bytes())
+        from musica.sonoplastia import comparar
+        self.assertAlmostEqual(comparar(a, b)["mel_db"], 0, places=3)
+
+    def test_construir_por_partes(self):
+        a, b = self.pasta / "a.wav", self.pasta / "b.wav"
+        self.rodar("construir", "closing a book", a, "--parte", "a book shutting", "--parte", "cloth rustling")
+        receita = a.with_suffix(".recipe.json")
+        self.assertGreaterEqual(len(json.loads(receita.read_text(encoding="utf-8"))["layers"]), 2)
+        self.rodar("construir", "closing a book", b, "--receita", receita)
+        self.assertEqual(a.read_bytes(), b.read_bytes())
 
 
 if __name__ == "__main__":

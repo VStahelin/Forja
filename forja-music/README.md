@@ -14,7 +14,13 @@ npm run forge -- audio tocar medieval-runner taverna_de_corvalto
 
 No Linux e no Mac, use `python3.12` no lugar de `py -3.12`. Os instrumentos já vêm no repositório. Uma música de um minuto leva cerca de 10 segundos para gerar, só com o processador.
 
-### Voz local (opcional)
+O [criador de efeitos](docs/criar-efeitos.md) usa `soxr` e `numba` do requirements. O [earshot](externos/earshot/ORIGEM.md) vem no repositório sob [licença MIT](externos/earshot/LICENSE), com créditos das fontes CC0. Não instale o pacote homônimo do PyPI. A geração local dispensa modelos de escuta. A [mesa de som](docs/mesa.md) usa as dependências originais.
+
+## Sonoplastia
+
+Para [sonoplastia por código](docs/sonoplastia.md), use `editar --earshot` sobre gravações, `remodelar` para ressíntese, `construir` para efeitos compostos e `comparar` para medir diferenças. A escuta de `analisar` exige modelos opcionais locais.
+
+## Voz local (opcional)
 
 ```powershell
 py -3.12 -m pip install -r forja-music/requirements-voz.txt

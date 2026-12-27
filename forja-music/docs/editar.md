@@ -31,3 +31,5 @@ npm run forge -- audio editar outro.ogg novo.ogg --receita saida.edicao.json
 - `--tom` passa bem até uns 7 semitons. `--tom-fixo` e `--velocidade` começam a borrar antes, principalmente em batida seca.
 - O som mudado herda a licença do original.
 - Efeito que muda durante a partida, como abafar embaixo d'água, continua no jogo. Aqui entra o que é sempre igual.
+
+Para [sonoplastia por código](sonoplastia.md), use `editar --earshot` sobre gravações, `remodelar` para ressíntese, `construir` para efeitos compostos e `comparar` para medir diferenças. A escuta de `analisar` exige modelos opcionais locais.

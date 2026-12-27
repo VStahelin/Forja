@@ -139,6 +139,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_parser("instrumentos", help="instrumentos, extensão e articulações")
     c = s.add_parser("conferir", help="mede volume, pico, silêncio e emenda de qualquer OGG ou WAV")
     c.add_argument("arquivos", nargs="+", type=Path); c.add_argument("--sem-loop", action="store_true")
+    c.add_argument("--camada", action="store_true", help="permite pausas longas em barramentos isolados")
     c = s.add_parser("editar", help="muda um áudio pronto e grava em outro arquivo")
     c.add_argument("entrada", type=Path); c.add_argument("saida", type=Path)
     c.add_argument("--receita", type=Path, help="JSON com as mudanças, no lugar das opções")
@@ -146,10 +147,43 @@ def main(argv: list[str] | None = None) -> int:
     for o in ("tom", "tom-fixo", "velocidade", "graves", "agudos", "corta-graves", "corta-agudos", "sujeira", "distancia", "loop", "entrada-s", "saida-s", "volume", "lufs", "pico"):
         c.add_argument(f"--{o}", type=float)
     c.add_argument("--sala", nargs=2, metavar=("NOME", "QUANTO"))
+    c.add_argument("--earshot", nargs=3, action="append", metavar=("SOM", "DB", "ATRASO"),
+                   help="sobrepõe um ID do catálogo, por exemplo horse/trot -6 0.2")
     c.add_argument("--misturar", nargs=3, action="append", metavar=("ARQUIVO", "DB", "ATRASO"))
     for o in ("aparar", "inverter", "mono", "forcar"):
         c.add_argument(f"--{o}", action="store_true")
     c.add_argument("--variacoes", type=int, default=0, help="quantas versões levemente diferentes")
+    c = s.add_parser("criar", help="cria efeitos locais por pedido em inglês ou pesquisa o catálogo")
+    c.add_argument("pedido", nargs="?")
+    c.add_argument("saida", type=Path, nargs="?")
+    c.add_argument("--procurar")
+    c.add_argument("--variacoes", type=int, default=1)
+    c.add_argument("--semente", type=int, default=0)
+    c.add_argument("--forcar", action="store_true")
+    c = s.add_parser("construir", help="compõe um efeito local com partes ou receita do earshot")
+    c.add_argument("pedido")
+    c.add_argument("saida", type=Path)
+    c.add_argument("--parte", action="append")
+    c.add_argument("--receita", type=Path)
+    c.add_argument("--rodadas", type=int, default=0)
+    c.add_argument("--semente", type=int, default=0)
+    c.add_argument("--forcar", action="store_true")
+    c = s.add_parser("remodelar", help="extrai um modelo de uma gravação e ressintetiza o efeito")
+    c.add_argument("entrada", type=Path)
+    c.add_argument("saida", type=Path)
+    c.add_argument("--completo", action="store_true", help="usa o ajuste mais demorado do earshot")
+    c.add_argument("--tipo", choices=["auto", "modal", "spectral", "gesture", "sines", "hybrid"], default="auto")
+    c.add_argument("--ajuste", nargs=2, action="append", metavar=("CONTROLE", "VALOR"))
+    c.add_argument("--semente", type=int, default=0)
+    c.add_argument("--forcar", action="store_true")
+    c = s.add_parser("comparar", help="mede as diferenças acústicas entre dois sons")
+    c.add_argument("original", type=Path)
+    c.add_argument("versao", type=Path)
+    c = s.add_parser("analisar", help="descreve um som ou compara com texto usando modelos locais opcionais")
+    c.add_argument("entrada", type=Path)
+    c.add_argument("--pedido")
+    c = s.add_parser("mesa", help="mistura vozes, efeitos, ambiente e música de uma cena, por uma receita .json")
+    c.add_argument("receita", type=Path); c.add_argument("saida", type=Path); c.add_argument("--forcar", action="store_true")
     c = s.add_parser("falar", help="fala um texto ou uma ficha .json de direção com a IA local e guarda a receita")
     c.add_argument("texto"); c.add_argument("saida", type=Path)
     c.add_argument("--personagem"); c.add_argument("--voz"); c.add_argument("--idioma"); c.add_argument("--velocidade", type=float)
@@ -211,7 +245,7 @@ def _executar(a, andamento) -> int:
             from .conferir import conferir
             ruins = 0
             for f in a.arquivos:
-                l = conferir(f, loop=not a.sem_loop)
+                l = conferir(f, loop=not a.sem_loop, camada=a.camada)
                 ruins += bool(l["falhas"])
                 print(f"{'FALHOU' if l['falhas'] else 'OK    '} {l['arquivo']} · {l['medidas']} {'; '.join(l['falhas'])}")
             return 1 if ruins else 0
@@ -230,6 +264,31 @@ def _executar(a, andamento) -> int:
             feitas = atuar(a.lote, a.saida)
             ruins = [i for i, f in feitas.items() if (max(t["acerto"] or 0 for t in f["tomadas"])) < .8]
             print(f"{len(feitas)} falas em {a.saida}" + (f". Confira as palavras de: {', '.join(ruins)}" if ruins else ""))
+        elif a.acao == "criar":
+            from .criar import criar, procurar
+            if a.procurar is not None:
+                if a.pedido or a.saida or not a.procurar.strip():
+                    raise ValueError('use criar --procurar "termo em inglês"')
+                procurar(a.procurar)
+            elif a.pedido and a.saida:
+                criar(a.pedido, a.saida, a.variacoes, a.semente, a.forcar)
+            else:
+                raise ValueError('use criar "pedido em inglês" saida.wav ou criar --procurar "termo"')
+        elif a.acao == "construir":
+            from .sonoplastia import construir
+            construir(a)
+        elif a.acao == "remodelar":
+            from .sonoplastia import remodelar
+            remodelar(a)
+        elif a.acao == "comparar":
+            from .sonoplastia import comparar
+            comparar(a.original, a.versao)
+        elif a.acao == "analisar":
+            from .sonoplastia import analisar
+            analisar(a)
+        elif a.acao == "mesa":
+            from .mesa import misturar
+            misturar(a.receita, a.saida, a.forcar)
         elif a.acao == "falar":
             from .editar import gravar
             from .voz import falar_ia
