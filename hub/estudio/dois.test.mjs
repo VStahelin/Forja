@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {file} from '../catalogo/apoio.mjs';
-import {png,xadrez} from './acervo.mjs';
+import {png,wav,xadrez} from './acervo.mjs';
 import {cenario} from './cenario.mjs';
 
 const D='generated/projects/medieval-runner/2d/',A=D+'assets/';
@@ -99,5 +99,24 @@ test('UI-11 exportar pela aba, vizinhos, disco, pastas e atualização sozinha',
   await page.faz('branches');assert.equal(await arvore.locator(`[data-do="folder:${A}fx/claro"]`).count(),1);
   await page.reload();await page.locator('.arvore').waitFor();assert.match(await page.hash(),/pasta=/);
   assert.ok((await readFile(join(run.library,A+'fx/nova.png'))).length);
+  assert.deepEqual(problemas,[]);
+});
+
+test('UI-11 suavização desligada por padrão e peças de todos os projetos',{timeout:60000},async t=>{
+  const {abrir,problemas}=await cenario(t,async run=>{await file(run.library,'generated/projects/penumbra/2d/assets/gelo.png',xadrez(8,[90,120,200],[40,60,120]));await file(run.library,'generated/projects/penumbra/audio/assets/vento/vento.wav',wav(1,.1));});
+  const page=await abrir('#/p/medieval-runner/2d');await page.titulo('Forja 2D');await page.locator('.prancha canvas').waitFor();
+  const borrao=()=>page.locator('.prancha').evaluate(e=>e.style.filter);
+  await page.locator('[data-aba=visual]').click();assert.equal(await borrao(),'');
+  await page.locator('.painel').getByText('Suavizado',{exact:true}).click();assert.equal(await borrao(),'blur(1.2px)');
+  await page.getByRole('slider',{name:'Força'}).fill('3');assert.equal(await borrao(),'blur(3px)');
+  await page.locator('.painel').getByText('Automático',{exact:true}).click();assert.equal(await borrao(),'');
+  // Por padrão só o projeto ativo. No escopo de todos, cada peça diz de onde é e não aceita comandos aqui.
+  const gelo=page.locator('.tile',{hasText:'gelo'});assert.equal(await gelo.count(),0);
+  await page.selectOption('#source','all');await gelo.waitFor();assert.match(await gelo.innerText(),/Penumbra/i);assert.match(await page.hash(),/origem=todos/);
+  await gelo.click();await page.locator('.details h2',{hasText:'gelo'}).waitFor({state:'attached'});await page.locator('[data-aba=gerar]').click();
+  assert.equal(await page.locator('.painel button.primary').count(),0);
+  await page.locator('[data-aba=arquivo]').click();await page.faz('home');await page.waitForFunction(()=>location.hash.startsWith('#/p/penumbra/2d'));await page.locator('.details h2',{hasText:'gelo'}).waitFor({state:'attached'});
+  await page.goto(page.url().replace(/#.*/,'#/p/medieval-runner/music?origem=todos'));await page.titulo('Music');await page.locator('.tile',{hasText:'vento'}).waitFor();
+  await page.faz('ops');assert.match(await page.innerText('#modal'),/Músicas de referência[\s\S]*batalha[\s\S]*LUFS/i);
   assert.deepEqual(problemas,[]);
 });

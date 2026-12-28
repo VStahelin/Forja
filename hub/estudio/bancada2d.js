@@ -1,6 +1,6 @@
 // Palco e inspetor de imagem: Forja 2D, Imagens e a prévia da Biblioteca.
 import { abrirImagem, recortar } from './midia.js';
-import { h, bloco, botao, ficha, chave, escolha, segmentos, campoNumero, numero } from './ui.js';
+import { h, bloco, botao, ficha, chave, escolha, segmentos, campoNumero, numero, regua as reguaDe } from './ui.js';
 
 export const abas2d = [['visual', 'Visual'], ['quadros', 'Quadros'], ['gerar', 'Gerar'], ['arquivo', 'Arquivo']];
 export const fundos2d = [['quadriculado', 'Quadriculado'], ['escuro', 'Escuro'], ['claro', 'Claro'], ['preto', 'Preto']];
@@ -54,7 +54,8 @@ export async function montar2d({ alvo, pe, barra, abas, corpo, ctx, opcoes }) {
     y = lim(y, alvo.clientHeight, a);
     const px = Math.round((alvo.clientWidth - w) / 2 + x), py = Math.round((alvo.clientHeight - a) / 2 + y);
     Object.assign(prancha.style, { width: w + 'px', height: a + 'px', transform: `translate(${px}px,${py}px)` });
-    const nitido = opcoes.filtro === 'nitido' || ampliacao >= 1;
+    const suave = opcoes.filtro === 'suave', nitido = !suave && (opcoes.filtro === 'nitido' || ampliacao >= 1);
+    prancha.style.filter = suave ? `blur(${opcoes.suavidade || 1.2}px)` : '';
     alvo.style.setProperty('--nitidez', nitido ? 'pixelated' : 'auto');
     alvo.classList.toggle('repetida', Boolean(opcoes.repetir));
     Object.assign(alvo.style, { backgroundSize: opcoes.repetir ? `${w}px ${a}px` : '', backgroundPosition: opcoes.repetir ? `${px}px ${py}px` : '' });
@@ -194,7 +195,8 @@ export async function montar2d({ alvo, pe, barra, abas, corpo, ctx, opcoes }) {
       corpo.replaceChildren(
         bloco('Zoom', h('label', { class: 'campo regua' }, h('span', {}, 'Tamanho', valor), regua), niveis),
         bloco('Fundo', segmentos('Fundo', fundos2d, opcoes.fundo || 'quadriculado', (v) => { opcoes.fundo = v; posicionar(); guardar(); })),
-        bloco('Pixels', segmentos('Filtro', [['auto', 'Automático'], ['nitido', 'Sempre nítido']], opcoes.filtro || 'auto', (v) => { opcoes.filtro = v; posicionar(); guardar(); }), h('p', { class: 'nota' }, 'No automático, a imagem reduzida é suavizada e a ampliada fica nítida.'),
+        bloco('Pixels', segmentos('Filtro', [['auto', 'Automático'], ['nitido', 'Sempre nítido'], ['suave', 'Suavizado']], opcoes.filtro || 'auto', (v) => { opcoes.filtro = v; posicionar(); guardar(); mostrar(); }),
+          opcoes.filtro === 'suave' ? reguaDe('Força', { min: 1, max: 6, step: 0.2, valor: opcoes.suavidade || 1.2, mudar: (v) => { opcoes.suavidade = v; posicionar(); }, fim: guardar }) : '', h('p', { class: 'nota' }, 'No automático, a imagem reduzida é suavizada e a ampliada fica nítida.'),
           chave('Grade', opcoes.grade, (v) => { opcoes.grade = v; posicionar(); guardar(); }),
           h('label', { class: 'campo' }, h('span', {}, 'Espaço da grade em pixels'), campoNumero('Espaço da grade em pixels', opcoes.passo || 1, { passo: 1, min: 1, mudar: (v) => { opcoes.passo = Math.round(v); posicionar(); guardar(); } })),
           h('p', { class: 'nota' }, 'A grade aparece quando cada quadrado tem pelo menos 4 pontos na tela.')),

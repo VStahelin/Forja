@@ -9,6 +9,8 @@ const demo = location.protocol === 'file:' || location.search === '?demo';
 const base = new URL('.', document.currentScript.src).href;
 let studio, acervo='', registry=[], mode='Leitura', panel=''
 const activeProject = () => registry.find(item => item.projectId === project)
+// Peça de outro projeto aparece só para ver. Os comandos valem no projeto dela.
+const foreign = (f) => Boolean(f?.project && f.project !== project);
 const canEdit = () => Boolean(studio && project && activeProject()?.state!=='archived')
 // Projeto sem cadastro tem o ID como nome.
 const displayName = id=>{const name=registry.find(item=>item.projectId===id)?.name;return name&&name!==id?name:pretty(id)}
@@ -26,7 +28,7 @@ const slugs = { projects: 'projetos', library: 'biblioteca', sprite: '2d', cube:
 const pageOf = Object.fromEntries(Object.entries(slugs).map(([k, v]) => [v, k]));
 const oldLinks = { '2d': 'sprite', '3d': 'cube', audio: 'music', music: 'music', imagens: 'image', projetos: 'board', kanban: 'board' };
 const kindSlugs = { sprite: '2d', cube: '3d', music: 'audio', image: 'imagem', file: 'outros' };
-const sources = { both: 'com-comuns', common: 'comuns' };
+const sources = { both: 'com-comuns', common: 'comuns', all: 'todos' };
 const known = (map, value) => Object.keys(map).find((k) => map[k] === value) || '';
 const labels = { sprite: '2D', cube: '3D', music: 'Áudio', image: 'Imagens', file: 'Outros' };
 const btn = (action, glyph, label = '', title = label, cls = '') =>
@@ -504,7 +506,7 @@ async function load(preferred) {
 // Adapters get a snapshot of the owner. Late responses may never redirect writes.
 function bindings() {
  const owner=project
- return {owner,page,drafts,saved:()=>{stale=true},leaveKey:(key,label)=>{dirty={key,label}},watchOperations,signal:controller.signal,entry:chosen,registry,entries,source:state.source,edit:canEdit(),
+ return {owner,page,drafts,saved:()=>{stale=true},leaveKey:(key,label)=>{dirty={key,label}},watchOperations,signal:controller.signal,entry:chosen,registry,entries,source:state.source,edit:canEdit()&&!foreign(chosen),
    toast,record,load,btn,html,icon,options,pretty,openDialog,empty,matches,displayName,
    reload:async(id)=>{if(owner===project)await load(id||owner)}
  }
@@ -595,7 +597,7 @@ function folderOf(f) {
   return segments.slice(0, f.project ? 6 : 2).join('/');
 }
 const dirOf = (f) => f.path.slice(0, f.path.lastIndexOf('/'));
-const folderName = (path) => path.split('/').slice(path.startsWith('generated/') ? 3 : 0).filter((s) => s !== 'assets').join(' / ');
+const folderName = (path) => path.split('/').slice(path.startsWith('generated/') ? (state.source === 'all' ? 2 : 3) : 0).filter((s) => s !== 'assets').join(' / ');
 // Pastas em árvore. Um degrau que só tem uma pasta dentro aparece junto dela.
 const hasTree = () => tally.size > 1 || (tally.size === 1 && Boolean(state.q || state.folder));
 function tree() {
@@ -656,11 +658,11 @@ function soundOf(f) {
 const inMusic = (f) => Boolean(songOf(f)) || (f.kind === 'music' && !(sounds.owner === project && sounds.partes.has(f.path)) && !/^Sounds\/versilian_instrumentos\//.test(f.path));
 async function readSounds() {
   if (!studio || !project) return false;
-  const owner = project, data = await fetch('/api/audio?project=' + encodeURIComponent(owner)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const owner = project, all = state.source === 'all', data = await fetch('/api/audio' + (all ? '' : '?project=' + encodeURIComponent(owner))).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (!data || owner !== project) return false;
-  const mark = owner + JSON.stringify([data.projetos, data.historico.map((r) => [r.id, r.estado, r.etapa])]);
+  const mark = owner + all + JSON.stringify([data.projetos, data.historico.map((r) => [r.id, r.estado, r.etapa])]);
   if (mark === sounds.mark) return false;
-  sounds = { data, owner, mark, ...music.indexar(data, owner) };
+  sounds = { data, owner, all, mark, ...music.indexar(data) };
   for (const f of entries) described.delete(f);
   return true;
 }
@@ -696,7 +698,7 @@ function tagBar() {
 function filtered() {
   const scoped = entries.filter(
     (f) =>
-      (f.project === project ? state.source !== 'common' : !f.project && state.source !== 'own') &&
+      (state.source === 'all' || (f.project === project ? state.source !== 'common' : !f.project && state.source !== 'own')) &&
       (page === 'library'
         ? (state.aux || f.kind !== 'file') && (!state.kind || state.kind === f.kind)
         : page === 'music' && music ? inMusic(f) && (!state.audioKind || soundOf(f).tipo === state.audioKind) && [...(state.tags ??= new Set())].every((t) => soundOf(f).tags.includes(t))
@@ -1003,6 +1005,7 @@ function draw() {
      ['own', 'Projeto'],
      ['both', 'Projeto + comuns'],
      ['common', 'Só comuns'],
+     ...(ids.length > 1 ? [['all', 'Todos os projetos']] : []),
    ],
    state.source,
  )}</select>
@@ -1046,7 +1049,7 @@ function draw() {
         )) +
     footer();
   if (page === 'cube' && studio) pendingModels();
-  if (page === 'music' && sounds.owner !== project) watchSounds();
+  if (page === 'music' && (sounds.owner !== project || sounds.all !== (state.source === 'all'))) watchSounds();
   if (!chosen) return dropList();
   $('[data-do=thumbs]').hidden = true;
   if (!lib) mountDivider();
@@ -1126,7 +1129,7 @@ function tile(f) {
   const song = music && page === 'music' ? songOf(f) : null, seal = song && music.selo(song), length = song && soundOf(f).segundos;
   const face = `<button data-do="pick:${f.index}" title="${html(f.path)}" aria-pressed="${f === chosen}" class="tile">
  <div class="thumb">${poster(f)}${starred.has(keyFor(f)) ? starMark : ''}</div>
- <div class="caption"><strong>${html(nameOf(f))}</strong><small>${!f.project ? 'Comum · ' : ''}${html(f.format.toUpperCase())} · ${length ? Math.floor(length / 60) + ':' + String(Math.floor(length % 60)).padStart(2, '0') : size(f.size)}</small>${seal ? `<em class="selo ${seal[0]}">${html(seal[1])}</em>` : ''}</div></button>`;
+ <div class="caption"><strong>${html(nameOf(f))}</strong><small>${!f.project ? 'Comum · ' : state.source === 'all' ? html(displayName(f.project)) + ' · ' : ''}${html(f.format.toUpperCase())} · ${length ? Math.floor(length / 60) + ':' + String(Math.floor(length % 60)).padStart(2, '0') : size(f.size)}</small>${seal ? `<em class="selo ${seal[0]}">${html(seal[1])}</em>` : ''}</div></button>`;
   if (!playable(f)) return face;
   const on = player?.chave === f.path && player.tocando;
   return `<div class="par">${face}${btn('play:' + f.index, on ? 'pause' : 'play', '', (on ? 'Pausar ' : 'Tocar ') + nameOf(f), 'tocar')}</div>`;
@@ -1157,6 +1160,7 @@ function inspector(f, lib) {
  <div class="details" id="ficha"><h2>${html(nameOf(f))}</h2><div class="sub">${html(labels[f.kind])} · ${pretty(f.project)}</div>
  ${lib && isPicture(f) && !demo ? `<div class="actions">${btn('backdrop', 'layers', 'Trocar fundo')}${btn('repeat', 'reset', 'Repetir textura')}</div>` : ''}
  ${lib && f.kind !== 'file' ? btn('open', 'arrow', 'Abrir em ' + nav[f.kind], undefined, 'primary wide') : ''}
+ ${foreign(f) ? btn('home', 'arrow', 'Abrir no projeto ' + displayName(f.project), undefined, 'wide') : ''}
  <h3>Propriedades</h3><dl>${field('Formato', f.format.toUpperCase())}${field('Tamanho', size(f.size))}${field('Origem', pretty(f.project))}${field('Alterado em', new Date(f.mtime).toLocaleDateString('pt-BR'))}</dl>
  <div id="meta"></div><h3>Caminho</h3><code>${html(f.path)}</code>
  <div class="actions">${btn('copy', 'file', 'Copiar caminho')}${acervo ? btn('copyDisk', 'file', 'Copiar caminho do disco') : ''}${demo ? '' : `<a class="btn" download href="${html(f.url)}?download=1">Baixar</a>`}</div>
@@ -1211,7 +1215,7 @@ let musicViewer, player;
 // Uma faixa por música, com as camadas dela quando existirem.
 function trackOf(f) {
   const song = songOf(f), about = soundOf(f), stamp = (url, mark) => url + '?v=' + Math.round(mark);
-  return { chave: f.path, titulo: about.titulo, detalhe: [song ? displayName(project) : f.project ? displayName(f.project) : 'Acervo comum', ...about.tags.slice(0, 2)].join(' · '), tipo: about.tipo, url: stamp(f.url, f.mtime), camadas: song?.camadas.map((c) => ({ nome: c.nome, url: stamp(c.url, song.feito) })) || [] };
+  return { chave: f.path, titulo: about.titulo, detalhe: [f.project ? displayName(f.project) : 'Acervo comum', ...about.tags.slice(0, 2)].join(' · '), tipo: about.tipo, url: stamp(f.url, f.mtime), camadas: song?.camadas.map((c) => ({ nome: c.nome, url: stamp(c.url, song.feito) })) || [] };
 }
 const playSound = (f) => player.tocar(trackOf(f), items.includes(f) ? items.filter(playable).slice(0, 2000).map(trackOf) : [trackOf(f)]);
 function stopSound() {
@@ -1251,7 +1255,7 @@ async function mountMusic(target, f, signal) {
   const viewer = await music.montarMusica({
     alvo: target, pe: lib ? $('#miniTempo') : $('.stagefoot'), abas: $('.abas'), corpo: lib ? null : $('.painel'), opcoes: (state.som ??= {}),
     ctx: {
-      entry: f, musica: lib ? undefined : song, signal, icon, toast, tocador: player, tocar: playSound, owner: project, edit: canEdit(), arquivo: $('#ficha'), record,
+      entry: f, musica: lib ? undefined : song, signal, icon, toast, tocador: player, tocar: playSound, owner: project, edit: canEdit() && !foreign(f), arquivo: $('#ficha'), record,
       guardar: () => syncAddress(false), copiar: copyText, comando: (command) => studio.command(command, watchOperations), nova: () => studio.action('job', '', bindings()),
       reler: async () => {
         await refreshQuietly();
@@ -1270,7 +1274,7 @@ async function mountPicture(target, f, signal) {
   const viewer = await montar2d({
     alvo: target, pe: lib ? $('#miniTempo') : $('.stagefoot'), barra: lib ? null : $('.stage .toolbar'), abas: $('.abas'), corpo: lib ? null : $('.painel'), opcoes,
     ctx: {
-      entry: f, entries, signal, icon, toast, owner: project, nome: nameOf(f), edit: canEdit(), arquivo: $('#ficha'), record, gerador: Boolean(studio) && page === 'sprite',
+      entry: f, entries, signal, icon, toast, owner: project, nome: nameOf(f), edit: canEdit() && !foreign(f), arquivo: $('#ficha'), record, gerador: Boolean(studio) && page === 'sprite',
       guardar: () => {
         if (lib) return;
         const { zoom, fundo, filtro, repetir, grade, passo, ciclo } = opcoes;
@@ -1303,7 +1307,7 @@ async function mountModel(target, f, signal) {
       ...refs,
       opcoes: (here.modelo ??= {}),
       ctx: {
-        entry: f, entries, signal, icon, toast, owner: project, nome: nameOf(f), edit: canEdit(), arquivo: $('#ficha'), record,
+        entry: f, entries, signal, icon, toast, owner: project, nome: nameOf(f), edit: canEdit() && !foreign(f), arquivo: $('#ficha'), record,
         guardar: () => syncAddress(false),
         abrirArquivo: (file) => change('cube', project, file),
         reler: refreshQuietly,
@@ -1537,7 +1541,7 @@ document.addEventListener('click', async (e) => {
       'Operações da sessão',
       (running.length ? `<h3>Comandos</h3>${running.map((o) => `<div class="log" data-state="${o.state}"><small>${new Date(o.started).toLocaleTimeString('pt-BR')} · ${{ running: 'Em andamento', done: 'Concluído', failed: 'Falhou' }[o.state]}</small>${html(operationName(o))}${o.state === 'failed' && o.message ? `<pre>${html(o.message)}</pre>` : ''}</div>`).join('')}<h3>Nesta janela</h3>` : '') + op
         .map((o) => `<div class="log"><small>${o.time} · ${pretty(o.owner)}</small>${html(o.text)}</div>`)
-        .join('') + (sounds.owner === project && music.ultimas(sounds.data, project).length ? '<h3>Gerações de áudio</h3>' + music.ultimas(sounds.data, project).map((o) => `<div class="log" data-state="${o.estado}"><small>${new Date(o.quando).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })} · ${html(o.detalhe)}</small>${html(o.titulo)}${o.erro ? `<pre>${html(o.erro)}</pre>` : ''}</div>`).join('') : '') + (studio ? '' : btn('error', 'info', 'Simular erro de leitura')),
+        .join('') + (sounds.owner === project && music.ultimas(sounds.data, project).length ? '<h3>Gerações de áudio</h3>' + music.ultimas(sounds.data, project).map((o) => `<div class="log" data-state="${o.estado}"><small>${new Date(o.quando).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })} · ${html(o.detalhe)}</small>${html(o.titulo)}${o.erro ? `<pre>${html(o.erro)}</pre>` : ''}</div>`).join('') : '') + (sounds.owner === project && page === 'music' ? '<h3>Músicas de referência</h3>' + music.referencia(sounds.data).map(([n, t]) => `<div class="log"><small>${html(t)}</small>${html(n)}</div>`).join('') : '') + (studio ? '' : btn('error', 'info', 'Simular erro de leitura')),
     );
   if (a === 'error') {
     $('#modal').close();
@@ -1558,6 +1562,7 @@ document.addEventListener('click', async (e) => {
   if (a === 'open' || a === 'locate')
     return change(a === 'open' ? viewOf(chosen) : 'library', project, chosen);
   if (a === 'play') return playSound(entries[Number(v)]);
+  if (a === 'home') return change(page, chosen.project, chosen);
   if (a === 'peer') return pick(entries[Number(v)]);
   if (a === 'copy') return copyText(chosen.path, 'Caminho copiado');
   if (a === 'copyDisk') return copyText(acervo.includes('\\') ? (acervo + '/' + chosen.path).replaceAll('/', '\\') : acervo + '/' + chosen.path, 'Caminho do disco copiado');

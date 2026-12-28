@@ -1,6 +1,6 @@
 import { createJobs, body } from './runtime/jobs.mjs';
 import { randomUUID } from 'node:crypto';
-import { createReadStream } from 'node:fs';
+import { createReadStream, readdirSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { lstat, mkdir, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -22,17 +22,7 @@ import { forge3d, idPattern, launch, library, projects, raizUnica } from './work
 const ui = fileURLToPath(new URL('./ui/', import.meta.url)), estudio = fileURLToPath(new URL('./estudio/', import.meta.url));
 const files = {
   '/estudio/': [join(estudio, 'index.html'), 'text/html'],
-  '/estudio/app.js': [join(estudio, 'app.js'), 'text/javascript'],
-  '/estudio/arte.js': [join(estudio, 'arte.js'), 'text/javascript'],
-  '/estudio/operacoes.js': [join(estudio, 'operacoes.js'), 'text/javascript'],
-  '/estudio/ui.js': [join(estudio, 'ui.js'), 'text/javascript'],
-  '/estudio/cena3d.js': [join(estudio, 'cena3d.js'), 'text/javascript'],
-  '/estudio/paineis3d.js': [join(estudio, 'paineis3d.js'), 'text/javascript'],
-  '/estudio/midia.js': [join(estudio, 'midia.js'), 'text/javascript'],
-  '/estudio/bancada2d.js': [join(estudio, 'bancada2d.js'), 'text/javascript'],
-  '/estudio/tocador.js': [join(estudio, 'tocador.js'), 'text/javascript'],
-  '/estudio/musica.js': [join(estudio, 'musica.js'), 'text/javascript'],
-  '/estudio/estilo.css': [join(estudio, 'estilo.css'), 'text/css'],
+  ...Object.fromEntries(readdirSync(estudio).filter(n => /^[\w-]+\.(js|css)$/.test(n)).map(n => ['/estudio/' + n, [join(estudio, n), n.endsWith('.js') ? 'text/javascript' : 'text/css']])),
   '/kanban.js': [join(ui, 'kanban.js'), 'text/javascript'],
   '/kanban.css': [join(ui, 'kanban.css'), 'text/css'],
   '/vendor/markdown-it.min.js': [join(ui, '../../node_modules/markdown-it/dist/markdown-it.min.js'), 'text/javascript'],

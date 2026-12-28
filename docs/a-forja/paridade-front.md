@@ -108,7 +108,7 @@ Recomendo não trazer: o filtro Blur do 2D, a lista com todos os projetos mistur
 | Outros arquivos da mesma pasta no inspetor | Só na tela antiga | 2D, inspetor › Arquivo |  | Feita |
 | Fundo quadriculado, escuro, claro e preto | Parcial | 2D, inspetor › Visual | Só quadriculado ou nada | Feita |
 | Filtro Auto e Nítido | Só na tela antiga | 2D, inspetor › Visual |  | Feita |
-| Filtro Blur | Só na tela antiga | Sugiro não trazer | Embaça a imagem de propósito, sem medir nada | Decisão do Vitor |
+| Filtro Blur | Só na tela antiga | Inspetor › Visual, Suavizado | Desligado por padrão, com força ajustável. Vitor escolheu trazer em 28/12 | Feita |
 | Zoom por botões | Nativa | Barra do palco |  | Mantida |
 | Zoom com régua, roda, valores de 10% a 800% e ajustar | Parcial | Barra do palco | Há só dobro, metade e ajustar | Feita |
 | Arrastar a imagem e centralizar | Só na tela antiga | Palco |  | Feita |
@@ -131,21 +131,21 @@ Recomendo não trazer: o filtro Blur do 2D, a lista com todos os projetos mistur
 | Categorias | Nativa | Filtros | Menu em vez de abas | Mantida |
 | Pasta ou pacote, formato e ordem | Nativa | Filtros |  | Mantida |
 | Origem: comuns, projeto ou os dois | Nativa | Barra da área |  | Mantida |
-| Ver peças de todos os projetos misturadas | Perdida | Sugiro não trazer | O isolamento por projeto foi uma das sete regras aprovadas | Decisão do Vitor |
+| Ver peças de todos os projetos misturadas | Perdida | Origem › Todos os projetos | É opção do seletor e cada peça mostra o projeto. Comandos só no projeto da peça. Vitor escolheu trazer em 28/12 | Feita |
 | Grade e lista | Nativa | Barra da área |  | Mantida |
 | Lembrar categoria e modo ao voltar outro dia | Parcial | Barra da área | Lembra só enquanto a aba existe | A fazer |
 | Arquivos auxiliares | Nativa | Filtros |  | Mantida |
 | Rolagem que carrega mais | Nativa | Lista |  | Mantida |
 | Juntar formatos repetidos do mesmo modelo | Parcial | Lista | Mostra cada arquivo. Falta escolher o formato preferido | A fazer |
 | Metadados de imagem, som e modelo | Nativa | Inspetor |  | Mantida |
-| Quem fala, nas vozes | Perdida | Inspetor | A linha Voz não foi levada | A fazer |
-| Canais escritos como Mono ou Estéreo | Parcial | Inspetor | Aparece só o número | A fazer |
+| Quem fala, nas vozes | Perdida | Inspetor | A linha Voz não foi levada | Feita |
+| Canais escritos como Mono ou Estéreo | Parcial | Inspetor | Aparece só o número | Feita |
 | Dependências e recurso Godot | Nativa | Inspetor |  | Mantida |
 | Prévia de texto | Nativa | Inspetor |  | Mantida |
 | Aviso de prévia de texto cortada | Perdida | Inspetor |  | A fazer |
 | Forma de onda | Nativa | Inspetor |  | Mantida |
-| Tocar direto na linha da lista | Perdida | Lista | Hoje precisa abrir a peça | A fazer |
-| Som que segue tocando ao trocar de peça ou de área | Perdida | Tocador no rodapé | Provado: ao sair, zero sons tocando. Só para ao trocar de projeto | A fazer |
+| Tocar direto na linha da lista | Perdida | Lista | Hoje precisa abrir a peça | Feita |
+| Som que segue tocando ao trocar de peça ou de área | Perdida | Tocador no rodapé | Provado: ao sair, zero sons tocando. Só para ao trocar de projeto | Feita |
 | Repetir textura | Nativa | Inspetor |  | Mantida |
 | Fundo da máscara | Nativa | Inspetor |  | Mantida |
 | Baixar e copiar caminho | Nativa | Inspetor |  | Mantida |
@@ -181,29 +181,29 @@ Recomendo não trazer: o filtro Blur do 2D, a lista com todos os projetos mistur
 | Função da Forja antiga | Hoje | Onde fica no front novo | Observação | Final |
 | --- | --- | --- | --- | --- |
 | Lista e busca | Nativa | Coluna da esquerda |  | Mantida |
-| Pastas em árvore com contagem | Só na tela antiga | Filtro Pasta da coluna |  | A fazer |
-| Tipos Músicas, Vozes e Efeitos | Só na tela antiga | Filtros |  | A fazer |
-| Etiquetas | Só na tela antiga | Filtros |  | A fazer |
-| Capa desenhada para cada música | Só na tela antiga | Modo grade da coluna |  | A fazer |
-| Selos: só partitura, partitura mudou, conferir, em andamento | Só na tela antiga | Coluna da esquerda |  | A fazer |
-| Tocar na linha | Só na tela antiga | Coluna da esquerda |  | A fazer |
-| Partitura desenhada por instrumento, com cursor | Só na tela antiga | Palco |  | A fazer |
-| Camadas ligadas e desligadas tocando em sincronia | Só na tela antiga | Palco |  | A fazer |
-| Etapas: partitura, instrumentos e conferência | Só na tela antiga | Music, inspetor › Gerar |  | A fazer |
-| Gerar de novo, com situação ao vivo | Só na tela antiga | Music, inspetor › Gerar |  | A fazer |
-| Nova partitura e renderizar | Parcial | Music, inspetor › Gerar | Na janela Comandos | A fazer |
+| Pastas em árvore com contagem | Só na tela antiga | Filtro Pasta da coluna |  | Feita |
+| Tipos Músicas, Vozes e Efeitos | Só na tela antiga | Filtros |  | Feita |
+| Etiquetas | Só na tela antiga | Filtros |  | Feita |
+| Capa desenhada para cada música | Só na tela antiga | Modo grade da coluna |  | Feita |
+| Selos: só partitura, partitura mudou, conferir, em andamento | Só na tela antiga | Coluna da esquerda |  | Feita |
+| Tocar na linha | Só na tela antiga | Coluna da esquerda |  | Feita |
+| Partitura desenhada por instrumento, com cursor | Só na tela antiga | Palco |  | Feita |
+| Camadas ligadas e desligadas tocando em sincronia | Só na tela antiga | Palco |  | Feita |
+| Etapas: partitura, instrumentos e conferência | Só na tela antiga | Music, inspetor › Gerar |  | Feita |
+| Gerar de novo, com situação ao vivo | Só na tela antiga | Music, inspetor › Gerar |  | Feita |
+| Nova partitura e renderizar | Parcial | Music, inspetor › Gerar | Na janela Comandos | Feita |
 | Baixar áudio | Nativa | Music, inspetor |  | Mantida |
-| Baixar MIDI | Parcial | Music, inspetor | O arquivo aparece só entre os auxiliares da Biblioteca | A fazer |
-| Instrumentos, andamento, tom, LUFS e pico | Só na tela antiga | Music, inspetor › Ficha |  | A fazer |
-| Pedido, voz, plano e licença de áudio gerado | Só na tela antiga | Music, inspetor › Ficha |  | A fazer |
-| Avisos da conferência | Só na tela antiga | Music, inspetor › Ficha |  | A fazer |
-| Partitura em código | Só na tela antiga | Music, inspetor › Partitura |  | A fazer |
+| Baixar MIDI | Parcial | Music, inspetor | O arquivo aparece só entre os auxiliares da Biblioteca | Feita |
+| Instrumentos, andamento, tom, LUFS e pico | Só na tela antiga | Music, inspetor › Ficha |  | Feita |
+| Pedido, voz, plano e licença de áudio gerado | Só na tela antiga | Music, inspetor › Ficha |  | Feita |
+| Avisos da conferência | Só na tela antiga | Music, inspetor › Ficha |  | Feita |
+| Partitura em código | Só na tela antiga | Music, inspetor › Partitura |  | Feita |
 | Outras faixas da pasta | Nativa | Music, inspetor | Função do front novo, mantida | Mantida |
-| Tocador com anterior, próxima, repetir, posição e avanço automático | Só na tela antiga | Tocador no rodapé |  | A fazer |
-| Volume lembrado | Só na tela antiga | Tocador no rodapé |  | A fazer |
-| Andamento das últimas gerações | Só na tela antiga | Operações | Um lugar só para tudo que está rodando | A fazer |
-| Bench medieval | Só na tela antiga | Sugiro não trazer | Medida interna das músicas de referência, disponível em audio bench | Decisão do Vitor |
-| Atualização ao vivo durante a geração | Só na tela antiga | Toda a área |  | A fazer |
+| Tocador com anterior, próxima, repetir, posição e avanço automático | Só na tela antiga | Tocador no rodapé |  | Feita |
+| Volume lembrado | Só na tela antiga | Tocador no rodapé |  | Feita |
+| Andamento das últimas gerações | Só na tela antiga | Operações | Um lugar só para tudo que está rodando | Feita |
+| Bench medieval | Só na tela antiga | Music › Operações, Músicas de referência | Vitor escolheu trazer em 28/12 | Feita |
+| Atualização ao vivo durante a geração | Só na tela antiga | Toda a área |  | Feita |
 | Endereço da música aberta | Nativa | Endereço |  | Mantida |
 
 ## Imagens

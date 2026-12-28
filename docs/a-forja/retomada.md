@@ -31,7 +31,7 @@ A base está fechada. Os critérios de [equivalência](equivalencia.md) foram ap
 
 ### Front único, em andamento
 
-Trabalho no branch `front-unico`, na pasta `forja-front`, enquanto o Vitor usa a oficial. A tela antiga embutida foi recusada. Seguir a [tabela de paridade](paridade-front.md) até não sobrar linha A fazer: 3D, 2D, Music, FX e rigs, Imagens, Kanban, remoção do antigo e integração no `main` local. O 3D nativo e a escolha entre grade e lista estão prontos ([PAR-02](testes/paridade-front.md)). O próximo é o 2D. Antes de apagar `forja-front`, desfazer as junções `node_modules` e `forja-2d/node_modules`.
+Trabalho no branch `front-unico`, na pasta `forja-front`, enquanto o Vitor usa a oficial. A tela antiga embutida foi recusada. Seguir a [tabela de paridade](paridade-front.md) até não sobrar linha A fazer: 3D, 2D, Music, FX e rigs, Imagens, Kanban, remoção do antigo e integração no `main` local. 3D, 2D, Music e os três extras pedidos por Vitor estão prontos ([PAR-04](testes/paridade-front.md)). O próximo é Biblioteca, FX e rigs, depois Imagens e Kanban. Durante a construção rodam só os testes da área; a bateria inteira roda antes da integração. Antes de apagar `forja-front`, desfazer as junções `node_modules` e `forja-2d/node_modules`.
 
 Próximo passo:
 

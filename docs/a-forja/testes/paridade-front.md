@@ -207,6 +207,18 @@ Falhas achadas e corrigidas:
 
 Trocas de teste: os dois casos do visualizador 2D embutido saíram de `bancadas.test.mjs`. O isolamento por projeto do quadro não existe mais, porque não há quadro. `dois.test.mjs` garante que não há `iframe` e cobre cada comando na tela nova.
 
-O filtro Blur continua fora da tela nova e aguarda resposta de Vitor.
+## PAR-04 Music nativa e as três funções que Vitor mandou trazer
 
-Próximo passo: Music nativa.
+Execução em 28/12/2026, no branch `front-unico`. Vitor respondeu "Trazer tudo" às 19:17, então nenhuma das 170 funções fica de fora.
+
+| Comando | Esperado | Obtido |
+| --- | --- | --- |
+| `node --test hub/estudio/musica.test.mjs` | Partitura, geração real, camadas em sincronia, cursor, tocador, fila, tipos, etiquetas e isolamento ao trocar de projeto | 2 de 2 em 15 s |
+| `node --test hub/estudio/dois.test.mjs` | 2D, suavização, todos os projetos e medidas de referência | 4 de 4, o quarto repetido sozinho depois da correção |
+| `node --test hub/estudio/paridade.test.mjs` | Contraste, toque e sobra lateral, com as cinco abas da Music e o tocador aberto | 2 de 2 em 48 s, antes dos três extras |
+
+Falhas achadas e corrigidas: a tela quebrava se a leitura do áudio chegasse antes do palco, e o controle de força do filtro usava o nome do controle de zoom. Conferido também com as 31 músicas reais do Medieval Runner, em cópia: A Ponte, com três camadas, começou a tocar em 1,5 s.
+
+O teste antigo da mesa embutida saiu de `midia.test.mjs`. `musica.test.mjs` cobre as mesmas garantias na tela nova.
+
+Próximo passo: Biblioteca, FX e rigs.

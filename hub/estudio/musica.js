@@ -21,9 +21,10 @@ export function capa(texto) {
 
 const caminho = (url) => decodeURIComponent(url.replace(/^\/media\//, ''));
 // Liga cada arquivo à música dele. As camadas e a partitura levam à faixa principal.
-export function indexar(dados, projeto) {
-  const musicas = new Map(), partes = new Map(), base = `generated/projects/${projeto}/audio/`;
-  for (const item of dados?.projetos.find((p) => p.id === projeto)?.itens || []) {
+export function indexar(dados) {
+  const musicas = new Map(), partes = new Map();
+  for (const { id: projeto, itens } of dados.projetos) for (const item of itens) {
+    const base = `generated/projects/${projeto}/audio/`;
     const partitura = item.partitura !== null ? `${base}source/${item.nome}.py` : '', principal = item.audio ? caminho(item.audio) : partitura;
     if (!principal) continue;
     const andamento = dados.historico.find((r) => r.estado === 'fazendo' && r.jogo === projeto && r.alvo === item.nome);
@@ -43,7 +44,7 @@ export function descrever(f, m) {
       busca: (s.instrumentos || []).map(nomeSolto).join(' '),
     };
   }
-  const partes = f.path.split('/').slice(f.project ? 4 : 1, -1).map((p) => p.replace(/^\d+ - /, '')).map((p) => pastas[p] || nomeSolto(p).toLowerCase());
+  const partes = f.path.split('/').slice(f.project ? 5 : 1, -1).map((p) => p.replace(/^\d+ - /, '')).map((p) => pastas[p] || nomeSolto(p).toLowerCase());
   return { titulo: nomeSolto(f.name.replace(/\.[^.]+$/, '')), tipo: f.category === 'Voices' ? 'voz' : 'efeito', tags: [...new Set([...partes, f.project ? 'importado' : 'acervo'])], busca: '' };
 }
 export function selo(m) {
@@ -54,6 +55,8 @@ export function selo(m) {
   if (problemas(m).length) return ['falha', 'conferir'];
   return null;
 }
+// Medidas das músicas de referência, para notar quando o gerador muda o som.
+export const referencia = (dados) => Object.entries(dados?.bench || {}).map(([nome, v]) => [nomeSolto(nome), `${numero(v.lufs)} LUFS · pico ${numero(v.pico_db)} dB · afinação até ${numero(v.afinacao)} cents fora · ${relogio(v.segundos)}`]);
 export function ultimas(dados, projeto) {
   const lista = (dados?.historico || []).filter((r) => r.jogo === projeto).slice(0, 12);
   return lista.map((r) => ({ estado: { fazendo: 'running', pronto: 'done', falhou: 'failed' }[r.estado], titulo: (comandos[r.comando] || r.comando) + (r.alvo ? ' · ' + r.alvo : ''), detalhe: `${r.etapa} · ${numero(r.segundos, 1)} s`, erro: r.detalhe, quando: r.quando }));
@@ -108,7 +111,7 @@ export async function montarMusica({ alvo, pe, abas, corpo, ctx, opcoes }) {
   alvo.replaceChildren(cabeca, tela);
   const topo = () => {
     const s = selo(m);
-    cabeca.innerHTML = capa(entry.path);
+    cabeca.innerHTML = m ? capa(entry.path) : ctx.icon('music');
     cabeca.append(h('div', {}, h('h2', {}, d.titulo, s && h('em', { class: 'selo ' + s[0] }, s[1])), h('p', { class: 'nota' }, [tipos[d.tipo], d.segundos && relogio(d.segundos)].filter(Boolean).join(' · ')), h('div', { class: 'etiquetas' }, d.tags.map((t) => h('span', {}, t)))), entry.preview === 'audio' ? play : '');
   };
   topo();
@@ -153,7 +156,7 @@ export async function montarMusica({ alvo, pe, abas, corpo, ctx, opcoes }) {
     ficha() {
       const s = m?.ficha || {}, medida = s.conferencia?.[0]?.medidas || {}, avisos = m ? [...problemas(m), ...(s.avisos || [])] : [];
       corpo.replaceChildren(
-        bloco('', ficha([['Tipo', tipos[d.tipo]], ['Duração', d.segundos && relogio(d.segundos)], ['Andamento', s.bpm && `${s.bpm} bpm, ${s.compasso}`], ['Tom', s.tom], ['Volume', medida.lufs !== undefined && numero(medida.lufs) + ' LUFS'], ['Pico', medida.pico_db !== undefined && numero(medida.pico_db) + ' dB'], ['Instrumentos', s.instrumentos?.map(nomeSolto).join(', ')]].filter(([, v]) => v !== false))),
+        bloco('', ficha([['Tipo', { musica: 'Música', voz: 'Voz', efeito: 'Efeito' }[d.tipo]], ['Duração', d.segundos && relogio(d.segundos)], ['Andamento', s.bpm && `${s.bpm} bpm, ${s.compasso}`], ['Tom', s.tom], ['Volume', medida.lufs !== undefined && numero(medida.lufs) + ' LUFS'], ['Pico', medida.pico_db !== undefined && numero(medida.pico_db) + ' dB'], ['Instrumentos', s.instrumentos?.map(nomeSolto).join(', ')]].filter(([, v]) => v !== false))),
         s.pedido || s.voz || s.plano || s.licenca ? bloco('Origem', ficha([['Pedido', s.pedido], ['Voz', s.voz], ['Modelo', s.modelo], ['Plano', s.plano], ['Licença', s.licenca]])) : '',
         avisos.length ? bloco('Para conferir', h('ul', { class: 'avisos' }, avisos.map((t) => h('li', {}, t)))) : m?.audio ? bloco('', h('p', { class: 'nota' }, 'A conferência não achou nada para olhar.')) : '',
         bloco('Baixar', h('div', { class: 'dois' }, entry.preview === 'audio' && h('a', { class: 'btn', download: '', href: entry.url + '?download=1' }, 'Áudio'), m?.midi && h('a', { class: 'btn', download: '', href: m.midi + '?download=1' }, 'MIDI'))),
