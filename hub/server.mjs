@@ -16,7 +16,7 @@ import { createCatalog } from './catalogo/store.mjs';
 import { execute as kanban } from './kanban.mjs';
 import { audioState } from './audio.mjs';
 import { estadoDoPainel, gerarNoPainel, liberarOperacao, listarImagens } from './imagem.mjs';
-import { getCategories, httpError, importFile, importPath, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
+import { describePaths, getCategories, httpError, importFile, importPath, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
 import { forge3d, idPattern, launch, library, projects, raizUnica } from './workspace.mjs';
 
 const ui = fileURLToPath(new URL('./ui/', import.meta.url)), estudio = fileURLToPath(new URL('./estudio/', import.meta.url));
@@ -25,6 +25,9 @@ const files = {
   '/estudio/app.js': [join(estudio, 'app.js'), 'text/javascript'],
   '/estudio/arte.js': [join(estudio, 'arte.js'), 'text/javascript'],
   '/estudio/operacoes.js': [join(estudio, 'operacoes.js'), 'text/javascript'],
+  '/estudio/ui.js': [join(estudio, 'ui.js'), 'text/javascript'],
+  '/estudio/cena3d.js': [join(estudio, 'cena3d.js'), 'text/javascript'],
+  '/estudio/paineis3d.js': [join(estudio, 'paineis3d.js'), 'text/javascript'],
   '/estudio/estilo.css': [join(estudio, 'estilo.css'), 'text/css'],
   '/kanban.js': [join(ui, 'kanban.js'), 'text/javascript'],
   '/kanban.css': [join(ui, 'kanban.css'), 'text/css'],
@@ -47,6 +50,7 @@ const files = {
   '/vendor/animation_player.js': [join(forge3d, 'Tools/viewer/js/animation_player.js'), 'text/javascript'],
   '/vendor/asset_loader.js': [join(forge3d, 'Tools/viewer/js/asset_loader.js'), 'text/javascript'],
 };
+for (const name of ['rig_document', 'rig_overlay', 'reference_plane', 'model_details']) files[`/vendor/${name}.js`] = [join(forge3d, `Tools/viewer/js/${name}.js`), 'text/javascript'];
 const started = Date.now();
 const operations = createOperations();
 // Módulos do painel anterior que o front novo ainda monta.
@@ -71,6 +75,31 @@ async function announced(event, action) {
   return result;
 }
 
+// Muda quando a Forja é atualizada: a tela aberta oferece recarregar.
+async function version() {
+  const stamps = await Promise.all(Object.values(files).map(async ([path]) => (await lstat(path)).mtimeMs));
+  return [started, ...stamps].join(':');
+}
+// Caminhos tocados no acervo, numerados. Cada tela pergunta o que mudou desde a última resposta.
+const changes = {
+  n: 0, log: [], lost: 0,
+  add(name) {
+    this.n++;
+    if (name === null) { this.lost = this.n; this.log = []; return; }
+    if (/(?:^|[\\/])\./.test(name)) return;
+    this.log = this.log.filter(item => item.name !== name);
+    this.log.push({ name, n: this.n });
+    if (this.log.length > 2000) this.lost = this.log.shift().n;
+  },
+  async since(value) {
+    const from = Number(value), n = this.n, mark = started + '.' + n, all = { mark, all: true };
+    const [origin, last] = String(value ?? '').split('.').map(Number);
+    if (value === null || !Number.isFinite(from)) return { mark, changed: [], removed: [] };
+    if (origin !== started || last < this.lost) return all;
+    const names = this.log.filter(item => item.n > last).map(item => item.name);
+    return names.length ? { mark, ...(await describePaths(names) ?? { all: true }) } : { mark, changed: [], removed: [] };
+  },
+};
 const { job, run } = createJobs({ children, getOrigin: engines.origem });
 
 // Uma geração por vez: cada chamada é paga, e um clique repetido não pode cobrar duas.
@@ -116,9 +145,9 @@ const server = createServer(async (request, response) => {
     const url = new URL(request.url, `http://127.0.0.1:${port}`);
     if (method === 'GET' && url.pathname === '/api/health') return json(response, { app: 'asset-forge-workspace' });
     if (method === 'GET' && url.pathname === '/api/version') {
-      const stamps = await Promise.all(Object.values(files).map(async ([path]) => (await lstat(path)).mtimeMs));
-      return json(response, { version: [started, ...stamps].join(':') });
+      return json(response, { version: await version() });
     }
+    if (method === 'GET' && url.pathname === '/api/v1/changes') return json(response, { ...await changes.since(url.searchParams.get('desde')), version: await version() });
     if (method === 'GET' && url.pathname === '/api/library') {
       const [categories, entries] = await Promise.all([getCategories(), listLibrary({ support: url.searchParams.get('apoio') === '1' })]);
       return json(response, { categories, entries });
@@ -191,7 +220,7 @@ const server = createServer(async (request, response) => {
 });
 
 await mkdir(library, { recursive: true });
-const watcher = catalog.watch({ onError: warn });
+const watcher = catalog.watch({ onError: warn, onEvent: name => changes.add(name) });
 const port = Number(process.env.FORGE_PORT ?? portas.painel);
 server.on('error', async error => {
   console.error(error.message);

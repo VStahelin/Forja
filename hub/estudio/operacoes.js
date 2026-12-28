@@ -25,6 +25,12 @@ export function projectTable({btn,matches,html,owner,entries,empty,displayName},
   <td>${files.length}</td><td>${!archived?btn('project:'+id,'arrow',id===owner?'Continuar':'Abrir'):''}${btn('lab:project:'+id,'filter','Configurar','Configurar '+id)}</td></tr>`
  }).join('')}</tbody></table><p class="hint">As colunas mostram arquivos disponíveis por tipo de prévia. Para ativar um motor, abra a área e escolha Comandos.</p></section>`:empty('Nenhum registro encontrado','Cadastre um projeto ou ajuste os filtros.',btn('clear','reset','Limpar')))
 }
+// Um comando do gerador, com a operação aparecendo na lista enquanto roda.
+export function command(input,watch){
+ const working=write('/api/job',input)
+ setTimeout(watch,300)
+ return working.finally(watch)
+}
 const engines={sprite:'2d',cube:'3d',music:'audio'}
 export function toolbar({page,edit,entry,btn}){
  if(!edit)return ''
@@ -34,7 +40,7 @@ export function toolbar({page,edit,entry,btn}){
    (importRoot(entry)!==null&&entry?btn('lab:move','file','Mover ou renomear'):'')+
    btn('panel:fx','spark','FX')+btn('panel:animation','play','Rigs e animações')
  }
- if(engines[page])actions=btn('lab:job','gear','Comandos')+(page==='music'?btn('panel:audio','music','Mesa e partituras'):btn('panel:viewer','expand','Visualizador completo'))
+ if(engines[page])actions=btn('lab:job','gear','Comandos')+(page==='music'?btn('panel:audio','music','Mesa e partituras'):page==='sprite'?btn('panel:viewer','expand','Visualizador completo'):'')
  if(page==='image')actions=btn('panel:imagens','spark','Gerar imagem')
  if(!actions)return ''
  return `<div class="toolbar labrow">${actions}</div>`

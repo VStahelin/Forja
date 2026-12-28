@@ -1,4 +1,7 @@
-function loadScript(url) {
+// Cada script entra uma vez por página, mesmo pedido por módulos diferentes.
+const scripts = window.__forjaScripts ??= {};
+export const loadScript = url => scripts[url] ??= insertScript(url).catch(error => { delete scripts[url]; throw error; });
+function insertScript(url) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = url;
@@ -10,7 +13,7 @@ function loadScript(url) {
 
 let dependencies;
 
-async function openGltf(THREE, url, signal) {
+export async function openGltf(THREE, url, signal) {
   const base = new URL(url, location.origin);
   const directory = base.pathname.slice(0, base.pathname.lastIndexOf('/') + 1);
   const manager = new THREE.LoadingManager();
@@ -27,7 +30,7 @@ async function openGltf(THREE, url, signal) {
   return new Promise((resolve, reject) => loader.parse(contents, location.origin + directory, resolve, reject));
 }
 
-function loadDependencies() {
+export function loadDependencies() {
   dependencies ??= loadScript('/vendor/three.min.js')
     .then(() => Promise.all([loadScript('/vendor/OrbitControls.js'), loadScript('/vendor/GLTFLoader.js'), loadScript('/vendor/scene_setup.js')]));
   return dependencies;
@@ -36,6 +39,19 @@ function loadDependencies() {
 export async function loadPreviewRuntime() {
   await loadDependencies();
   return window.THREE;
+}
+
+// Só abre textura embutida ou da pasta do próprio modelo.
+export function localTextures(modelData, url) {
+  const base = new URL(url, location.origin);
+  const directory = base.pathname.slice(0, base.pathname.lastIndexOf('/') + 1);
+  for (const texture of modelData.textures || []) {
+    if (!/^data:image\/(?:png|jpeg|webp);base64,/i.test(texture.source || '')) delete texture.source;
+    const path = texture.relative_path || texture.name || 'texture.png';
+    const resource = new URL(path, base);
+    texture.relative_path = resource.origin === base.origin && resource.pathname.startsWith(directory) ? resource.href : null;
+  }
+  return modelData;
 }
 
 let bbDependencies;
@@ -48,14 +64,7 @@ async function openModel(THREE, url, signal, onTime, thumbnail = false) {
   await bbDependencies;
   const response = await fetch(base, { signal });
   if (!response.ok) throw new Error('Não foi possível abrir o BBModel.');
-  const modelData = await response.json();
-  const directory = base.pathname.slice(0, base.pathname.lastIndexOf('/') + 1);
-  for (const texture of modelData.textures || []) {
-    if (!/^data:image\/(?:png|jpeg|webp);base64,/i.test(texture.source || '')) delete texture.source;
-    const path = texture.relative_path || texture.name || 'texture.png';
-    const resource = new URL(path, base);
-    texture.relative_path = resource.origin === base.origin && resource.pathname.startsWith(directory) ? resource.href : null;
-  }
+  const modelData = localTextures(await response.json(), base);
   if (thumbnail) modelData.animations = [];
   const asset = await window.loadAssetObject({ kind: 'bbmodel', modelData }, { onTime });
   return { scene: asset.object, animations: [], legacy: asset };

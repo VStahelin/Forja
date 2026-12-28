@@ -13,7 +13,7 @@ for (const path of [library, projects]) {
 }
 const { listLibrary, readMetadata, serveMedia } = await import('../library.mjs');
 const files = new Map(
-  ['index.html', 'app.js', 'arte.js', 'estilo.css'].map((name) => ['/' + name, join(here, name)]),
+  ['index.html', 'app.js', 'arte.js', 'ui.js', 'cena3d.js', 'paineis3d.js', 'estilo.css'].map((name) => ['/' + name, join(here, name)]),
 );
 files.set('/', files.get('/index.html'));
 files.set('/model.js', join(root, 'hub/ui/model.js'));
@@ -25,13 +25,17 @@ for (const name of [
   'animation_player.js',
   'asset_loader.js',
   'scene_setup.js',
+  'rig_document.js',
+  'rig_overlay.js',
+  'reference_plane.js',
+  'model_details.js',
 ]) {
   files.set(
     '/vendor/' + name,
     join(
       root,
       'forja-3d/Tools/viewer',
-      name.endsWith('_setup.js') || name.endsWith('_parser.js') || name.endsWith('_loader.js') || name.endsWith('_player.js')
+      name.includes('_')
         ? 'js'
         : 'vendor',
       name,

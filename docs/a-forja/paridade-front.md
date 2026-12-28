@@ -45,57 +45,57 @@ Recomendo não trazer: o filtro Blur do 2D, a lista com todos os projetos mistur
 | --- | --- | --- | --- | --- |
 | Lista de peças com miniatura, busca e contagem | Nativa | Coluna da esquerda |  | Mantida |
 | Pastas em árvore, abrir e fechar, busca abre os ramos | Parcial | Filtro Pasta da coluna | Existe o filtro de pasta, sem árvore nem contagem por pasta | A fazer |
-| Galeria da pasta com miniaturas | Parcial | Modo grade da coluna | Só há lista fora da Biblioteca | A fazer |
-| Lista e modelo aberto se atualizam sozinhos quando o arquivo muda | Perdida | Toda a área | Hoje só com o botão de atualizar. O antigo conferia a cada 3 s | A fazer |
-| Manter câmera, clipe, tempo e seleção quando o modelo é refeito | Só na tela antiga | Palco |  | A fazer |
+| Galeria da pasta com miniaturas | Parcial | Modo grade da coluna | Só há lista fora da Biblioteca | Feita |
+| Lista e modelo aberto se atualizam sozinhos quando o arquivo muda | Perdida | Toda a área | Hoje só com o botão de atualizar. O antigo conferia a cada 3 s | Feita |
+| Manter câmera, clipe, tempo e seleção quando o modelo é refeito | Só na tela antiga | Palco |  | Feita |
 | Situação da atualização e nova tentativa após falha | Parcial | Barra de cima | Há aviso de falha, sem situação permanente | A fazer |
-| Trocar entre BBModel e GLBs da mesma peça | Só na tela antiga | 3D, inspetor › Textura e versão | Hoje cada arquivo é um item separado | A fazer |
-| Variantes de textura, com aviso das não geradas | Só na tela antiga | 3D, inspetor › Textura e versão |  | A fazer |
+| Trocar entre BBModel e GLBs da mesma peça | Só na tela antiga | 3D, inspetor › Textura e versão | Hoje cada arquivo é um item separado | Feita |
+| Variantes de textura, com aviso das não geradas | Só na tela antiga | 3D, inspetor › Textura e versão |  | Feita |
 | Aviso de textura ausente, peça removida ou modelo ainda não gerado | Só na tela antiga | Palco |  | A fazer |
 | Órbita, zoom e mover com o botão direito | Nativa | Palco |  | Mantida |
 | Enquadrar | Nativa | Palco | Botão Recentrar | Mantida |
-| Capturar a imagem em PNG | Só na tela antiga | Barra do palco |  | A fazer |
+| Capturar a imagem em PNG | Só na tela antiga | Barra do palco |  | Feita |
 | Foco e recolher painéis | Nativa | Barra do palco | Expandir e Alternar inspetor | Mantida |
-| Lista de animações com duração e busca | Parcial | 3D, inspetor › Animações | Há um seletor simples, sem duração nem busca | A fazer |
-| ▶ em cada animação | Só na tela antiga | 3D, inspetor › Animações |  | A fazer |
-| Tocar e pausar | Parcial | 3D, inspetor › Animações | A escolha toca, mas o controle é mínimo | A fazer |
-| Voltar ao início e pose base | Só na tela antiga | 3D, inspetor › Animações |  | A fazer |
-| Linha do tempo arrastável, com tempo e duração | Só na tela antiga | Barra de tempo do palco |  | A fazer |
-| Velocidade de 0,25× a 2× | Só na tela antiga | Barra de tempo do palco |  | A fazer |
-| Repetição do arquivo, contínua ou uma vez | Só na tela antiga | Barra de tempo do palco |  | A fazer |
-| Posição em segundos e passos de 0,05 s, também por setas | Só na tela antiga | Barra de tempo do palco | Somo o passo por quadro | A fazer |
-| Espaço toca e pausa | Só na tela antiga | Palco |  | A fazer |
-| Hierarquia: árvore, abrir, fechar, setas, Enter e blocos de 75 | Só na tela antiga | 3D, inspetor › Hierarquia |  | A fazer |
-| Buscar na hierarquia | Só na tela antiga | 3D, inspetor › Hierarquia |  | A fazer |
-| Olho mostra e esconde cada parte | Só na tela antiga | 3D, inspetor › Hierarquia |  | A fazer |
-| Seleção com caixa no palco, posição e rotação ao vivo | Só na tela antiga | 3D, inspetor › Hierarquia | Somo a seleção clicando no palco | A fazer |
-| Mostrar esqueleto e pivôs | Só na tela antiga | 3D, inspetor › Hierarquia |  | A fazer |
-| Rig: contagem, busca e árvore de juntas | Só na tela antiga | 3D, inspetor › Rig |  | A fazer |
-| Juntas desenhadas no palco e clicáveis | Só na tela antiga | 3D, inspetor › Rig |  | A fazer |
-| Pose: deslocar, girar com régua e escalar a junta | Só na tela antiga | 3D, inspetor › Rig |  | A fazer |
-| Repouso: pivô, rotação, comprimento e encaixe na ponta do pai | Só na tela antiga | 3D, inspetor › Rig |  | A fazer |
-| Setas no campo somam 0,1 ou 1 grau | Só na tela antiga | 3D, inspetor › Rig |  | A fazer |
-| Restaurar junta, zerar pose e usar o quadro da animação | Só na tela antiga | 3D, inspetor › Rig |  | A fazer |
-| Salvar, aplicar e remover poses com nome | Só na tela antiga | 3D, inspetor › Rig |  | A fazer |
-| Rascunho do rig guardado, com aviso se o modelo mudou | Só na tela antiga | 3D, inspetor › Rig |  | A fazer |
-| Baixar BBModel com as edições | Só na tela antiga | 3D, inspetor › Rig |  | A fazer |
-| Junta bloqueada e rig de GLB só para ver | Só na tela antiga | 3D, inspetor › Rig |  | A fazer |
-| Perspectiva ou ortográfica | Só na tela antiga | 3D, inspetor › Visual |  | A fazer |
-| Sete vistas prontas | Só na tela antiga | 3D, inspetor › Visual |  | A fazer |
-| Ligar iluminação, texturas e filtro suave | Só na tela antiga | 3D, inspetor › Visual |  | A fazer |
-| Malha em linhas | Só na tela antiga | 3D, inspetor › Visual |  | A fazer |
-| Grade e eixos | Parcial | 3D, inspetor › Visual | A grade aparece sempre, sem desligar | A fazer |
-| Imagem de referência com modo, opacidade, escala e posição | Só na tela antiga | 3D, inspetor › Visual | No antigo só abria por endereço. Ganha botão | A fazer |
-| Geometria e topologia: vértices, arestas, polígonos, triângulos | Só na tela antiga | 3D, inspetor › Medidas |  | A fazer |
-| Dimensões, centro, mínimo e máximo | Só na tela antiga | 3D, inspetor › Medidas |  | A fazer |
-| Estrutura: malhas, cubos, grupos, nós, armações, ossos | Parcial | 3D, inspetor › Medidas | Só malhas, materiais e clipes | A fazer |
-| Arquivo: nome, versão, gerador, autor, tamanho, data | Parcial | 3D, inspetor › Medidas | Só formato, tamanho e data | A fazer |
-| Materiais e texturas com tamanhos | Só na tela antiga | 3D, inspetor › Medidas |  | A fazer |
-| Metadados originais em JSON | Só na tela antiga | 3D, inspetor › Medidas |  | A fazer |
+| Lista de animações com duração e busca | Parcial | 3D, inspetor › Animações | Há um seletor simples, sem duração nem busca | Feita |
+| ▶ em cada animação | Só na tela antiga | 3D, inspetor › Animações |  | Feita |
+| Tocar e pausar | Parcial | 3D, inspetor › Animações | A escolha toca, mas o controle é mínimo | Feita |
+| Voltar ao início e pose base | Só na tela antiga | 3D, inspetor › Animações |  | Feita |
+| Linha do tempo arrastável, com tempo e duração | Só na tela antiga | Barra de tempo do palco |  | Feita |
+| Velocidade de 0,25× a 2× | Só na tela antiga | Barra de tempo do palco |  | Feita |
+| Repetição do arquivo, contínua ou uma vez | Só na tela antiga | Barra de tempo do palco |  | Feita |
+| Posição em segundos e passos de 0,05 s, também por setas | Só na tela antiga | Barra de tempo do palco | Somo o passo por quadro | Feita |
+| Espaço toca e pausa | Só na tela antiga | Palco |  | Feita |
+| Hierarquia: árvore, abrir, fechar, setas, Enter e blocos de 75 | Só na tela antiga | 3D, inspetor › Hierarquia |  | Feita |
+| Buscar na hierarquia | Só na tela antiga | 3D, inspetor › Hierarquia |  | Feita |
+| Olho mostra e esconde cada parte | Só na tela antiga | 3D, inspetor › Hierarquia |  | Feita |
+| Seleção com caixa no palco, posição e rotação ao vivo | Só na tela antiga | 3D, inspetor › Hierarquia | Somo a seleção clicando no palco | Feita |
+| Mostrar esqueleto e pivôs | Só na tela antiga | 3D, inspetor › Hierarquia |  | Feita |
+| Rig: contagem, busca e árvore de juntas | Só na tela antiga | 3D, inspetor › Rig |  | Feita |
+| Juntas desenhadas no palco e clicáveis | Só na tela antiga | 3D, inspetor › Rig |  | Feita |
+| Pose: deslocar, girar com régua e escalar a junta | Só na tela antiga | 3D, inspetor › Rig |  | Feita |
+| Repouso: pivô, rotação, comprimento e encaixe na ponta do pai | Só na tela antiga | 3D, inspetor › Rig |  | Feita |
+| Setas no campo somam 0,1 ou 1 grau | Só na tela antiga | 3D, inspetor › Rig |  | Feita |
+| Restaurar junta, zerar pose e usar o quadro da animação | Só na tela antiga | 3D, inspetor › Rig |  | Feita |
+| Salvar, aplicar e remover poses com nome | Só na tela antiga | 3D, inspetor › Rig |  | Feita |
+| Rascunho do rig guardado, com aviso se o modelo mudou | Só na tela antiga | 3D, inspetor › Rig |  | Feita |
+| Baixar BBModel com as edições | Só na tela antiga | 3D, inspetor › Rig |  | Feita |
+| Junta bloqueada e rig de GLB só para ver | Só na tela antiga | 3D, inspetor › Rig |  | Feita |
+| Perspectiva ou ortográfica | Só na tela antiga | 3D, inspetor › Visual |  | Feita |
+| Sete vistas prontas | Só na tela antiga | 3D, inspetor › Visual |  | Feita |
+| Ligar iluminação, texturas e filtro suave | Só na tela antiga | 3D, inspetor › Visual |  | Feita |
+| Malha em linhas | Só na tela antiga | 3D, inspetor › Visual |  | Feita |
+| Grade e eixos | Parcial | 3D, inspetor › Visual | A grade aparece sempre, sem desligar | Feita |
+| Imagem de referência com modo, opacidade, escala e posição | Só na tela antiga | 3D, inspetor › Visual | No antigo só abria por endereço. Ganha botão | Feita |
+| Geometria e topologia: vértices, arestas, polígonos, triângulos | Só na tela antiga | 3D, inspetor › Medidas |  | Feita |
+| Dimensões, centro, mínimo e máximo | Só na tela antiga | 3D, inspetor › Medidas |  | Feita |
+| Estrutura: malhas, cubos, grupos, nós, armações, ossos | Parcial | 3D, inspetor › Medidas | Só malhas, materiais e clipes | Feita |
+| Arquivo: nome, versão, gerador, autor, tamanho, data | Parcial | 3D, inspetor › Medidas | Só formato, tamanho e data | Feita |
+| Materiais e texturas com tamanhos | Só na tela antiga | 3D, inspetor › Medidas |  | Feita |
+| Metadados originais em JSON | Só na tela antiga | 3D, inspetor › Medidas |  | Feita |
 | Abrir por endereço em uma peça ou pasta | Nativa | Endereço |  | Mantida |
-| Endereço com vista, câmera, filtro, malha, variante e órbita | Só na tela antiga | Endereço | A captura do terminal continua usando a página de render por baixo | A fazer |
+| Endereço com vista, câmera, filtro, malha, variante e órbita | Só na tela antiga | Endereço | A captura do terminal continua usando a página de render por baixo | Feita |
 | Cenas montadas (sandboxes) do projeto | Só na tela antiga | 3D, inspetor › Gerar e exportar | São páginas do projeto, não a tela antiga. Viram atalho | A fazer |
-| Etapas do gerador, verificação e exportação | Parcial | 3D, inspetor › Gerar e exportar | Existem na janela Comandos. Vão para o inspetor, com destino à vista. Aviso de edição manual é novo | A fazer |
+| Etapas do gerador, verificação e exportação | Parcial | 3D, inspetor › Gerar e exportar | Existem na janela Comandos. Vão para o inspetor, com destino à vista. Aviso de edição manual é novo | Feita |
 
 ## 2D
 

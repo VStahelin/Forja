@@ -159,4 +159,29 @@ Capturas em [paridade](paridade/).
 | peça nova em disco aparece sozinha | ok | ["122 arquivos", "122 arquivos"] |
 | visualizador 3D embutido abre no projeto | ok | true |
 
-Próximo passo: construir o 3D nativo.
+## PAR-02 3D nativo, grade e lista
+
+Execução em 28/12/2026, no branch `front-unico`.
+
+| Comando | Esperado | Obtido |
+| --- | --- | --- |
+| `node --test hub/estudio/tres.test.mjs` | Animações, hierarquia, rig, textura, visual, medidas, geração, atualização sozinha, grade e lista | 6 de 6 |
+| `node --test hub/estudio/bancadas.test.mjs hub/estudio/brilho.test.mjs` | Visualizador 2D ainda preso ao projeto, comandos 2D, 3D sem motor e cor correta | 4 de 4 |
+| `node --test hub/estudio/rolagem.test.mjs` | 1.250 itens sem repetir, memória estável e até dois contextos WebGL | passou |
+| `node --test hub/estudio/paridade.test.mjs` | Contraste, toque e sobra lateral, com as oito abas em quatro formatos | passou |
+| `node hub/estudio/estudio.test.mjs` e `node hub/runtime/suite.mjs hub` | Servidor de leitura e painel atual sem regressão | passou |
+| Prova com quatro modelos reais copiados e um GLB | Mesmos comandos em modelo de 248 malhas e 19 animações | 21 conferências, sem erro na página |
+
+Falhas achadas e corrigidas:
+
+- Cliques rápidos antes de o palco existir criavam dois contextos WebGL. A camada das juntas procurava o elemento pelo documento. Agora recebe o elemento.
+- O resultado de Exportar sumia quando a lista era relida. Agora volta com a aba.
+- Espaço não tocava depois de clicar no palco, porque o foco ficava no último botão.
+- A peça escolhida logo depois de rolar voltava para a posição anterior.
+- No celular o inspetor escondia o palco, e os botões da barra de tempo eram estreitos.
+
+Trocas de teste: o quadro embutido do 3D saiu de `bancadas.test.mjs` e virou `tres.test.mjs`. A queda do motor 3D continua coberta em `hub/engines.test.mjs`, e a tela nova não depende dele. Com quatro suítes juntas, UI-07 e a importação passaram do tempo. Sozinhas passaram.
+
+Falta no 3D: árvore de pastas, situação da atualização, aviso de textura ausente no palco e atalho para cenas montadas.
+
+Próximo passo: 2D nativo.

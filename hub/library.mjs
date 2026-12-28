@@ -88,22 +88,53 @@ async function walk(dir, add) {
   }
 }
 
+// Tudo o que as telas sabem de um arquivo sem abri-lo.
+function describe(path, { size, mtimeMs }, category, project = null, engine = null) {
+  const key = slash(relative(library, path));
+  const name = key.split('/').at(-1);
+  const kind = format(name);
+  const mime = types[kind] || '';
+  const atlas = ['VFX', 'FX', 'Smokes'].includes(category) && /(?:^|[_ -])(\d{1,2})x(\d{1,2})\.[^.]+$/i.exec(name);
+  return {
+    path: key, name, size, mtime: mtimeMs, category, project, engine, format: kind,
+    preview: mime.startsWith('image/') ? 'image' : mime.startsWith('audio/') ? 'audio'
+      : ['glb', 'gltf'].includes(kind) ? 'model' : kind === 'tga' ? 'tga' : textTypes.has(kind) ? 'text' : null,
+    ...(atlas && Number(atlas[1]) * Number(atlas[2]) > 1 ? { columns: Number(atlas[1]), rows: Number(atlas[2]) } : {}),
+    url: '/media/' + key.split('/').map(encodeURIComponent).join('/'),
+  };
+}
+
+const engineCategory = (inside, kind) => modelTypes.has(kind)
+  ? /(?:^|[\\/])animations?(?:[\\/]|$)/i.test(inside) ? 'Animations' : 'Models'
+  : types[kind]?.startsWith('audio/') ? 'Sounds' : types[kind]?.startsWith('image/') ? 'Textures' : 'Other';
+// Os mesmos campos da lista para caminhos avulsos, vindos do observador. Pasta grande devolve null: melhor ler tudo.
+export async function describePaths(paths, limit = 500) {
+  const changed = new Map(), removed = [];
+  const add = (file, info) => {
+    const key = slash(relative(library, file)), segments = key.split('/');
+    if (segments.some(part => part.startsWith('.'))) return;
+    if (segments[0].toLowerCase() !== 'generated') { if (segments.length > 1) changed.set(key, describe(file, info, segments[0])); return; }
+    if (generatedParts(segments)) {
+      const engine = segments[3] === 'imports' ? 'import' : segments[3];
+      changed.set(key, describe(file, info, engine === 'import' ? segments[4] : engineCategory(segments.slice(5).join('/'), format(file)), segments[2], engine));
+    } else if (supportParts(segments)) changed.set(key, { ...describe(file, info, 'Apoio', segments[2], segments[3]), support: true });
+  };
+  for (const path of paths) {
+    const file = join(library, path), info = await lstat(file).catch(missing);
+    if (!info) removed.push(slash(path));
+    else if (info.isFile()) add(file, info);
+    else if (info.isDirectory()) {
+      if (path.split(sep).length < 2) return null;
+      await walk(file, add);
+    }
+    if (changed.size > limit) return null;
+  }
+  return { changed: [...changed.values()], removed };
+}
+
 export async function listLibrary({ support = false } = {}) {
   const entries = [];
-  function entry(path, { size, mtimeMs }, category, project = null, engine = null) {
-    const key = slash(relative(library, path));
-    const name = key.split('/').at(-1);
-    const kind = format(name);
-    const mime = types[kind] || '';
-    const atlas = ['VFX', 'FX', 'Smokes'].includes(category) && /(?:^|[_ -])(\d{1,2})x(\d{1,2})\.[^.]+$/i.exec(name);
-    entries.push({
-      path: key, name, size, mtime: mtimeMs, category, project, engine, format: kind,
-      preview: mime.startsWith('image/') ? 'image' : mime.startsWith('audio/') ? 'audio'
-        : ['glb', 'gltf'].includes(kind) ? 'model' : kind === 'tga' ? 'tga' : textTypes.has(kind) ? 'text' : null,
-      ...(atlas && Number(atlas[1]) * Number(atlas[2]) > 1 ? { columns: Number(atlas[1]), rows: Number(atlas[2]) } : {}),
-      url: '/media/' + key.split('/').map(encodeURIComponent).join('/'),
-    });
-  }
+  const entry = (...args) => entries.push(describe(...args));
   const rootEntries = await readdir(library, { withFileTypes: true });
   await Promise.all(rootEntries.filter(dir => dir.isDirectory() && !dir.name.startsWith('.') && dir.name.toLowerCase() !== 'generated')
     .map(dir => walk(join(library, dir.name), (file, info) => entry(file, info, dir.name))));
@@ -114,9 +145,7 @@ export async function listLibrary({ support = false } = {}) {
       if (!(await lstat(dirname(dir)).catch(missing))?.isDirectory() || !(await lstat(dir).catch(missing))?.isDirectory()) continue;
       await walk(dir, (file, info) => {
         const kind = format(file);
-        const category = modelTypes.has(kind)
-          ? /(?:^|[\\/])animations?(?:[\\/]|$)/i.test(relative(dir, file)) ? 'Animations' : 'Models'
-          : types[kind]?.startsWith('audio/') ? 'Sounds' : types[kind]?.startsWith('image/') ? 'Textures' : 'Other';
+        const category = engineCategory(relative(dir, file), kind);
         entry(file, info, category, collection.name, engine);
       });
     }

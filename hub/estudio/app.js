@@ -101,7 +101,7 @@ function context() {
       source: 'own',
       format: '',
       sort: 'recent',
-      list: page === 'music',
+      list: get('modo.' + page, page === 'library' ? 'grade' : 'lista') === 'lista',
       id: '',
       zoom: 1,
       grid: false,
@@ -181,6 +181,13 @@ function addressOf() {
   put('arquivo', state.picked && state.id);
   put('painel', panel);
   put('musica', panel === 'audio' && state.track);
+  if (page === 'cube') {
+    const m = state.modelo || {}, v = m.visual || {};
+    put('aba', m.aba);
+    put('vista', m.vista);
+    put('variante', m.variante);
+    put('visual', Object.entries(v).map(([k, x]) => k + '.' + (x === true ? 1 : x === false ? 0 : x)).join('~'));
+  }
   return `#/p/${project}/${slugs[page]}` + (q.size ? '?' + q : '');
 }
 function syncAddress(push) {
@@ -242,9 +249,30 @@ function openAddress(hash) {
     picked: q.has('arquivo'),
     track: q.get('musica') || '',
   });
+  if (page === 'cube') state.modelo = modelFromAddress(q);
   if (state.id) opening = true;
   panel = studio ? q.get('painel') || '' : '';
+  // O visualizador antigo do 3D saiu: o endereço dele abre a peça na tela nova.
+  if (page === 'cube') panel = '';
   return true;
+}
+// Só passam valores conhecidos. Os nomes de vista e de câmera do visualizador anterior continuam valendo.
+function modelFromAddress(q) {
+  const allowed = { camera: ['perspective', 'orthographic'], filtro: ['nearest', 'linear'], fundo: ['forja', 'neutro', 'claro', 'preto', 'nenhum'] };
+  const visual = {};
+  for (const part of (q.get('visual') || '').split('~')) {
+    const [k, x] = part.split('.');
+    if (allowed[k]?.includes(x)) visual[k] = x;
+    else if (['luz', 'textura', 'malha', 'grade', 'eixos', 'osso', 'pivo'].includes(k) && /^[01]$/.test(x)) visual[k] = x === '1';
+  }
+  const orbit = (q.get('orbita') || '').split(',').map(Number);
+  return {
+    aba: ['animacoes', 'hierarquia', 'rig', 'textura', 'visual', 'medidas', 'gerar', 'arquivo'].find((x) => x === q.get('aba')) || '',
+    vista: ['front', 'back', 'left', 'right', 'top', 'bottom'].find((x) => x === q.get('vista')) || '',
+    variante: (q.get('variante') || '').slice(0, 80),
+    visual,
+    ...(orbit.length === 2 && orbit.every(Number.isFinite) && { orbita: orbit }),
+  };
 }
 function remember() {
   // A lista de arquivos guarda a própria posição enquanto rola.
@@ -324,6 +352,77 @@ async function refreshQuietly() {
     toast('A lista não foi atualizada. Use Atualizar catálogo.');
   }
 }
+// O servidor avisa o que mudou no acervo. Só a lista muda; o que está aberto fica como está, a não ser que o próprio arquivo mude.
+let seenMark = null,
+  version = '',
+  late = false;
+async function watchChanges() {
+  clearTimeout(watchChanges.timer);
+  try {
+    if (studio && !busy && !failed && !document.hidden) {
+      const r = await fetch('/api/v1/changes' + (seenMark ? '?desde=' + seenMark : '')).then((x) => (x.ok ? x.json() : Promise.reject()));
+      if (version && r.version !== version) offerReload();
+      version ||= r.version;
+      const first = !seenMark;
+      seenMark = r.mark;
+      if (first) {
+      } else if (r.all) await refreshQuietly();
+      else if (r.changed.length || r.removed.length) applyChanges(r);
+      else if (late) applyChanges({ changed: [], removed: [] });
+    }
+  } catch {}
+  watchChanges.timer = setTimeout(watchChanges, 2000);
+}
+function applyChanges({ changed, removed }) {
+  const fresh = new Map(changed.map((f) => [f.path, f])), gone = (path) => removed.some((x) => path === x || path.startsWith(x + '/'));
+  const same = (a, b) => a.mtime === b.mtime && a.size === b.size;
+  let moved = late, open = late;
+  const mine = (f) => !f.project || f.project === project;
+  const next = [];
+  for (const f of entries) {
+    const n = fresh.get(f.path);
+    fresh.delete(f.path);
+    if (n && !same(n, f)) {
+      next.push({ ...n, kind: n.support ? 'file' : classify(n) });
+      moved ||= mine(f);
+      open ||= f.path === chosen?.path;
+    } else if (gone(f.path)) {
+      moved ||= mine(f);
+      open ||= f.path === chosen?.path;
+    } else next.push(f);
+  }
+  for (const f of fresh.values()) {
+    next.push({ ...f, kind: f.support ? 'file' : classify(f) });
+    moved ||= mine(f);
+  }
+  if (!moved) return;
+  entries = next.sort((a, b) => b.mtime - a.mtime || a.path.localeCompare(b.path));
+  entries.forEach((f, i) => (f.index = i));
+  reading++;
+  const typing = document.activeElement?.closest?.('#main :is(input,select,textarea)');
+  late = false;
+  if (page === 'projects' || page === 'board' || panel) return void (stale = page !== 'projects');
+  // Quem está digitando ou com uma janela aberta recebe a mudança depois.
+  if ($('#modal').open || (open && typing)) return void (late = true);
+  if ($('.scroll')) state.scroll = $('.scroll').scrollTop;
+  if (open || !$('.files')) return redraw();
+  const before = chosen?.path;
+  filtered();
+  chosen = items.find((f) => f.path === before);
+  if (!chosen) return redraw();
+  $('.counter').textContent = num(items.length) + ' arquivos';
+  $('.files').outerHTML = filesSlot();
+  mountList();
+}
+function offerReload() {
+  if ($('#update')) return;
+  const box = document.createElement('div');
+  box.id = 'update';
+  box.setAttribute('role', 'status');
+  box.innerHTML = '<span>A Forja foi atualizada.</span><button type="button" class="primary">Recarregar</button>';
+  box.querySelector('button').onclick = () => location.reload();
+  document.body.append(box);
+}
 async function load(preferred) {
   if (busy) return;
   controller?.abort();
@@ -366,7 +465,9 @@ async function load(preferred) {
     record('Erro de leitura');
   }
   busy = false;
+  seenMark = null;
   render();
+  watchChanges();
 }
 // Adapters get a snapshot of the owner. Late responses may never redirect writes.
 function bindings() {
@@ -517,11 +618,11 @@ let list = null,
   modelTools;
 const models = () => import('/model.js').then((m) => (modelTools = m));
 const placeKey = () =>
-  JSON.stringify([project, page, state.q, state.kind, state.source, state.format, state.category, state.folder, state.star, state.aux, state.sort, state.list]);
+  JSON.stringify([project, page, state.q, state.kind, state.source, state.format, state.category, state.folder, state.star, state.aux, state.sort]);
 function mountList() {
   const slot = $('.files'),
     place = placeKey(),
-    key = JSON.stringify([place, reading, items.length]);
+    key = JSON.stringify([place, reading, items.length, state.list, cellSize()]);
   if (list?.key === key) {
     slot.replaceWith(list.el);
     for (const [index, tile] of list.tiles) {
@@ -571,6 +672,12 @@ function mountList() {
     const index = state.picked ? items.indexOf(chosen) : 0;
     state.scroll = index > 0 ? Math.max(0, Math.floor(index / list.cols) * list.unit - list.el.clientHeight / 3) : 0;
   }
+  if (state.anchor !== undefined) {
+    // Trocou grade por lista: a peça aberta, ou a primeira que estava à vista, continua à vista.
+    const top = Math.floor(state.anchor / list.cols) * list.unit;
+    state.scroll = Math.max(0, items[state.anchor] === chosen ? top - (list.el.clientHeight - list.unit) / 2 : top);
+    delete state.anchor;
+  }
   state.place = place;
   fill(state.scroll);
   list.el.scrollTop = state.scroll;
@@ -619,7 +726,7 @@ function loadThumb(node, f) {
   // Quem passa rolando rápido não entra na fila.
   const wait = setTimeout(async () => {
     try {
-      const src = await (await models()).modelThumbnail(f.url, signal);
+      const src = await (await models()).modelThumbnail(f.url + '?v=' + f.mtime, signal);
       if (signal.aborted) return;
       if (!src) return fail();
       const img = new Image();
@@ -682,6 +789,11 @@ function showRange() {
     : `${num(first)}–${num(end ? items.length : Math.max(first, last))} de ${num(items.length)}`;
   const again = $('[data-do=thumbs]');
   if (again) again.hidden = !list.failed.size;
+}
+function anchorHere() {
+  if (!list?.unit) return;
+  const { el, unit, cols } = list, open = items.indexOf(chosen), top = Math.floor(open / cols) * unit;
+  state.anchor = state.picked && top + unit > el.scrollTop && top < el.scrollTop + el.clientHeight ? open : Math.floor((el.scrollTop + unit / 2) / unit) * cols;
 }
 function reveal(index) {
   if (!list?.unit) return;
@@ -758,7 +870,7 @@ function draw() {
  ${btn('filters', 'filter', 'Filtros', 'Filtros e ordem', more || state.format || state.category || state.folder || state.aux ? 'on' : '')}
  ${btn('starOnly', 'star', '', 'Só favoritos', state.star ? 'on' : '')}
  <span class="spacer"></span><small class="counter" role="status">${num(items.length)} arquivos</small>
- ${lib ? btn('grid', 'library', '', 'Grade', !state.list ? 'on' : '') + btn('list', 'list', '', 'Lista', state.list ? 'on' : '') : ''}
+ ${btn('grid', 'library', '', 'Grade', !state.list ? 'on' : '') + btn('list', 'list', '', 'Lista', state.list ? 'on' : '')}
  ${page === 'image' && !studio ? btn('estimate', 'spark', 'Simular', 'Simular pedido sem cobrança', 'primary') : ''}
  ${btn('inspect', 'layers', '', 'Alternar inspetor', hidden ? '' : 'on')}</div>
  ${
@@ -775,6 +887,7 @@ function draw() {
    ],
    state.sort,
  )}</select>
+ ${state.list ? '' : `<select id="cell" aria-label="Tamanho das miniaturas">${options([['p', 'Miniaturas pequenas'], ['m', 'Miniaturas médias'], ['g', 'Miniaturas grandes']], cellSize())}</select>`}
  ${lib ? `<label><input id="aux" type="checkbox" ${state.aux ? 'checked' : ''}> Auxiliares</label>` : ''}${btn('clear', 'reset', 'Limpar')}</div>`
      : ''
  }`;
@@ -783,9 +896,9 @@ function draw() {
     (studio ? studio.toolbar(bindings()):'')+
     (chosen
       ? `<div class="panes ${lib ? 'lib' : 'editor'} ${hidden ? 'noins' : ''} ${opening ? 'opening' : ''}">
- <section class="collection" aria-label="Arquivos"><div class="files ${lib && !state.list ? 'tiles' : 'rows'}"></div>
+ <section class="collection" aria-label="Arquivos">${filesSlot()}
  <div class="pager"><span class="range">${num(items.length)} arquivos</span>${btn('thumbs', 'reset', 'Tentar prévias de novo')}</div></section>
- ${lib ? '' : stage(chosen)}${!hidden ? inspector(chosen, lib) : ''}</div>`
+ ${lib ? '' : `<div class="divisor" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largura da lista" title="Arraste para mudar a largura. Dois cliques voltam ao padrão"></div>` + stage(chosen)}${!hidden ? inspector(chosen, lib) : ''}</div>`
       : empty(
           'Nenhum arquivo encontrado',
           'Tente outra origem ou remova os filtros desta área.',
@@ -794,8 +907,43 @@ function draw() {
     footer();
   if (!chosen) return dropList();
   $('[data-do=thumbs]').hidden = true;
+  if (!lib) mountDivider();
   mountList();
   attachPreview(chosen, controller.signal);
+}
+const cellSize = () => get('miniatura.' + page, 'm');
+const filesSlot = () => `<div class="files ${state.list ? 'rows' : 'tiles cel-' + cellSize()}"></div>`;
+// A largura da coluna é de cada área e de cada modo. A grade começa mais larga.
+function mountDivider() {
+  const panes = $('.panes'), column = $('.editor .collection'), bar = $('.divisor'), key = 'largura.' + page + (state.list ? '.lista' : '.grade');
+  const limit = (px) => Math.round(Math.max(190, Math.min(px, panes.clientWidth - (hidden ? 0 : ($('.inspect')?.offsetWidth || 0)) - 300)));
+  const apply = (px) => {
+    column.style.flexBasis = px ? limit(px) + 'px' : '';
+    bar.setAttribute('aria-valuenow', column.offsetWidth);
+  };
+  panes.classList.toggle('emGrade', !state.list);
+  apply(get(key, 0));
+  bar.onpointerdown = (e) => {
+    e.preventDefault();
+    bar.setPointerCapture(e.pointerId);
+    const start = e.clientX - column.offsetWidth;
+    bar.onpointermove = (m) => apply(m.clientX - start);
+    bar.onpointerup = bar.onpointercancel = () => {
+      bar.onpointermove = bar.onpointerup = bar.onpointercancel = null;
+      save(key, column.offsetWidth);
+    };
+  };
+  bar.ondblclick = () => {
+    save(key, 0);
+    apply(0);
+  };
+  bar.onkeydown = (e) => {
+    const step = { ArrowLeft: -24, ArrowRight: 24 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    apply(column.offsetWidth + step);
+    save(key, column.offsetWidth);
+  };
 }
 function empty(title, copy, actions = '') {
   return `<div class="empty">${icon('search')}<h2>${html(title)}</h2><p>${html(copy)}</p><div>${actions}</div></div>`;
@@ -812,7 +960,7 @@ function nameOf(f) {
 function poster(f) {
   if (f.art) return art(f.art);
   if (f.preview === 'image') return `<img decoding="async" src="${html(f.url)}" alt="">`;
-  const ready = f.kind === 'cube' && modelTools?.readyThumbnail(f.url);
+  const ready = f.kind === 'cube' && modelTools?.readyThumbnail(f.url + '?v=' + f.mtime);
   if (ready) return `<img src="${ready}" alt="">`;
   if (f.kind === 'music') return `<div class="symbol musicIcon">${icon('music')}</div>`;
   return `<div class="symbol">${icon(f.kind)}<small>${html(f.format.toUpperCase())}</small></div>`;
@@ -830,7 +978,7 @@ const effect = (f) => Boolean(studio?.isEffect(f, entries));
 function preview(f) {
   if (effect(f)) return '<div id="effect"></div>';
   if (!demo && f.kind === 'cube')
-    return '<div id="model"><span class="model-message">Carregando 3D…</span></div>';
+    return '<div id="model"></div>';
   if (f.kind === 'music')
     return `<div class="player">${demo ? wave(f.index) + '<p>Prévia silenciosa · demonstração</p>' : `<strong>${html(f.name)}</strong><div class="signal">Lendo forma de onda…</div><audio controls preload="metadata" src="${html(f.url)}"></audio>`}</div>`;
   return poster(f);
@@ -838,7 +986,7 @@ function preview(f) {
 function stage(f) {
   return `<section class="stage"><div class="toolbar">${btn('return', 'back', '', 'Voltar à lista', 'mobile')}${icon(page)}<strong>${html(nameOf(f))}</strong><span class="spacer"></span>
  ${['sprite', 'image'].includes(page) ? btn('minus', 'minus', '', 'Reduzir') + btn('zoom', '', Math.round(state.zoom * 100) + '%', 'Ajustar à janela') + btn('plus', 'plus', '', 'Ampliar') + btn('checker', 'sprite', '', 'Grade de transparência', state.grid ? 'on' : '') : ''}
- ${btn('expand', 'expand', '', 'Alternar foco')}</div>
+ ${page === 'cube' && !demo ? btn('frame3d', 'alvo', '', 'Enquadrar o modelo') + btn('shot3d', 'camera', '', 'Baixar imagem do modelo') : ''}${btn('expand', 'expand', '', 'Alternar foco')}</div>
  <div class="viewport ${state.grid ? 'checker' : ''}" style="--zoom:${state.zoom}">${preview(f)}</div>
  <div class="stagefoot">${demo ? 'Ilustração de exemplo' : { cube: 'Arraste para orbitar · Roda para aproximar', music: 'Reprodução local · Selecione uma posição na onda', sprite: 'Passe o ponteiro para medir o pixel', image: 'Galeria local' }[page]}</div></section>`;
 }
@@ -846,7 +994,9 @@ function inspector(f, lib) {
   const field = (k, v) => `<dt>${k}</dt><dd>${html(v)}</dd>`;
   return `<section class="inspect"><div class="toolbar"><b>Inspetor</b><span class="spacer"></span>${btn('favorite', 'star', '', 'Favoritar', starred.has(keyFor(f)) ? 'on' : '')}${btn('hide', 'close', '', 'Fechar inspetor')}</div>
  ${lib ? `<div class="big">${preview(f)}</div>` : ''}
- <div class="details"><h2>${html(nameOf(f))}</h2><div class="sub">${html(labels[f.kind])} · ${pretty(f.project)}</div>
+ ${lib && f.kind === 'cube' && !demo ? '<div class="stagefoot" id="miniTempo"></div>' : ''}
+ ${page === 'cube' && !demo ? '<div class="abas" role="tablist" aria-label="Partes do inspetor"></div><div class="details painel" role="tabpanel"></div>' : ''}
+ <div class="details" id="ficha"><h2>${html(nameOf(f))}</h2><div class="sub">${html(labels[f.kind])} · ${pretty(f.project)}</div>
  ${f.preview === 'image' && !effect(f) ? `<div class="actions">${f.category === 'Masks' ? btn('backdrop', 'layers', 'Alternar fundo') : btn('repeat', 'grid', 'Repetir textura')}</div>` : ''}
  ${lib && f.kind !== 'file' ? btn('open', 'arrow', 'Abrir em ' + nav[f.kind], undefined, 'primary wide') : ''}
  <h3>Propriedades</h3><dl>${field('Formato', f.format.toUpperCase())}${field('Tamanho', size(f.size))}${field('Origem', pretty(f.project))}${field('Alterado em', new Date(f.mtime).toLocaleDateString('pt-BR'))}</dl>
@@ -865,13 +1015,7 @@ async function attachPreview(f, signal) {
     });
   if (f.kind === 'music') drawWave(f, signal);
   const model = $('#model');
-  const modelReady = model
-    ? models()
-        .then((m) => m.showModel(model, f.url, signal))
-        .catch(() => {
-          if (!signal.aborted) model.textContent = 'Prévia indisponível. Confira o WebGL.';
-        })
-    : null;
+  if (model) mountModel(model, f, signal);
   const meta = $('#meta') || document.createElement('div');
   if (!model && !meta.isConnected) return;
   try {
@@ -899,21 +1043,49 @@ async function attachPreview(f, signal) {
       '</dl>' +
       (m.references?.length ? `<details><summary>Dependências</summary><ul>${m.references.map((path) => `<li>${html(path)}</li>`).join('')}</ul></details>` : '') +
       (m.text ? `<details><summary>Prévia do texto</summary><pre>${html(m.text)}</pre></details>` : '');
-    if (model && f.format === 'bbmodel' && m.clips?.length) {
-      const viewer = await modelReady;
-      if (!viewer || signal.aborted) return;
-      const select = document.createElement('select');
-      select.ariaLabel = 'Animação';
-      select.add(new Option('Escolher animação', ''));
-      for (const name of m.clips) select.add(new Option(name, name));
-      select.onchange = () => {
-        if (select.value) viewer.select(select.value, false);
-      };
-      model.querySelector('.preview-tools')?.append(select);
-    }
   } catch {
     if (!signal.aborted) meta.textContent = 'Sem metadados disponíveis.';
   }
+}
+// A cena continua viva entre um desenho e outro da tela. Aqui só entram as opções desta área.
+let viewer3d;
+async function mountModel(target, f, signal) {
+  viewer3d = null;
+  const lib = page === 'library', here = state;
+  const refs = { alvo: target, tempo: lib ? $('#miniTempo') : $('.stagefoot'), abas: $('.abas'), corpo: lib ? null : $('.painel') };
+  try {
+    const { montar3d } = await import(base + 'paineis3d.js');
+    if (signal.aborted) return;
+    const viewer = await montar3d({
+      ...refs,
+      opcoes: (here.modelo ??= {}),
+      ctx: {
+        entry: f, entries, signal, icon, toast, owner: project, nome: nameOf(f), edit: canEdit(), arquivo: $('#ficha'), record,
+        guardar: () => syncAddress(false),
+        abrirArquivo: (file) => change('cube', project, file),
+        reler: refreshQuietly,
+        comando: (command) => studio.command(command, watchOperations),
+        confirmar,
+      },
+    });
+    if (!signal.aborted) viewer3d = viewer;
+  } catch (error) {
+    if (signal.aborted) return;
+    const message = target.querySelector('.model-message');
+    if (!message?.textContent) target.textContent = 'Prévia indisponível. Confira o WebGL.';
+    // Sem modelo aberto, sobra a ficha do arquivo.
+    if (refs.corpo) refs.corpo.hidden = true;
+  }
+}
+function confirmar(title, text, yes) {
+  openDialog(title, `<p>${html(text)}</p><div class="choices">${btn('confirm:yes', 'check', yes, undefined, 'primary')}${btn('close', 'back', 'Cancelar')}</div>`);
+  return new Promise((done) => {
+    confirmar.done = (answer) => {
+      confirmar.done = null;
+      if ($('#modal').open) $('#modal').close();
+      done(answer);
+    };
+  });
 }
 function related(f) {
   if (demo || f.kind !== 'music' || !f.project) return '';
@@ -1050,6 +1222,9 @@ document.addEventListener('click', async (e) => {
   if (!el) return;
   const [a, v, w] = el.dataset.do.split(':');
   if (a === 'leave') return leave.done?.(v);
+  if (a === 'confirm') return confirmar.done?.(true);
+  if (a === 'frame3d') return viewer3d?.enquadrar();
+  if (a === 'shot3d') return viewer3d?.capturar();
   if (a === 'thumbs') {
     const failed = list.failed;
     list.failed = new Set();
@@ -1127,6 +1302,8 @@ document.addEventListener('click', async (e) => {
   if (a === 'pick') {
     if (e.detail > 1 && page === 'library' && chosen.kind !== 'file')
       return change(viewOf(chosen), project, chosen);
+    // O aviso de rolagem pode não ter chegado ainda: vale a posição que está na tela.
+    if (list?.el.clientHeight) state.scroll = list.el.scrollTop;
     return pick(entries[Number(v)]);
   }
   if (a === 'open' || a === 'locate')
@@ -1210,7 +1387,11 @@ document.addEventListener('click', async (e) => {
     state.picked = false;
     state.id = '';
   }
-  if (a === 'grid' || a === 'list') state.list = a === 'list';
+  if ((a === 'grid' || a === 'list') && state.list !== (a === 'list')) {
+    anchorHere();
+    state.list = a === 'list';
+    save('modo.' + page, state.list ? 'lista' : 'grade');
+  }
   redraw();
   document.querySelector('[data-do="' + CSS.escape(el.dataset.do) + '"]')?.focus({ preventScroll: true });
 });
@@ -1224,6 +1405,12 @@ document.addEventListener('input', (e) => {
 });
 document.addEventListener('change', (e) => {
   const id = e.target.id;
+  if (id === 'cell') {
+    anchorHere();
+    save('miniatura.' + page, e.target.value);
+    redraw();
+    return $('#cell')?.focus();
+  }
   if (!['source', 'format', 'sort', 'category', 'folder', 'aux'].includes(id)) return;
   state[id] = id === 'aux' ? e.target.checked : e.target.value;
   if (id === 'aux' && !state.aux && state.kind === 'file') state.kind = '';
@@ -1251,6 +1438,10 @@ document.addEventListener('keydown', (e) => {
   if (e.key === '/' && !$('#search')?.disabled) {
     e.preventDefault();
     $('#search')?.focus();
+  }
+  if (e.key === ' ' && viewer3d && page === 'cube' && !e.target.closest('button,summary,a')) {
+    e.preventDefault();
+    viewer3d.alternar();
   }
   if (e.target.matches('.tile,.files') && list?.unit && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
     e.preventDefault();
@@ -1295,7 +1486,10 @@ window.addEventListener('popstate', async () => {
   if (!openAddress(wanted)) page = project ? page : 'projects';
   render();
 });
-$('#modal').addEventListener('close', () => leave.done?.('stay'));
+$('#modal').addEventListener('close', () => {
+  leave.done?.('stay');
+  confirmar.done?.(false);
+});
 window.addEventListener('storage', (e) => {
   if (page === 'board' && e.key === storage + 'board.' + project && !$('#modal').open) redraw();
 });

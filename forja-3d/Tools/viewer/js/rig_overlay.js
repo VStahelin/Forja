@@ -1,7 +1,7 @@
 class RigOverlay {
-    constructor(sceneSetup, onSelect) {
+    constructor(sceneSetup, onSelect, canvas = document.getElementById('rig-overlay')) {
         this.setup = sceneSetup;
-        this.canvas = document.getElementById('rig-overlay');
+        this.canvas = canvas;
         this.context = this.canvas.getContext('2d');
         this.points = [];
         this.vector = new THREE.Vector3();

@@ -420,8 +420,10 @@
         }
         const loader = new THREE.GLTFLoader();
 
-        let gltf;
-        if (source.url) {
+        let gltf = source.gltf;
+        if (gltf) {
+            // Já lido por quem chamou, com as próprias regras de caminho.
+        } else if (source.url) {
             gltf = await new Promise((resolve, reject) => {
                 loader.load(source.url, resolve, undefined, reject);
             });

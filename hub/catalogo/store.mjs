@@ -145,7 +145,7 @@ export function createCatalog({library,home=catalogoHome(),maxAge=15*minute,stal
   }
 
   // Acompanha edições externas. Evento perdido ou erro do observador vira conferência completa do conteúdo.
-  function watch({debounce=400,interval=5*minute,verifyEvery=12,onSync=()=>{},onError=()=>{}}={}){
+  function watch({debounce=400,interval=5*minute,verifyEvery=12,onSync=()=>{},onError=()=>{},onEvent=()=>{}}={}){
     let timer=null,running=null,again=false,full=false,closed=false,watcher=null,ticks=0;
     async function run(){
       if(running){again=true;return running;}
@@ -162,11 +162,12 @@ export function createCatalog({library,home=catalogoHome(),maxAge=15*minute,stal
     function attach(){
       if(closed||watcher)return;
       try{
-        watcher=observe(root,{recursive:true},(_,name)=>{if(name===null)full=true;soon();});
+        watcher=observe(root,{recursive:true},(_,name)=>{onEvent(name);if(name===null)full=true;soon();});
         watcher.on('error',lose);
       }catch(e){onError(e);}
     }
     function lose(e){
+      onEvent(null);
       watcher?.close();watcher=null;full=true;
       if(e)onError(e);
       if(!closed)mark('EVENTS_LOST').catch(()=>{}).then(soon);

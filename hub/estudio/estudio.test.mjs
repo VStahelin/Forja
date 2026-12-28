@@ -104,7 +104,11 @@ try {
   await click('nav:cube');
   await search('char_inimigo_breu_01 model.bbmodel');
   await page.waitForSelector('#model canvas');
-  await page.selectOption('.preview-tools select', 'Idle');
+  await page.waitForSelector('.tempo');
+  await page.click('.clipes [aria-label="Tocar Idle"]');
+  await page.waitForFunction(() => Number(document.querySelector('.tempo input').value) > 0.05);
+  await page.click('[data-aba=hierarquia]');
+  await page.waitForSelector('.arvore .no');
   await click('compact');
   await click('inspect');
   assert.equal(await page.locator('.inspect').count(), 0);

@@ -92,9 +92,9 @@ test('UI-09 rolar até o fim e voltar, sem repetir, pular nem acumular',{timeout
   const primeiro=(await alto())[0];await page.setViewportSize({width:1100,height:700});await page.waitForTimeout(300);
   assert.ok((await alto()).slice(0,16).includes(primeiro));
   // Miniatura que falha avisa e pode ser tentada de novo.
-  await page.setViewportSize({width:1366,height:768});await page.route('**/peca_06*/model.bbmodel',r=>r.abort());
+  await page.setViewportSize({width:1366,height:768});await page.route('**/peca_06*/model.bbmodel*',r=>r.abort());
   await page.fill('#search','peca_06');await page.locator('[data-do=thumbs]').waitFor();
-  await page.unroute('**/peca_06*/model.bbmodel');await page.locator('[data-do=thumbs]').click();
+  await page.unroute('**/peca_06*/model.bbmodel*');await page.locator('[data-do=thumbs]').click();
   await page.waitForFunction(()=>document.querySelectorAll('.tile .thumb img').length>10&&!document.querySelector('.tile[data-failed]')&&document.querySelector('[data-do=thumbs]').hidden);
   // Lista e colunas laterais das bancadas, também no celular.
   await page.fill('#search','');await page.locator('[data-do=list]').click();

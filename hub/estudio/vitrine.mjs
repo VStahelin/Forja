@@ -1,6 +1,6 @@
 // Demonstração do front novo com acervo de exemplo. Não lê a biblioteca nem os quadros reais e não sai para a rede.
 //   node hub/estudio/vitrine.mjs [pasta com modelos para juntar ao Medieval Runner]
-import {cp,readdir} from 'node:fs/promises';
+import {cp,readdir,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {painel} from '../runtime/apoio.mjs';
 import {fixtures,repo,session} from '../runtime/session.mjs';
@@ -8,6 +8,13 @@ import {portas} from '../ambiente.mjs';
 import {file} from '../catalogo/apoio.mjs';
 import {acervo,bbmodel,glb,registro3d,xadrez} from './acervo.mjs';
 
+// Os modelos trazidos mantêm variantes e filtro do registro que fica ao lado da pasta deles.
+async function registro(pastas){
+  const dados=JSON.parse(registro3d('medieval-runner',pastas));
+  const origem=process.argv[2]&&await readFile(join(process.argv[2],'..','project.json'),'utf8').then(JSON.parse).catch(()=>null);
+  for(const id of pastas)if(origem?.assets?.[id])dados.assets[id]=origem.assets[id];
+  return JSON.stringify(dados);
+}
 const run=await session('vitrine');run.aoSair=[];
 let fechando=false;
 async function fechar(){
@@ -26,7 +33,7 @@ try{
     await file(run.library,jogo+(i%4?nome+'/model.bbmodel':'engine/'+nome+'.glb'),i%4?bbmodel(textura):glb(textura));
   }
   const pastas=(await readdir(join(run.library,jogo),{withFileTypes:true})).map(d=>d.name).filter(n=>n!=='engine');
-  await file(run.library,'generated/projects/medieval-runner/3d/project.json',registro3d('medieval-runner',pastas));
+  await file(run.library,'generated/projects/medieval-runner/3d/project.json',await registro(pastas));
   await file(run.library,'generated/projects/penumbra/3d/project.json',registro3d('penumbra',['lampiao']));
   for(const id of ['medieval-runner','penumbra'])await cp(join(repo,'forja-2d/templates/project/source'),join(run.library,'generated/projects',id,'2d/source'),{recursive:true});
   const http=await painel(run,{...run.env,FORGE_PORT:String(process.env.VITRINE_PORT??portas.estudio)});

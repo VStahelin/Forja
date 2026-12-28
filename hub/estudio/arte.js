@@ -31,6 +31,13 @@ const glyphs = {
   expand: 'M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6',
   menu: 'M3 6h18M3 12h18M3 18h18',
   rotate: 'M4 12C-2 22 28 22 20 12m-3 5 4-4 1 6M9 12V5h6v7',
+  inicio: 'M6 5v14M19 5v14L9 12z',
+  olho: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+  olhoFechado: 'M3 3l18 18M10 5.300c7-1 12 6.700 12 6.700l-3 3.700M6 7c-3 2-4 5-4 5s4 7 10 7c2 0 3.500-.500 5-1.300',
+  osso: 'M7 7l10 10M8 5a2 2 0 1 0-3 3 2 2 0 1 0 3-3M19 16a2 2 0 1 0-3 3 2 2 0 1 0 3-3',
+  alvo: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+  camera: 'M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+  volume: 'M4 9v6h4l5 5V4L8 9zM17 8q4 4 0 8',
   file: 'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4',
 };
 function icon(k) {

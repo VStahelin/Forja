@@ -9,7 +9,7 @@ import {cenario} from './cenario.mjs';
 
 const P='generated/projects/medieval-runner/';
 const partitura='from musica import Musica\nm = Musica("Marcha", bpm=120, compassos=2, tom="d dorico", tags="teste")\nm.trilha("harpa", "harpa", camada="base").toca(1, "d4:1 a4 f4 a4")\n';
-const telas=[['projetos','#/projetos'],...['biblioteca','2d','3d','music','imagens','kanban','biblioteca?painel=fx','biblioteca?painel=animation','music?painel=audio','imagens?painel=imagens','2d?painel=viewer','3d?painel=viewer'].map(a=>[a.replace('?painel=','-'),'#/p/medieval-runner/'+a])];
+const telas=[['projetos','#/projetos'],...['biblioteca','2d','3d','music','imagens','kanban','biblioteca?painel=fx','biblioteca?painel=animation','music?painel=audio','imagens?painel=imagens','2d?painel=viewer'].map(a=>[a.replace('?painel=','-'),'#/p/medieval-runner/'+a])];
 const formatos=[['1280',{viewport:{width:1280,height:800}}],['768',{viewport:{width:768,height:1024},hasTouch:true}],['360',{viewport:{width:360,height:740},hasTouch:true,isMobile:true}],['zoom200',{viewport:{width:640,height:400}}]];
 
 // Roda na página: sobra lateral, contraste e alvo de toque, inclusive dentro dos painéis.
@@ -61,6 +61,16 @@ test('UI-10 áreas e painéis em três larguras e zoom de 200%',{timeout:420000}
       await page.waitForTimeout(400);
       if(process.env.UI_CAPTURAS)await page.screenshot({path:join(process.env.UI_CAPTURAS,nome+'-'+tela+'.png')});
       for(const f of await page.evaluate(auditar,{toque:!!opcoes.hasTouch}))falhas.push(`${nome} ${tela}: ${f}`);
+    }
+    // As oito abas do 3D, com o inspetor aberto.
+    await page.goto(http.origin+'/estudio/#/p/medieval-runner/3d?arquivo='+encodeURIComponent(P+'3d/assets/char_inimigo_breu_01/model.bbmodel'));await page.reload();
+    await page.locator('.tempo').waitFor({state:'attached',timeout:40000});
+    if(!await page.locator('.abas').isVisible())await page.locator('[data-do=inspect]').first().click();
+    assert.ok(await page.locator('.cena').isVisible(),nome+': o palco some com o inspetor aberto');
+    for(const aba of await page.locator('.abas button').evaluateAll(b=>b.map(x=>x.dataset.aba))){
+      await page.locator('[data-aba='+aba+']').click();await page.waitForTimeout(150);
+      if(process.env.UI_CAPTURAS)await page.screenshot({path:join(process.env.UI_CAPTURAS,nome+'-3d-'+aba+'.png')});
+      for(const f of await page.evaluate(auditar,{toque:!!opcoes.hasTouch}))falhas.push(`${nome} 3d ${aba}: ${f}`);
     }
     await c.close();
   }
