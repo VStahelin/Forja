@@ -18,7 +18,7 @@ export function png(size,[r,g,b]){
  for(let y=0;y<size;y++)for(let x=0;x<size;x++)rows.set([r,g,b,(x+y)%5?255:0],y*(size*4+1)+1+x*4)
  return imagem(size,rows)
 }
-function wav(seconds,tone){
+export function wav(seconds,tone){
  const rate=22050,length=Math.round(rate*seconds),out=Buffer.alloc(44+length*2)
  out.write('RIFF');out.writeUInt32LE(out.length-8,4);out.write('WAVEfmt ',8);out.writeUInt32LE(16,16)
  out.writeUInt16LE(1,20);out.writeUInt16LE(1,22);out.writeUInt32LE(rate,24);out.writeUInt32LE(rate*2,28)

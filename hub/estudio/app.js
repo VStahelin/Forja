@@ -108,7 +108,6 @@ function context() {
       star: false,
       aux: false,
       picked: false,
-      track: '',
       scroll: 0,
     });
   state = states.get(ctx());
@@ -180,7 +179,11 @@ function addressOf() {
   put('auxiliares', state.aux && '1');
   put('arquivo', state.picked && state.id);
   put('painel', panel);
-  put('musica', panel === 'audio' && state.track);
+  if (page === 'music') {
+    put('aba', state.som?.aba);
+    put('som', state.audioKind);
+    put('etiquetas', [...(state.tags || [])].join(','));
+  }
   if (page === 'cube') {
     const m = state.modelo || {}, v = m.visual || {};
     put('aba', m.aba);
@@ -248,14 +251,20 @@ function openAddress(hash) {
     aux: q.has('auxiliares'),
     id: q.get('arquivo') || '',
     picked: q.has('arquivo'),
-    track: q.get('musica') || '',
   });
   if (page === 'cube') state.modelo = modelFromAddress(q);
   if (state.id) opening = true;
   panel = studio ? q.get('painel') || '' : '';
   if (['sprite', 'image'].includes(page)) Object.assign(imageOptions(), { aba: ['visual', 'quadros', 'gerar', 'arquivo'].find((x) => x === q.get('aba')) || '' });
+  if (page === 'music') {
+    state.som = { aba: ['ficha', 'camadas', 'gerar', 'partitura', 'arquivo'].find((x) => x === q.get('aba')) || '' };
+    state.audioKind = ['musica', 'voz', 'efeito'].find((x) => x === q.get('som')) || '';
+    state.tags = new Set((q.get('etiquetas') || '').split(',').filter(Boolean));
+    // Endereço da mesa antiga: a chave é projeto/nome.
+    state.wanted = (q.get('musica') || '').split('/').at(-1);
+  }
   // Os visualizadores antigos saíram: o endereço deles abre a peça na tela nova.
-  if (panel === 'viewer') panel = '';
+  if (['viewer', 'audio'].includes(panel)) panel = '';
   return true;
 }
 // Só passam valores conhecidos. Os nomes de vista e de câmera do visualizador anterior continuam valendo.
@@ -446,7 +455,6 @@ function offerReload() {
 async function load(preferred) {
   if (busy) return;
   controller?.abort();
-  $('audio')?.pause();
   busy = true;
   failed = false;
   $('#main').innerHTML = '<p role="status" class="empty">Lendo o catálogo local…</p>';
@@ -487,19 +495,20 @@ async function load(preferred) {
   }
   busy = false;
   seenMark = null;
+  await preparePlayer();
+  if (page === 'music') await readSounds();
   render();
   watchChanges();
+  watchSounds();
 }
 // Adapters get a snapshot of the owner. Late responses may never redirect writes.
 function bindings() {
  const owner=project
- return {owner,page,drafts,saved:()=>{stale=true},leaveKey:(key,label)=>{dirty={key,label}},watchOperations,address:{
-   read:()=>state.track,go:key=>{state.track=key||'';syncAddress(true)},active:()=>panel==='audio',changed:update=>{onTrack=update}},signal:controller.signal,entry:chosen,registry,entries,source:state.source,edit:canEdit(),
+ return {owner,page,drafts,saved:()=>{stale=true},leaveKey:(key,label)=>{dirty={key,label}},watchOperations,signal:controller.signal,entry:chosen,registry,entries,source:state.source,edit:canEdit(),
    toast,record,load,btn,html,icon,options,pretty,openDialog,empty,matches,displayName,
    reload:async(id)=>{if(owner===project)await load(id||owner)}
  }
 }
-let onTrack;
 // Algo novo foi salvo por um painel: o catálogo é relido ao voltar para os arquivos.
 let stale = false;
 function openDialog(title, body) {
@@ -519,6 +528,7 @@ async function change(next, id = project, file) {
   opening = false;
   more = false;
   document.body.classList.remove('focus', 'mobileInspect');
+  if (id !== project) stopSound();
   project = id;
   page = next;
   if (pending && next === 'library') page = pending;
@@ -546,7 +556,6 @@ async function change(next, id = project, file) {
 function render(push) {
   controller?.abort();
   controller = new AbortController();
-  $('audio')?.pause();
   context();
   document.body.classList.toggle('collapsed', compact);
   document.title = nav[page] + ' · ' + (project && page !== 'projects' ? displayName(project) + ' · ' : '') + 'A Forja';
@@ -635,15 +644,65 @@ function tree() {
   return `<nav class="arvore" aria-label="Pastas"><div class="linha"><button type="button" data-do="folder:" aria-pressed="${!state.folder}"><span>Todas as pastas</span><small>${num(root.count)}</small></button>${branches.length ? btn('branches', all ? 'plus' : 'minus', '', all ? 'Abrir todas as pastas' : 'Recolher todas as pastas') : ''}</div><ul>${body}</ul></nav>`;
 }
 let branches = [];
+// Na Music cada música é uma peça só. As camadas e a partitura ficam dentro dela.
+let sounds = { data: null, owner: '', mark: '', musicas: new Map(), partes: new Map() },
+  music;
+const songOf = (f) => (sounds.owner === project ? sounds.musicas.get(f.path) : undefined);
+const described = new WeakMap();
+function soundOf(f) {
+  if (!described.has(f)) described.set(f, music.descrever(f, songOf(f)));
+  return described.get(f);
+}
+const inMusic = (f) => Boolean(songOf(f)) || (f.kind === 'music' && !(sounds.owner === project && sounds.partes.has(f.path)) && !/^Sounds\/versilian_instrumentos\//.test(f.path));
+async function readSounds() {
+  if (!studio || !project) return false;
+  const owner = project, data = await fetch('/api/audio?project=' + encodeURIComponent(owner)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!data || owner !== project) return false;
+  const mark = owner + JSON.stringify([data.projetos, data.historico.map((r) => [r.id, r.estado, r.etapa])]);
+  if (mark === sounds.mark) return false;
+  sounds = { data, owner, mark, ...music.indexar(data, owner) };
+  for (const f of entries) described.delete(f);
+  return true;
+}
+// Enquanto a Music está aberta, os selos e as etapas acompanham o gerador.
+async function watchSounds() {
+  clearTimeout(watchSounds.timer);
+  if (page === 'music' && studio && !busy && !document.hidden && (await readSounds())) refreshSounds();
+  watchSounds.timer = setTimeout(watchSounds, 2500);
+}
+function refreshSounds() {
+  if (page !== 'music' || $('#modal').open) return void (stale = true);
+  const before = chosen?.path;
+  if (list?.el.clientHeight) state.scroll = list.el.scrollTop;
+  // A música que só tinha partitura passa a ser o áudio gerado.
+  if (!before || !musicViewer || !songOf(chosen) !== !musicViewer?.song || sounds.partes.has(before)) return redraw();
+  filtered();
+  chosen = items.find((f) => f.path === before);
+  if (!chosen || !$('.files')) return redraw();
+  $('.counter').textContent = num(items.length) + ' arquivos';
+  $('.files').outerHTML = filesSlot();
+  reading++;
+  mountList();
+  musicViewer.atualizar(songOf(chosen));
+}
+function tagBar() {
+  if (page !== 'music' || !music) return '';
+  // As etiquetas do projeto vêm primeiro.
+  const count = new Map();
+  for (const f of items) for (const t of soundOf(f).tags) count.set(t, (count.get(t) || 0) + (f.project ? 10000 : 1));
+  const shown = [...new Set([...state.tags, ...[...count].sort((a, b) => b[1] - a[1]).map(([t]) => t)])].slice(0, 24);
+  return `<div class="toolbar etiquetas" role="group" aria-label="Etiquetas">${shown.map((t) => `<button type="button" data-do="tag:${html(t)}" aria-pressed="${state.tags.has(t)}">${html(t)}</button>`).join('')}</div>`;
+}
 function filtered() {
   const scoped = entries.filter(
     (f) =>
       (f.project === project ? state.source !== 'common' : !f.project && state.source !== 'own') &&
       (page === 'library'
         ? (state.aux || f.kind !== 'file') && (!state.kind || state.kind === f.kind)
+        : page === 'music' && music ? inMusic(f) && (!state.audioKind || soundOf(f).tipo === state.audioKind) && [...(state.tags ??= new Set())].every((t) => soundOf(f).tags.includes(t))
         : f.kind === page) &&
       (!state.star || starred.has(keyFor(f))) &&
-      matches(f.name + ' ' + f.path + ' ' + (f.category || '')),
+      matches(f.name + ' ' + f.path + ' ' + (f.category || '') + (page === 'music' && music ? ' ' + [soundOf(f).titulo, soundOf(f).busca, ...soundOf(f).tags].join(' ') : '')),
   );
   categories = [...new Set(scoped.map((f) => f.category).filter(Boolean))].sort();
   if (!categories.includes(state.category)) state.category = '';
@@ -701,7 +760,7 @@ function mountList() {
   if (list?.key === key) {
     slot.replaceWith(list.el);
     for (const [index, tile] of list.tiles) {
-      tile.setAttribute('aria-pressed', items[index] === chosen);
+      face(tile).setAttribute('aria-pressed', items[index] === chosen);
       const thumb = tile.querySelector('.thumb'),
         star = thumb.querySelector('.star'),
         on = starred.has(keyFor(items[index]));
@@ -825,7 +884,7 @@ function fill(top = list.el.scrollTop) {
   for (const [index, node] of tiles)
     if (index < from || index >= to) {
       // O foco espera na lista e volta para a peça quando ela reaparece.
-      if (node === document.activeElement) {
+      if (node.contains(document.activeElement)) {
         list.waiting = index;
         el.focus({ preventScroll: true });
       }
@@ -849,7 +908,7 @@ function fill(top = list.el.scrollTop) {
     if (!node) tiles.set(index, (node = makeTile(index)));
     el.insertBefore(node, next);
   }
-  if (document.activeElement === el && tiles.has(list.waiting)) tiles.get(list.waiting).focus({ preventScroll: true });
+  if (document.activeElement === el && tiles.has(list.waiting)) face(tiles.get(list.waiting)).focus({ preventScroll: true });
   showRange();
 }
 function showRange() {
@@ -881,7 +940,6 @@ function reveal(index) {
 }
 function redraw(push) {
   dirty = null;
-  onTrack = null;
   draw();
   syncAddress(push);
   if ($('.scroll') && state.scroll) $('.scroll').scrollTop = state.scroll;
@@ -889,7 +947,6 @@ function redraw(push) {
 function draw() {
   controller?.abort();
   controller = new AbortController();
-  $('audio')?.pause();
   if (stale && !panel && !busy && page !== 'board') {
     stale = false;
     refreshQuietly();
@@ -927,12 +984,19 @@ function draw() {
   }
   const formats = filtered(),
     lib = page === 'library';
+  if (page === 'music') {
+    if (state.wanted) state.id = items.find((f) => songOf(f)?.nome === state.wanted)?.path || state.id;
+    if (sounds.owner === project) state.wanted = '';
+    state.id = (sounds.owner === project && sounds.partes.get(state.id)) || state.id;
+  }
   const ix = items.findIndex((f) => f.path === state.id);
   chosen = items[Math.max(0, ix)];
   state.id = chosen?.path || '';
   const group = lib
     ? `<div class="kinds">${[['', 'Todos'], ...Object.entries(labels).filter(([k]) => k !== 'file' || state.aux)].map(([k, v]) => btn('kind:' + k, '', v, v, state.kind === k ? 'on' : '')).join('')}</div>`
-    : '';
+    : page === 'music' && music
+      ? `<div class="kinds">${[['', 'Tudo'], ...Object.entries(music.tipos)].map(([k, v]) => btn('som:' + k, '', v, v, (state.audioKind || '') === k ? 'on' : '')).join('')}</div>`
+      : '';
   const tools = `<div class="toolbar">${group}
  <select aria-label="Origem" id="source">${options(
    [
@@ -942,7 +1006,7 @@ function draw() {
    ],
    state.source,
  )}</select>
- ${btn('filters', 'filter', 'Filtros', 'Filtros e ordem', more || state.format || state.category || state.folder || state.aux ? 'on' : '')}
+ ${btn('filters', 'filter', 'Filtros', 'Filtros e ordem', more || state.tags?.size || state.format || state.category || state.folder || state.aux ? 'on' : '')}
  ${hasTree() ? btn('folders', 'projects', '', 'Pastas', get('pastas.' + page, false) ? 'on' : '') : ''}
  ${btn('starOnly', 'star', '', 'Só favoritos', state.star ? 'on' : '')}
  <span class="spacer"></span><small class="counter" role="status">${num(items.length)} arquivos</small>
@@ -966,7 +1030,7 @@ function draw() {
  ${state.list ? '' : `<select id="cell" aria-label="Tamanho das miniaturas">${options([['p', 'Miniaturas pequenas'], ['m', 'Miniaturas médias'], ['g', 'Miniaturas grandes']], cellSize())}</select>`}
  ${lib ? `<label><input id="aux" type="checkbox" ${state.aux ? 'checked' : ''}> Auxiliares</label>` : ''}${btn('clear', 'reset', 'Limpar')}</div>`
      : ''
- }`;
+ }${more || state.tags?.size ? tagBar() : ''}`;
   main.innerHTML =
     tools +
     (studio ? studio.toolbar(bindings()):'')+
@@ -982,6 +1046,7 @@ function draw() {
         )) +
     footer();
   if (page === 'cube' && studio) pendingModels();
+  if (page === 'music' && sounds.owner !== project) watchSounds();
   if (!chosen) return dropList();
   $('[data-do=thumbs]').hidden = true;
   if (!lib) mountDivider();
@@ -1038,6 +1103,7 @@ function footer() {
   return `<footer><i></i>${demo ? 'Exemplos fictícios' : 'Acervo local'}<span> / </span>${html(project)}<span class="spacer"></span>${page === 'board' ? 'Rascunho neste navegador' : 'Consulta'} · ${demo ? 'Sem serviços' : 'Sem escrita no acervo'}</footer>`;
 }
 function nameOf(f) {
+  if (page === 'music' && music && f.project && songOf(f)) return soundOf(f).titulo;
   return /^(model\.bbmodel|texture.*\.png)$/i.test(f.name)
     ? f.path.split('/').at(-2) + ' · ' + f.name
     : f.name;
@@ -1047,6 +1113,7 @@ function poster(f) {
   if (f.preview === 'image') return `<img decoding="async" src="${html(f.url)}" alt="">`;
   const ready = f.kind === 'cube' && modelTools?.readyThumbnail(f.url + '?v=' + f.mtime);
   if (ready) return `<img src="${ready}" alt="">`;
+  if (music && songOf(f)) return music.capa(f.path);
   if (f.kind === 'music') return `<div class="symbol musicIcon">${icon('music')}</div>`;
   return `<div class="symbol">${icon(f.kind)}<small>${html(f.format.toUpperCase())}</small></div>`;
 }
@@ -1054,18 +1121,24 @@ function wave(seed) {
   return `<div class="wave" aria-hidden="true">${series(70, (i) => `<i style="height:${9 + 80 * jitter(i + seed) * Math.abs(Math.sin(i / 10))}%"></i>`)}</div>`;
 }
 const starMark = `<span class="star">${icon('star')}</span>`;
+const playable = (f) => !demo && music && f.preview === 'audio';
 function tile(f) {
-  return `<button data-do="pick:${f.index}" title="${html(f.path)}" aria-pressed="${f === chosen}" class="tile">
+  const song = music && page === 'music' ? songOf(f) : null, seal = song && music.selo(song), length = song && soundOf(f).segundos;
+  const face = `<button data-do="pick:${f.index}" title="${html(f.path)}" aria-pressed="${f === chosen}" class="tile">
  <div class="thumb">${poster(f)}${starred.has(keyFor(f)) ? starMark : ''}</div>
- <div class="caption"><strong>${html(nameOf(f))}</strong><small>${!f.project ? 'Comum · ' : ''}${html(f.format.toUpperCase())} · ${size(f.size)}</small></div></button>`;
+ <div class="caption"><strong>${html(nameOf(f))}</strong><small>${!f.project ? 'Comum · ' : ''}${html(f.format.toUpperCase())} · ${length ? Math.floor(length / 60) + ':' + String(Math.floor(length % 60)).padStart(2, '0') : size(f.size)}</small>${seal ? `<em class="selo ${seal[0]}">${html(seal[1])}</em>` : ''}</div></button>`;
+  if (!playable(f)) return face;
+  const on = player?.chave === f.path && player.tocando;
+  return `<div class="par">${face}${btn('play:' + f.index, on ? 'pause' : 'play', '', (on ? 'Pausar ' : 'Tocar ') + nameOf(f), 'tocar')}</div>`;
 }
+const face = (node) => (node.matches('.tile') ? node : node.querySelector('.tile'));
 const isPicture = (f) => f.preview === 'image' || f.preview === 'tga';
 function preview(f) {
   if (!demo && isPicture(f)) return '<div id="imagem"></div>';
   if (!demo && f.kind === 'cube')
     return '<div id="model"></div>';
-  if (f.kind === 'music')
-    return `<div class="player">${demo ? wave(f.index) + '<p>Prévia silenciosa · demonstração</p>' : `<strong>${html(f.name)}</strong><div class="signal">Lendo forma de onda…</div><audio controls preload="metadata" src="${html(f.url)}"></audio>`}</div>`;
+  if (f.kind === 'music' || page === 'music')
+    return demo ? `<div class="player">${wave(f.index)}<p>Prévia silenciosa · demonstração</p></div>` : '<div id="music"></div>';
   return poster(f);
 }
 function stage(f) {
@@ -1073,14 +1146,14 @@ function stage(f) {
  ${['sprite', 'image'].includes(page) ? btn('minus', 'minus', '', 'Reduzir') + btn('zoom', '', '100%', 'Ajustar à janela') + btn('plus', 'plus', '', 'Ampliar') + btn('checker', 'sprite', '', 'Trocar o fundo') : ''}
  ${page === 'cube' && !demo ? btn('frame3d', 'alvo', '', 'Enquadrar o modelo') + btn('shot3d', 'camera', '', 'Baixar imagem do modelo') : ''}${btn('expand', 'expand', '', 'Alternar foco')}</div>
  <div class="viewport ${state.grid ? 'checker' : ''}" style="--zoom:${state.zoom}">${preview(f)}</div>
- <div class="stagefoot">${demo ? 'Ilustração de exemplo' : { cube: 'Arraste para orbitar · Roda para aproximar', music: 'Reprodução local · Selecione uma posição na onda', sprite: '', image: '' }[page]}</div></section>`;
+ <div class="stagefoot">${demo ? 'Ilustração de exemplo' : { cube: 'Arraste para orbitar · Roda para aproximar', music: '', sprite: '', image: '' }[page]}</div></section>`;
 }
 function inspector(f, lib) {
   const field = (k, v) => `<dt>${k}</dt><dd>${html(v)}</dd>`;
   return `<section class="inspect"><div class="toolbar"><b>Inspetor</b><span class="spacer"></span>${btn('favorite', 'star', '', 'Favoritar', starred.has(keyFor(f)) ? 'on' : '')}${btn('hide', 'close', '', 'Fechar inspetor')}</div>
  ${lib ? `<div class="big">${preview(f)}</div>` : ''}
- ${lib && (f.kind === 'cube' || isPicture(f)) && !demo ? '<div class="stagefoot" id="miniTempo"></div>' : ''}
- ${['cube', 'sprite', 'image'].includes(page) && !demo ? '<div class="abas" role="tablist" aria-label="Partes do inspetor"></div><div class="details painel" role="tabpanel"></div>' : ''}
+ ${lib && (f.kind === 'cube' || f.kind === 'music' || isPicture(f)) && !demo ? '<div class="stagefoot" id="miniTempo"></div>' : ''}
+ ${['cube', 'sprite', 'image', 'music'].includes(page) && !demo ? '<div class="abas" role="tablist" aria-label="Partes do inspetor"></div><div class="details painel" role="tabpanel"></div>' : ''}
  <div class="details" id="ficha"><h2>${html(nameOf(f))}</h2><div class="sub">${html(labels[f.kind])} · ${pretty(f.project)}</div>
  ${lib && isPicture(f) && !demo ? `<div class="actions">${btn('backdrop', 'layers', 'Trocar fundo')}${btn('repeat', 'reset', 'Repetir textura')}</div>` : ''}
  ${lib && f.kind !== 'file' ? btn('open', 'arrow', 'Abrir em ' + nav[f.kind], undefined, 'primary wide') : ''}
@@ -1096,7 +1169,9 @@ async function attachPreview(f, signal) {
   const picture = $('#imagem');
   viewer2d = null;
   if (picture) mountPicture(picture, f, signal);
-  if (f.kind === 'music') drawWave(f, signal);
+  const sound = $('#music');
+  musicViewer = null;
+  if (sound) mountMusic(sound, f, signal);
   const model = $('#model');
   if (model) mountModel(model, f, signal);
   const meta = $('#meta') || document.createElement('div');
@@ -1114,7 +1189,8 @@ async function attachPreview(f, signal) {
         Materiais: m.materials,
         Clipes: m.clips?.length,
         Hz: m.sampleRate,
-        Canais: m.channels,
+        Canais: { 1: 'Mono', 2: 'Estéreo' }[m.channels] || m.channels,
+        Voz: f.category === 'Voices' ? /^.+?_\d+_([\w-]+)$/.exec(f.name.replace(/\.[^.]+$/, ''))?.[1] : null,
         Bits: m.bitDepth,
         Duração: m.duration === undefined ? null : m.duration.toFixed(1).replace('.', ',') + ' s',
         Quadros: f.columns ? f.columns * f.rows + ' em ' + f.columns + ' × ' + f.rows : null,
@@ -1125,12 +1201,67 @@ async function attachPreview(f, signal) {
         .join('') +
       '</dl>' +
       (m.references?.length ? `<details><summary>Dependências</summary><ul>${m.references.map((path) => `<li>${html(path)}</li>`).join('')}</ul></details>` : '') +
-      (m.text ? `<details><summary>Prévia do texto</summary><pre>${html(m.text)}</pre></details>` : '');
+      (m.text ? `<details><summary>Prévia do texto</summary><pre>${html(m.text)}</pre>${m.truncated ? '<p class="nota">Só o começo aparece aqui. Baixe o arquivo para ler tudo.</p>' : ''}</details>` : '');
   } catch {
     if (!signal.aborted) meta.textContent = 'Sem metadados disponíveis.';
   }
 }
 // A cena continua viva entre um desenho e outro da tela. Aqui só entram as opções desta área.
+let musicViewer, player;
+// Uma faixa por música, com as camadas dela quando existirem.
+function trackOf(f) {
+  const song = songOf(f), about = soundOf(f), stamp = (url, mark) => url + '?v=' + Math.round(mark);
+  return { chave: f.path, titulo: about.titulo, detalhe: [song ? displayName(project) : f.project ? displayName(f.project) : 'Acervo comum', ...about.tags.slice(0, 2)].join(' · '), tipo: about.tipo, url: stamp(f.url, f.mtime), camadas: song?.camadas.map((c) => ({ nome: c.nome, url: stamp(c.url, song.feito) })) || [] };
+}
+const playSound = (f) => player.tocar(trackOf(f), items.includes(f) ? items.filter(playable).slice(0, 2000).map(trackOf) : [trackOf(f)]);
+function stopSound() {
+  if (player?.chave) player.parar();
+}
+async function preparePlayer() {
+  if (player || demo) return;
+  music = await import(base + 'musica.js');
+  const { criarTocador } = await import(base + 'tocador.js');
+  let last = '';
+  player = criarTocador({
+    raiz: $('#tocador'), icon, aviso: toast, volume: get('volume', 1), guardarVolume: (v) => save('volume', v),
+    capa: (t) => (sounds.musicas.has(t.chave) ? music.capa(t.chave) : icon('music')),
+    abrir: (t) => {
+      const f = entries.find((e) => e.path === t.chave);
+      if (f) change('music', project, f);
+    },
+  });
+  player.ouvir((p) => {
+    const now = p.chave + p.tocando;
+    if (now === last) return;
+    last = now;
+    for (const b of document.querySelectorAll('.par .tocar')) {
+      const f = entries[b.dataset.do.slice(5)], on = f?.path === p.chave && p.tocando;
+      b.innerHTML = icon(on ? 'pause' : 'play');
+      b.title = (on ? 'Pausar ' : 'Tocar ') + (f ? nameOf(f) : '');
+      b.setAttribute('aria-label', b.title);
+      b.classList.toggle('on', f?.path === p.chave);
+    }
+  });
+}
+async function mountMusic(target, f, signal) {
+  const lib = page === 'library';
+  await preparePlayer();
+  if (signal.aborted) return;
+  const song = songOf(f);
+  const viewer = await music.montarMusica({
+    alvo: target, pe: lib ? $('#miniTempo') : $('.stagefoot'), abas: $('.abas'), corpo: lib ? null : $('.painel'), opcoes: (state.som ??= {}),
+    ctx: {
+      entry: f, musica: lib ? undefined : song, signal, icon, toast, tocador: player, tocar: playSound, owner: project, edit: canEdit(), arquivo: $('#ficha'), record,
+      guardar: () => syncAddress(false), copiar: copyText, comando: (command) => studio.command(command, watchOperations), nova: () => studio.action('job', '', bindings()),
+      reler: async () => {
+        await refreshQuietly();
+        await readSounds();
+        refreshSounds();
+      },
+    },
+  });
+  if (!signal.aborted) musicViewer = Object.assign(viewer, { song });
+}
 let viewer2d;
 async function mountPicture(target, f, signal) {
   const lib = page === 'library', { montar2d } = await import(base + 'bancada2d.js');
@@ -1406,7 +1537,7 @@ document.addEventListener('click', async (e) => {
       'Operações da sessão',
       (running.length ? `<h3>Comandos</h3>${running.map((o) => `<div class="log" data-state="${o.state}"><small>${new Date(o.started).toLocaleTimeString('pt-BR')} · ${{ running: 'Em andamento', done: 'Concluído', failed: 'Falhou' }[o.state]}</small>${html(operationName(o))}${o.state === 'failed' && o.message ? `<pre>${html(o.message)}</pre>` : ''}</div>`).join('')}<h3>Nesta janela</h3>` : '') + op
         .map((o) => `<div class="log"><small>${o.time} · ${pretty(o.owner)}</small>${html(o.text)}</div>`)
-        .join('') + (studio ? '' : btn('error', 'info', 'Simular erro de leitura')),
+        .join('') + (sounds.owner === project && music.ultimas(sounds.data, project).length ? '<h3>Gerações de áudio</h3>' + music.ultimas(sounds.data, project).map((o) => `<div class="log" data-state="${o.estado}"><small>${new Date(o.quando).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })} · ${html(o.detalhe)}</small>${html(o.titulo)}${o.erro ? `<pre>${html(o.erro)}</pre>` : ''}</div>`).join('') : '') + (studio ? '' : btn('error', 'info', 'Simular erro de leitura')),
     );
   if (a === 'error') {
     $('#modal').close();
@@ -1426,6 +1557,7 @@ document.addEventListener('click', async (e) => {
   }
   if (a === 'open' || a === 'locate')
     return change(a === 'open' ? viewOf(chosen) : 'library', project, chosen);
+  if (a === 'play') return playSound(entries[Number(v)]);
   if (a === 'peer') return pick(entries[Number(v)]);
   if (a === 'copy') return copyText(chosen.path, 'Caminho copiado');
   if (a === 'copyDisk') return copyText(acervo.includes('\\') ? (acervo + '/' + chosen.path).replaceAll('/', '\\') : acervo + '/' + chosen.path, 'Caminho do disco copiado');
@@ -1507,6 +1639,16 @@ document.addEventListener('click', async (e) => {
     state.picked = false;
     opening = false;
   }
+  if (a === 'som') state.audioKind = v;
+  if (a === 'tag') {
+    const tag = el.dataset.do.slice(4);
+    if (!state.tags.delete(tag)) state.tags.add(tag);
+  }
+  if (a === 'som' || a === 'tag') {
+    state.picked = false;
+    state.id = '';
+    opening = false;
+  }
   if (a === 'starOnly') {
     state.star = !state.star;
     state.picked = false;
@@ -1565,6 +1707,10 @@ document.addEventListener('keydown', (e) => {
     $('#search')?.focus();
   }
   if (viewer2d && ['sprite', 'image'].includes(page) && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.key === ' ' && e.target.closest('button,summary,a')) && viewer2d.tecla(e)) return e.preventDefault();
+  if (e.key === ' ' && musicViewer && page === 'music' && !e.target.closest('button,summary,a')) {
+    e.preventDefault();
+    musicViewer.alternar();
+  }
   if (e.key === ' ' && viewer3d && page === 'cube' && !e.target.closest('button,summary,a')) {
     e.preventDefault();
     viewer3d.alternar();
@@ -1578,7 +1724,7 @@ document.addEventListener('keydown', (e) => {
     if (index >= 0 && index < items.length) {
       pick(items[index]);
       reveal(index);
-      if (innerWidth > 760) list.tiles.get(index)?.focus({ preventScroll: true });
+      if (innerWidth > 760 && list.tiles.has(index)) face(list.tiles.get(index)).focus({ preventScroll: true });
     }
   }
   if (
@@ -1596,20 +1742,15 @@ window.addEventListener('popstate', async () => {
     from = address;
   if (wanted === from) return;
   if (busy) return;
-  // Só mudou a música aberta: o painel de áudio troca sem recarregar.
-  const strip = (h) => h?.replace(/&?musica=[^&]*/, '');
-  if (onTrack && strip(wanted) === strip(from)) {
-    state.track = new URLSearchParams(wanted.split('?')[1]).get('musica') || '';
-    address = wanted;
-    return onTrack();
-  }
   if (!(await leave())) return history.pushState(null, '', from);
   if ($('#modal').open) $('#modal').close();
   remember();
   document.body.classList.remove('focus', 'mobileInspect', 'menuOpen');
   opening = false;
   address = wanted;
+  const before = project;
   if (!openAddress(wanted)) page = project ? page : 'projects';
+  if (project !== before) stopSound();
   render();
 });
 $('#modal').addEventListener('close', () => {
@@ -1628,37 +1769,3 @@ document.addEventListener(
   true,
 );
 load();
-// Leitura do primeiro canal, separada do player. Não envia nem cria arquivos.
-async function drawWave(f, signal) {
-  const box = $('.signal'),
-    audio = $('audio');
-  if (!box || !audio) return;
-  try {
-    if (f.size > 16000000) throw Error();
-    const data = await fetch(f.url, { signal }).then((r) => r.arrayBuffer());
-    const pcm = await new OfflineAudioContext(1, 1, 12000).decodeAudioData(data);
-    if (signal.aborted) return;
-    const samples = pcm.getChannelData(0),
-      n = 160;
-    const values = Array.from({ length: n }, (_, i) => {
-      let peak = 0;
-      for (let j = Math.floor((i * samples.length) / n); j < ((i + 1) * samples.length) / n; j++)
-        peak = Math.max(peak, Math.abs(samples[j]));
-      return peak;
-    });
-    const max = Math.max(0.001, ...values);
-    box.innerHTML = values.map((v) => `<i style="height:${Math.max(2, (95 * v) / max)}%"></i>`).join('');
-    box.classList.add('loaded');
-    box.onclick = (e) => {
-      if (Number.isFinite(audio.duration))
-        audio.currentTime =
-          (audio.duration * (e.clientX - box.getBoundingClientRect().left)) / box.clientWidth;
-    };
-    audio.ontimeupdate = () => {
-      const progress = audio.currentTime / audio.duration;
-      Array.from(box.children).forEach((bar, i) => bar.classList.toggle('past', i / n < progress));
-    };
-  } catch {
-    if (!signal.aborted) box.textContent = 'Forma de onda indisponível. Use o player.';
-  }
-}

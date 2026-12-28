@@ -1354,3 +1354,68 @@ body.menuOpen #side button[data-do='compact'] {
 .semModelo summary{cursor:pointer}
 @media(pointer:coarse){.collection .arvore button,.semModelo summary{min-height:44px}.semModelo summary{display:flex;align-items:center}}
 @media(max-width:760px){.vivo:not(.off){display:none}}
+/* Music */
+#music{position:absolute;inset:0;overflow:auto}
+.big:has(#music){position:relative;min-height:200px}
+.palcoMusica{display:flex;flex-direction:column;gap:14px;padding:16px;background:#14161b}
+.faixaTopo{display:flex;align-items:center;gap:14px;flex:none}
+.faixaTopo>div{flex:1;min-width:0}
+.faixaTopo h2{margin:0;font-size:17px;overflow-wrap:anywhere}
+.capa{display:block;width:100%;height:100%}
+.faixaTopo>.capa{width:76px;height:76px;border-radius:8px;flex:none}
+.faixaTopo .tocarFaixa{flex:none}
+.big .faixaTopo>.capa{width:48px;height:48px}
+.etiquetas{display:flex;flex-wrap:wrap;gap:4px}
+div.etiquetas>span{font-size:11px;color:#c3c9d6;background:#242831;border-radius:9px;padding:1px 8px}
+.toolbar.etiquetas button{min-height:26px;padding:2px 9px;font-size:12px;border-radius:13px;border:1px solid var(--line)}
+.toolbar.etiquetas button[aria-pressed=true]{color:var(--accent);background:var(--ember);border-color:#5b4030}
+.selo{font-style:normal;font-size:11px;font-weight:500;border-radius:4px;padding:0 6px;margin-left:8px;display:inline-block;background:#33303f;color:#d8cdf5}
+.selo.espera{background:#3a3222;color:#f4cf8b}.selo.falha{background:#472a28;color:#ffb4a8}.selo.fazendo{background:#1f3a35;color:#93e2cb}
+.caption .selo{margin:2px 0 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .par .selo{position:absolute;right:42px;top:50%;transform:translateY(-50%);margin:0;max-width:40%}
+.partitura{flex:1;min-height:90px;display:flex;flex-direction:column}
+.partitura .signal{flex:1;max-height:240px;width:100%;min-height:80px;margin:auto 0}
+.partitura .vazio{margin:auto;text-align:center}
+.folha{position:relative;display:grid;gap:3px;cursor:crosshair}
+.trilha{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:8px;background:#1b1e25;border-radius:4px;padding-left:8px;transition:opacity .15s}
+.trilha span{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trilha small{display:block;font-size:10.5px}
+.trilha svg{width:100%;height:42px;display:block}
+.trilha.muda{opacity:.28}
+.pista{position:absolute;top:0;bottom:0;left:128px;right:0;pointer-events:none}
+.cursor{position:absolute;top:0;bottom:0;width:2px;background:var(--accent)}
+.avisos{margin:0;padding-left:16px;color:#f4cf8b;font-size:12px}
+.camada{display:grid;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.camada .cor{width:10px;height:10px;border-radius:3px;flex:none}
+.camada .chave span{flex:1;margin-left:8px}
+.etapas{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.etapas li{border-left:3px solid #4b505d;padding-left:9px}
+.etapas li.pronto{border-color:#6fce9b}.etapas li.fazendo{border-color:#6fb8e3}.etapas li.falha{border-color:#ff8f7d}.etapas li.espera{border-color:#e2b561}
+.etapas strong,.etapas small{display:block}.etapas strong{font-size:12.5px;font-weight:550}
+.codigo{max-height:none;white-space:pre}
+.par{position:relative;min-width:0}
+.par>.tile{width:100%;height:100%}
+.par .tocar{position:absolute;border:0;background:#0f1116d9;border-radius:50%;width:30px;height:30px;min-width:0;min-height:0;padding:0;display:grid;place-items:center}
+.par .tocar.on{color:var(--accent)}
+.tiles .par .tocar{left:8px;bottom:54px}
+.rows .par .tocar{right:6px;top:50%;transform:translateY(-50%);background:none}
+.rows .par .tocar:hover{background:#2c303a}
+.rows .par .caption{padding-right:44px}
+#tocador{flex:none;display:flex;align-items:center;gap:12px;padding:6px 12px;border-top:1px solid var(--line);background:var(--bar)}
+#tocador input[type=range]{padding:0;border:0;background:none;min-height:24px}
+#tocador .agora{display:flex;gap:9px;align-items:center;border:0;background:none;text-align:left;flex:0 1 230px;min-width:0;padding:2px;justify-content:flex-start}
+#tocador .agora .capa,#tocador .agora>.ico{width:34px;height:34px;border-radius:5px;flex:none}
+#tocador .agora>.ico{padding:7px;background:#262a33}
+#tocador .agora span{min-width:0}
+#tocador .agora :is(strong,small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tocador .agora strong{font-size:12.5px;font-weight:550}
+#tocador .controles{display:flex;gap:2px}
+#tocador .controles button{border:0;background:none}
+#tocador .play{background:var(--accent)!important;color:#261609;border-radius:50%;width:34px;height:34px;padding:0;justify-content:center}
+#tocador [aria-pressed=true]{color:var(--accent);background:var(--ember)!important}
+#tocador .posicao{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#tocador .posicao input{flex:1;min-width:40px}
+#tocador .volume{display:flex;align-items:center;gap:6px;flex:0 0 118px}
+#tocador .volume input{width:88px}
+@media(max-width:760px){#tocador{flex-wrap:wrap;gap:4px 8px;padding:5px 8px}#tocador .agora{flex:1 1 150px}#tocador .posicao{order:9;flex:1 1 100%}#tocador .volume{display:none}.trilha{grid-template-columns:78px 1fr}.pista{left:94px}.palcoMusica{padding:10px}.faixaTopo>.capa{width:52px;height:52px}}
+@media(pointer:coarse){#tocador button,.par .tocar,.toolbar.etiquetas button{min-width:44px;min-height:44px}#tocador input[type=range]{min-height:44px}.rows .par .caption{padding-right:52px}.camada .btn{min-height:44px}.painel .btn{min-height:44px}.tiles .par .tocar{bottom:56px}}

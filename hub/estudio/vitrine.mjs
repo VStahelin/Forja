@@ -1,6 +1,7 @@
 // Demonstração do front novo com acervo de exemplo. Não lê a biblioteca nem os quadros reais e não sai para a rede.
 //   node hub/estudio/vitrine.mjs [pasta com modelos para juntar ao Medieval Runner]
 import {cp,readdir,readFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {painel} from '../runtime/apoio.mjs';
 import {fixtures,repo,session} from '../runtime/session.mjs';
@@ -27,6 +28,11 @@ try{
   await fixtures(run);await acervo(run.library);
   const jogo='generated/projects/medieval-runner/3d/assets/';
   if(process.argv[2])await cp(process.argv[2],join(run.library,jogo),{recursive:true});
+  // As peças 2D e as músicas do mesmo projeto vêm junto, quando existem ao lado.
+  for(const motor of ['2d','audio'])if(process.argv[2])for(const parte of ['assets','source']){
+    const de=join(process.argv[2],'../..',motor,parte);
+    if(existsSync(de))await cp(de,join(run.library,'generated/projects/medieval-runner',motor,parte),{recursive:true});
+  }
   // Quantidade suficiente para experimentar a rolagem.
   for(let i=0;i<1200;i++){
     const tom=n=>60+(i*37+n*71)%150,cor=[tom(0),tom(1),tom(2)],textura=xadrez(8,cor,cor.map(c=>Math.round(c*.78))),nome='exemplo_'+String(i).padStart(4,'0');

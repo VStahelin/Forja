@@ -58,8 +58,9 @@ async function project(id) {
   return { id, itens: items };
 }
 
-export async function audioState() {
-  const folders = (await readdir(projects, { withFileTypes: true })).filter(entry => entry.isDirectory() && idPattern.test(entry.name));
+// Com projeto indicado, lê só as músicas dele.
+export async function audioState(only) {
+  const folders = (await readdir(projects, { withFileTypes: true })).filter(entry => entry.isDirectory() && idPattern.test(entry.name) && (!only || entry.name === only));
   const [found, runs, bench] = await Promise.all([Promise.all(folders.map(entry => project(entry.name))), history(),
     readJson(join(forgeAudio, 'bench', 'referencia.json'))]);
   return { projetos: found.filter(Boolean), historico: runs, bench: bench || {} };

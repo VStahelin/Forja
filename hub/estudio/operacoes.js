@@ -40,7 +40,7 @@ export function toolbar({page,edit,entry,btn}){
    (importRoot(entry)!==null&&entry?btn('lab:move','file','Mover ou renomear'):'')+
    btn('panel:fx','spark','FX')+btn('panel:animation','play','Rigs e animações')
  }
- if(engines[page])actions=btn('lab:job','gear','Comandos')+(page==='music'?btn('panel:audio','music','Mesa e partituras'):'')
+ if(engines[page])actions=btn('lab:job','gear','Comandos')
  if(page==='image')actions=btn('panel:imagens','spark','Gerar imagem')
  if(!actions)return ''
  return `<div class="toolbar labrow">${actions}</div>`
@@ -269,21 +269,7 @@ export async function mount(target,key,ctx){
    draft:{read:()=>ctx.drafts.read('imagem.'+owner),write:value=>ctx.drafts.write('imagem.'+owner,value)}})
   return
  }
- if(key==='audio'){
-  const {audioForge}=await import('/legacy/audio.js')
-  if(signal.aborted)return
-  const api=async()=>{
-   const result=await request('/api/audio?project='+encodeURIComponent(owner),{signal})
-   return {...result,projetos:ctx.source==='common'?[]:result.projetos.filter(p=>p.id===owner),historico:result.historico.filter(run=>run.jogo===owner)}
-  }
-  const post=async(path,input)=>{
-   signal.throwIfAborted()
-   if(path!=='/api/job'||input.project!==owner||input.engine!=='audio'||input.action!=='tocar')throw Error('Comando incompatível com o projeto.')
-   return write(path,input).finally(ctx.saved)
-  }
-  await audioForge(root,{api,post,entries:scoped,esc:ctx.html,svg,announce:ctx.toast,route:ctx.address},signal)
-  return
- }
+
  if(key==='animation'){
    const {animationWorkbench}=await import('/legacy/animations.js')
    if(!signal.aborted)await animationWorkbench(root,scoped,signal)

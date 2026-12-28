@@ -13,7 +13,7 @@ for (const path of [library, projects]) {
 }
 const { listLibrary, readMetadata, serveMedia } = await import('../library.mjs');
 const files = new Map(
-  ['index.html', 'app.js', 'arte.js', 'ui.js', 'cena3d.js', 'paineis3d.js', 'midia.js', 'bancada2d.js', 'estilo.css'].map((name) => ['/' + name, join(here, name)]),
+  ['index.html', 'app.js', 'arte.js', 'ui.js', 'cena3d.js', 'paineis3d.js', 'midia.js', 'bancada2d.js', 'tocador.js', 'musica.js', 'estilo.css'].map((name) => ['/' + name, join(here, name)]),
 );
 files.set('/', files.get('/index.html'));
 files.set('/model.js', join(root, 'hub/ui/model.js'));

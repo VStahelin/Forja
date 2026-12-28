@@ -30,6 +30,8 @@ const files = {
   '/estudio/paineis3d.js': [join(estudio, 'paineis3d.js'), 'text/javascript'],
   '/estudio/midia.js': [join(estudio, 'midia.js'), 'text/javascript'],
   '/estudio/bancada2d.js': [join(estudio, 'bancada2d.js'), 'text/javascript'],
+  '/estudio/tocador.js': [join(estudio, 'tocador.js'), 'text/javascript'],
+  '/estudio/musica.js': [join(estudio, 'musica.js'), 'text/javascript'],
   '/estudio/estilo.css': [join(estudio, 'estilo.css'), 'text/css'],
   '/kanban.js': [join(ui, 'kanban.js'), 'text/javascript'],
   '/kanban.css': [join(ui, 'kanban.css'), 'text/css'],
@@ -171,7 +173,7 @@ const server = createServer(async (request, response) => {
     if (consulta) return json(response, consulta);
     const projeto = await rotaDeProjetos(method, url, () => body(request));
     if (projeto) return json(response, projeto.value, projeto.status);
-    if (method === 'GET' && url.pathname === '/api/audio') return json(response, await audioState());
+    if (method === 'GET' && url.pathname === '/api/audio') return json(response, await audioState(url.searchParams.get('project')));
     if (method === 'GET' && url.pathname === '/api/images') {
       const project = url.searchParams.get('project');
       return json(response, { ...estadoDoPainel(), gerando: running.has('image'), imagens: project ? listarImagens(project) : [] });

@@ -9,7 +9,7 @@ import {cenario} from './cenario.mjs';
 
 const P='generated/projects/medieval-runner/';
 const partitura='from musica import Musica\nm = Musica("Marcha", bpm=120, compassos=2, tom="d dorico", tags="teste")\nm.trilha("harpa", "harpa", camada="base").toca(1, "d4:1 a4 f4 a4")\n';
-const telas=[['projetos','#/projetos'],...['biblioteca','2d','3d','music','imagens','kanban','biblioteca?painel=fx','biblioteca?painel=animation','music?painel=audio','imagens?painel=imagens'].map(a=>[a.replace('?painel=','-'),'#/p/medieval-runner/'+a])];
+const telas=[['projetos','#/projetos'],...['biblioteca','2d','3d','music','imagens','kanban','biblioteca?painel=fx','biblioteca?painel=animation','imagens?painel=imagens'].map(a=>[a.replace('?painel=','-'),'#/p/medieval-runner/'+a])];
 const formatos=[['1280',{viewport:{width:1280,height:800}}],['768',{viewport:{width:768,height:1024},hasTouch:true}],['360',{viewport:{width:360,height:740},hasTouch:true,isMobile:true}],['zoom200',{viewport:{width:640,height:400}}]];
 
 // Roda na página: sobra lateral, contraste e alvo de toque, inclusive dentro dos painéis.
@@ -73,6 +73,17 @@ test('UI-10 áreas e painéis em três larguras e zoom de 200%',{timeout:420000}
       await page.locator('[data-aba='+aba+']').click();await page.waitForTimeout(150);
       if(process.env.UI_CAPTURAS)await page.screenshot({path:join(process.env.UI_CAPTURAS,nome+'-3d-'+aba+'.png')});
       for(const f of await page.evaluate(auditar,{toque:!!opcoes.hasTouch}))falhas.push(`${nome} 3d ${aba}: ${f}`);
+    }
+    // As abas da Music, com o tocador aberto.
+    await page.goto(http.origin+'/estudio/#/p/medieval-runner/music?musica=marcha');await page.reload();
+    await page.locator('.faixaTopo').waitFor({state:'attached'});
+    await page.locator('.par .tocar').first().click();await page.locator('#tocador').waitFor();
+    if(!await page.locator('.abas').isVisible())await page.locator('[data-do=inspect]').first().click();
+    await page.locator('.palcoMusica .faixaTopo').waitFor({state:'visible',timeout:5000}).catch(()=>assert.fail(nome+': o palco da Music some com o inspetor aberto'));
+    for(const aba of await page.locator('.abas button').evaluateAll(b=>b.map(x=>x.dataset.aba))){
+      await page.locator('[data-aba='+aba+']').click();await page.waitForTimeout(150);
+      if(process.env.UI_CAPTURAS)await page.screenshot({path:join(process.env.UI_CAPTURAS,nome+'-music-'+aba+'.png')});
+      for(const f of await page.evaluate(auditar,{toque:!!opcoes.hasTouch}))falhas.push(`${nome} music ${aba}: ${f}`);
     }
     // As abas do 2D, com quadros e pastas à vista.
     await page.goto(http.origin+'/estudio/#/p/medieval-runner/2d?arquivo='+encodeURIComponent(P+'2d/assets/fx/fogo.png'));await page.reload();
