@@ -2,6 +2,8 @@
 
 [Mapa](README.md) · [Inventário por pasta](levantamento.md) · [Migração lógica](projetos.md)
 
+**Plano atual:** o código entra na pasta original por pull, sem copiar o acervo. Ver [troca](troca.md). O procedimento de cópia abaixo fica como histórico.
+
 ## Fonte de referência e limite da observação
 
 Os números desta página são da primeira observação. A medição repetível mais recente está em [LEV](testes/levantamento.md).

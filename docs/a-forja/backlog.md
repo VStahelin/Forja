@@ -59,7 +59,7 @@ A [situação verificada](#situação-verificada-em-28122026) diz o que já foi 
 | 5.4 Bancadas | 5.2, 4.2 | a Integrar contexto e tema nos frames. b Testar check, exportação, rig, clipes e perda de motor. | Sem seletor divergente. Frame não confirmado não grava. Falha local não derruba outras abas. **Concluída** em 28/12: UI-03 em [interface](testes/interface.md). |
 | 5.5 Music e Imagens | 5.2, 4.3 | a Migrar player, camadas e andamento. b Migrar galeria, referências e confirmação paga simulada. | Troca de projeto interrompe reprodução e invalida estimativa antiga. Resultado tardio mantém dono. **Concluída** em 28/12: UI-04 em [interface](testes/interface.md). |
 | 5.6 Kanban | 5.2, 4.4 | a Migrar hierarquia, filtros, editor e backups de teste. b Exercitar conflito e fluxo por teclado. | Rascunho recuperável, revisão respeitada e restauração apenas explícita no ambiente fictício. **Concluída** em 28/12: UI-05 em [interface](testes/interface.md). |
-| 5.7 Paridade | 5.3, 5.4, 5.5, 5.6 | a Executar [matriz visual](interface.md) em três larguras. b Corrigir foco, contraste, estados e regressões. | Capturas e testes cobrem todas as áreas, zoom e falhas. Zero fluxo essencial bloqueado. |
+| 5.7 Paridade | 5.3, 5.4, 5.5, 5.6 | a Executar [matriz visual](interface.md) em três larguras. b Corrigir foco, contraste, estados e regressões. | Capturas e testes cobrem todas as áreas, zoom e falhas. Zero fluxo essencial bloqueado. **Concluída** em 28/12: UI-10 em [interface](testes/interface.md). |
 
 ## E6 · P2 · Transição com retorno verificável
 
@@ -96,6 +96,9 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 5.1 Identidade | **Concluída** | [UI-06](testes/interface.md): marca e textos próprios. Nomes técnicos e endereços antigos seguem válidos. |
 | 5.2 Navegação | **Concluída** | [UI-07](testes/interface.md): duas janelas, links antigos, rascunho e comando mantêm o projeto certo. |
 | 5.3 Biblioteca | **Concluída** | [UI-02](testes/interface.md): amostras do E0 achadas pelos filtros, importar, mover, baixar e prévias. |
-| Demais | Pendentes | Sem execução nesta campanha, além do piloto do front. |
+| 5.4 a 5.6 | **Concluídas** | [UI-03, UI-04 e UI-05](testes/interface.md). |
+| 5.7 Paridade | **Concluída** | [UI-10](testes/interface.md): todas as áreas e painéis em 1280, 768 e 360, zoom de 200%, foco e falhas. O front novo é a tela inicial. |
+| 6.1 e 6.2 | Ensaio sintético passou | [TRO-01](testes/troca.md). Falta o manifesto da original, no dia. |
+| 6.3 Troca | Pendente | [Roteiro](troca.md): pull na pasta original, no lugar da cópia do acervo. |
 
-Os épicos E0 a E3 estão fechados. Nenhum dado real foi migrado.
+Os épicos E0 a E5 estão fechados. Nenhum dado real foi migrado.

@@ -22,6 +22,8 @@ Todas as suítes passam. Situação de cada tarefa em [backlog](backlog.md#situa
 | Rede e geradores | `hub/runtime/rede/` e `hub/runtime/geradores.mjs` | `node hub/runtime/suite.mjs rede estudio gerador-2d gerador-3d` |
 | Motores, geradores, imagens e conectores | `hub/engines.mjs`, `hub/imagem-operacoes.mjs` | `node hub/runtime/suite.mjs motores` |
 | Ponta a ponta | `hub/runtime/integration.test.mjs` | `node hub/runtime/suite.mjs integracao` |
+| Front novo | `hub/estudio/` | `node hub/runtime/suite.mjs front` |
+| Troca | `hub/transicao/` | `node --test hub/transicao/ensaio.test.mjs` |
 | Dados e portas próprios | `hub/ambiente.mjs` | `node --test hub/ambiente.test.mjs` |
 | Levantamento da original | `hub/levantamento/` | Ver [LEV](testes/levantamento.md) |
 
@@ -29,10 +31,10 @@ A base está fechada. Os critérios de [equivalência](equivalencia.md) foram ap
 
 Próximo passo:
 
-1. E5, na ordem do backlog, com os testes UI-02 a UI-05.
-2. Repetir INT-03 sobre o front novo.
+1. Seguir o [roteiro da troca](troca.md) na pasta original, quando a autorização do Vitor estiver confirmada.
+2. Penumbra 2D para o acervo, por cópia conferida.
 
-Pendente, sem travar o E5: abrir o kit Godot e o complemento do Blender nos programas reais. Os testes usam dublês, porque o bloqueio de rede recusa os dois.
+Pendente, sem travar a troca: abrir o kit Godot e o complemento do Blender nos programas reais. Os testes usam dublês, porque o bloqueio de rede recusa os dois.
 
 ## Decisões fáceis de desfazer
 
@@ -47,6 +49,12 @@ O Vitor pediu para ser chamado só no que for muito importante. As escolhas abai
 | Os motores 2D e 3D ligam só quando alguém abre a bancada | O painel abre mais rápido e sem depender do Python |
 | Pedido de imagem sem resposta trava os iguais até alguém liberar | Um reenvio poderia cobrar duas vezes |
 | O complemento do Blender desta pasta não abre porta nem procura atualização sozinho | Nada inicia sem um clique. O que está instalado no Blender não mudou |
+| O front novo abre em `/`, e o anterior em `/antigo/` | Nada se perde se faltar algo no novo |
+| Visualizadores e geração de imagem só trabalham no projeto aberto | Evita gravar no jogo errado |
+| Imagem paga pede um segundo clique com o valor máximo | Nenhuma cobrança por engano |
+| Texto não salvo do Kanban fica na aba do navegador | Fechar ou recarregar não perde o que foi escrito |
+| A porta continua 8790 depois da troca | O painel antigo ainda pode estar aberto na 8780 |
+| Outra Forja é reconhecida pelo conteúdo da pasta, não pelo nome | O código precisa valer na original e depois de renomeada |
 | Com as duas pastas de acervo, ler funciona e gravar é recusado | Evita gravar na errada |
 
 ## Regras herdadas

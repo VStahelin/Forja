@@ -9,6 +9,7 @@
 | UI-03 | `node --test hub/estudio/bancadas.test.mjs` | Visualizadores presos ao projeto e à peça aberta, frame não confirmado escondido, queda de motor isolada e comandos 2D pela tela. |
 | UI-04 | `node --test hub/estudio/midia.test.mjs` | Imagens com valor confirmado, dono do pedido, rascunho e envio incerto, com Google falso. Music com geração, camadas e parada ao trocar de projeto. |
 | UI-05 | `node --test hub/estudio/quadro.test.mjs` | Quadro no front novo: hierarquia por teclado, rascunho, conflito, backup e restauração confirmada, em pasta de jogo temporária. |
+| UI-10 | `node --test hub/estudio/paridade.test.mjs` | 13 telas em 1280, 768, 360 e zoom de 200%: sem sobra lateral, contraste, nomes, alvo de toque, foco e falhas. |
 | UI-06 | `node --test hub/estudio/replica.test.mjs` | Identidade própria, todo botão com nome e nenhum texto do acervo ou da fase de testes. |
 | UI-07 | Mesmo comando de UI-06 | Endereço, voltar e avançar, duas janelas, links antigos, rascunho e comando em segundo plano. |
 | UI-08 | `node --test hub/estudio/brilho.test.mjs` | Cor de BBModel e GLB, claro, médio e escuro, na miniatura e na prévia, dentro da faixa da textura e sem estourar. |
@@ -103,6 +104,18 @@ Falha encontrada: a primeira versão da releitura bloqueava cliques por um insta
 - Restaurar pede confirmação e é recusado quando há mudança que a tela ainda não leu.
 
 Falhas encontradas e corrigidas: dentro do front novo, a atualização automática não percebia que alguém digitava e podia apagar o título em edição; depois de um conflito, o aviso aparecia duas vezes. `quadro-ui`, do painel anterior, continua passando.
+
+### UI-10 · Paridade · passou
+
+28/12/2026. Com `UI_CAPTURAS=<pasta>`, o teste salva as 52 capturas.
+
+Primeira execução: contraste, nomes e largura já passavam. Falhavam alvos de toque menores que 44 px na barra, nos filtros, no Kanban, no Music e em Imagens. Corrigido só para telas de toque. Nas capturas, o botão de abrir projeto ficava fora da tela em 360 e 768: a tabela agora esconde as contagens em tela estreita.
+
+Outra falha corrigida: com o catálogo fora do ar na abertura, “Tentar novamente” perdia o endereço pedido.
+
+A raiz do painel passou a abrir o front novo, com os links antigos valendo. O anterior fica em `/antigo/`. A suíte `front` só executava o primeiro arquivo desde que foi criada. Corrigida, roda os sete, e nela apareceu uma importação faltando em UI-02.
+
+O teste não mede contraste sobre imagem ou gradiente, nem dentro dos quadros 2D e 3D.
 
 ## Retomada
 

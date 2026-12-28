@@ -11,5 +11,6 @@ Esta campanha começa após o piloto descrito em [Estúdio](../estudio.md). Cada
 | [UI](interface.md) | Sete áreas e regressão visual | Interface |
 | [INT](integracao.md) | Servidor, comandos, conectores e percurso completo | Integração |
 | [MOT, EXE, IMG e CON](motores.md) | Motores, execução, imagens e conectores | Integração |
+| [TRO](troca.md) | Pull na original, troca de nome e volta | Integração |
 
 [Retomar o trabalho](../retomada.md)

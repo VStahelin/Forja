@@ -74,3 +74,5 @@ Manter um núcleo modular local, importável pelos três processos, sem exigir u
 - Travar no disco por biblioteca, projeto e recurso, nessa ordem, com prazo e liberação garantida. Conferir revisão após adquirir a trava. Gravar em estágio, verificar e publicar atomicamente quando possível. Registrar operação pendente para recuperar publicações de múltiplos arquivos. Não manter trava global durante rede ou render.
 - Adaptador declara capacidades, versão mínima, verificação de saúde, timeout, cancelamento e efeito externo. Usar executável fixo e argv validado, ambiente mínimo por filho e limite de saída. Receitas são código local confiável apenas após revisão. Nunca executar material importado para listar ou visualizar. Manter `raw` restrito à CLI explícita.
 - Medir duração, bytes, revisão, código de erro e ID de operação sem texto de cards, prompts, caminhos pessoais ou chaves. Priorizar compatibilidade das entradas de [package.json](../../package.json), [README](../../README.md) e [AGENTS.md](../../AGENTS.md). Não renomear diretórios como efeito da marca.
+
+[Trazer a Forja nova para a pasta original](troca.md)
