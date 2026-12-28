@@ -302,11 +302,22 @@ async function mountViewer(target,ctx){
  const url=new URL(origins[engine])
  if(url.protocol!=='http:'||url.hostname!=='127.0.0.1'||url.username||url.password)throw Error('Origem inválida do visualizador.')
  url.pathname=engine==='2d'?'/viewer/':'/'
- url.search=new URLSearchParams({project,embed:1,studioNonce:nonce,studioOrigin:location.origin})
+ const base=`generated/projects/${project}/${engine}/assets/`,inside=ctx.entry?.project===project&&ctx.entry.path.startsWith(base)?ctx.entry.path.slice(base.length):''
+ const model=inside.match(/^([^/]+)\/model\.bbmodel$/)
+ const start=engine==='2d'?inside&&{asset:inside}:model?{asset:model[1]}:/\.glb$/i.test(inside)&&{glb:inside}
+ url.search=new URLSearchParams({project,embed:1,studioNonce:nonce,studioOrigin:location.origin,...start})
  const frame=document.createElement('iframe')
  frame.title='Visualizador '+engine+' · '+project
  frame.hidden=true
- const timer=setTimeout(()=>{target.textContent='O visualizador não confirmou o projeto. Tente novamente.'},30000)
+ const status=document.createElement('p')
+ const fail=text=>{
+  clearTimeout(timer)
+  const note=document.createElement('p'),again=document.createElement('button')
+  note.setAttribute('role','alert');note.textContent=text
+  again.textContent='Tentar de novo';again.onclick=()=>mountViewer(target,ctx).catch(error=>{if(!ctx.signal.aborted)fail(error.message)})
+  target.replaceChildren(note,again)
+ }
+ const timer=setTimeout(()=>fail('O visualizador não confirmou o projeto. Tente novamente.'),30000)
  ctx.signal.addEventListener('abort',()=>clearTimeout(timer),{once:true})
  window.addEventListener('message',event=>{
   const msg=event.data
@@ -316,12 +327,10 @@ async function mountViewer(target,ctx){
   }else if(msg.type==='acknowledged'){
    clearTimeout(timer)
    frame.hidden=false
-   target.replaceChildren(...Array.from(target.childNodes).filter(n=>n!==frame),frame)
-   target.querySelector('p')?.remove()
-  }
+   status.remove()
+  }else if(msg.type==='failed')fail(String(msg.error||'O visualizador não abriu este projeto.'))
  },{signal:ctx.signal})
  frame.src=url.href
- const status=document.createElement('p')
  status.textContent='Confirmando projeto '+project+'…'
  target.replaceChildren(status,frame)
 }

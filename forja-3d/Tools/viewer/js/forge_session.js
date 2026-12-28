@@ -69,6 +69,24 @@
         root.__VIEWER_READY__ = state === 'ready';
         if (typeof root.dispatchEvent === 'function' && typeof CustomEvent !== 'undefined') root.dispatchEvent(new CustomEvent('forge:status', { detail: root.__FORGE_STATUS__ }));
     }
-    root.ForgeSession = { version: '2.0.0', LatestRequest, Poller, fingerprint, assetRevision,
+    /* Dentro da Forja, o visualizador fica preso ao projeto aberto e só aparece depois de confirmar qual é.
+       Sem os parâmetros do painel, devolve null e nada muda. */
+    function studio() {
+        const params = new URLSearchParams(root.location.search);
+        const nonce = params.get('studioNonce'), origin = params.get('studioOrigin'), project = params.get('project');
+        if (!nonce || !project || root.parent === root || !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin || '')) return null;
+        const send = (type, extra) => root.parent.postMessage({ type, v: 1, project, nonce, ...extra }, origin);
+        let opened = null;
+        root.document.documentElement.classList.add('studio-embed');
+        root.addEventListener('message', event => {
+            const data = event.data;
+            if (event.source !== root.parent || event.origin !== origin || data?.type !== 'context' || data.v !== 1 || data.nonce !== nonce) return;
+            if (data.project === project && opened === project) send('acknowledged');
+            else send('failed', { error: 'O visualizador abriu outro projeto.' });
+        });
+        return { project, params, ready(current) { if (opened === current) return; opened = current; send('ready'); },
+            failed(error) { if (!opened) send('failed', { error }); } };
+    }
+    root.ForgeSession = { studio, version: '2.0.0', LatestRequest, Poller, fingerprint, assetRevision,
         cameraSnapshot, restoreCamera, playbackSnapshot, restorePlayback, status };
 })(typeof window === 'undefined' ? globalThis : window);

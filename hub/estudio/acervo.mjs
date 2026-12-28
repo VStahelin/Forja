@@ -88,3 +88,5 @@ export async function acervo(library){
  }
  return Object.keys(files)
 }
+// Registro das peças 3D, exigido pelo visualizador.
+export const registro3d=(id,pecas)=>JSON.stringify({schema:1,id,name:id,assets:Object.fromEntries(pecas.map(p=>[p,{model:`assets/${p}/model.bbmodel`,scripts:'scripts/'+p}]))})

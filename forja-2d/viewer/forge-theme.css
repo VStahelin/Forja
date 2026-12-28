@@ -5,3 +5,5 @@ body{font-size:14px}button,input,select{font:inherit}button{cursor:pointer}butto
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .navigation-open .sidebar{display:flex!important}.filter-btn.active,.zoom-btn.active{color:var(--text-primary);background:var(--bg-active);box-shadow:none}.zoom-slider{accent-color:var(--accent-primary);box-shadow:none}.cli-code{color:var(--text-secondary)}@media(max-width:700px){.navigation-open .sidebar{position:fixed;top:48px;bottom:0;left:0;z-index:200;width:240px;max-width:85vw}}
+.workspace-embed.studio-embed{--bg-base:#101115;--bg-surface:#17191f;--bg-card:#20232b;--bg-card-hover:#282c36;--bg-active:#372922;--border:#2d3039;--border-subtle:#2d3039;--border-focus:#ffad72;--text-primary:#edf0f7;--text-secondary:#a1a8b8;--text-muted:#a1a8b8;--accent-primary:#ffad72;--accent-hover:#ffc59b}
+.workspace-embed.studio-embed .project-picker{display:none}

@@ -1,29 +1,11 @@
 // UI-02 a UI-07: front novo ligado ao painel de verdade, com biblioteca sintética e Google falso.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createRequire} from 'node:module';
 import {join} from 'node:path';
-import {painel,sessao} from '../runtime/apoio.mjs';
-import {fixtures,repo} from '../runtime/session.mjs';
 import {file} from '../catalogo/apoio.mjs';
 import {readFile} from 'node:fs/promises';
-import {acervo,png} from './acervo.mjs';
-
-const {chromium}=createRequire(join(repo,'forja-2d/package.json'))('playwright');
-async function cenario(t,preparar){
-  const run=await sessao(t,'UI');await fixtures(run);await acervo(run.library);await preparar?.(run);
-  const http=await painel(run),browser=await chromium.launch({args:['--enable-unsafe-swiftshader'],...(run.env.FORGE_BROWSER&&{executablePath:run.env.FORGE_BROWSER})});
-  run.aoSair.unshift(()=>browser.close());
-  const contexto=await browser.newContext({viewport:{width:1366,height:768}}),problemas=[];
-  async function abrir(hash=''){
-    const page=await contexto.newPage();page.setDefaultTimeout(12000);
-    page.on('pageerror',e=>problemas.push(e.message));
-    const f=q=>page.locator('[data-do="'+q+'"]').first();
-    await page.goto(http.origin+'/estudio/'+hash);
-    return Object.assign(page,{faz:q=>f(q).click(),el:f,titulo:async(texto)=>{await page.waitForFunction(x=>document.querySelector('h1')?.textContent===x,texto);},hash:()=>page.evaluate(()=>location.hash)});
-  }
-  return {run,http,abrir,problemas,contexto};
-}
+import {png} from './acervo.mjs';
+import {cenario} from './cenario.mjs';
 
 test('UI-06 identidade própria, sem depender do acervo',{timeout:60000},async t=>{
   const {abrir,http,problemas}=await cenario(t),page=await abrir();

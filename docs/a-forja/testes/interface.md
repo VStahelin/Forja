@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | UI-01 | `node hub/estudio/estudio.test.mjs` | Piloto em leitura, sem acesso externo ou gravação, sete áreas e HTML offline. |
 | UI-02 | `node hub/estudio/replica.test.mjs` | Navegador com respostas de réplica sintética em memória. Criar projeto, configurar, importar, abrir prévias e verificar payloads por dono. |
-| UI-03 | Mesmo comando de UI-02 | Operações de motores, áudio e imagem simulada com falhas e troca de escopo. Nenhuma chamada a provedor. |
+| UI-03 | `node --test hub/estudio/bancadas.test.mjs` | Visualizadores presos ao projeto e à peça aberta, frame não confirmado escondido, queda de motor isolada e comandos 2D pela tela. |
 | UI-04 | Mesmo comando de UI-02 | Hierarquia, conflito e persistência no quadro exclusivamente da réplica. |
 | UI-05 | Mesmo comando de UI-02 | Navegação por teclado e leitura sem transbordamento nas larguras de desktop, notebook e celular. |
 | UI-06 | `node --test hub/estudio/replica.test.mjs` | Identidade própria, todo botão com nome e nenhum texto do acervo ou da fase de testes. |
@@ -69,6 +69,19 @@ Falha encontrada: ordenar por nome não separava os modelos, porque todos os arq
 ### Demonstração
 
 `node hub/estudio/vitrine.mjs` abre o painel com acervo e quadro de exemplo em `http://127.0.0.1:8797/estudio/`, sem biblioteca real e sem rede. Aceita uma pasta de modelos para juntar ao exemplo.
+
+### UI-03 · bancadas 2D e 3D · passou
+
+28/12/2026. O front novo esperava uma confirmação que os visualizadores nunca enviavam, e o botão “Visualizador completo” ficava em “Confirmando projeto”. A resposta entrou em `ForgeSession.studio()`, no código compartilhado `forge-session.js`, publicado nos dois com `npm run sync:viewer-runtime`. Aberto fora do front novo, cada visualizador continua como antes.
+
+- O visualizador abre na peça escolhida, sem seletor de projeto, e só lista o projeto ativo. A sessão guardada do 2D passou a ser por projeto.
+- O frame só aparece depois de confirmar origem, projeto e identificador da abertura. Falha mostra o motivo e “Tentar de novo”. Os visualizadores só leem, então nada é gravado por eles.
+- Motor derrubado: Biblioteca e 2D seguem abertos e o 3D sobe de novo ao ser reaberto.
+- Projeto sem motor 3D mostra como ativar, em vez de HTTP 404.
+
+Falhas encontradas e corrigidas: ao confirmar, a página movia o frame e o recarregava sem fim; o painel do frame não ocupava a altura; um erro ao abrir o Kanban ficava escondido atrás de “Carregando…”.
+
+Na primeira rodada, com seis suítes ao mesmo tempo, dois testes estouraram o tempo (um de UI-03 e `test_viewer_session.py`). Repetidos sozinhos, passaram: 3 de 3 e 84 de 84 arquivos. Não testado aqui: exportação para Godot e Blender reais.
 
 ## Retomada
 

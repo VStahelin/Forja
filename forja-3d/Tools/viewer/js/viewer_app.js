@@ -19,6 +19,7 @@ const refreshPoller = new ForgeSession.Poller(() => refreshAll(false), 3000);
 const catalogRequests = new ForgeSession.LatestRequest();
 
 const params = new URLSearchParams(window.location.search);
+const studio = ForgeSession.studio();
 window.__VIEWER_READY__ = false;
 
 function finishLoading() {
@@ -326,7 +327,8 @@ function showStageMessage(title, description, retry = false) {
 async function refreshProjects() {
     const resp = await fetch('/api/catalog', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`Projetos: HTTP ${resp.status}`);
-    const { projects: data } = await resp.json();
+    let { projects: data } = await resp.json();
+    if (studio) data = data.filter(project => project.id === studio.project);
     lastIndexRefresh = performance.now();
     const signature = JSON.stringify(data);
     if (signature === projectsSignature) return;
@@ -630,16 +632,27 @@ async function init() {
 
             await refreshProjects();
 
-            if (targetProj && projectsList.some(p => p.id === targetProj)) {
+            if (studio || targetProj && projectsList.some(p => p.id === targetProj)) {
                 activeProject = targetProj;
             } else if (projectsList.length > 0) {
                 // Pick first project
                 activeProject = projectsList[0].id;
             }
 
+            if (studio && !projectsList.length) {
+                initializing = false;
+                showViewportView();
+                showStageMessage('O motor 3D ainda não está ativo neste projeto', 'Volte aos arquivos, abra Comandos e escolha Ativar 3D com peça.');
+                document.body.classList.add('studio-empty');
+                return;
+            }
+            // Um modelo fora do project.json aparece na Biblioteca, mas não tem receita para abrir aqui.
+            const unregistered = studio && targetAsset && !projectsList[0].assets.some(asset => asset.id === targetAsset);
+            if (unregistered) activeAsset = null;
+
             if (!targetAsset && glbUrl) activeFormat = `glb:${glbUrl}`;
 
-            if (targetAsset || glbUrl) {
+            if (!unregistered && (targetAsset || glbUrl)) {
                 showViewportView();
                 await refreshCatalog(true);
             } else await openFolder(activeProject, params.get('folder') || '', { dismissSidebar: false });
@@ -704,7 +717,11 @@ async function init() {
         }
     } catch (error) {
         showError(error.message);
-    } finally { initializing = false; finishLoading(); }
+        studio?.failed(error.message);
+    } finally {
+        initializing = false; finishLoading();
+        if (studio && isGlobalMode && activeProject) studio.ready(activeProject);
+    }
 }
 
 // ==========================================================================

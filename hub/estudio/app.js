@@ -702,7 +702,10 @@ function draw() {
     const target=$('#mounted')
     const params=bindings()
     studio.mount(target,panel||'board',params).catch(error=>{
-      if(!params.signal.aborted)target.innerHTML=empty('Não foi possível abrir a área',error.message,btn('retry','reset','Tentar novamente'))
+      if(params.signal.aborted)return
+      // Um painel que já abriu a própria raiz esconderia o aviso.
+      const vazio=target.cloneNode(false);target.replaceWith(vazio)
+      vazio.innerHTML=empty('Não foi possível abrir a área',error.message,btn('retry','reset','Tentar novamente'))
     })
     return
   }
