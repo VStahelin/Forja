@@ -54,7 +54,7 @@ py -3.12 -m Tools.forge view PROJECT --sandbox NAME [options]
 ### Common options
 | Argument | Meaning |
 |---|---|
-| `--all` | Launch global viewer discovering all projects in `projects/` (port 8765) |
+| `--all` | Launch global viewer discovering all projects in `projects/` (port 8775) |
 | `--sandbox NAME_OR_PATH` | Open sandbox directly in browser |
 | `--serve` / `--port PORT` / `--open` | Local viewer server (default action for `forge view`) |
 | `--export-html PATH` | Single-file portable preview (HTML requires one asset) |

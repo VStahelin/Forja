@@ -13,7 +13,7 @@ Na raiz do workspace, execute:
 npm start
 ```
 
-Abra [a Forja de Assets](http://127.0.0.1:8780/). O serviço sobe os dois visualizadores em loopback e usa as dependências dos geradores. Em outra máquina, prepare primeiro o [2D](forja-2d/README.md) com Node.js 20+ e Chromium e o [3D](forja-3d/README.md) com Python 3.12. Para a aba **Forja Music**, siga o [README da Forja Music](forja-music/README.md), que também explica como conectar o Suno e o ElevenLabs. O painel lê as mudanças da biblioteca e permite atualizar o catálogo. A geração de assets usa os comandos da raiz, descritos abaixo.
+Abra [A Forja](http://127.0.0.1:8790/). O painel anterior continua em [/antigo/](http://127.0.0.1:8790/antigo/). O serviço sobe os dois visualizadores em loopback e usa as dependências dos geradores. Em outra máquina, prepare primeiro o [2D](forja-2d/README.md) com Node.js 20+ e Chromium e o [3D](forja-3d/README.md) com Python 3.12. Para a aba **Forja Music**, siga o [README da Forja Music](forja-music/README.md), que também explica como conectar o Suno e o ElevenLabs. O painel lê as mudanças da biblioteca e permite atualizar o catálogo. A geração de assets usa os comandos da raiz, descritos abaixo.
 
 ## Onde ficam os arquivos
 
@@ -53,7 +53,7 @@ Um clique em um cartão de modelo carrega a prévia e os metadados à direita. *
 
 ## Sonoplastia e serviços locais
 
-O `npm start` inicia o painel e os visualizadores 2D e 3D. A biblioteca, o quadro de projetos, as imagens e a aba Music usam o servidor do painel. Os comandos de áudio executam o Python sob demanda e funcionam com o painel fechado. O [MCP de projetos](#agentes-via-mcp) é iniciado pelo cliente de agentes. O Blender e seu complemento são independentes.
+O `npm start` inicia o painel. Os visualizadores 2D e 3D ligam na primeira vez que a bancada é aberta. A biblioteca, o quadro de projetos, as imagens e a aba Music usam o servidor do painel. Os comandos de áudio executam o Python sob demanda e funcionam com o painel fechado. O [MCP de projetos](#agentes-via-mcp) é iniciado pelo cliente de agentes. O Blender e seu complemento são independentes.
 
 Após [instalar a Forja Music](forja-music/README.md#instalar), procure no acervo, [crie o efeito](forja-music/docs/criar-efeitos.md), [edite a gravação](forja-music/docs/sonoplastia.md) e [misture a cena](forja-music/docs/mesa.md). Os controles avançados ficam na linha de comando.
 
@@ -107,7 +107,7 @@ A estimativa soma o [preço da imagem](https://ai.google.dev/gemini-api/docs/pri
 
 São grátis: o comando sem `--gerar`, `--conferir`, `npm run imagem:testar`, `imagem_estimar`, `imagem_listar` e ver ou baixar imagens prontas.
 
-Abra [Imagens](http://127.0.0.1:8780/#imagens), escolha o projeto, descreva a imagem e use **Gerar imagem**. O PNG e a receita com o prompt ficam em `generated/projects/<projeto>/2d/assets/ia/` e aparecem também na Biblioteca. Um nome repetido ganha um número. Para editar uma imagem ou seguir um estilo, adicione referências ou use **Usar como referência** numa imagem já gerada.
+Abra [Imagens](http://127.0.0.1:8790/#imagens), escolha o projeto, descreva a imagem e use **Gerar imagem**. O PNG e a receita com o prompt ficam em `generated/projects/<projeto>/2d/assets/ia/` e aparecem também na Biblioteca. Um nome repetido ganha um número. Para editar uma imagem ou seguir um estilo, adicione referências ou use **Usar como referência** numa imagem já gerada.
 
 O mesmo pelo terminal:
 
@@ -119,15 +119,15 @@ npm run imagem -- meu-jogo cenas/ponte --prompt-arquivo ponte.txt --gerar
 
 Só cobra com `--gerar` no fim do comando. Sem ele, mostra o pedido e a estimativa. No Windows, o npm corta o comando na primeira quebra de linha: para um prompt com mais de uma linha, salve o texto e use `--prompt-arquivo`.
 
-Agentes usam `imagem_estimar`, `imagem_gerar` (paga) e `imagem_listar` no [MCP `forja-projetos`](#agentes-via-mcp), com o painel aberto ou fechado.
+Agentes usam `imagem_estimar`, `imagem_gerar` (paga) e `imagem_listar` no [MCP `a-forja`](#agentes-via-mcp), com o painel aberto ou fechado.
 
 O modelo é o Nano Banana 3 (`gemini-nano-banana-3`). As imagens saem com a marca invisível SynthID do Google.
 
-A chave do [Google AI Studio](https://aistudio.google.com/api-keys) fica em `~/.forja/google-ai-studio.env`, fora do repositório, na linha `GEMINI_API_KEY=<chave>`. Para trocar, abra o arquivo, cole a nova e salve. Não precisa reiniciar o painel. Confira sem custo com `npm run imagem -- --conferir`.
+A chave do [Google AI Studio](https://aistudio.google.com/api-keys) fica em `.dados/google-ai-studio.env`, ignorado pelo Git, na linha `GEMINI_API_KEY=<chave>`. Para trocar, abra o arquivo, cole a nova e salve. Não precisa reiniciar o painel. Confira sem custo com `npm run imagem -- --conferir`.
 
 ## Projetos e Kanban local
 
-Abra [Projetos](http://127.0.0.1:8780/#projetos) depois de iniciar a Forja com `npm start`. Na primeira instalação ou após atualizar as dependências, rode `npm ci` na raiz. Use o seletor para trocar de projeto ou o botão + para abrir um identificador novo. O primeiro card salva o quadro.
+Abra [Projetos](http://127.0.0.1:8790/#projetos) depois de iniciar a Forja com `npm start`. Na primeira instalação ou após atualizar as dependências, rode `npm ci` na raiz. Use o seletor para trocar de projeto ou o botão + para abrir um identificador novo. O primeiro card salva o quadro.
 
 - Arraste cards para mudar de coluna ou reordenar. No teclado e no celular, abra o card e altere a coluna.
 - Os épicos ficam na faixa acima das colunas, com o progresso das tarefas. O funil de um épico mostra só as tarefas dele.
@@ -139,7 +139,7 @@ Abra [Projetos](http://127.0.0.1:8780/#projetos) depois de iniciar a Forja com `
 
 ### Dados locais e backup
 
-O quadro fica em `~/.forja/kanban/<projeto>.json`, fora do repositório. O painel e o MCP compartilham o mesmo usuário do sistema. O histórico da própria máquina não acompanha um clone. O nome do responsável é texto livre.
+O quadro fica em `.dados/kanban/<projeto>.json`, ignorado pelo Git. O painel e o MCP compartilham o mesmo usuário do sistema. O histórico da própria máquina não acompanha um clone. O nome do responsável é texto livre.
 
 Vincule a pasta local uma vez por máquina. Na raiz da Forja, para o Medieval Runner Battle na pasta vizinha, rode
 
@@ -147,14 +147,14 @@ Vincule a pasta local uma vez por máquina. Na raiz da Forja, para o Medieval Ru
 npm run quadro:vincular -- medieval-runner "../Medieval Runner Battle"
 ```
 
-Em **Backups → Salvar JSON**, o quadro completo vai para `docs/planejamento/kanban-medieval-runner.json` dentro do jogo. Para versionar, faça o commit desse arquivo no repositório do jogo. Revise os comentários e demais dados pessoais antes de compartilhar. Em outra máquina, vincule a pasta e use **Restaurar JSON**. O arquivo precisa pertencer ao mesmo projeto. A restauração guarda a versão local anterior em `~/.forja/kanban/<projeto>.previous.json`. Um backup anterior substituído também é preservado em `<projeto>.previous-backup.json`.
+Em **Backups → Salvar JSON**, o quadro completo vai para `docs/planejamento/kanban-medieval-runner.json` dentro do jogo. Para versionar, faça o commit desse arquivo no repositório do jogo. Revise os comentários e demais dados pessoais antes de compartilhar. Em outra máquina, vincule a pasta e use **Restaurar JSON**. O arquivo precisa pertencer ao mesmo projeto. A restauração guarda a versão local anterior em `.dados/kanban/<projeto>.previous.json`. Um backup anterior substituído também é preservado em `<projeto>.previous-backup.json`.
 
 ### Agentes via MCP
 
 O processo local usa stdio e funciona mesmo com o painel fechado. Para registrar no Codex pelo PowerShell na raiz da Forja
 
 ```powershell
-codex mcp add forja-projetos -- node (Resolve-Path ./hub/kanban-mcp.mjs).Path
+codex mcp add a-forja -- node (Resolve-Path ./hub/kanban-mcp.mjs).Path
 ```
 
 Em outros clientes, use o comando `node` com o caminho absoluto de `hub/kanban-mcp.mjs` como único argumento. As ferramentas são `kanban_list`, `kanban_read`, `kanban_create`, `kanban_update`, `kanban_move`, `kanban_comment`, `kanban_backup`, `kanban_restore`, `imagem_estimar`, `imagem_gerar` e `imagem_listar`. **`imagem_gerar` é paga por uso.** No `kanban_read`, use `status`, `parent` ou `ids` para receber só parte do quadro e `summary: true` para uma linha por card. Sem filtro, vem o quadro inteiro. Criar, editar, mover e comentar devolvem só o card alterado, resumido, e a revisão nova em `board.revision`. Use a revisão mais recente do quadro em cada escrita. Se houver conflito, releia o card antes de aplicar as mudanças. O servidor não executa comandos Git.

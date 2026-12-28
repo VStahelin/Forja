@@ -3,6 +3,27 @@
  * Manages Three.js scene, renderer, lights, grid, perspective & orthographic cameras.
  */
 
+// Luz e saída de cor do visualizador. O painel usa estas mesmas funções nas miniaturas e prévias, para o modelo ter a mesma cor em todo lugar.
+const ForgeRender = {
+    addLights(scene) {
+        // Ambient light for general soft illumination
+        const ambient = new THREE.AmbientLight(0xffffff, 0.7);
+        // Key light
+        const key = new THREE.DirectionalLight(0xffffff, 0.6);
+        key.position.set(20, 40, 30);
+        // Fill light
+        const fill = new THREE.DirectionalLight(0xaaccff, 0.3);
+        fill.position.set(-20, -10, -20);
+        scene.add(ambient, key, fill);
+        return { ambient, key, fill };
+    },
+    // A textura do BBModel já está na cor final. No GLB o carregador converte para linear e a saída precisa voltar a sRGB.
+    setOutput(renderer, kind) {
+        renderer.outputEncoding = kind === 'glb' ? THREE.sRGBEncoding : THREE.LinearEncoding;
+    }
+};
+if (typeof window !== "undefined") window.ForgeRender = ForgeRender;
+
 class SceneSetup {
     constructor(container) {
         this.container = container;
@@ -77,19 +98,10 @@ class SceneSetup {
     }
 
     _initLighting() {
-        // Ambient light for general soft illumination
-        this.ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
-        this.scene.add(this.ambientLight);
-
-        // Key light
-        this.dirLight1 = new THREE.DirectionalLight(0xffffff, 0.6);
-        this.dirLight1.position.set(20, 40, 30);
-        this.scene.add(this.dirLight1);
-
-        // Fill light
-        this.dirLight2 = new THREE.DirectionalLight(0xaaccff, 0.3);
-        this.dirLight2.position.set(-20, -10, -20);
-        this.scene.add(this.dirLight2);
+        const lights = ForgeRender.addLights(this.scene);
+        this.ambientLight = lights.ambient;
+        this.dirLight1 = lights.key;
+        this.dirLight2 = lights.fill;
     }
 
     _initHelpers() {

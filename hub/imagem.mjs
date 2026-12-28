@@ -1,18 +1,20 @@
 #!/usr/bin/env node
 // Gera ou edita imagens por prompt com o Nano Banana, pela API do Google AI Studio.
-// A chave vem de GEMINI_API_KEY ou de ~/.forja/google-ai-studio.env. Ela nunca é impressa nem gravada na receita.
+// A chave vem de GEMINI_API_KEY ou de .dados/google-ai-studio.env. Ela nunca é impressa nem gravada na receita.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
+import { chaveGoogle } from './ambiente.mjs';
+import { liberar as liberarOperacao, pendentes, umaVez } from './imagem-operacoes.mjs';
 import { idPattern, library, projectPath, projects, root, sourcePattern } from './workspace.mjs';
 
-export const arquivoDaChave = process.env.FORJA_GOOGLE_ENV || join(homedir(), '.forja', 'google-ai-studio.env');
+export const arquivoDaChave = chaveGoogle();
 // O teste troca o endereço por um servidor local. Outro destino é recusado, porque a chave vai junto.
 const apiDeTeste = process.env.FORJA_GOOGLE_TESTE;
 if (apiDeTeste && !/^http:\/\/127\.0\.0\.1:\d+$/.test(apiDeTeste)) throw new Error('FORJA_GOOGLE_TESTE precisa ser http://127.0.0.1:<porta>.');
 const api = apiDeTeste || 'https://generativelanguage.googleapis.com/v1beta';
+const espera = apiDeTeste ? Number(process.env.FORJA_GOOGLE_ESPERA || 300000) : 300000;
 const modeloPadrao = 'gemini-nano-banana-3';
 // Dólares por imagem no nível pago, conferidos em https://ai.google.dev/gemini-api/docs/pricing em 26/12/2026.
 const precos = { '1K': 0.0336, '2K': 0.0504, '4K': 0.113, '8K': 0.3402 };
@@ -37,6 +39,7 @@ Sem --gerar no fim, só simula: mostra o pedido e a estimativa, sem cobrar.
   --forcar              grava por cima
   --gerar               chama a API e cobra. Precisa ser a última palavra do comando
 Conferir a chave, sem custo: npm run imagem -- --conferir
+Pedidos sem resposta: npm run imagem -- --pendentes. Depois de olhar a conta: npm run imagem -- --liberar <operação>
 Chave: ${arquivoDaChave}`;
 
 class ErroDeUso extends Error { status = 400; }
@@ -123,10 +126,15 @@ export function lerImagem(resposta) {
 async function chamar(caminho, corpo) {
   const chave = lerChave();
   const r = await fetch(api + caminho, {
+    redirect: 'error', // a chave não segue para outro endereço
     method: corpo ? 'POST' : 'GET',
     headers: { 'x-goog-api-key': chave, 'Content-Type': 'application/json', 'Api-Revision': '2026-05-20' },
     body: corpo && JSON.stringify(corpo),
-    signal: AbortSignal.timeout(300000),
+    signal: AbortSignal.timeout(espera),
+  }).catch((e) => {
+    // Sem conexão, nada saiu daqui. Nos outros casos o pedido pode ter chegado.
+    const semConexao = ['ECONNREFUSED', 'ENOTFOUND', 'EAI_AGAIN', 'UND_ERR_CONNECT_TIMEOUT'].includes(e.cause?.code);
+    throw Object.assign(new Error(semConexao ? 'Sem conexão com o Google. Nada foi enviado nem cobrado.' : 'O Google não respondeu.'), { semCobranca: semConexao });
   });
   const texto = await r.text();
   let dados;
@@ -136,7 +144,8 @@ async function chamar(caminho, corpo) {
     429: 'Limite ou crédito esgotado. O Nano Banana 3 não tem nível gratuito: confira a cobrança em https://aistudio.google.com' }[r.status] ?? '';
   // O Google pode repetir a chave na mensagem de erro.
   const detalhe = String(dados.error?.message ?? texto).replaceAll(chave, '[chave]').slice(0, 800);
-  throw new Error(`A API respondeu ${r.status}. ${dica}\n${detalhe}`);
+  // 4xx é recusa antes de gerar. Em 5xx a cobrança fica em dúvida.
+  throw Object.assign(new Error(`A API respondeu ${r.status}. ${dica}\n${detalhe}`), { semCobranca: r.status < 500 });
 }
 
 const caminhos = (op) => {
@@ -156,18 +165,42 @@ export function custoPeloUso(uso, modelo = modeloPadrao) {
 const faixa = (f) => (f ? `de US$ ${f.map((v) => v.toFixed(3).replace('.', ',')).join(' a ')}` : dolar(null));
 const dolar = (v) => (v === null ? 'preço não cadastrado para este modelo' : `cerca de US$ ${v.toFixed(3).replace('.', ',')}`);
 
+// Confere o conteúdo, não só o nome: referência quebrada é recusada antes de cobrar.
+function conferirReferencias(pedido) {
+  for (const [i, { type, mime_type, data }] of pedido.input.entries()) {
+    if (type !== 'image') continue;
+    const b = Buffer.from(data, 'base64'), hex = b.subarray(0, 12).toString('hex');
+    const certo = { 'image/png': hex.startsWith('89504e470d0a1a0a'), 'image/jpeg': hex.startsWith('ffd8ff'), 'image/webp': hex.startsWith('52494646') && hex.endsWith('57454250') }[mime_type];
+    if (!certo || b.length < 32) throw new ErroDeUso(`A referência ${i + 1} não é uma imagem válida. Nada foi enviado nem cobrado.`);
+  }
+}
+
 async function gerar(op) {
+  // Antes de cobrar: projeto arquivado ou em conflito não recebe imagem.
+  await (await import('./projetos/servico.mjs')).liberar(op.jogo);
   let { saida, receita } = caminhos(op);
   if (!op.forcar && !op.numerar) for (const f of [saida, receita]) if (existsSync(f)) throw new ErroDeUso(`Já existe ${f}. Troque o nome ou use --forcar.`);
-  const resposta = await chamar('/interactions', montarPedido(op));
-  const imagem = lerImagem(resposta);
-  // Escolhe o número só na hora de gravar: dois pedidos simultâneos com o mesmo nome não se apagam.
-  for (let n = 2, base = op.nome; op.numerar && (existsSync(saida) || existsSync(receita)); n++) {
-    op.nome = `${base}_${n}`;
-    ({ saida, receita } = caminhos(op));
-  }
+  const pedido = montarPedido(op), estimativa = estimativaDe(op);
+  conferirReferencias(pedido);
+  lerChave();
+  if (op.maximo_usd !== undefined && !(estimativa && estimativa[1] <= op.maximo_usd + 1e-9))
+    throw Object.assign(new ErroDeUso(`A estimativa agora é ${faixa(estimativa)}. Confirme o valor novo. Nada foi enviado nem cobrado.`), { status: 409, code: 'ESTIMATE_CHANGED' });
+  return umaVez({ operationId: op.operationId, pedido: [pedido, op.nome], jogo: op.jogo, nome: op.nome, estimativa_usd: estimativa }, () => enviar(op, pedido));
+}
+
+async function enviar(op, pedido) {
+  let { saida, receita } = caminhos(op);
+  const resposta = await chamar('/interactions', pedido);
+  let imagem;
+  try { imagem = lerImagem(resposta); } catch (e) { throw Object.assign(e, { respondida: true }); }
+  // O número é escolhido na hora de gravar, e o arquivo nasce só se não existir: dois pedidos com o mesmo nome não se apagam.
   mkdirSync(dirname(saida), { recursive: true });
-  writeFileSync(saida, imagem.bytes);
+  for (let n = 1, base = op.nome; ; n++) {
+    if (n > 1) { op.nome = `${base}_${n}`; ({ saida, receita } = caminhos(op)); }
+    if (op.numerar && existsSync(receita)) continue;
+    try { writeFileSync(saida, imagem.bytes, { flag: op.numerar ? 'wx' : 'w' }); break; }
+    catch (e) { if (e.code !== 'EEXIST' || !op.numerar) throw e; }
+  }
   writeFileSync(receita, JSON.stringify({
     ferramenta: 'forja-imagem', modelo: op.modelo, prompt: op.prompt, proporcao: op.proporcao, tamanho: op.tamanho,
     transparente: !!op.transparente, referencias: op.imagens?.map((i) => i.nome) ?? op.referencias.map((r) => {
@@ -176,14 +209,16 @@ async function gerar(op) {
     }),
     gerado_em: new Date().toISOString(), estimativa_usd: estimativaDe(op), custo_usd: custoPeloUso(resposta.usage, op.modelo), uso: resposta.usage ?? null,
   }, null, 2) + '\n');
-  return { ...imagem, saida, receita, custo: custoPeloUso(resposta.usage, op.modelo) };
+  const { bytes, ...medidas } = imagem;
+  return { ...medidas, nome: op.nome, saida, receita, custo: custoPeloUso(resposta.usage, op.modelo) };
 }
 
 // Daqui até principal: usado pela aba Imagens do painel e pelo MCP.
+export { liberarOperacao };
 export function estadoDoPainel() {
   let pronta = true, aviso = '';
   try { lerChave(); } catch (e) { pronta = false; aviso = e.message; }
-  return { pronta, aviso, modelo: modeloPadrao, precos, extras, avisoDeCusto, proporcoes };
+  return { pronta, aviso, pendentes: pendentes(), modelo: modeloPadrao, precos, extras, avisoDeCusto, proporcoes };
 }
 
 export function listarImagens(jogo) {
@@ -204,19 +239,20 @@ export function listarImagens(jogo) {
 const limpar = (texto) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 
 export async function gerarNoPainel(dados) {
-  const { jogo, prompt, nome = '', tamanho = '1K', proporcao = '1:1', transparente = false, imagens = [] } = dados;
+  const { jogo, prompt, nome = '', tamanho = '1K', proporcao = '1:1', transparente = false, imagens = [], operationId, maximo_usd } = dados;
   if (typeof jogo !== 'string' || !idPattern.test(jogo) || !existsSync(join(projects, jogo))) throw new ErroDeUso('Escolha um projeto que já existe na Forja.');
   if (typeof prompt !== 'string' || typeof nome !== 'string' || typeof tamanho !== 'string' || typeof proporcao !== 'string'
     || !Array.isArray(imagens) || imagens.some((i) => !i || typeof i.nome !== 'string' || typeof i.data !== 'string' || !Object.values(mimes).includes(i.mime)))
     throw new ErroDeUso('Dados da imagem inválidos.');
+  if (maximo_usd !== undefined && !(typeof maximo_usd === 'number' && maximo_usd > 0)) throw new ErroDeUso('maximo_usd precisa ser um número positivo.');
   const base = nome.split('/').map(limpar).filter(Boolean).join('/').slice(0, 120) || limpar(prompt).slice(0, 40) || 'imagem';
   // Painel e MCP nunca gravam por cima: nome repetido ganha um número.
-  const op = { jogo, nome: base, numerar: true, prompt: prompt.trim(), tamanho, proporcao, transparente: transparente === true, modelo: modeloPadrao, referencias: [],
+  const op = { operationId, maximo_usd, jogo, nome: base, numerar: true, prompt: prompt.trim(), tamanho, proporcao, transparente: transparente === true, modelo: modeloPadrao, referencias: [],
     imagens: imagens.map((i) => ({ ...i, nome: basename(i.nome) })) };
   if (op.imagens.length > 14) throw new ErroDeUso('O modelo aceita até 14 referências.');
   conferirOpcoes(op);
-  const { largura, altura, alfa, saida, custo } = await gerar(op);
-  return { nome: op.nome, largura, altura, alfa, arquivo: saida, custo_usd: custo, estimativa_usd: estimativaDe(op) };
+  const { nome: final, largura, altura, alfa, saida, custo, repetida } = await gerar(op);
+  return { nome: final, ...(repetida && { repetida }), largura, altura, alfa, arquivo: saida, custo_usd: custo, estimativa_usd: estimativaDe(op) };
 }
 
 const jogoMcp = z.string().regex(idPattern).describe('ID do projeto da Forja, por exemplo medieval-runner');
@@ -244,6 +280,8 @@ export const comandosMcp = {
       proporcao: z.enum(proporcoes).default('1:1'),
       tamanho: z.enum(Object.keys(precos)).default('1K'),
       transparente: z.boolean().default(false),
+      maximo_usd: z.number().positive().optional().describe('Valor máximo que o usuário aceitou, visto em imagem_estimar. Se a estimativa passar dele, nada é enviado'),
+      operationId: z.string().regex(/^[\w-]{8,100}$/).optional().describe('ID único deste pedido. Repetir o mesmo ID nunca cobra de novo'),
       referencias: z.array(z.string()).max(14).default([]).describe('Caminhos absolutos de PNG, JPG ou WebP para editar ou copiar o estilo'),
     },
     leitura: false,
@@ -253,6 +291,12 @@ export const comandosMcp = {
       if (!isAbsolute(arquivo) || !existsSync(arquivo)) throw new ErroDeUso(`Não achei ${arquivo}. Use o caminho absoluto.`);
       return { nome: basename(arquivo), mime, data: readFileSync(arquivo).toString('base64') };
     }) }),
+  },
+  imagem_pendentes: {
+    descricao: 'Listar pedidos pagos que ficaram sem resposta e podem ter sido cobrados. Não gere de novo: peça ao usuário para conferir a conta e liberar com npm run imagem -- --liberar <operação>. GRÁTIS.',
+    entrada: {},
+    leitura: true,
+    executar: async () => ({ pendentes: pendentes() }),
   },
   imagem_listar: {
     descricao: 'Listar as imagens geradas por prompt num projeto, com o prompt, o caminho e o custo de cada uma. GRÁTIS.',
@@ -264,6 +308,8 @@ export const comandosMcp = {
 };
 
 async function principal(args) {
+  if (args[0] === '--pendentes') return console.log(JSON.stringify(pendentes(), null, 2));
+  if (args[0] === '--liberar') return console.log(JSON.stringify(liberarOperacao(args[1]), null, 2));
   const op = lerArgumentos(args);
   if (op.conferir) {
     const m = await chamar(`/models/${op.modelo}`);

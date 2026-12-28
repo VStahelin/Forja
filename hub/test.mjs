@@ -7,9 +7,9 @@ import { createRequire } from 'node:module';
 import { forge2d, library as realLibrary, root } from './workspace.mjs';
 
 const { chromium } = createRequire(join(forge2d, 'package.json'))('playwright');
-const runtime = join(root, '.runtime');
+const runtime = process.env.FORJA_RUNTIME || join(root, 'temp');
 await mkdir(runtime, { recursive: true });
-const instruments = join(realLibrary, 'Sounds', 'versilian_instrumentos');
+const instruments = process.env.FORGE_INSTRUMENTOS || join(realLibrary, 'Sounds', 'versilian_instrumentos');
 const library = await mkdtemp(join(runtime, 'hub-test-'));
 const child = spawn(process.execPath, ['hub/server.mjs'], {
   cwd: root,
@@ -132,7 +132,7 @@ draw_pass_1 = SubResource("mesh")
   page.setDefaultTimeout(10000);
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
-  await page.goto(origin);
+  await page.goto(origin + '/antigo/');
   await page.getByRole('heading', { name: 'Biblioteca de assets' }).waitFor();
   await page.getByRole('searchbox', { name: 'Buscar assets' }).fill('importada');
   await page.getByRole('button', { name: /importada\.png/ }).click();

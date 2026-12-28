@@ -14,7 +14,7 @@ import { forge2d, library, root } from './workspace.mjs';
 
 const { chromium } = createRequire(join(forge2d, 'package.json'))('playwright');
 const chave = 'chave-de-teste-123';
-const png = await readFile(join(library, 'generated/projects/medieval-runner/2d/assets/ICO_Icon_Sword_01.png'));
+const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
 const pedidos = [];
 let falhar = false;
 const google = createServer(async (req, res) => {
@@ -55,7 +55,7 @@ try {
   page.on('pageerror', (e) => erros.push(e.message));
   page.setDefaultTimeout(8000);
   const foto = async (nome) => { if (process.env.IM_SHOTS) await page.screenshot({ path: join(process.env.IM_SHOTS, nome + '.png') }); };
-  await page.goto(url + '/#imagens');
+  await page.goto(url + '/antigo/#imagens');
   await page.locator('[name=project]').selectOption('jogo-b');
   await page.getByLabel('O que gerar').fill('Espada curta, pixel art');
   await page.getByLabel('Pasta e nome').fill('Ícones/Espada Curta');

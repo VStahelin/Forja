@@ -34,7 +34,7 @@ Do not skip step 3 for sprites. A sprite can look right and still be clipped, ha
 
 ## The viewer
 
-`npm run view` starts the dev server and serves the viewer at `http://localhost:5173`. It lists every project, the sources in `source/`, and the outputs in `assets/`. It does not list mockups in `preview-assets/`. A project with a sandbox gets a `Preview: <project>` link.
+`npm run view` starts the dev server and serves the viewer at `http://localhost:5183`. It lists every project, the sources in `source/`, and the outputs in `assets/`. It does not list mockups in `preview-assets/`. A project with a sandbox gets a `Preview: <project>` link.
 
 Leave the server running while you work. Stop it with Ctrl+C when you are done.
 
@@ -45,7 +45,7 @@ A sandbox is an HTML page in `projects/<project>/sandboxes/main/`. It is for com
 - Create one with `npm run new-sandbox -- <project>`. It creates `sandboxes/main/index.html`, a managed HTML page with the session SDK. Everything else is up to you.
 - The sandbox is free-form. Use any approach: HTML, CSS, JavaScript, canvas, frame-by-frame animation, transforms on separate sprite parts, rigs, or a flow of screens with buttons and hover states. `PROJECT.md`, if the project has one, gives direction for that sandbox only.
 - While `npm run view` runs, outputs are served at `/projects/<project>/assets/`, so a sandbox can read them directly. The atlas JSON written by an animated export lists the rectangle of each frame.
-- Creating a sandbox also creates a launcher for it: `sandboxes/main/open.bat` on Windows and `sandboxes/main/open.sh` on macOS and Linux. Open the sandbox with the launcher, or with `npm run view` and the `http://localhost:5173/projects/<project>/sandboxes/main/` URL.
+- Creating a sandbox also creates a launcher for it: `sandboxes/main/open.bat` on Windows and `sandboxes/main/open.sh` on macOS and Linux. Open the sandbox with the launcher, or with `npm run view` and the `http://localhost:5183/projects/<project>/sandboxes/main/` URL.
 - The launcher and the viewer share one server. The launcher never starts a second server for a sandbox. If `npm run view` is not running, the launcher starts it. Do not start a separate server for a sandbox, and do not change the port.
 
 Use a sandbox when the question is about placement, spacing, or how states look together. Use `inspect` and the image viewer when the question is about one asset.

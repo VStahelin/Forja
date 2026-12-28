@@ -47,6 +47,9 @@ let inspectorCleanup: (() => void) | null = null;
 const collapsedNodes = new Set<string>();
 let allFoldersCollapsed = false;
 const embeddedProjects = new Set<string>();
+const studio = ForgeSession.studio();
+const sessionKey = studio ? `forge-2d-session:${studio.project}` : 'forge-2d-session';
+let requestedAsset: string | null = studio?.params.get('asset') ?? null;
 
 // DOM elements
 const treeContainer = document.getElementById('tree-container')!;
@@ -85,10 +88,10 @@ function selectionKey(selection: Selection | null): string {
   return selection?.type === 'asset' ? `${selection.asset.project}/${selection.asset.subpath}` : '';
 }
 function saveSession() {
-  try { sessionStorage.setItem('forge-2d-session', JSON.stringify({ selection: currentSelection, searchQuery, bgMode, zoomLevel, isFitMode, filterMode, cardDensity, collapsed: [...collapsedNodes] })); } catch {}
+  try { sessionStorage.setItem(sessionKey, JSON.stringify({ selection: currentSelection, searchQuery, bgMode, zoomLevel, isFitMode, filterMode, cardDensity, collapsed: [...collapsedNodes] })); } catch {}
 }
 try {
-  const saved = JSON.parse(sessionStorage.getItem('forge-2d-session') || 'null');
+  const saved = JSON.parse(sessionStorage.getItem(sessionKey) || 'null');
   if (saved) {
     currentSelection = saved.selection; searchQuery = saved.searchQuery || ''; bgMode = saved.bgMode;
     zoomLevel = saved.zoomLevel; isFitMode = saved.isFitMode; filterMode = saved.filterMode; cardDensity = saved.cardDensity;
@@ -105,6 +108,14 @@ async function fetchCatalog() {
     const data = await response.json();
     if (!ticket.current()) return;
     if (catalogRevision === data.revision) return;
+    if (studio) {
+      data.assets = data.assets.filter((asset: AssetFileMeta) => asset.project === studio.project);
+      data.projects = data.projects.filter((project: ProjectMeta) => project.name === studio.project);
+      const wanted = requestedAsset && data.assets.find((asset: AssetFileMeta) => asset.subpath.replace(/\\/g, '/') === requestedAsset);
+      requestedAsset = null;
+      if (wanted) currentSelection = { type: 'asset', asset: wanted };
+      else currentSelection ??= { type: 'project', project: studio.project };
+    }
     const previous = currentSelection?.type === 'asset' ? currentSelection.asset : null;
     assets = data.assets;
     assets.sort((a, b) => b.mtime - a.mtime || a.project.localeCompare(b.project) || a.subpath.localeCompare(b.subpath));
@@ -127,10 +138,12 @@ async function fetchCatalog() {
     renderPreviewLinks(); renderTree(); saveSession();
     document.getElementById('connection-status')!.textContent = 'Atualizado';
     ForgeSession.status('ready', null, catalogRevision);
+    studio?.ready(studio.project);
   } catch (error: any) {
     if (error.name === 'AbortError') return;
     document.getElementById('connection-status')!.textContent = 'Falha na atualização · tentar novamente';
     ForgeSession.status('error', error.message);
+    studio?.failed(error.message);
     console.error(error);
   }
 }
@@ -249,7 +262,7 @@ function renderTree() {
   treeContainer.innerHTML = '';
 
   if (tree.size === 0) {
-    treeContainer.innerHTML = `<div class="tree-loading">No projects or assets found.</div>`;
+    treeContainer.innerHTML = `<div class="tree-loading">Nenhuma peça encontrada.</div>`;
     return;
   }
 
@@ -464,8 +477,8 @@ function renderEmptyState() {
   contentArea.innerHTML = `
     <div class="empty-state">
       <h2 class="empty-title">Nenhum asset gerado</h2>
-      <p class="empty-desc">Exporte os assets do projeto para visualizá-los aqui.</p>
-      <div class="code-snippet">npm run ${embedded ? 'forge -- 2d export' : 'export --'} &lt;projeto&gt;</div>
+      <p class="empty-desc">${studio ? 'Volte aos arquivos, abra Comandos e exporte uma receita.' : 'Exporte os assets do projeto para visualizá-los aqui.'}</p>
+      <div class="code-snippet"${studio ? ' hidden' : ''}>npm run ${embedded ? 'forge -- 2d export' : 'export --'} &lt;projeto&gt;</div>
     </div>
   `;
 }

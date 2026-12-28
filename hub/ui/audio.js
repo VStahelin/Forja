@@ -24,7 +24,7 @@ function cover(key) {
     ${ring(26, 7 + (seed >>> 14) % 3, 48, 0)}${ring(13, 4, 66, .5)}<circle cx="50" cy="50" r="5" fill="hsl(${(hue + 28) % 360} 55% 74%)"/></svg>`;
 }
 
-export async function audioForge(target, { api, post, esc, svg, announce, entries }, signal) {
+export async function audioForge(target, { api, post, esc, svg, announce, entries, route: given }, signal) {
   let data = await api('/api/audio', { signal });
   let notes = null;
   let kind = '';
@@ -58,7 +58,14 @@ export async function audioForge(target, { api, post, esc, svg, announce, entrie
   let made = [];
   const refreshItems = () => { made = data.projetos.flatMap(project => project.itens.map(item => describe(project.id, item))); };
   refreshItems();
-  const openKey = () => { try { return decodeURIComponent(location.hash.replace(/^#audio\/?/, '')); } catch { return ''; } };
+  // O front novo traz o próprio endereço. No painel antigo, a música aberta fica em #audio/<chave>.
+  const route = given ?? {
+    read: () => { try { return decodeURIComponent(location.hash.replace(/^#audio\/?/, '')); } catch { return ''; } },
+    go: key => history.pushState(null, '', '#audio' + (key ? '/' + encodeURIComponent(key) : '')),
+    active: () => /^#audio/.test(location.hash),
+    changed: update => window.addEventListener('popstate', () => { if (route.active()) update(); }, { signal }),
+  };
+  const openKey = route.read;
   const opened = () => made.find(item => item.key === openKey());
 
   function status(item) {
@@ -124,7 +131,7 @@ export async function audioForge(target, { api, post, esc, svg, announce, entrie
     search = kind = '';
     limit = pageSize;
     chosenTags.clear();
-    if (opened()) history.pushState(null, '', '#audio');
+    if (opened()) route.go('');
     await show();
   }
 
@@ -339,7 +346,7 @@ export async function audioForge(target, { api, post, esc, svg, announce, entrie
   }
   async function show() {
     await loadNotes();
-    if (signal.aborted || !/^#audio/.test(location.hash)) return;
+    if (signal.aborted || !route.active()) return;
     renderView();
     window.scrollTo(0, 0);
   }
@@ -415,10 +422,10 @@ export async function audioForge(target, { api, post, esc, svg, announce, entrie
         kind = search = '';
         chosenTags.clear();
       }
-      if (open !== openKey()) history.pushState(null, '', '#audio/' + encodeURIComponent(open));
+      if (open !== openKey()) route.go(open);
       await show();
     } else if (button.hasAttribute('data-back')) {
-      history.pushState(null, '', '#audio');
+      route.go('');
       await show();
     } else if (button.hasAttribute('data-toggle')) toggle();
     else if (direction) step(Number(direction));
@@ -476,7 +483,7 @@ export async function audioForge(target, { api, post, esc, svg, announce, entrie
     if (player.playing) startAt(at);
     else { player.offset = at; sync(); }
   }, { signal });
-  window.addEventListener('popstate', () => { if (/^#audio/.test(location.hash)) show(); }, { signal });
+  route.changed(show);
 
   let last = JSON.stringify(data);
   const timer = setInterval(async () => {

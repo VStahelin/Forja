@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 import soundfile as sf
@@ -188,6 +189,55 @@ class Registro(unittest.TestCase):
             self.assertTrue(rec(**base, plano="grátis", pode_vender=False).exists())
             with self.assertRaisesRegex(ValueError, "já existe"):
                 rec(**base, plano="grátis", pode_vender=False)
+
+
+class Limites(unittest.TestCase):
+    """Caminho de outra instalação escrito dentro de lote, cena ou receita é recusado antes de gravar."""
+    def setUp(self):
+        self.pasta = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.original, self.saida = self.pasta / "original", self.pasta / "saida"
+        self.original.mkdir()
+        gravar(self.original / "som.wav", tom(220, .2))
+        gravar(self.pasta / "meu.wav", tom(220, .2))
+        self.enterContext(mock.patch.dict(os.environ, {"FORJA_PROTEGIDAS": json.dumps([str(self.original)])}))
+        self.antes = {p.name: p.read_bytes() for p in self.original.rglob("*")}
+
+    def tearDown(self):
+        self.assertEqual({p.name: p.read_bytes() for p in self.original.rglob("*")}, self.antes)
+        self.assertFalse(self.saida.exists())
+
+    def json(self, dados):
+        p = self.pasta / "pedido.json"
+        p.write_text(json.dumps(dados), encoding="utf-8")
+        return p
+
+    def test_cena(self):
+        for som in ("original/som.wav", str(self.original / "som.wav"), "original/../ORIGINAL/som.wav" if os.name == "nt" else "x/../original/som.wav"):
+            for faixa in ({"arquivo": som}, {"arquivo": "meu.wav", "edicao": {"misturar": [[som, 0, 0]]}}):
+                with self.subTest(faixa=faixa), self.assertRaisesRegex(ValueError, "outra instalação"):
+                    misturar(self.json({"segundos": 1, "faixas": [faixa]}), self.saida / "s.wav")
+        with self.assertRaisesRegex(ValueError, "outra instalação"):
+            misturar(self.json({"segundos": 1, "faixas": [{"arquivo": "meu.wav"}]}), self.original / "s.wav")
+
+    def test_lote(self):
+        from musica.atuacao import ler_lote
+        lote = {"idioma": "en", "vozes": {"v": {"texto": "Hi", "descricao": "calm"}}, "falas": [{"id": "a", "voz": "v", "texto": "Hi"}]}
+        ler_lote(self.json(lote))
+        fala = lote["falas"][0]
+        for ruim in ("../original/a", "C:/a", "sub/a", "..", "a\\b", "nul", "a:b", ""):
+            with self.subTest(id=ruim), self.assertRaisesRegex(ValueError, "nome inválido"):
+                ler_lote(self.json({**lote, "falas": [{**fala, "id": ruim}]}))
+        with self.assertRaisesRegex(ValueError, "nome inválido"):
+            ler_lote(self.json({**lote, "vozes": {"../v": lote["vozes"]["v"]}, "falas": []}))
+        with self.assertRaisesRegex(ValueError, "semente"):
+            ler_lote(self.json({**lote, "falas": [{**fala, "sementes": ["/../../original/x"]}]}))
+        with self.assertRaisesRegex(ValueError, "outra instalação"):
+            ler_lote(self.json({**lote, "vozes": {"v": {"texto": "Hi", "audio": "original/som.wav"}}}))
+
+    def test_receita_de_edicao(self):
+        with self.assertRaisesRegex(ValueError, "outra instalação"):
+            editar(self.pasta / "meu.wav", self.pasta / "novo.wav", {"misturar": [[str(self.original / "som.wav"), 0, 0]]})
+        self.assertFalse((self.pasta / "novo.wav").exists())
 
 
 class Mesa(unittest.TestCase):

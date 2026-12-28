@@ -1,22 +1,36 @@
+import { createJobs, body } from './runtime/jobs.mjs';
+import { randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { createServer } from 'node:http';
 import { lstat, mkdir, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
-import { startEngines } from './engines.mjs';
+import { portas } from './ambiente.mjs';
+import { rotaDeProjetos } from './projetos/http.mjs';
+import { liberar, registro } from './projetos/servico.mjs';
+import { createEngines } from './engines.mjs';
+import { createOperations } from './operacoes.mjs';
+import { rotaDoCatalogo } from './catalogo/http.mjs';
+import { createCatalog } from './catalogo/store.mjs';
 import { execute as kanban } from './kanban.mjs';
 import { audioState } from './audio.mjs';
-import { estadoDoPainel, gerarNoPainel, listarImagens } from './imagem.mjs';
-import { getCategories, httpError, importFile, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
-import { forge3d, idPattern, launch, library, projects, projectPath, sourcePattern } from './workspace.mjs';
+import { estadoDoPainel, gerarNoPainel, liberarOperacao, listarImagens } from './imagem.mjs';
+import { getCategories, httpError, importFile, importPath, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
+import { forge3d, idPattern, launch, library, projects, raizUnica } from './workspace.mjs';
 
-const ui = fileURLToPath(new URL('./ui/', import.meta.url));
+const ui = fileURLToPath(new URL('./ui/', import.meta.url)), estudio = fileURLToPath(new URL('./estudio/', import.meta.url));
 const files = {
+  '/estudio/': [join(estudio, 'index.html'), 'text/html'],
+  '/estudio/app.js': [join(estudio, 'app.js'), 'text/javascript'],
+  '/estudio/arte.js': [join(estudio, 'arte.js'), 'text/javascript'],
+  '/estudio/operacoes.js': [join(estudio, 'operacoes.js'), 'text/javascript'],
+  '/estudio/estilo.css': [join(estudio, 'estilo.css'), 'text/css'],
   '/kanban.js': [join(ui, 'kanban.js'), 'text/javascript'],
   '/kanban.css': [join(ui, 'kanban.css'), 'text/css'],
   '/vendor/markdown-it.min.js': [join(ui, '../../node_modules/markdown-it/dist/markdown-it.min.js'), 'text/javascript'],
-  '/': [join(ui, 'index.html'), 'text/html'],
+  // Painel anterior, mantido enquanto o novo se firma.
+  '/antigo/': [join(ui, 'index.html'), 'text/html'],
   '/app.js': [join(ui, 'app.js'), 'text/javascript'],
   '/styles.css': [join(ui, 'styles.css'), 'text/css'],
   '/model.js': [join(ui, 'model.js'), 'text/javascript'],
@@ -28,123 +42,36 @@ const files = {
   '/vendor/three.min.js': [join(forge3d, 'Tools/viewer/vendor/three.min.js'), 'text/javascript'],
   '/vendor/GLTFLoader.js': [join(forge3d, 'Tools/viewer/vendor/GLTFLoader.js'), 'text/javascript'],
   '/vendor/OrbitControls.js': [join(forge3d, 'Tools/viewer/vendor/OrbitControls.js'), 'text/javascript'],
+  '/vendor/scene_setup.js': [join(forge3d, 'Tools/viewer/js/scene_setup.js'), 'text/javascript'],
   '/vendor/bbmodel_parser.js': [join(forge3d, 'Tools/viewer/js/bbmodel_parser.js'), 'text/javascript'],
   '/vendor/animation_player.js': [join(forge3d, 'Tools/viewer/js/animation_player.js'), 'text/javascript'],
   '/vendor/asset_loader.js': [join(forge3d, 'Tools/viewer/js/asset_loader.js'), 'text/javascript'],
 };
 const started = Date.now();
+const operations = createOperations();
+// Módulos do painel anterior que o front novo ainda monta.
+for (const name of ['kanban.js', 'kanban.css', 'styles.css', 'images.css', 'images.js', 'audio.js', 'animations.js', 'media-tools.js', 'model.js']) files['/legacy/' + name] = files['/' + name];
 const running = new Set();
 const children = new Set();
-const engines = await startEngines();
+const engines = createEngines();
 
 function json(response, value, status = 200) {
   response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   response.end(JSON.stringify(value));
 }
 
-async function body(request, limit = 65536) {
-  if (!/^application\/json(?:\s*;|$)/i.test(request.headers['content-type'] || '')) {
-    throw httpError(415, 'Envie os dados como JSON.');
-  }
-  let data = '';
-  for await (const chunk of request.setEncoding('utf8')) {
-    data += chunk;
-    if (data.length > limit) throw httpError(413, 'Dados do comando acima do limite.');
-  }
-  try {
-    const value = JSON.parse(data);
-    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error();
-    return value;
-  } catch { throw httpError(400, 'Dados do comando inválidos.'); }
+// O índice acompanha o acervo em segundo plano. Uma falha dele não impede o uso do painel.
+const catalog = createCatalog({ library });
+const warn = error => console.error('Catálogo: ' + error.message);
+async function announced(event, action) {
+  const id = randomUUID();
+  await catalog.notify({ id, ...event }).catch(warn);
+  const result = await action();
+  await catalog.notify({ id: id + '-fim', ...event }).catch(warn);
+  return result;
 }
 
-function run(engine, args) {
-  return new Promise((resolve, reject) => {
-    const child = launch(engine, args);
-    children.add(child);
-    let stdout = '';
-    let stderr = '';
-    child.stdout.setEncoding('utf8').on('data', chunk => { stdout = (stdout + chunk).slice(-1000000); });
-    child.stderr.setEncoding('utf8').on('data', chunk => { stderr = (stderr + chunk).slice(-64000); });
-    child.on('error', error => { children.delete(child); reject(error); });
-    child.on('close', code => { children.delete(child); resolve({ ok: code === 0, code, stdout, stderr }); });
-  });
-}
-
-async function checkProjectDirectory(id, engine) {
-  for (const folder of [join(projects, id), projectPath(id, engine)]) {
-    const info = await lstat(folder).catch(error => { if (error.code !== 'ENOENT') throw error; });
-    if (info && !info.isDirectory()) throw httpError(409, 'O caminho do projeto não é uma pasta regular.');
-  }
-}
-
-async function job(input) {
-  const { engine, project, action, asset } = input;
-  if (!['2d', '3d', 'audio'].includes(engine) || typeof project !== 'string' || !idPattern.test(project)
-    || /^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/i.test(project)) {
-    throw httpError(400, 'Informe um identificador de projeto válido.');
-  }
-  const validAsset = typeof asset === 'string' && asset.length <= 160
-    && (engine === '2d' ? sourcePattern.test(asset) : idPattern.test(asset))
-    && !asset.split('/').some(part => /^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/i.test(part));
-  let args;
-  if (engine === 'audio') {
-    if (action === 'tocar' && validAsset) args = ['tocar', project, asset];
-  } else if (engine === '2d') {
-    if (action === 'init') args = ['new-project', project, '--style'];
-    if (action === 'create' && validAsset && ['brush', 'pixel'].includes(input.mode)) {
-      const size = input.size || '128x128';
-      if (typeof size !== 'string' || !/^\d{1,4}x\d{1,4}$/.test(size) || size.split('x').some(n => +n < 1 || +n > 4096)) {
-        throw httpError(400, 'Use dimensões entre 1 e 4096, por exemplo 128x128.');
-      }
-      args = ['new-asset', project, asset, '--engine', input.mode, '--size', size];
-      if (input.frames) {
-        const frames = Number(input.frames);
-        const fps = Number(input.fps || 6);
-        if (!Number.isInteger(frames) || frames < 1 || frames > 128 || !Number.isFinite(fps) || fps <= 0) {
-          throw httpError(400, 'Informe de 1 a 128 quadros e um FPS positivo.');
-        }
-        args.push('--frames', String(frames), '--fps', String(fps));
-      }
-    }
-    if (action === 'sandbox') args = ['new-sandbox', project];
-    if (action === 'check') args = ['check', project];
-    if (action === 'export' && (validAsset || asset === '') && ['', 'png', 'jpeg'].includes(input.format ?? '')) {
-      args = ['export', project, ...(asset ? [asset] : []), '--server', engines['2d']];
-      if (input.format) args.push('--format', input.format);
-      if (['grid', 'compact'].includes(input.sheet)) args.push('--' + input.sheet);
-      if (input.mockup === true) args.push('--mockup');
-    }
-  } else {
-    const target = projectPath(project, engine);
-    const mode = input.mode || 'free';
-    if (action === 'init' && validAsset && ['free', 'box', 'mixed'].includes(mode)) {
-      args = ['project', 'init', target, '--project-id', project, '--asset', asset, '--mode', mode];
-    }
-    if (action === 'create' && validAsset && ['free', 'box', 'mixed'].includes(mode)) {
-      args = ['asset', 'init', target, '--asset', asset, '--mode', mode, '--animation'];
-    }
-    if (['model', 'uv', 'texture', 'animation', 'status', 'preview', 'export'].includes(action) && validAsset) {
-      args = [action, target, '--asset', asset];
-      if (action === 'export' && input.format) {
-        if (!['glb', 'png', 'bbmodel'].includes(input.format)) throw httpError(400, 'Formato de exportação inválido.');
-        args.push('--format', input.format, '--output', `${asset}/exports/${asset}.${input.format}`);
-      }
-    }
-  }
-  if (!args) throw httpError(400, 'Comando ou identificador de asset inválido.');
-  const key = `${engine}:${project}`;
-  if (running.has(key)) throw httpError(409, 'Já existe uma operação neste projeto.');
-  running.add(key);
-  try {
-    await checkProjectDirectory(project, engine);
-    const existing = { '3d': 'project.json', '2d': 'source/_theme.ts', audio: `source/${asset}.py` }[engine];
-    if (action !== 'init' && !(await lstat(join(projectPath(project, engine), existing)).catch(error => {
-      if (error.code !== 'ENOENT') throw error;
-    }))?.isFile()) throw httpError(404, engine === 'audio' ? 'Esta música não tem partitura.' : 'Ative o gerador neste projeto primeiro.');
-    return await run(engine, args);
-  } finally { running.delete(key); }
-}
+const { job, run } = createJobs({ children, getOrigin: engines.origem });
 
 // Uma geração por vez: cada chamada é paga, e um clique repetido não pode cobrar duas.
 async function generateImage(input) {
@@ -153,22 +80,28 @@ async function generateImage(input) {
   try { return await gerarNoPainel(input); } finally { running.delete('image'); }
 }
 
-async function workbench() {
-  const [two, three, projectFolders] = await Promise.all([
-    run('2d', ['list', '--json']),
-    fetch(engines['3d'] + '/api/catalog', { signal: AbortSignal.timeout(10000) }).then(res => {
-      if (!res.ok) throw new Error('O catálogo 3D está indisponível.');
-      return res.json();
-    }),
-    readdir(projects, { withFileTypes: true }),
-  ]);
+async function activeProjects() {
+  const [folders, records] = await Promise.all([readdir(projects, { withFileTypes: true }).catch(error => { if (error.code === 'ENOENT') return []; throw error; }), registro.list()]);
+  const archived = new Set(records.filter(item => item.state === 'archived').map(item => item.projectId));
+  return folders.filter(entry => entry.isDirectory() && idPattern.test(entry.name) && !archived.has(entry.name)).map(entry => entry.name).sort();
+}
+async function list2d() {
+  const two = await run('2d', ['list', '--json']);
   if (!two.ok) throw new Error(two.stderr || 'O catálogo 2D está indisponível.');
-  return {
-    origins: { '2d': engines['2d'], '3d': engines['3d'] },
-    projects: projectFolders.filter(entry => entry.isDirectory() && idPattern.test(entry.name)).map(entry => entry.name).sort(),
-    two: JSON.parse(two.stdout).projects,
-    three: three.projects,
-  };
+  return JSON.parse(two.stdout).projects;
+}
+async function list3d(origin) {
+  const res = await fetch(origin + '/api/catalog', { signal: AbortSignal.timeout(10000) });
+  if (!res.ok) throw new Error('O catálogo 3D está indisponível.');
+  return (await res.json()).projects;
+}
+// Sobe só o motor pedido. Sem engine, mantém a resposta completa de antes, com os dois.
+async function workbench(engine) {
+  if (engine !== null && !['2d', '3d'].includes(engine)) throw httpError(400, 'Motor inválido.');
+  const usa = nome => engine === null || engine === nome;
+  const [two, three] = await Promise.all([usa('2d') && engines.origem('2d'), usa('3d') && engines.origem('3d')]);
+  const [names, twos, threes] = await Promise.all([activeProjects(), two && engine === null ? list2d() : [], three ? list3d(three) : []]);
+  return { origins: { ...(two && { '2d': two }), ...(three && { '3d': three }) }, projects: names, two: twos, three: threes };
 }
 
 const server = createServer(async (request, response) => {
@@ -177,7 +110,7 @@ const server = createServer(async (request, response) => {
     const hosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
     if (!hosts.has(request.headers.host)) throw httpError(403, 'Abra a forja por localhost.');
     const method = request.method;
-    if (['POST', 'PUT'].includes(method) && request.headers.origin && request.headers.origin !== `http://${request.headers.host}`) {
+    if (!['GET', 'HEAD'].includes(method) && request.headers.origin && request.headers.origin !== `http://${request.headers.host}`) {
       throw httpError(403, 'Origem da operação inválida.');
     }
     const url = new URL(request.url, `http://127.0.0.1:${port}`);
@@ -187,32 +120,55 @@ const server = createServer(async (request, response) => {
       return json(response, { version: [started, ...stamps].join(':') });
     }
     if (method === 'GET' && url.pathname === '/api/library') {
-      const [categories, entries] = await Promise.all([getCategories(), listLibrary()]);
+      const [categories, entries] = await Promise.all([getCategories(), listLibrary({ support: url.searchParams.get('apoio') === '1' })]);
       return json(response, { categories, entries });
     }
     if (method === 'GET' && url.pathname === '/api/metadata') return json(response, await readMetadata(url.searchParams.get('path')));
-    if (method === 'GET' && url.pathname === '/api/workbench') return json(response, await workbench());
+    if (method === 'GET' && url.pathname === '/api/workbench') return json(response, await workbench(url.searchParams.get('engine')));
+    // O # do endereço segue junto no redirecionamento, então links antigos como /#3d continuam valendo.
+    if (method === 'GET' && ['/', '/estudio'].includes(url.pathname)) { response.writeHead(302, { Location: '/estudio/' + url.search }); return response.end(); }
+    // paid diz se há chave para gerar imagem de verdade. A confirmação continua por pedido.
+    if (method === 'GET' && url.pathname === '/api/capabilities') return json(response, { editable: true, paid: estadoDoPainel().pronta });
+    if (method === 'GET' && url.pathname === '/api/v1/operations') return json(response, { items: operations.list() });
+    if (method === 'GET' && url.pathname === '/api/v1/engines') return json(response, await engines.estado());
+    if (method === 'GET' && url.pathname === '/api/v1/shell') return json(response, { projects: await activeProjects(), engines: await engines.estado() });
     if (method === 'POST' && url.pathname === '/api/kanban') {
       const { action, ...args } = await body(request);
       return json(response, await kanban(action, args));
     }
+    const consulta = await rotaDoCatalogo(method, url, catalog);
+    if (consulta) return json(response, consulta);
+    const projeto = await rotaDeProjetos(method, url, () => body(request));
+    if (projeto) return json(response, projeto.value, projeto.status);
     if (method === 'GET' && url.pathname === '/api/audio') return json(response, await audioState());
     if (method === 'GET' && url.pathname === '/api/images') {
       const project = url.searchParams.get('project');
       return json(response, { ...estadoDoPainel(), gerando: running.has('image'), imagens: project ? listarImagens(project) : [] });
     }
-    if (method === 'POST' && url.pathname === '/api/images') return json(response, await generateImage(await body(request, 60 * 1024 * 1024)), 201);
-    if (method === 'POST' && url.pathname === '/api/job') return json(response, await job(await body(request)));
+    if (method === 'POST' && url.pathname === '/api/images') {
+      const input = await body(request, 60 * 1024 * 1024);
+      return json(response, await operations.track({ project: input.jogo, engine: 'imagens', action: 'gerar', asset: input.nome }, () => generateImage(input)), 201);
+    }
+    if (method === 'POST' && url.pathname === '/api/images/release') return json(response, liberarOperacao((await body(request)).operationId));
+    if (method === 'POST' && url.pathname === '/api/job') {
+      const input = await body(request);
+      return json(response, await operations.track(input, () => job(input)));
+    }
     if (method === 'PUT' && url.pathname === '/api/import') {
-      return json(response, await importFile(url.searchParams.get('path'), request), 201);
+      raizUnica();
+      const path = url.searchParams.get('path'), project = url.searchParams.get('project');
+      if (project !== null) await liberar(project);
+      return json(response, await announced({ to: importPath(path, project) }, () => importFile(path, request, project)), 201);
     }
     if (method === 'POST' && url.pathname === '/api/move') {
-      const { from, to } = await body(request);
-      return json(response, await moveImport(from, to));
+      raizUnica();
+      const { from, to, project } = await body(request);
+      if (project !== undefined) await liberar(project);
+      return json(response, await announced({ from: importPath(from, project), to: importPath(to, project) }, () => moveImport(from, to, project)));
     }
     if (['GET', 'HEAD'].includes(method) && url.pathname.startsWith('/media/')) {
-      if (request.headers.origin === engines['3d']) {
-        response.setHeader('Access-Control-Allow-Origin', engines['3d']);
+      if (request.headers.origin === engines.atual('3d')) {
+        response.setHeader('Access-Control-Allow-Origin', engines.atual('3d'));
         response.setHeader('Vary', 'Origin');
       }
       let path;
@@ -229,16 +185,18 @@ const server = createServer(async (request, response) => {
     }
     throw httpError(404, 'Página não encontrada.');
   } catch (error) {
-    if (!response.headersSent && !response.destroyed) json(response, { error: error.message }, error.status || 500);
+    if (!response.headersSent && !response.destroyed) json(response, { error: error.message, ...(error.code && { code: error.code }), ...(error.operationId && { operationId: error.operationId }) }, error.status || 500);
     else response.destroy();
   }
 });
 
 await mkdir(library, { recursive: true });
-const port = Number(process.env.FORGE_PORT ?? 8780);
+const watcher = catalog.watch({ onError: warn });
+const port = Number(process.env.FORGE_PORT ?? portas.painel);
 server.on('error', async error => {
   console.error(error.message);
   await engines.close();
+  await watcher.close();
   process.exitCode = 1;
 });
 server.listen(port, '127.0.0.1', () => console.log(`Forja e biblioteca em http://127.0.0.1:${server.address().port}/`));
@@ -250,6 +208,7 @@ async function stop() {
   server.close();
   for (const child of children) child.kill();
   await engines.close();
+  await watcher.close();
 }
 process.on('SIGINT', stop);
 process.on('SIGTERM', stop);

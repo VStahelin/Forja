@@ -9,16 +9,17 @@ import numpy as np
 from .criar import COMMIT, _motor
 from .editar import aplicar, gravar, ler
 from .instrumentos import TAXA
+from .limites import permitido
 
 
 def _ler_json(p):
-    if not p.is_file():
+    if not permitido(p).is_file():
         raise ValueError(f"não achei {p}")
     return json.loads(p.read_text(encoding="utf-8-sig"))
 
 
 def _destinos(a, sufixo, origem):
-    p = a.saida
+    p = permitido(a.saida)
     if p.suffix.lower() not in (".wav", ".flac", ".ogg"):
         raise ValueError("use .wav, .flac ou .ogg")
     arquivos = (p, p.with_suffix(sufixo), p.with_suffix(".sonoplastia.json"))

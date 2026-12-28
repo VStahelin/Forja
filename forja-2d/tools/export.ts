@@ -28,9 +28,21 @@ import { chromium, type Browser } from 'playwright';
 import { ensureForgeServer } from './forge-server';
 import { projectDirectory, projectNames } from './project-storage';
 import { resolve, relative, dirname, extname, basename } from 'node:path';
-import { readdir, stat, mkdir, writeFile, readFile, copyFile } from 'node:fs/promises';
+import { readdir, stat, mkdir, writeFile, readFile, copyFile, rename, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
 import pc from 'picocolors';
+
+// Write beside the target and rename: an interrupted export never leaves a broken file in its place.
+async function publish(path: string, data: Buffer | string) {
+  const staged = resolve(dirname(path), `.${randomUUID()}.tmp`);
+  try {
+    await writeFile(staged, data);
+    await rename(staged, path);
+  } finally {
+    await rm(staged, { force: true });
+  }
+}
 
 interface CliArgs {
   project?: string;
@@ -196,7 +208,7 @@ ${pc.bold('Options:')}
   --no-json            Disable generating the companion atlas metadata JSON file
   --scale=<num>        Override device scale factor (e.g. 2 for 2x retina)
   --format=<png|jpeg>  Override target output format
-  --server=<url>       Use existing running dev server (default: the forge server on 5173 if it identifies itself, else a private one)
+  --server=<url>       Use existing running dev server (default: the forge server on 5183 if it identifies itself, else a private one)
   --mockup             Render with context.preview = true into projects/<p>/preview-assets/ (never touches assets/ or outDir)
   --json               Print a JSON summary on stdout (human logs go to stderr)
   --help, -h           Show this help message
@@ -365,13 +377,13 @@ async function exportSingleAsset(
     await mkdir(dirname(outputPath), { recursive: true });
 
     const rootHandle = page.locator('#asset-root');
-    await rootHandle.screenshot({
-      path: outputPath,
+    const image = await rootHandle.screenshot({
       type: format === 'jpeg' ? 'jpeg' : 'png',
       quality: format === 'jpeg' ? quality : undefined,
       omitBackground: background === 'transparent',
       scale: 'device',
     });
+    await publish(outputPath, image);
 
     let jsonRelPath: string | undefined;
     const frameList: Array<{ id: string; x: number; y: number; width: number; height: number }> = [];
@@ -427,7 +439,7 @@ async function exportSingleAsset(
           },
           frames,
         };
-        await writeFile(jsonOutputPath, JSON.stringify(atlasPayload, null, 2), 'utf-8');
+        await publish(jsonOutputPath, JSON.stringify(atlasPayload, null, 2));
         jsonRelPath = relative(assetsDir, jsonOutputPath).replace(/\\/g, '/');
       }
     }
@@ -543,12 +555,12 @@ async function exportGroupSheet(
     });
 
     const rootHandle = page.locator('#sheet-root');
-    await rootHandle.screenshot({
-      path: imageOutputPath,
+    const image = await rootHandle.screenshot({
       type: format === 'jpeg' ? 'jpeg' : 'png',
       omitBackground: format !== 'jpeg',
       scale: 'device',
     });
+    await publish(imageOutputPath, image);
 
     let jsonRelPath: string | undefined;
     let tresRelPath: string | undefined;
@@ -603,7 +615,7 @@ async function exportGroupSheet(
         frames,
       };
 
-      await writeFile(jsonOutputPath, JSON.stringify(atlasPayload, null, 2), 'utf-8');
+      await publish(jsonOutputPath, JSON.stringify(atlasPayload, null, 2));
       jsonRelPath = relative(assetsDir, jsonOutputPath).replace(/\\/g, '/');
     }
 

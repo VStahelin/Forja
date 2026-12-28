@@ -192,7 +192,7 @@ def main(argv=None) -> int:
     parser.add_argument("--projects-root", type=str, default=None, help="Root directory containing projects (default: projects/)")
     parser.add_argument("--sandbox", type=str, default=None, help="Path or name of sandbox to open directly")
     parser.add_argument("--serve", action="store_true", help="Launch local HTTP web viewer")
-    parser.add_argument("--port", type=int, default=None, help="Server port (default: 8080 for a project viewer, 8765 for the global viewer)")
+    parser.add_argument("--port", type=int, default=None, help="Server port (default: 8090 for a project viewer, 8775 for the global viewer)")
     parser.add_argument("--open", action="store_true", help="Automatically open browser on serve")
     parser.add_argument("--export-html", type=str, metavar="OUT_FILE", help="Export to single standalone HTML file")
     parser.add_argument("--texture", type=str, default=None, help="Explicit texture PNG path")
@@ -204,6 +204,9 @@ def main(argv=None) -> int:
     parser.add_argument("--filter", choices=("nearest", "linear"), default=None,
                         help="Texture filtering: nearest (crisp texels) or linear (smooth); "
                              "default is the asset's registered texture_filter (toggle: Smooth Texture)")
+
+    parser.add_argument("--exit-with-parent", action="store_true",
+                        help="Global viewer only: stop when standard input closes, for a server supervised by another program")
 
     args = parser.parse_args(argv)
     if args.view == "side":   # older name of the right view, which the viewer does not know
@@ -237,6 +240,8 @@ def main(argv=None) -> int:
         print(f"Direct link: {target_url}", flush=True)
         if args.open:
             webbrowser.open(target_url)
+        if args.exit_with_parent:
+            threading.Thread(target=lambda: (sys.stdin.buffer.read(), os._exit(0)), daemon=True).start()
         server.start()
         return 0
 
@@ -288,7 +293,7 @@ def main(argv=None) -> int:
         return 0
 
     # Default action or explicit --serve in scoped mode:
-    server = ModelViewerServer(port=args.port if args.port is not None else 8080, project=project_root, model=model_path,
+    server = ModelViewerServer(port=args.port if args.port is not None else 8090, project=project_root, model=model_path,
                                allowed_files=(texture_path, reference_path))
     query_params = [f"view={args.view}"]
     if context and context.record:

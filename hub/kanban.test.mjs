@@ -18,7 +18,8 @@ test('Kanban local, concorrência, MCP e restauração', async t => {
   await client.connect(new StdioClientTransport({command:process.execPath,
     args:[fileURLToPath(new URL('./kanban-mcp.mjs',import.meta.url))],
     env:{...process.env,FORJA_KANBAN_HOME:process.env.FORJA_KANBAN_HOME}}));
-  assert.equal((await client.listTools()).tools.length,11);
+  const tools = (await client.listTools()).tools.map(t => t.name);
+  for (const expected of ['kanban_list','kanban_read','kanban_create','kanban_move','kanban_update','kanban_comment','kanban_backup','kanban_restore','imagem_estimar','imagem_gerar','imagem_listar','projeto_listar','asset_listar','asset_buscar','asset_detalhar']) assert.ok(tools.includes(expected),expected);
   await assert.rejects(execute('read',{project:'../x'}));
   await assert.rejects(link(project,fileURLToPath(new URL('../',import.meta.url))));
   await link(project,temp);

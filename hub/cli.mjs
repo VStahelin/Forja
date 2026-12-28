@@ -1,3 +1,5 @@
+import { once } from 'node:events';
+import { executar } from './projetos/servico.mjs';
 import { launch, projects, projectPath } from './workspace.mjs';
 
 const [engine, operation, ...rest] = process.argv.slice(2);
@@ -21,9 +23,10 @@ if (!['2d', '3d', 'audio'].includes(engine) || !operation || (operation === '--h
         else args = [operation, target, ...flags];
       }
     }
-    const child = launch(engine, args, { stdio: 'inherit' });
-    child.on('error', error => { console.error(error.message); process.exitCode = 1; });
-    child.on('exit', code => { process.exitCode = code ?? 1; });
+    process.exitCode = await executar(engine, args, async () => {
+      const [code] = await once(launch(engine, args, { stdio: 'inherit' }), 'exit');
+      return code ?? 1;
+    });
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

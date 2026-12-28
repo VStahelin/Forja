@@ -1,6 +1,7 @@
 """Muda um áudio pronto sem tocar no original: corte, tom, velocidade, equalização, espaço e variações."""
 from __future__ import annotations
 
+import os
 import json
 from pathlib import Path
 
@@ -11,10 +12,11 @@ from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
 
 from .instrumentos import TAXA
 from .render import SALAS, TETO, curva_limite, db, lufs, pico_real, reverbero
+from .limites import permitido
 
 
 def ler(caminho: Path) -> np.ndarray:
-    x, taxa = sf.read(caminho, dtype="float64", always_2d=True)
+    x, taxa = sf.read(permitido(caminho), dtype="float64", always_2d=True)
     if taxa != TAXA:
         from math import gcd
         g = gcd(taxa, TAXA)
@@ -168,15 +170,22 @@ OPCOES = ["cortar", "aparar", "inverter", "tom", "tom_fixo", "velocidade", "grav
 
 
 def gravar(caminho: Path, x: np.ndarray) -> None:
+    permitido(caminho)
     ext = Path(caminho).suffix.lower()
     if ext not in (".ogg", ".wav", ".flac"):
         raise ValueError("a saída precisa ser .ogg, .wav ou .flac")
     formato = {".ogg": dict(format="OGG", subtype="VORBIS", compression_level=.35),
                ".wav": dict(format="WAV", subtype="PCM_16"), ".flac": dict(format="FLAC", subtype="PCM_16")}[ext]
     # Em blocos: gravar minutos de Vorbis de uma vez derruba a libsndfile.
-    with sf.SoundFile(caminho, "w", TAXA, x.shape[1], **formato) as f:
-        for i in range(0, len(x), 65536):
-            f.write(x[i:i + 65536])
+    # Ao lado e depois troca: uma queda no meio não deixa arquivo pela metade.
+    provisorio = Path(caminho).with_name(f".{Path(caminho).name}.{os.getpid()}.tmp")
+    try:
+        with sf.SoundFile(provisorio, "w", TAXA, x.shape[1], **formato) as f:
+            for i in range(0, len(x), 65536):
+                f.write(x[i:i + 65536])
+        os.replace(provisorio, caminho)
+    finally:
+        provisorio.unlink(missing_ok=True)
 
 
 def editar(entrada: Path, saida: Path, receita: dict, variacoes: int = 0, forcar: bool = False) -> list[Path]:
@@ -202,7 +211,7 @@ def editar(entrada: Path, saida: Path, receita: dict, variacoes: int = 0, forcar
     ocupados = [str(p) for s, _ in trabalhos for p in (s, s.with_suffix(".edicao.json")) if p.exists()]
     if ocupados and not forcar:
         raise ValueError(f"já existe {', '.join(ocupados)}. Use --forcar para gravar por cima")
-    saida.parent.mkdir(parents=True, exist_ok=True)
+    permitido(saida).parent.mkdir(parents=True, exist_ok=True)
     for destino, r in trabalhos:
         y = aplicar(x, r)
         gravar(destino, y)

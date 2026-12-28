@@ -1,13 +1,14 @@
 import { readFile, writeFile, mkdir, readdir, rename, realpath, lstat, unlink } from 'node:fs/promises';
-import { homedir } from 'node:os';
+import { createHash } from 'node:crypto';
 import { join, resolve, sep } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import lockfile from 'proper-lockfile';
 import { z } from 'zod';
+import { deOutra, kanbanHome } from './ambiente.mjs';
 import { projects, root, idPattern } from './workspace.mjs';
 
-const home = resolve(process.env.FORJA_KANBAN_HOME || join(homedir(), '.forja', 'kanban'));
+const home = kanbanHome();
 const project = z.string().regex(idPattern);
 const text = z.string().trim().min(1);
 const id = z.number().int().positive().safe();
@@ -78,19 +79,29 @@ async function atomic(path, data) {
     await rename(temp, path);
   } finally { await unlink(temp).catch(() => {}); }
 }
-async function gameRoot(path) {
+export async function gameRoot(path) {
   const dir = await realpath(path);
   const forge = await realpath(root);
-  if (dir === forge || dir.startsWith(forge + sep) || !(await lstat(dir)).isDirectory())
+  if (process.env.FORJA_RUN) {
+    const run = await realpath(process.env.FORJA_RUN);
+    if (run.startsWith(join(forge, 'temp') + sep) && dir.startsWith(run + sep) &&
+        (dir === join(run,'game') || dir.startsWith(join(run,'tmp') + sep)) &&
+        (await lstat(dir)).isDirectory()) return dir;
+    fail('O vínculo de teste deve permanecer dentro da sessão isolada.');
+  }
+  if (dir === forge || dir.startsWith(forge + sep) || deOutra(dir) || !(await lstat(dir)).isDirectory())
     fail('Escolha a pasta do jogo fora da Forja.');
   return dir;
 }
+const mark = name => join(home, name + '.backup.json');
+const digest = b => createHash('sha256').update(JSON.stringify(b)).digest('hex');
 const connection = name => join(home, name + '.link.json');
 export async function link(name, dir) {
   parse(project, name);
   await mkdir(home, { recursive:true });
   await atomic(connection(name), { dir: await gameRoot(dir) });
 }
+export const vinculo = async name => (await read(connection(name)))?.dir ?? null;
 async function backupPath(name, create) {
   const config = await read(connection(name));
   if (!config) fail('Vincule a pasta do jogo pelo comando npm run quadro:vincular.');
@@ -147,16 +158,20 @@ export async function execute(action, args) {
       const old = await read(target);
       if (old !== undefined) {
         validate(old,name);
+        // O arquivo no jogo pode ser o backup de outra Forja. Só substitui o que esta instalação gravou ou restaurou.
+        if ((await read(mark(name)))?.digest !== digest(old)) fail('O backup no jogo veio de outra instalação. Restaure-o antes de salvar por cima.',409);
         if (!b.cards.length && old.cards.length) fail('O quadro está vazio. Restaure o backup primeiro.');
         await atomic(join(home,name+'.previous-backup.json'),old);
       }
       await atomic(target,b);
+      await atomic(mark(name),{digest:digest(b)});
       return { path:target, revision:b.revision, count:b.cards.length };
     }
     if (action === 'restore') {
       const saved = await read(await backupPath(name,false));
       if (!saved) fail('Backup não encontrado.');
       const restored = validate(saved,name);
+      await atomic(mark(name),{digest:digest(saved)});
       await atomic(join(home,name+'.previous.json'),b);
       b = {...restored, next:Math.max(restored.next,b.next), revision:Math.max(restored.revision,b.revision)};
     }

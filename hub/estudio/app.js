@@ -1,0 +1,1368 @@
+'use strict';
+const $ = (q) => document.querySelector(q),
+  html = (s) =>
+    String(s ?? '').replace(
+      /[&<>"']/g,
+      (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[x],
+    );
+const demo = location.protocol === 'file:' || location.search === '?demo';
+const base = new URL('.', document.currentScript.src).href;
+let studio, registry=[], mode='Leitura', panel=''
+const activeProject = () => registry.find(item => item.projectId === project)
+const canEdit = () => Boolean(studio && project && activeProject()?.state!=='archived')
+// Projeto sem cadastro tem o ID como nome.
+const displayName = id=>{const name=registry.find(item=>item.projectId===id)?.name;return name&&name!==id?name:pretty(id)}
+const nav = {
+  projects: 'Projetos',
+  library: 'Biblioteca',
+  sprite: 'Forja 2D',
+  cube: 'Forja 3D',
+  music: 'Music',
+  image: 'Imagens',
+  board: 'Kanban',
+};
+// Endereço de cada área. Os do painel anterior continuam abrindo a mesma função.
+const slugs = { projects: 'projetos', library: 'biblioteca', sprite: '2d', cube: '3d', music: 'music', image: 'imagens', board: 'kanban' };
+const pageOf = Object.fromEntries(Object.entries(slugs).map(([k, v]) => [v, k]));
+const oldLinks = { '2d': 'sprite', '3d': 'cube', audio: 'music', music: 'music', imagens: 'image', projetos: 'board', kanban: 'board' };
+const kindSlugs = { sprite: '2d', cube: '3d', music: 'audio', image: 'imagem', file: 'outros' };
+const sources = { both: 'com-comuns', common: 'comuns' };
+const known = (map, value) => Object.keys(map).find((k) => map[k] === value) || '';
+const labels = { sprite: '2D', cube: '3D', music: 'Áudio', image: 'Imagens', file: 'Outros' };
+const btn = (action, glyph, label = '', title = label, cls = '') =>
+  `<button type="button" data-do="${html(action)}" class="${cls}" title="${html(title)}" aria-label="${html(title)}">${glyph ? icon(glyph) : ''}${label ? `<span>${html(label)}</span>` : ''}</button>`;
+const options = (a, val) =>
+  a
+    .map(
+      ([key, text]) =>
+        `<option value="${html(key)}" ${key === val ? 'selected' : ''}>${html(text)}</option>`,
+    )
+    .join('');
+const pretty = (id) =>
+  id
+    ? id
+        .split('-')
+        .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+        .join(' ')
+    : 'Comum';
+const size = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.ceil(n / 1024) + ' KB');
+const fold = (s) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+const num = (n) => n.toLocaleString('pt-BR');
+const storage = 'a-forja.estudio.1.' + (demo ? 'demo.' : '');
+function get(key, otherwise) {
+  try {
+    return JSON.parse(localStorage.getItem(storage + key)) ?? otherwise;
+  } catch {
+    return otherwise;
+  }
+}
+function save(key, value) {
+  try {
+    localStorage.setItem(storage + key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+let ids = [],
+  entries = [],
+  project = '',
+  page = 'library',
+  controller,
+  op = [],
+  job = 0,
+  busy = false,
+  failed = false,
+  noteTimer,
+  logo = 0;
+const states = new Map();
+let state,
+  items = [],
+  categories = [],
+  chosen,
+  compact = false,
+  hidden = false,
+  more = false,
+  opening = false,
+  address = null,
+  pending = '',
+  running = [];
+const columns = ['A fazer', 'Fazendo', 'Em revisão', 'Feito'];
+const ctx = () => project + ':' + page;
+function context() {
+  if (!states.has(ctx()))
+    states.set(ctx(), {
+      q: '',
+      kind: '',
+      source: 'own',
+      format: '',
+      sort: 'recent',
+      list: page === 'music',
+      id: '',
+      zoom: 1,
+      grid: false,
+      star: false,
+      aux: false,
+      picked: false,
+      track: '',
+      scroll: 0,
+    });
+  state = states.get(ctx());
+  if (['library', 'sprite', 'image'].includes(page) && !demo && !state.initialized) {
+    state.sort = 'visual';
+    state.initialized = true;
+  }
+}
+const keyFor = (f) => project + '|' + f.path;
+let starred = new Set(get('stars', []));
+function samples() {
+  const ds = ['vale-lunar', 'bruma', 'caderno'];
+  const rows = [
+    ['night', 'Cidadela da Lua', 'image'],
+    ['blade', 'Lâmina do Norte', 'sprite'],
+    ['forest', 'Bosque de jade', 'image'],
+    ['gem', 'Cristal de mana', 'sprite'],
+    ['bottle', 'Elixir violeta', 'sprite'],
+    ['dawn', 'Último sol', 'image'],
+    ['shield', 'Escudo da guarda', 'cube'],
+    ['tide', 'Farol da enseada', 'image'],
+    ['key', 'Chave de âmbar', 'sprite'],
+    ['orb', 'Núcleo solar', 'cube'],
+    ['night', 'Vigília', 'music'],
+    ['forest', 'Clareira', 'music'],
+  ];
+  return {
+    ids: ds,
+    entries: [...rows, ...rows.slice(3, 8), ...rows.slice(7, 11)].map(([art, name, kind], i) => {
+      const project = i < 12 ? ds[0] : i < 17 ? ds[1] : null;
+      const format = { cube: 'glb', music: 'ogg' }[kind] || 'png';
+      return {
+        art,
+        name: name + '.' + format,
+        kind,
+        format,
+        project,
+        size: (i + 1) * 31921,
+        path: (project || 'comum') + '/' + kind + '/' + name + '.' + format,
+        mtime: 1798000000000 - i * 1000,
+      };
+    }),
+  };
+}
+function classify(f) {
+  if (f.preview === 'audio') return 'music';
+  if (f.preview === 'model' || f.format === 'bbmodel') return 'cube';
+  if (f.preview === 'image') return f.path.includes('/2d/assets/ia/') ? 'image' : 'sprite';
+  if (f.preview === 'tga') return 'sprite';
+  return 'file';
+}
+function toast(text) {
+  clearTimeout(noteTimer);
+  $('#notice').textContent = text;
+  noteTimer = setTimeout(() => ($('#notice').textContent = ''), 3900);
+}
+// O endereço guarda projeto, área, filtros e arquivo aberto. Cada janela tem o seu.
+function addressOf() {
+  if (!project || (page === 'projects' && !pending)) return '#/projetos' + (state?.q && page === 'projects' ? '?q=' + encodeURIComponent(state.q) : '');
+  const q = new URLSearchParams();
+  const put = (k, v) => v && q.set(k, v);
+  put('q', state.q);
+  put('tipo', kindSlugs[state.kind]);
+  put('origem', sources[state.source]);
+  put('formato', state.format);
+  put('categoria', state.category);
+  put('pasta', state.folder);
+  put('favoritos', state.star && '1');
+  put('auxiliares', state.aux && '1');
+  put('arquivo', state.picked && state.id);
+  put('painel', panel);
+  put('musica', panel === 'audio' && state.track);
+  return `#/p/${project}/${slugs[page]}` + (q.size ? '?' + q : '');
+}
+function syncAddress(push) {
+  const next = addressOf();
+  // Falhou antes da primeira leitura: o endereço pedido fica para a nova tentativa.
+  if (next === address || (failed && address === null)) return;
+  try {
+    history[push ? 'pushState' : 'replaceState'](null, '', next);
+  } catch {
+    return;
+  }
+  address = next;
+  if (project && page !== 'projects') sessionStorage.setItem(storage + 'ultimo', next);
+}
+// Devolve falso quando o endereço não diz onde abrir.
+function openAddress(hash) {
+  const old = /^#(2d|3d|audio|music|imagens|projetos|kanban)(?:\/(.*))?$/.exec(hash);
+  const current = /^#\/p\/([a-z0-9][a-z0-9_-]{0,79})\/([a-z0-9]+)(?:\?(.*))?$/.exec(hash);
+  panel = '';
+  pending = '';
+  if (current && !ids.includes(current[1])) {
+    page = 'projects';
+    project = '';
+    toast('O projeto ' + current[1] + ' não está disponível. Escolha outro.');
+    return true;
+  }
+  if (old) {
+    // O link antigo não diz o projeto. Sem um já escolhido nesta janela, a escolha é de quem abriu.
+    pending = oldLinks[old[1]];
+    if (!project) page = 'projects';
+    else {
+      page = pending;
+      pending = '';
+    }
+    context();
+    return true;
+  }
+  if (/^#\/projetos/.test(hash)) {
+    page = 'projects';
+    context();
+    state.q = new URLSearchParams(hash.split('?')[1]).get('q') || '';
+    return true;
+  }
+  if (!current || !pageOf[current[2]]) return false;
+  project = current[1];
+  page = pageOf[current[2]];
+  context();
+  const q = new URLSearchParams(current[3]);
+  Object.assign(state, {
+    q: q.get('q') || '',
+    kind: known(kindSlugs, q.get('tipo')),
+    source: known(sources, q.get('origem')) || 'own',
+    format: q.get('formato') || '',
+    category: q.get('categoria') || '',
+    folder: q.get('pasta') || '',
+    star: q.has('favoritos'),
+    aux: q.has('auxiliares'),
+    id: q.get('arquivo') || '',
+    picked: q.has('arquivo'),
+    track: q.get('musica') || '',
+  });
+  if (state.id) opening = true;
+  panel = studio ? q.get('painel') || '' : '';
+  return true;
+}
+function remember() {
+  // A lista de arquivos guarda a própria posição enquanto rola.
+  if (state && $('.scroll')) state.scroll = $('.scroll').scrollTop;
+}
+// Rascunhos ficam nesta aba até serem enviados ou descartados.
+const draftKey = (key) => storage + 'rascunho.' + key;
+const drafts = {
+  read: (key) => {
+    try {
+      return JSON.parse(sessionStorage.getItem(draftKey(key)));
+    } catch {
+      return null;
+    }
+  },
+  write: (key, value) => {
+    try {
+      sessionStorage.setItem(draftKey(key), JSON.stringify(value));
+    } catch {}
+  },
+  clear: (key) => sessionStorage.removeItem(draftKey(key)),
+};
+let dirty = null; // { key, label } da área aberta fora de janela
+function leave() {
+  if (!dirty || !drafts.read(dirty.key)) return Promise.resolve(true);
+  const { key, label } = dirty;
+  openDialog(
+    'Rascunho em ' + label,
+    `<p>Há um texto que ainda não foi enviado em ${html(displayName(project))}.</p><div class="choices">${btn('leave:keep', 'check', 'Guardar e sair', undefined, 'primary')}${btn('leave:drop', 'close', 'Descartar')}${btn('leave:stay', 'back', 'Continuar aqui')}</div>`,
+  );
+  return new Promise((done) => {
+    leave.done = (choice) => {
+      leave.done = null;
+      if (choice === 'drop') drafts.clear(key);
+      if ($('#modal').open) $('#modal').close();
+      done(choice === 'keep' || choice === 'drop');
+    };
+  });
+}
+// O servidor guarda o que está em curso, com o dono. Trocar de projeto ou recarregar não perde o resultado.
+async function watchOperations() {
+  if (!studio) return;
+  clearTimeout(watchOperations.timer);
+  try {
+    const { items } = await fetch('/api/v1/operations').then((r) => r.json());
+    for (const o of items)
+      if (o.state !== 'running' && running.some((r) => r.id === o.id && r.state === 'running'))
+        toast((o.state === 'done' ? 'Concluído' : 'Falhou') + ' · ' + operationName(o));
+    running = items;
+  } catch {}
+  const count = running.filter((o) => o.state === 'running').length;
+  const label = $('.ops span');
+  if (label) label.textContent = 'Operações' + (count ? ' ' + count : '');
+  if (count) watchOperations.timer = setTimeout(watchOperations, 2000);
+}
+const operationName = (o) => [displayName(o.project), { '2d': '2D', '3d': '3D', audio: 'Music', imagens: 'Imagens' }[o.engine] || o.engine, o.action, o.asset].filter(Boolean).join(' · ');
+function record(text, owner = project) {
+  op.unshift({ text, owner, time: new Date().toLocaleTimeString('pt-BR') });
+  op = op.slice(0, 40);
+}
+function receive(data) {
+  reading++;
+  entries = data.entries.map((f, i) => ({ ...f, kind: f.kind || (f.support ? 'file' : classify(f)), index: i }));
+}
+// Relê sem bloquear a tela. Um painel ou uma janela aberta não é redesenhado por baixo de quem usa.
+async function refreshQuietly() {
+  try {
+    const answer = await fetch('/api/library?apoio=1');
+    if (!answer.ok) throw Error();
+    receive(await answer.json());
+    if ($('#modal').open) stale = true;
+    else if (!panel && !busy && page !== 'board') {
+      if ($('.scroll')) state.scroll = $('.scroll').scrollTop;
+      redraw();
+    }
+  } catch {
+    toast('A lista não foi atualizada. Use Atualizar catálogo.');
+  }
+}
+async function load(preferred) {
+  if (busy) return;
+  controller?.abort();
+  $('audio')?.pause();
+  busy = true;
+  failed = false;
+  $('#main').innerHTML = '<p role="status" class="empty">Lendo o catálogo local…</p>';
+  try {
+    const data = demo
+      ? samples()
+      : await fetch('/api/library?apoio=1').then((r) => {
+          if (!r.ok) throw Error();
+          return r.json();
+        });
+    if(!demo){
+      const caps=await fetch('/api/capabilities').then(r=>r.ok?r.json():{}).catch(()=>({}))
+      if(caps.editable===true){
+        studio=await import(base+'operacoes.js')
+        registry=await studio.projects()
+        mode='Biblioteca local'
+      } else {studio=null;registry=[];mode='Leitura'}
+    }
+    ids = studio?registry.filter(p=>p.state!=='archived').map(p=>p.projectId):data.ids
+    receive(data);
+    // Endereço válido vem primeiro, depois o último lugar desta aba. Sem nenhum, a escolha é de quem abriu.
+    if (address === null) {
+      const last = sessionStorage.getItem(storage + 'ultimo') || '';
+      if (demo) project = ids[0];
+      else if (/^#(?!\/)/.test(location.hash)) project = ids.find((id) => last.startsWith('#/p/' + id + '/')) || '';
+      if (!openAddress(location.hash) && !demo && !(last && openAddress(last))) page = 'projects';
+    }
+    if (preferred) project = preferred;
+    if (!ids.includes(project)) {
+      project = '';
+      page = 'projects';
+    }
+    record('Catálogo atualizado · ' + num(entries.length) + ' arquivos');
+  } catch {
+    failed = true;
+    record('Erro de leitura');
+  }
+  busy = false;
+  render();
+}
+// Adapters get a snapshot of the owner. Late responses may never redirect writes.
+function bindings() {
+ const owner=project
+ return {owner,page,drafts,saved:()=>{stale=true},leaveKey:(key,label)=>{dirty={key,label}},watchOperations,address:{
+   read:()=>state.track,go:key=>{state.track=key||'';syncAddress(true)},active:()=>panel==='audio',changed:update=>{onTrack=update}},signal:controller.signal,entry:chosen,registry,entries,source:state.source,edit:canEdit(),
+   toast,record,load,btn,html,icon,options,pretty,openDialog,empty,matches,displayName,
+   reload:async(id)=>{if(owner===project)await load(id||owner)}
+ }
+}
+let onTrack;
+// Algo novo foi salvo por um painel: o catálogo é relido ao voltar para os arquivos.
+let stale = false;
+function openDialog(title, body) {
+  const el = $('#modal');
+  el.innerHTML = `<div class="line"><h2 id="modalTitle">${html(title)}</h2>${btn('close', 'close', '', 'Fechar')}</div><div class="dialogBody">${body}</div>`;
+  if (!el.open) el.showModal();
+  el.querySelector('input,textarea,select')?.focus();
+}
+function viewOf(f) {
+  return f.kind === 'file' ? 'library' : f.kind;
+}
+async function change(next, id = project, file) {
+  if (!(await leave())) return;
+  remember();
+  if(!id && next!=='projects'){toast('Escolha um projeto antes de continuar.');return}
+  panel=''
+  opening = false;
+  more = false;
+  document.body.classList.remove('focus', 'mobileInspect');
+  project = id;
+  page = next;
+  if (pending && next === 'library') page = pending;
+  pending = '';
+  context();
+  if (file) {
+    Object.assign(state, {
+      q: '',
+      kind: '',
+      category: '',
+      folder: '',
+      format: '',
+      star: false,
+      source: file.project ? 'own' : 'common',
+      id: file.path,
+      picked: true,
+      aux: file.kind === 'file',
+    });
+    opening = true;
+    hidden = false;
+  }
+  render(true);
+  $('#main').focus({ preventScroll: true });
+}
+function render(push) {
+  controller?.abort();
+  controller = new AbortController();
+  $('audio')?.pause();
+  context();
+  document.body.classList.toggle('collapsed', compact);
+  document.title = nav[page] + ' · ' + (project && page !== 'projects' ? displayName(project) + ' · ' : '') + 'A Forja';
+  $('#side').innerHTML =
+    `<button class="brand" data-do="logo" title="Identidade visual" aria-label="A Forja · Identidade visual">${mark(logo)}<b>A Forja</b></button>
+ <button class="switch" data-do="switch" title="Trocar projeto" aria-label="Trocar projeto"><i class="stamp">${html(project.slice(0, 2).toUpperCase()||'+')}</i><span><small>Projeto ativo</small><strong>${html(project?displayName(project):'Escolher projeto')}</strong></span>${icon('down')}</button>
+ <nav>${Object.entries(nav)
+   .map(
+     ([k, v], i) =>
+       (i === 2 ? '<small>Ferramentas</small>' : i === 6 ? '<small>Planejamento</small>' : '') +
+       btn('nav:' + k, k, v, v, page === k ? 'active' : ''),
+   )
+   .join('')}</nav>
+ <div class="spacer"></div>
+ ${btn('help', 'info', 'Guia e atalhos')}${btn('compact', 'menu', 'Recolher barra', compact ? 'Expandir barra' : 'Recolher barra')}`;
+  $('#side .active')?.setAttribute('aria-current', 'page');
+  $('#bar').innerHTML =
+    `${btn('menu', 'menu', '', 'Navegação', 'mobile')}<button data-do="switch" class="crumb">${html(project ? displayName(project) : 'Escolher projeto')}</button>${icon('next')}<h1>${nav[page]}</h1>
+ <label class="search">${icon('search')}<input type="search" id="search" aria-label="Buscar nesta área" value="${html(state.q)}" placeholder="Buscar em ${nav[page]}"><kbd>/</kbd></label>
+ <div class="spacer"></div><span class="mode">${demo ? 'Demonstração' : studio ? mode : 'Consulta'}</span>
+ ${btn('refresh', 'reset', '', 'Atualizar catálogo')}${btn('ops', 'clock', 'Operações', 'Operações da sessão', 'ops')}`;
+  redraw(push);
+  watchOperations();
+}
+function matches(str) {
+  const value = fold(str);
+  return fold(state.q)
+    .trim()
+    .split(/\s+/)
+    .every((t) => value.includes(t));
+}
+// Pacote do comum, ou pasta da peça no projeto.
+let folders = [];
+function folderOf(f) {
+  const segments = f.path.split('/').slice(0, -1);
+  return segments.slice(0, f.project ? 6 : 2).join('/');
+}
+const folderName = (path) => path.split('/').slice(path.startsWith('generated/') ? 3 : 0).filter((s) => s !== 'assets').join(' / ');
+function filtered() {
+  const scoped = entries.filter(
+    (f) =>
+      (f.project === project ? state.source !== 'common' : !f.project && state.source !== 'own') &&
+      (page === 'library'
+        ? (state.aux || f.kind !== 'file') && (!state.kind || state.kind === f.kind)
+        : f.kind === page) &&
+      (!state.star || starred.has(keyFor(f))) &&
+      matches(f.name + ' ' + f.path + ' ' + (f.category || '')),
+  );
+  categories = [...new Set(scoped.map((f) => f.category).filter(Boolean))].sort();
+  if (!categories.includes(state.category)) state.category = '';
+  const typed = scoped.filter((f) => !state.category || f.category === state.category);
+  folders = [...new Set(typed.map(folderOf))].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
+  if (!folders.includes(state.folder)) state.folder = '';
+  const result = typed.filter((f) => !state.folder || folderOf(f) === state.folder);
+  const formats = [...new Set(result.map((f) => f.format))].sort();
+  if (!formats.includes(state.format)) state.format = '';
+  items = result.filter((f) => !state.format || f.format === state.format);
+  if (state.sort === 'name') items.sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'pt-BR', { numeric: true }));
+  if (state.sort === 'size') items.sort((a, b) => b.size - a.size);
+  if (state.sort === 'visual') {
+    const groups = new Map(),
+      rank = new Map();
+    const weight = (f) => (f.size > 2800000 ? (2800000 * 2800000) / f.size : f.size);
+    items.sort((a, b) => weight(b) - weight(a));
+    for (const f of items) {
+      const folder = f.path.split('/').slice(0, -1).join('/');
+      const count = groups.get(folder) || 0;
+      groups.set(folder, count + 1);
+      rank.set(
+        f,
+        (f.kind === 'image'
+          ? 0
+          : f.preview === 'image' && f.engine !== '3d'
+            ? 1
+            : f.kind === 'cube'
+              ? 2
+              : 3) *
+          10000 +
+          count * 100000,
+      );
+    }
+    items.sort((a, b) => rank.get(a) - rank.get(b));
+  }
+  return formats;
+}
+// Lista virtual: a barra de rolagem tem o tamanho de todos os itens, mas só as linhas perto da tela existem na página.
+const spare = 3; // linhas prontas acima e abaixo
+let list = null,
+  reading = 0,
+  modelTools;
+const models = () => import('/model.js').then((m) => (modelTools = m));
+const placeKey = () =>
+  JSON.stringify([project, page, state.q, state.kind, state.source, state.format, state.category, state.folder, state.star, state.aux, state.sort, state.list]);
+function mountList() {
+  const slot = $('.files'),
+    place = placeKey(),
+    key = JSON.stringify([place, reading, items.length]);
+  if (list?.key === key) {
+    slot.replaceWith(list.el);
+    for (const [index, tile] of list.tiles) {
+      tile.setAttribute('aria-pressed', items[index] === chosen);
+      const thumb = tile.querySelector('.thumb'),
+        star = thumb.querySelector('.star'),
+        on = starred.has(keyFor(items[index]));
+      if (on && !star) thumb.insertAdjacentHTML('beforeend', starMark);
+      if (!on) star?.remove();
+    }
+  } else {
+    dropList();
+    const el = slot,
+      stop = new AbortController(),
+      before = document.createElement('div'),
+      after = document.createElement('div');
+    before.className = after.className = 'gapfill';
+    el.tabIndex = -1;
+    el.append(before, after);
+    list = { key, el, stop, before, after, tiles: new Map(), failed: new Set(), unit: 0 };
+    el.addEventListener('scroll', () => {
+      if (!el.clientHeight || !el.isConnected) return;
+      state.scroll = el.scrollTop;
+      fill();
+    }, { signal: stop.signal, passive: true });
+    const watch = new ResizeObserver(() => {
+      if (!el.clientHeight || !el.isConnected) return;
+      const size = el.clientWidth + 'x' + el.clientHeight;
+      if (size === list.size) return;
+      // Mudou a largura: a mesma peça continua no alto da tela.
+      const first = list.unit ? Math.floor(state.scroll / list.unit) * list.cols : 0,
+        inside = list.unit ? state.scroll % list.unit : 0,
+        known = list.size;
+      measure();
+      if (known) state.scroll = Math.floor(first / list.cols) * list.unit + inside;
+      fill(state.scroll);
+      el.scrollTop = state.scroll;
+      fill();
+    });
+    watch.observe(el);
+    stop.signal.addEventListener('abort', () => watch.disconnect());
+  }
+  if (!list.el.clientHeight) return;
+  if (!list.unit) measure();
+  if (state.place !== place) {
+    // Filtro, busca ou ordem nova volta ao topo. Um endereço com arquivo abre nele.
+    const index = state.picked ? items.indexOf(chosen) : 0;
+    state.scroll = index > 0 ? Math.max(0, Math.floor(index / list.cols) * list.unit - list.el.clientHeight / 3) : 0;
+  }
+  state.place = place;
+  fill(state.scroll);
+  list.el.scrollTop = state.scroll;
+  fill();
+}
+function dropList() {
+  if (!list) return;
+  list.stop.abort();
+  for (const tile of list.tiles.values()) tile.stop.abort();
+  list = null;
+}
+function measure() {
+  const { el, tiles } = list;
+  const sample = tiles.values().next().value || el.insertBefore(makeTile(0, false), list.after);
+  const grid = el.classList.contains('tiles'),
+    css = getComputedStyle(el);
+  const gap = grid ? parseFloat(css.rowGap) || 0 : 0;
+  list.cols = grid ? css.gridTemplateColumns.split(' ').length : 1;
+  list.gap = gap;
+  list.unit = sample.getBoundingClientRect().height + gap;
+  list.size = el.clientWidth + 'x' + el.clientHeight;
+  if (![...tiles.values()].includes(sample)) sample.remove();
+}
+function makeTile(index, live = true) {
+  const box = document.createElement('template'),
+    f = items[index];
+  box.innerHTML = tile(f).trim();
+  const node = box.content.firstElementChild;
+  node.stop = new AbortController();
+  if (live) loadThumb(node, f);
+  return node;
+}
+function loadThumb(node, f) {
+  const signal = node.stop.signal,
+    fail = () => {
+      if (signal.aborted) return;
+      node.dataset.failed = '';
+      const symbol = node.querySelector('.symbol small');
+      if (symbol) symbol.textContent = 'Prévia falhou';
+      list?.failed.add(f.path);
+      showRange();
+    };
+  const image = node.querySelector('.thumb img');
+  if (image) return image.addEventListener('error', fail, { signal, once: true });
+  if (demo || f.kind !== 'cube') return;
+  // Quem passa rolando rápido não entra na fila.
+  const wait = setTimeout(async () => {
+    try {
+      const src = await (await models()).modelThumbnail(f.url, signal);
+      if (signal.aborted) return;
+      if (!src) return fail();
+      const img = new Image();
+      img.alt = '';
+      img.src = src;
+      node.querySelector('.symbol')?.replaceWith(img);
+    } catch {
+      fail();
+    }
+  }, 90);
+  signal.addEventListener('abort', () => clearTimeout(wait), { once: true });
+}
+function fill(top = list.el.scrollTop) {
+  const { el, tiles, before, after, unit, cols, gap } = list;
+  if (!el.clientHeight || !unit) return;
+  const rows = Math.ceil(items.length / cols);
+  const last = Math.min(rows, Math.ceil((top + el.clientHeight) / unit) + spare);
+  const first = Math.max(0, Math.min(Math.floor(top / unit) - spare, last - 1));
+  const from = first * cols,
+    to = Math.min(items.length, last * cols);
+  for (const [index, node] of tiles)
+    if (index < from || index >= to) {
+      // O foco espera na lista e volta para a peça quando ela reaparece.
+      if (node === document.activeElement) {
+        list.waiting = index;
+        el.focus({ preventScroll: true });
+      }
+      node.stop.abort();
+      node.remove();
+      tiles.delete(index);
+    }
+  const space = (node, count) => {
+    node.style.height = Math.max(0, count * unit - gap) + 'px';
+    node.hidden = !count;
+  };
+  space(before, first);
+  space(after, rows - last);
+  let next = before.nextSibling;
+  for (let index = from; index < to; index++) {
+    let node = tiles.get(index);
+    if (node && node === next) {
+      next = next.nextSibling;
+      continue;
+    }
+    if (!node) tiles.set(index, (node = makeTile(index)));
+    el.insertBefore(node, next);
+  }
+  if (document.activeElement === el && tiles.has(list.waiting)) tiles.get(list.waiting).focus({ preventScroll: true });
+  showRange();
+}
+function showRange() {
+  const label = $('.range');
+  if (!label || !list?.unit) return;
+  const { el, unit, cols } = list,
+    first = Math.floor((el.scrollTop + unit / 2) / unit) * cols + 1,
+    last = Math.min(items.length, Math.floor((el.scrollTop + el.clientHeight) / unit) * cols),
+    end = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+  label.textContent = end && items.length > last - first + 1
+    ? `Fim da lista · ${num(items.length)} arquivos`
+    : `${num(first)}–${num(end ? items.length : Math.max(first, last))} de ${num(items.length)}`;
+  const again = $('[data-do=thumbs]');
+  if (again) again.hidden = !list.failed.size;
+}
+function reveal(index) {
+  if (!list?.unit) return;
+  const { el, unit, cols } = list,
+    top = Math.floor(index / cols) * unit;
+  if (top < el.scrollTop) el.scrollTop = top;
+  else if (top + unit + 14 > el.scrollTop + el.clientHeight) el.scrollTop = top + unit + 14 - el.clientHeight;
+  state.scroll = el.scrollTop;
+  fill();
+}
+function redraw(push) {
+  dirty = null;
+  onTrack = null;
+  draw();
+  syncAddress(push);
+  if ($('.scroll') && state.scroll) $('.scroll').scrollTop = state.scroll;
+}
+function draw() {
+  controller?.abort();
+  controller = new AbortController();
+  $('audio')?.pause();
+  if (stale && !panel && !busy && page !== 'board') {
+    stale = false;
+    refreshQuietly();
+  }
+  const main = $('#main');
+  if (failed) {
+    main.innerHTML = empty(
+      'Catálogo indisponível',
+      'Verifique o servidor local e tente novamente.',
+      btn('refresh', 'reset', 'Tentar novamente'),
+    );
+    return;
+  }
+  if (page === 'projects') {
+    main.innerHTML = studio ? studio.projectTable(bindings(), registry) + footer(): projectsPage();
+    return;
+  }
+  if(studio && (page==='board'||panel)){
+    $('#search').disabled=true
+    $('#search').placeholder='Busca no painel aberto'
+    main.innerHTML=`<div class="toolbar">${page==='board'?'<b>Quadro do projeto</b>':btn('panel:','back','Voltar aos arquivos')} <span class="spacer"></span><small>${html(project)}</small></div><div id="mounted"></div>`+footer()
+    const target=$('#mounted')
+    const params=bindings()
+    studio.mount(target,panel||'board',params).catch(error=>{
+      if(params.signal.aborted)return
+      // Um painel que já abriu a própria raiz esconderia o aviso.
+      const vazio=target.cloneNode(false);target.replaceWith(vazio)
+      vazio.innerHTML=empty('Não foi possível abrir a área',error.message,btn('retry','reset','Tentar novamente'))
+    })
+    return
+  }
+  if (page === 'board') {
+    main.innerHTML = boardPage();
+    return;
+  }
+  const formats = filtered(),
+    lib = page === 'library';
+  const ix = items.findIndex((f) => f.path === state.id);
+  chosen = items[Math.max(0, ix)];
+  state.id = chosen?.path || '';
+  const group = lib
+    ? `<div class="kinds">${[['', 'Todos'], ...Object.entries(labels).filter(([k]) => k !== 'file' || state.aux)].map(([k, v]) => btn('kind:' + k, '', v, v, state.kind === k ? 'on' : '')).join('')}</div>`
+    : '';
+  const tools = `<div class="toolbar">${group}
+ <select aria-label="Origem" id="source">${options(
+   [
+     ['own', 'Projeto'],
+     ['both', 'Projeto + comuns'],
+     ['common', 'Só comuns'],
+   ],
+   state.source,
+ )}</select>
+ ${btn('filters', 'filter', 'Filtros', 'Filtros e ordem', more || state.format || state.category || state.folder || state.aux ? 'on' : '')}
+ ${btn('starOnly', 'star', '', 'Só favoritos', state.star ? 'on' : '')}
+ <span class="spacer"></span><small class="counter" role="status">${num(items.length)} arquivos</small>
+ ${lib ? btn('grid', 'library', '', 'Grade', !state.list ? 'on' : '') + btn('list', 'list', '', 'Lista', state.list ? 'on' : '') : ''}
+ ${page === 'image' && !studio ? btn('estimate', 'spark', 'Simular', 'Simular pedido sem cobrança', 'primary') : ''}
+ ${btn('inspect', 'layers', '', 'Alternar inspetor', hidden ? '' : 'on')}</div>
+ ${
+   more
+     ? `<div class="toolbar filters"><select id="format" aria-label="Formato">${options([['', 'Todos os formatos'], ...formats.map((x) => [x, x.toUpperCase()])], state.format)}</select>
+ ${categories.length ? `<select id="category" aria-label="Categoria">${options([['', 'Todas as categorias'], ...categories.map((x) => [x, x])], state.category)}</select>` : ''}
+ ${folders.length > 1 ? `<select id="folder" aria-label="Pasta">${options([['', 'Todas as pastas'], ...folders.map((x) => [x, folderName(x)])], state.folder)}</select>` : ''}
+ <select id="sort" aria-label="Ordenar">${options(
+   [
+     ['recent', 'Recentes'],
+     ['name', 'Nome'],
+     ['size', 'Maior tamanho'],
+     ['visual', 'Destaques por pasta'],
+   ],
+   state.sort,
+ )}</select>
+ ${lib ? `<label><input id="aux" type="checkbox" ${state.aux ? 'checked' : ''}> Auxiliares</label>` : ''}${btn('clear', 'reset', 'Limpar')}</div>`
+     : ''
+ }`;
+  main.innerHTML =
+    tools +
+    (studio ? studio.toolbar(bindings()):'')+
+    (chosen
+      ? `<div class="panes ${lib ? 'lib' : 'editor'} ${hidden ? 'noins' : ''} ${opening ? 'opening' : ''}">
+ <section class="collection" aria-label="Arquivos"><div class="files ${lib && !state.list ? 'tiles' : 'rows'}"></div>
+ <div class="pager"><span class="range">${num(items.length)} arquivos</span>${btn('thumbs', 'reset', 'Tentar prévias de novo')}</div></section>
+ ${lib ? '' : stage(chosen)}${!hidden ? inspector(chosen, lib) : ''}</div>`
+      : empty(
+          'Nenhum arquivo encontrado',
+          'Tente outra origem ou remova os filtros desta área.',
+          btn('clear', 'reset', 'Limpar filtros') + btn('common', 'layers', 'Ver comuns'),
+        )) +
+    footer();
+  if (!chosen) return dropList();
+  $('[data-do=thumbs]').hidden = true;
+  mountList();
+  attachPreview(chosen, controller.signal);
+}
+function empty(title, copy, actions = '') {
+  return `<div class="empty">${icon('search')}<h2>${html(title)}</h2><p>${html(copy)}</p><div>${actions}</div></div>`;
+}
+function footer() {
+  if(studio)return `<footer><i></i>Destino · ${html(project&&page!=='projects'?displayName(project):'escolha um projeto')}<span class="spacer"></span>${html(mode)}</footer>`
+  return `<footer><i></i>${demo ? 'Exemplos fictícios' : 'Acervo local'}<span> / </span>${html(project)}<span class="spacer"></span>${page === 'board' ? 'Rascunho neste navegador' : 'Consulta'} · ${demo ? 'Sem serviços' : 'Sem escrita no acervo'}</footer>`;
+}
+function nameOf(f) {
+  return /^(model\.bbmodel|texture.*\.png)$/i.test(f.name)
+    ? f.path.split('/').at(-2) + ' · ' + f.name
+    : f.name;
+}
+function poster(f) {
+  if (f.art) return art(f.art);
+  if (f.preview === 'image') return `<img decoding="async" src="${html(f.url)}" alt="">`;
+  const ready = f.kind === 'cube' && modelTools?.readyThumbnail(f.url);
+  if (ready) return `<img src="${ready}" alt="">`;
+  if (f.kind === 'music') return `<div class="symbol musicIcon">${icon('music')}</div>`;
+  return `<div class="symbol">${icon(f.kind)}<small>${html(f.format.toUpperCase())}</small></div>`;
+}
+function wave(seed) {
+  return `<div class="wave" aria-hidden="true">${series(70, (i) => `<i style="height:${9 + 80 * jitter(i + seed) * Math.abs(Math.sin(i / 10))}%"></i>`)}</div>`;
+}
+const starMark = `<span class="star">${icon('star')}</span>`;
+function tile(f) {
+  return `<button data-do="pick:${f.index}" title="${html(f.path)}" aria-pressed="${f === chosen}" class="tile">
+ <div class="thumb">${poster(f)}${starred.has(keyFor(f)) ? starMark : ''}</div>
+ <div class="caption"><strong>${html(nameOf(f))}</strong><small>${!f.project ? 'Comum · ' : ''}${html(f.format.toUpperCase())} · ${size(f.size)}</small></div></button>`;
+}
+const effect = (f) => Boolean(studio?.isEffect(f, entries));
+function preview(f) {
+  if (effect(f)) return '<div id="effect"></div>';
+  if (!demo && f.kind === 'cube')
+    return '<div id="model"><span class="model-message">Carregando 3D…</span></div>';
+  if (f.kind === 'music')
+    return `<div class="player">${demo ? wave(f.index) + '<p>Prévia silenciosa · demonstração</p>' : `<strong>${html(f.name)}</strong><div class="signal">Lendo forma de onda…</div><audio controls preload="metadata" src="${html(f.url)}"></audio>`}</div>`;
+  return poster(f);
+}
+function stage(f) {
+  return `<section class="stage"><div class="toolbar">${btn('return', 'back', '', 'Voltar à lista', 'mobile')}${icon(page)}<strong>${html(nameOf(f))}</strong><span class="spacer"></span>
+ ${['sprite', 'image'].includes(page) ? btn('minus', 'minus', '', 'Reduzir') + btn('zoom', '', Math.round(state.zoom * 100) + '%', 'Ajustar à janela') + btn('plus', 'plus', '', 'Ampliar') + btn('checker', 'sprite', '', 'Grade de transparência', state.grid ? 'on' : '') : ''}
+ ${btn('expand', 'expand', '', 'Alternar foco')}</div>
+ <div class="viewport ${state.grid ? 'checker' : ''}" style="--zoom:${state.zoom}">${preview(f)}</div>
+ <div class="stagefoot">${demo ? 'Ilustração de exemplo' : { cube: 'Arraste para orbitar · Roda para aproximar', music: 'Reprodução local · Selecione uma posição na onda', sprite: 'Passe o ponteiro para medir o pixel', image: 'Galeria local' }[page]}</div></section>`;
+}
+function inspector(f, lib) {
+  const field = (k, v) => `<dt>${k}</dt><dd>${html(v)}</dd>`;
+  return `<section class="inspect"><div class="toolbar"><b>Inspetor</b><span class="spacer"></span>${btn('favorite', 'star', '', 'Favoritar', starred.has(keyFor(f)) ? 'on' : '')}${btn('hide', 'close', '', 'Fechar inspetor')}</div>
+ ${lib ? `<div class="big">${preview(f)}</div>` : ''}
+ <div class="details"><h2>${html(nameOf(f))}</h2><div class="sub">${html(labels[f.kind])} · ${pretty(f.project)}</div>
+ ${f.preview === 'image' && !effect(f) ? `<div class="actions">${f.category === 'Masks' ? btn('backdrop', 'layers', 'Alternar fundo') : btn('repeat', 'grid', 'Repetir textura')}</div>` : ''}
+ ${lib && f.kind !== 'file' ? btn('open', 'arrow', 'Abrir em ' + nav[f.kind], undefined, 'primary wide') : ''}
+ <h3>Propriedades</h3><dl>${field('Formato', f.format.toUpperCase())}${field('Tamanho', size(f.size))}${field('Origem', pretty(f.project))}${field('Alterado em', new Date(f.mtime).toLocaleDateString('pt-BR'))}</dl>
+ <div id="meta"></div><h3>Caminho</h3><code>${html(f.path)}</code>
+ <div class="actions">${btn('copy', 'file', 'Copiar caminho')}${demo ? '' : `<a class="btn" download href="${html(f.url)}?download=1">Baixar</a>`}</div>
+ ${related(f)}
+ ${!lib ? btn('locate', 'library', 'Ver na Biblioteca') : ''}
+ </div></section>`;
+}
+async function attachPreview(f, signal) {
+  if (demo) return;
+  const target = $('#effect');
+  if (target)
+    studio.mount(target, 'sheet', bindings()).catch(() => {
+      if (!signal.aborted) target.textContent = 'Prévia do efeito indisponível.';
+    });
+  if (f.kind === 'music') drawWave(f, signal);
+  const model = $('#model');
+  const modelReady = model
+    ? models()
+        .then((m) => m.showModel(model, f.url, signal))
+        .catch(() => {
+          if (!signal.aborted) model.textContent = 'Prévia indisponível. Confira o WebGL.';
+        })
+    : null;
+  const meta = $('#meta') || document.createElement('div');
+  if (!model && !meta.isConnected) return;
+  try {
+    const r = await fetch('/api/metadata?' + new URLSearchParams({ path: f.path }), { signal });
+    if (!r.ok) throw Error();
+    const m = await r.json();
+    meta.innerHTML =
+      '<dl>' +
+      Object.entries({
+        Largura: m.width,
+        Altura: m.height,
+        Malhas: m.meshes,
+        Materiais: m.materials,
+        Clipes: m.clips?.length,
+        Hz: m.sampleRate,
+        Canais: m.channels,
+        Bits: m.bitDepth,
+        Duração: m.duration === undefined ? null : m.duration.toFixed(1).replace('.', ',') + ' s',
+        Quadros: f.columns ? f.columns * f.rows + ' em ' + f.columns + ' × ' + f.rows : null,
+        Recurso: m.godotType,
+      })
+        .filter(([, v]) => v != null)
+        .map(([k, v]) => `<dt>${k}</dt><dd>${html(v)}</dd>`)
+        .join('') +
+      '</dl>' +
+      (m.references?.length ? `<details><summary>Dependências</summary><ul>${m.references.map((path) => `<li>${html(path)}</li>`).join('')}</ul></details>` : '') +
+      (m.text ? `<details><summary>Prévia do texto</summary><pre>${html(m.text)}</pre></details>` : '');
+    if (model && f.format === 'bbmodel' && m.clips?.length) {
+      const viewer = await modelReady;
+      if (!viewer || signal.aborted) return;
+      const select = document.createElement('select');
+      select.ariaLabel = 'Animação';
+      select.add(new Option('Escolher animação', ''));
+      for (const name of m.clips) select.add(new Option(name, name));
+      select.onchange = () => {
+        if (select.value) viewer.select(select.value, false);
+      };
+      model.querySelector('.preview-tools')?.append(select);
+    }
+  } catch {
+    if (!signal.aborted) meta.textContent = 'Sem metadados disponíveis.';
+  }
+}
+function related(f) {
+  if (demo || f.kind !== 'music' || !f.project) return '';
+  const folder = f.path.slice(0, f.path.lastIndexOf('/') + 1);
+  const peers = entries.filter((g) => g !== f && g.path.startsWith(folder) && g.kind === 'music');
+  return peers.length
+    ? '<h3>Outras faixas da pasta</h3>' +
+        peers
+          .map((g) => btn('track:' + g.index, 'music', g.name.split('__').at(-1), g.name, 'wide track'))
+          .join('')
+    : '';
+}
+function projectsPage() {
+  const view = ids.filter((id) => matches(pretty(id) + ' ' + id));
+  return (
+    `<div class="toolbar"><b>Projetos do acervo</b><span class="spacer"></span><small>${view.length} projetos</small></div>` +
+    (view.length
+      ? `<section class="scroll"><table><thead><tr><th>Projeto</th><th>2D</th><th>3D</th><th>Music</th><th>Imagens</th><th>Arquivos</th><th>Acesso</th></tr></thead><tbody>${view
+          .map((id) => {
+            const group = entries.filter((f) => f.project === id);
+            return `<tr class="${id === project ? 'here' : ''}"><td><strong>${pretty(id)}</strong><small>${id}</small></td>${['sprite', 'cube', 'music', 'image'].map((k) => `<td>${btn('area:' + id + ':' + k, k, num(group.filter((f) => f.kind === k).length), pretty(id) + ' · ' + nav[k])}</td>`).join('')}<td>${num(group.length)}</td><td>${btn('project:' + id, 'arrow', id === project ? 'Continuar' : 'Abrir')}</td></tr>`;
+          })
+          .join(
+            '',
+          )}</tbody></table><p class="hint">Contagens por tipo de prévia. O total inclui arquivos auxiliares.</p></section>`
+      : empty('Nenhum projeto encontrado', 'Revise a busca.', btn('clear', 'reset', 'Limpar'))) +
+    footer()
+  );
+}
+function board() {
+  return get('board.' + project, {
+    rev: 0,
+    cards: demo
+      ? [
+          'Revisar paleta da floresta',
+          'Preparar inventário de itens',
+          'Conferir silhueta',
+          'Escolher referências',
+        ].map((title, i) => ({
+          title,
+          status: i,
+          id: i + 1,
+          body: '',
+          priority: i === 1 ? 'Alta' : 'Normal',
+        }))
+      : [],
+  });
+}
+function boardPage() {
+  const b = board();
+  return (
+    `<div class="toolbar"><b>Rascunho local</b><small>Sem vínculo com o quadro ativo</small><span class="spacer"></span>${btn('card:new', 'plus', 'Novo card', undefined, 'primary')}</div><div class="boards">${columns
+      .map((label, i) => {
+        const list = b.cards.filter((c) => c.status === i && matches(c.title + ' ' + c.body));
+        return `<section><div class="toolbar"><i class="dot d${i}"></i><b>${label}</b><small>${list.length}</small><span class="spacer"></span>${btn('card:new:' + i, 'plus', '', 'Adicionar em ' + label)}</div>${list.map((c) => `<button class="ticket" data-do="card:${c.id}"><small>#${c.id} · ${html(c.priority)}</small><strong>${html(c.title)}</strong><span>${html(c.body.slice(0, 120))}</span></button>`).join('') || '<p class="hint">Sem cards</p>'}</section>`;
+      })
+      .join('')}</div>` + footer()
+  );
+}
+function editCard(id, column) {
+  const b = board(),
+    c = b.cards.find((item) => item.id === Number(id)) || {
+      id: b.cards.length + 1,
+      title: '',
+      body: '',
+      status: Number(column || 0),
+      priority: 'Normal',
+    };
+  openDialog(
+    'Rascunho · ' + pretty(project),
+    `<form id="card"><label>Título<input name="title" required maxlength="150" value="${html(c.title)}"></label><label>Descrição<textarea name="body" rows="4" maxlength="2000">${html(c.body)}</textarea></label><label>Coluna<select name="status">${options(
+      columns.map((v, i) => [i, v]),
+      c.status,
+    )}</select></label><label>Prioridade<select name="priority">${options(
+      ['Baixa', 'Normal', 'Alta'].map((v) => [v, v]),
+      c.priority,
+    )}</select></label><p role="alert"></p><button class="primary">Salvar neste navegador</button></form>`,
+  );
+  $('#card').onsubmit = (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    const error = (msg) => ($('#card p').textContent = msg);
+    if (!data.title.trim()) return error('Digite um título.');
+    if (board().rev !== b.rev)
+      return error('Outro editor alterou o rascunho. Copie o texto e reabra o card.');
+    Object.assign(c, data, { status: Number(data.status) });
+    if (id === 'new') b.cards.push(c);
+    b.rev++;
+    if (!save('board.' + project, b)) return error('O navegador bloqueou o armazenamento local.');
+    $('#modal').close();
+    record('Rascunho #' + c.id + ' salvo');
+    redraw();
+    toast('Salvo somente neste navegador.');
+  };
+}
+function simulate() {
+  const owner = project;
+  openDialog(
+    'Pedido simulado · ' + pretty(owner),
+    `<form id="estimate"><label>Descrição<textarea name="prompt" maxlength="1000" required rows="4"></textarea></label><label>Resolução<select name="res"><option>1K</option><option>2K</option><option>4K</option></select></label><p>Uma imagem fictícia · US$ 0,00 · Sem envio de dados</p><button class="primary">Simular operação</button></form>`,
+  );
+  $('#estimate').onsubmit = (e) => {
+    e.preventDefault();
+    $('#modal').close();
+    const n = ++job;
+    record('Simulação ' + n + ' iniciada', owner);
+    toast('Simulação em curso · ' + pretty(owner));
+    setTimeout(() => {
+      record('Simulação ' + n + ' concluída sem gerar arquivo', owner);
+      toast('Simulação concluída · ' + pretty(owner));
+    }, 4000);
+  };
+}
+function logoDialog() {
+  openDialog(
+    'Identidade · A Forja',
+    `<p>Experimente uma assinatura nesta sessão.</p><div class="marks">${['Bigorna e faísca', 'Monograma A', 'Bloco modular'].map((l, i) => `<button class="${logo === i ? 'on' : ''}" data-do="logo:${i}">${mark(i)}${l}</button>`).join('')}</div>`,
+  );
+}
+function pick(f) {
+  state.id = f.path;
+  state.picked = true;
+  opening = true;
+  document.body.classList.remove('mobileInspect');
+  if (page === 'library') hidden = false;
+  remember();
+  redraw();
+  const destination =
+    innerWidth <= 760 ? $('.lib .inspect button,.stage .mobile') : $('.tile[aria-pressed=true]');
+  destination?.focus({ preventScroll: true });
+}
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-do]');
+  if (!el) return;
+  const [a, v, w] = el.dataset.do.split(':');
+  if (a === 'leave') return leave.done?.(v);
+  if (a === 'thumbs') {
+    const failed = list.failed;
+    list.failed = new Set();
+    for (const [index, node] of list.tiles)
+      if (failed.has(items[index].path)) {
+        const fresh = makeTile(index);
+        node.stop.abort();
+        node.replaceWith(fresh);
+        list.tiles.set(index, fresh);
+      }
+    return showRange();
+  }
+  if (a === 'close') return $('#modal').close();
+  if (a === 'refresh') {
+    if ($('#modal').open) $('#modal').close();
+    return load();
+  }
+  if (busy) return;
+  if (a === 'menu') return document.body.classList.toggle('menuOpen');
+  document.body.classList.remove('menuOpen');
+  if(studio){
+    if(a==='panel'){if(!(await leave()))return;remember();panel=v;return render(true)}
+    if(a==='retry')return render()
+    if(a==='lab'){
+      try{await studio.action(v,w,bindings())}catch(error){toast(error.message)}
+      return
+    }
+  }
+  if (a === 'nav') return change(v);
+  if (a === 'switch')
+    return openDialog(
+      'Trocar projeto',
+      ids
+        .map((id) => btn('switchTo:' + id, id === project ? 'check' : 'projects', displayName(id), id, 'wide'))
+        .join('')+(studio?btn('lab:project','plus','Novo projeto'):''),
+    );
+  if (a === 'switchTo' || a === 'project' || a === 'area') {
+    $('#modal').close();
+    return change(a === 'area' ? w : a === 'project' || page === 'projects' ? 'library' : page, v);
+  }
+  if (a === 'compact') {
+    compact = !compact;
+    document.body.classList.toggle('collapsed', compact);
+    el.title = compact ? 'Expandir barra' : 'Recolher barra';
+    el.setAttribute('aria-label', el.title);
+    return;
+  }
+  if (a === 'logo') {
+    if (v === undefined) return logoDialog();
+    logo = Number(v);
+    $('#modal').close();
+    return render();
+  }
+  if (a === 'help')
+    return openDialog(
+      'Guia e atalhos',
+      `<p>Use / para buscar, Tab para navegar, Enter para abrir e Esc para sair. Clique no símbolo para experimentar outras marcas.</p><p>${demo ? 'Exemplos fictícios, sem áudio ou modelos reais.' : studio ? 'Projetos, arquivos, comandos e quadros mudam na biblioteca desta pasta.' : 'Esta entrada permite consulta e download. Favoritos e cards ficam neste navegador.'}${studio ? ' Gerar imagem é pago e sempre pede confirmação.' : ' Não há chamadas pagas.'}</p>${location.protocol !== 'file:' ? `<a class="btn" href="${demo ? location.pathname : '?demo'}">${demo ? 'Voltar ao servidor' : 'Abrir demonstração'}</a>` : ''}`,
+    );
+  if (a === 'ops')
+    return openDialog(
+      'Operações da sessão',
+      (running.length ? `<h3>Comandos</h3>${running.map((o) => `<div class="log" data-state="${o.state}"><small>${new Date(o.started).toLocaleTimeString('pt-BR')} · ${{ running: 'Em andamento', done: 'Concluído', failed: 'Falhou' }[o.state]}</small>${html(operationName(o))}${o.state === 'failed' && o.message ? `<pre>${html(o.message)}</pre>` : ''}</div>`).join('')}<h3>Nesta janela</h3>` : '') + op
+        .map((o) => `<div class="log"><small>${o.time} · ${pretty(o.owner)}</small>${html(o.text)}</div>`)
+        .join('') + (studio ? '' : btn('error', 'info', 'Simular erro de leitura')),
+    );
+  if (a === 'error') {
+    $('#modal').close();
+    failed = true;
+    record('Erro simulado');
+    return redraw();
+  }
+  if (a === 'estimate') return simulate();
+  if (a === 'card') return editCard(v, w);
+  if (a === 'track') return change('music', project, entries[Number(v)]);
+  if (a === 'pick') {
+    if (e.detail > 1 && page === 'library' && chosen.kind !== 'file')
+      return change(viewOf(chosen), project, chosen);
+    return pick(entries[Number(v)]);
+  }
+  if (a === 'open' || a === 'locate')
+    return change(a === 'open' ? viewOf(chosen) : 'library', project, chosen);
+  if (a === 'copy') {
+    try {
+      await navigator.clipboard.writeText(chosen.path);
+      toast('Caminho copiado');
+    } catch {
+      openDialog('Copiar caminho', '<input readonly value="' + html(chosen.path) + '">');
+    }
+    return;
+  }
+  if (a === 'repeat' || a === 'backdrop') {
+    const box = $('.big') || $('.viewport'),
+      image = box?.querySelector('img');
+    if (!image) return;
+    if (a === 'repeat') {
+      const on = box.classList.toggle('repeat');
+      box.style.backgroundImage = on ? `url("${image.src}")` : '';
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-pressed', on);
+    } else box.dataset.back = (Number(box.dataset.back || 0) + 1) % 3;
+    return;
+  }
+  if (a === 'expand') {
+    document.body.classList.toggle('focus');
+    return;
+  }
+  if (a === 'minus' || a === 'plus' || a === 'zoom' || a === 'checker') {
+    if (a === 'checker') state.grid = !state.grid;
+    else state.zoom = a === 'zoom' ? 1 : Math.max(0.25, Math.min(8, state.zoom * (a === 'plus' ? 2 : 0.5)));
+    $('.viewport').style.setProperty('--zoom', state.zoom);
+    $('.viewport').classList.toggle('checker', state.grid);
+    $('[data-do=checker]').classList.toggle('on', state.grid);
+    $('[data-do=zoom] span').textContent = Math.round(state.zoom * 100) + '%';
+    return;
+  }
+  if (a === 'clear' || a === 'common') {
+    states.delete(ctx());
+    context();
+    if (a === 'common') state.source = 'common';
+    return render();
+  }
+  if (a === 'filters') more = !more;
+  if (a === 'inspect') {
+    hidden = !hidden;
+    opening = false;
+    if (
+      matchMedia('(max-width:760px)').matches ||
+      (page !== 'library' && matchMedia('(max-width:1000px)').matches)
+    ) {
+      opening = true;
+      hidden = false;
+      document.body.classList.toggle('mobileInspect');
+      if (!document.body.classList.contains('mobileInspect')) opening = false;
+    }
+  }
+  if (a === 'hide' || a === 'return') {
+    hidden = a === 'hide';
+    opening = page !== 'library' && a !== 'return';
+    if (opening && innerWidth > 760) opening = false;
+    document.body.classList.remove('mobileInspect');
+  }
+  if (a === 'favorite') {
+    const key = keyFor(chosen);
+    if (starred.has(key)) starred.delete(key);
+    else starred.add(key);
+    if (!save('stars', [...starred])) toast('Favorito mantido apenas nesta sessão.');
+  }
+  if (a === 'kind') {
+    state.kind = v;
+    state.format = '';
+    state.category = '';
+    state.id = '';
+    state.picked = false;
+    opening = false;
+  }
+  if (a === 'starOnly') {
+    state.star = !state.star;
+    state.picked = false;
+    state.id = '';
+  }
+  if (a === 'grid' || a === 'list') state.list = a === 'list';
+  redraw();
+  document.querySelector('[data-do="' + CSS.escape(el.dataset.do) + '"]')?.focus({ preventScroll: true });
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'search' || busy) return;
+  state.q = e.target.value;
+  state.picked = false;
+  state.id = '';
+  opening = false;
+  redraw();
+});
+document.addEventListener('change', (e) => {
+  const id = e.target.id;
+  if (!['source', 'format', 'sort', 'category', 'folder', 'aux'].includes(id)) return;
+  state[id] = id === 'aux' ? e.target.checked : e.target.value;
+  if (id === 'aux' && !state.aux && state.kind === 'file') state.kind = '';
+  state.picked = false;
+  state.id = '';
+  redraw();
+  $('#' + id)?.focus();
+});
+document.addEventListener('keydown', (e) => {
+  if ($('#modal').open || e.target.closest('#mounted')) return;
+  if (e.key === 'Escape') {
+    if (document.body.classList.contains('focus')) {
+      document.body.classList.remove('focus');
+      return;
+    }
+    document.body.classList.remove('menuOpen', 'mobileInspect');
+    if (opening) {
+      opening = false;
+      redraw();
+      $('.tile[aria-pressed=true]')?.focus();
+    }
+    return;
+  }
+  if (e.target.matches('input,textarea,select')) return;
+  if (e.key === '/' && !$('#search')?.disabled) {
+    e.preventDefault();
+    $('#search')?.focus();
+  }
+  if (e.target.matches('.tile,.files') && list?.unit && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+    e.preventDefault();
+    const { cols } = list,
+      step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
+    const here = e.target.matches('.tile') ? items.indexOf(entries[e.target.dataset.do.split(':')[1]]) : (list.waiting ?? items.indexOf(chosen));
+    const index = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : here + step;
+    if (index >= 0 && index < items.length) {
+      pick(items[index]);
+      reveal(index);
+      if (innerWidth > 760) list.tiles.get(index)?.focus({ preventScroll: true });
+    }
+  }
+  if (
+    e.key === 'Enter' &&
+    e.target.matches('.tile[aria-pressed=true]') &&
+    page === 'library' &&
+    chosen.kind !== 'file'
+  ) {
+    e.preventDefault();
+    change(viewOf(chosen), project, chosen);
+  }
+});
+window.addEventListener('popstate', async () => {
+  const wanted = location.hash,
+    from = address;
+  if (wanted === from) return;
+  if (busy) return;
+  // Só mudou a música aberta: o painel de áudio troca sem recarregar.
+  const strip = (h) => h?.replace(/&?musica=[^&]*/, '');
+  if (onTrack && strip(wanted) === strip(from)) {
+    state.track = new URLSearchParams(wanted.split('?')[1]).get('musica') || '';
+    address = wanted;
+    return onTrack();
+  }
+  if (!(await leave())) return history.pushState(null, '', from);
+  if ($('#modal').open) $('#modal').close();
+  remember();
+  document.body.classList.remove('focus', 'mobileInspect', 'menuOpen');
+  opening = false;
+  address = wanted;
+  if (!openAddress(wanted)) page = project ? page : 'projects';
+  render();
+});
+$('#modal').addEventListener('close', () => leave.done?.('stay'));
+window.addEventListener('storage', (e) => {
+  if (page === 'board' && e.key === storage + 'board.' + project && !$('#modal').open) redraw();
+});
+document.addEventListener(
+  'error',
+  (e) => {
+    if (e.target.matches?.('img,audio'))
+      e.target.replaceWith(document.createTextNode('Prévia indisponível'));
+  },
+  true,
+);
+load();
+// Leitura do primeiro canal, separada do player. Não envia nem cria arquivos.
+async function drawWave(f, signal) {
+  const box = $('.signal'),
+    audio = $('audio');
+  if (!box || !audio) return;
+  try {
+    if (f.size > 16000000) throw Error();
+    const data = await fetch(f.url, { signal }).then((r) => r.arrayBuffer());
+    const pcm = await new OfflineAudioContext(1, 1, 12000).decodeAudioData(data);
+    if (signal.aborted) return;
+    const samples = pcm.getChannelData(0),
+      n = 160;
+    const values = Array.from({ length: n }, (_, i) => {
+      let peak = 0;
+      for (let j = Math.floor((i * samples.length) / n); j < ((i + 1) * samples.length) / n; j++)
+        peak = Math.max(peak, Math.abs(samples[j]));
+      return peak;
+    });
+    const max = Math.max(0.001, ...values);
+    box.innerHTML = values.map((v) => `<i style="height:${Math.max(2, (95 * v) / max)}%"></i>`).join('');
+    box.classList.add('loaded');
+    box.onclick = (e) => {
+      if (Number.isFinite(audio.duration))
+        audio.currentTime =
+          (audio.duration * (e.clientX - box.getBoundingClientRect().left)) / box.clientWidth;
+    };
+    audio.ontimeupdate = () => {
+      const progress = audio.currentTime / audio.duration;
+      Array.from(box.children).forEach((bar, i) => bar.classList.toggle('past', i / n < progress));
+    };
+  } catch {
+    if (!signal.aborted) box.textContent = 'Forma de onda indisponível. Use o player.';
+  }
+}
+document.addEventListener('pointermove', (e) => {
+  if (!e.target.matches('.viewport img') || page !== 'sprite') return;
+  const img = e.target,
+    w = img.naturalWidth,
+    h = img.naturalHeight;
+  if (!w || !h) return;
+  const scale = Math.min(img.clientWidth / w, img.clientHeight / h);
+  const x = Math.floor((e.offsetX - (img.clientWidth - w * scale) / 2) / scale);
+  const y = Math.floor((e.offsetY - (img.clientHeight - h * scale) / 2) / scale);
+  const info = $('.stagefoot');
+  if (x < 0 || x >= w || y < 0 || y >= h) {
+    info.textContent = w + ' × ' + h + ' px';
+    return;
+  }
+  const ctx = (img.probe ??= document
+    .createElement('canvas')
+    .getContext('2d', { willReadFrequently: true }));
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.drawImage(img, x, y, 1, 1, 0, 0, 1, 1);
+  const color = Array.from(ctx.getImageData(0, 0, 1, 1).data, (v) => v.toString(16).padStart(2, '0')).join(
+    '',
+  );
+  info.textContent = `X ${x}   Y ${y}   ·   #${color.toUpperCase()}   ·   ${w} × ${h} px`;
+});

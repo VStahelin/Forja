@@ -34,7 +34,7 @@ try {
   const el=(s,options)=>page.locator(s,options);
   const click=s=>el(s).click();
   const shot=async name=>{if(process.env.KB_SHOTS) await page.screenshot({path:join(process.env.KB_SHOTS,name+'.png')});};
-  await page.goto(url+'/#projetos');
+  await page.goto(url+'/antigo/#projetos');
   await el('[data-col=todo]').waitFor();
   await shot('vazio');
   async function save(title) {

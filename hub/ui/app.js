@@ -82,16 +82,27 @@ function announce(message) {
 async function api(path, options) {
   const response = await fetch(path, options);
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || `Falha na operação (${response.status}).`);
+  if (!response.ok) throw Object.assign(new Error(data.error || `Falha na operação (${response.status}).`), { status: response.status, code: data.code, operationId: data.operationId });
   return data;
 }
 
 const post = (path, data) => api(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
 async function refresh() {
-  const [library, work] = await Promise.all([api('/api/library'), api('/api/workbench')]);
+  const [library, work] = await Promise.all([api('/api/library'), api('/api/v1/shell')]);
   state.entries = library.entries;
   state.categories = library.categories;
-  state.work = work;
+  state.work = { ...state.work, projects: work.projects };
+}
+
+// O motor sobe no primeiro uso. Fechar ou trocar de tela enquanto isso não atrapalha.
+async function openEngine(engine) {
+  const work = await api('/api/workbench?engine=' + engine);
+  state.work.origins = { ...state.work.origins, ...work.origins };
+  if (engine === '3d') state.work.three = work.three;
+}
+function engineError(target, error, retry) {
+  target.innerHTML = `<div class="page"><p role="alert">${esc(error.message)}</p><button type="button" class="btn">Tentar de novo</button></div>`;
+  target.querySelector('button').onclick = retry;
 }
 
 function navButton(label, icon, screen) {
@@ -197,16 +208,20 @@ function renderLibrary() {
   } else renderGallery();
 }
 
-function renderModelDetail() {
+async function renderModelDetail() {
   const holder = document.querySelector('#model-detail');
   const file = state.entries.find(item => item.path === state.modelDetail);
   const model = file && compatibleModel(file);
-  const origin = state.work.origins['3d'];
-  if (!model || !origin) {
+  if (!model) {
     state.modelDetail = '';
     renderLibrary();
     return;
   }
+  holder.innerHTML = '<p class="loading" role="status">Abrindo a Forja 3D…</p>';
+  try { await openEngine('3d'); }
+  catch (error) { if (holder.isConnected) engineError(holder, error, renderModelDetail); return; }
+  if (!holder.isConnected || state.modelDetail !== file.path) return;
+  const origin = state.work.origins['3d'];
   const url = new URL(origin);
   url.searchParams.set('embed', '1');
   url.searchParams.set('detail', '1');
@@ -565,8 +580,13 @@ function renderImages() {
   }).catch(error => { if (!signal.aborted) target.textContent = error.message; });
 }
 
-function renderWorkbench() {
+async function renderWorkbench() {
   const engine = state.screen;
+  main.innerHTML = `<div class="native-workbench"><p class="loading" role="status">Abrindo a Forja ${engine.toUpperCase()}…</p></div>`;
+  const holder = main.firstElementChild;
+  try { await openEngine(engine); }
+  catch (error) { if (holder.isConnected) engineError(holder, error, renderWorkbench); return; }
+  if (!holder.isConnected) return;
   const url = new URL(state.work.origins[engine] || location.origin);
   if (engine === '2d') url.pathname = '/viewer/';
   url.searchParams.set('embed', '1');
