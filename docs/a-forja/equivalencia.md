@@ -2,9 +2,9 @@
 
 [Mapa](README.md) · [Levantamento medido](testes/levantamento.md) · [Conciliação](conciliacao.md)
 
-Matriz da tarefa 0.3. Os critérios são uma proposta e **aguardam aprovação do Vitor**. Sem ela, 0.3 fica aberta.
+Matriz da tarefa 0.3. **Critérios aprovados pelo Vitor em 28/12/2026, às 16:01.** A aprovação vale só para os critérios, que ainda podem mudar antes da troca. Ela não autoriza migrar dados reais, apagar nada nem trocar a instalação.
 
-## Critérios propostos
+## Critérios aprovados
 
 | # | Critério | Diferença aceita |
 | --- | --- | --- |

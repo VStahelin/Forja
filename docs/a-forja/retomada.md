@@ -22,11 +22,11 @@ Todas as suítes passam, menos integracao, que ainda não foi escrita. Situaçã
 | Dados e portas próprios | `hub/ambiente.mjs` | `node --test hub/ambiente.test.mjs` |
 | Levantamento da original | `hub/levantamento/` | Ver [LEV](testes/levantamento.md) |
 
-A base está fechada, menos um ponto: os critérios de [equivalência](equivalencia.md) aguardam aprovação do Vitor.
+A base está fechada. Os critérios de [equivalência](equivalencia.md) foram aprovados pelo Vitor em 28/12/2026.
 
 Próximo passo:
 
-1. Com os critérios aprovados, marcar 0.3 e seguir para 2.1 e 2.2: raiz dupla, e o registro de projetos ligado ao painel, ao terminal e ao MCP. Isso libera 2.3, 2.4 e 3.1 a 3.3, que já cumprem o próprio aceite.
+1. 2.1 e 2.2: raiz dupla, e o registro de projetos ligado ao painel, ao terminal e ao MCP. Isso libera 2.3, 2.4 e 3.1 a 3.3, que já cumprem o próprio aceite.
 2. 3.4: consultas do catálogo por HTTP.
 3. Escrever a suíte integracao e os testes UI-02 a UI-05.
 
