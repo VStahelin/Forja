@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {file} from '../catalogo/apoio.mjs';
-import {registro3d,xadrez} from './acervo.mjs';
+import {glb,registro3d,xadrez} from './acervo.mjs';
 import {cenario} from './cenario.mjs';
 
 const P='generated/projects/medieval-runner/';
 const partitura='from musica import Musica\nm = Musica("Marcha", bpm=120, compassos=2, tom="d dorico", tags="teste")\nm.trilha("harpa", "harpa", camada="base").toca(1, "d4:1 a4 f4 a4")\n';
-const telas=[['projetos','#/projetos'],...['biblioteca','2d','3d','music','imagens','kanban','biblioteca?painel=fx','biblioteca?painel=animation','imagens?painel=imagens'].map(a=>[a.replace('?painel=','-'),'#/p/medieval-runner/'+a])];
+const telas=[['projetos','#/projetos'],...['biblioteca','2d','3d','music','imagens','kanban','biblioteca?tipo=fx','biblioteca?tipo=rigs','imagens?painel=imagens'].map(a=>[a.replace(/\?\w+=/,'-'),'#/p/medieval-runner/'+a])];
 const formatos=[['1280',{viewport:{width:1280,height:800}}],['768',{viewport:{width:768,height:1024},hasTouch:true}],['360',{viewport:{width:360,height:740},hasTouch:true,isMobile:true}],['zoom200',{viewport:{width:640,height:400}}]];
 
 // Roda na página: sobra lateral, contraste e alvo de toque, inclusive dentro dos painéis.
@@ -47,6 +47,8 @@ test('UI-10 áreas e painéis em três larguras e zoom de 200%',{timeout:420000}
     await file(run.library,P+'2d/assets/fx/fogo.png',xadrez(16,[255,0,0],[0,0,255]));
     await file(run.library,P+'2d/assets/fx/fogo.json',JSON.stringify({meta:{fps:8},frames:Object.fromEntries([0,1,2,3].map(i=>['frame_'+i,{x:i%2*8,y:i>1?8:0,width:8,height:8}]))}));
     await file(run.library,P+'audio/source/marcha.py',partitura);
+    await file(run.library,'Animations/Pacote/Godot/base.glb',glb(xadrez(8,[200,150,90],[90,60,40]),['Walk','Idle']));await file(run.library,'Animations/Pacote/Unity/base.fbx',Buffer.from('fbx'));
+    await file(run.library,'FX/Pacote/Raios/effects/raio.tscn','[gd_scene format=3]\n[sub_resource type="SphereMesh" id="s"]\nradius = 0.4\n[node name="Nucleo" type="MeshInstance3D"]\nmesh = SubResource("s")\n');
     await writeFile(run.env.FORJA_GOOGLE_ENV,'GEMINI_API_KEY=chave-falsa\n');
   });
   let revision=(await http('POST','/api/kanban',{action:'read',project:'medieval-runner'})).body.board.revision;

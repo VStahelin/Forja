@@ -37,8 +37,7 @@ export function toolbar({page,edit,entry,btn}){
  let actions=''
  if(page==='library'){
   actions=btn('lab:import','upload','Importar')+
-   (importRoot(entry)!==null&&entry?btn('lab:move','file','Mover ou renomear'):'')+
-   btn('panel:fx','spark','FX')+btn('panel:animation','play','Rigs e animações')
+   (importRoot(entry)!==null&&entry?btn('lab:move','file','Mover ou renomear'):'')
  }
  if(engines[page])actions=btn('lab:job','gear','Comandos')
  if(page==='image')actions=btn('panel:imagens','spark','Gerar imagem')
@@ -269,15 +268,6 @@ export async function mount(target,key,ctx){
    draft:{read:()=>ctx.drafts.read('imagem.'+owner),write:value=>ctx.drafts.write('imagem.'+owner,value)}})
   return
  }
-
- if(key==='animation'){
-   const {animationWorkbench}=await import('/legacy/animations.js')
-   if(!signal.aborted)await animationWorkbench(root,scoped,signal)
-   return
- }
- const tools=await import('/legacy/media-tools.js')
- if(signal.aborted)return
- if(key==='fx')return tools.fxWorkbench(root,scoped,signal)
 
 }
 // Endereço local do motor, usado só para abrir as cenas montadas de um projeto.

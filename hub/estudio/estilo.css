@@ -1421,3 +1421,9 @@ div.etiquetas>span{font-size:11px;color:#c3c9d6;background:#242831;border-radius
 #tocador .volume input{width:88px}
 @media(max-width:760px){#tocador{flex-wrap:wrap;gap:4px 8px;padding:5px 8px}#tocador .agora{flex:1 1 90px}#tocador .posicao{order:9;flex:1 1 100%}#tocador .volume{display:none}.trilha{grid-template-columns:78px 1fr}.pista{left:94px}.palcoMusica{padding:10px}.faixaTopo>.capa{width:52px;height:52px}}
 @media(pointer:coarse){#tocador button,.par .tocar,.toolbar.etiquetas button{min-width:44px;min-height:44px}#tocador input[type=range]{min-height:44px}.rows .par .caption{padding-right:52px}.camada .btn{min-height:44px}.painel .btn{min-height:44px}.tiles .par .tocar{bottom:56px}}
+/* FX */
+#efeito,.palcoFx{position:absolute;inset:0}
+.big:has(#efeito){position:relative;min-height:200px}
+.palcoFx{display:grid;place-items:center;overflow:hidden;background:#101824}
+.palcoFx canvas{position:absolute;inset:0;touch-action:none}
+.palcoFx video{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}

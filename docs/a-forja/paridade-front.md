@@ -133,16 +133,16 @@ Recomendo não trazer: o filtro Blur do 2D, a lista com todos os projetos mistur
 | Origem: comuns, projeto ou os dois | Nativa | Barra da área |  | Mantida |
 | Ver peças de todos os projetos misturadas | Perdida | Origem › Todos os projetos | É opção do seletor e cada peça mostra o projeto. Comandos só no projeto da peça. Vitor escolheu trazer em 28/12 | Feita |
 | Grade e lista | Nativa | Barra da área |  | Mantida |
-| Lembrar categoria e modo ao voltar outro dia | Parcial | Barra da área | Lembra só enquanto a aba existe | A fazer |
+| Lembrar categoria e modo ao voltar outro dia | Parcial | Barra da área | Lembra só enquanto a aba existe | Feita |
 | Arquivos auxiliares | Nativa | Filtros |  | Mantida |
 | Rolagem que carrega mais | Nativa | Lista |  | Mantida |
-| Juntar formatos repetidos do mesmo modelo | Parcial | Lista | Mostra cada arquivo. Falta escolher o formato preferido | A fazer |
+| Juntar formatos repetidos do mesmo modelo | Parcial | Lista | Mostra cada arquivo. Falta escolher o formato preferido | Feita |
 | Metadados de imagem, som e modelo | Nativa | Inspetor |  | Mantida |
 | Quem fala, nas vozes | Perdida | Inspetor | A linha Voz não foi levada | Feita |
 | Canais escritos como Mono ou Estéreo | Parcial | Inspetor | Aparece só o número | Feita |
 | Dependências e recurso Godot | Nativa | Inspetor |  | Mantida |
 | Prévia de texto | Nativa | Inspetor |  | Mantida |
-| Aviso de prévia de texto cortada | Perdida | Inspetor |  | A fazer |
+| Aviso de prévia de texto cortada | Perdida | Inspetor |  | Feita |
 | Forma de onda | Nativa | Inspetor |  | Mantida |
 | Tocar direto na linha da lista | Perdida | Lista | Hoje precisa abrir a peça | Feita |
 | Som que segue tocando ao trocar de peça ou de área | Perdida | Tocador no rodapé | Provado: ao sair, zero sons tocando. Só para ao trocar de projeto | Feita |
@@ -152,29 +152,29 @@ Recomendo não trazer: o filtro Blur do 2D, a lista com todos os projetos mistur
 | Importar arquivos ou pasta, com andamento e recusados | Nativa | Janela Importar |  | Mantida |
 | Mover ou renomear arquivo e pasta | Nativa | Janela Mover |  | Mantida |
 | Modelo grande com duplo clique | Nativa | Abre na Forja 3D |  | Mantida |
-| Recarregar sozinho quando a Forja muda de versão | Perdida | Toda a Forja | Fica um aviso com botão, para não perder texto | A fazer |
+| Recarregar sozinho quando a Forja muda de versão | Perdida | Toda a Forja | Fica um aviso com botão, para não perder texto | Feita |
 | Endereços antigos #2d, #3d, #audio | Nativa | Endereço |  | Mantida |
 
 ## FX, atlas, sequências e rigs
 
 | Função da Forja antiga | Hoje | Onde fica no front novo | Observação | Final |
 | --- | --- | --- | --- | --- |
-| Atlas e TGA animados | Só na tela antiga | Palco da peça, na Biblioteca e no 2D | Módulo antigo dentro do inspetor | A fazer |
-| Sequência numerada | Só na tela antiga | Palco da peça, na Biblioteca e no 2D |  | A fazer |
-| Tocar, pausar e FPS de 1 a 60 | Só na tela antiga | Barra de tempo do palco |  | A fazer |
-| Lista de cenas de efeito por grupo, com busca | Parcial | Biblioteca › tipo FX | Existe embutida, mas abre com 0 cenas na origem padrão | A fazer |
-| Gravação do Godot | Só na tela antiga | Palco do FX |  | A fazer |
-| Órbita 3D aproximada | Só na tela antiga | Palco do FX |  | A fazer |
-| Tocar, reiniciar, repetir, velocidade e tempo | Só na tela antiga | Barra de tempo do palco |  | A fazer |
-| Recentrar | Só na tela antiga | Palco do FX |  | A fazer |
-| Emissores, malhas, shaders e duração | Só na tela antiga | Inspetor |  | A fazer |
-| Baixar cena | Só na tela antiga | Inspetor |  | A fazer |
-| Clipes da biblioteca por pacote, com busca | Parcial | Biblioteca › tipo Rigs | Existe embutido, mas abre com 0 clipes na origem padrão | A fazer |
-| Rig original no palco | Só na tela antiga | Palco 3D |  | A fazer |
-| Clipe anterior, próximo e avanço automático | Só na tela antiga | Inspetor › Animações |  | A fazer |
-| Posição e tempo do clipe | Só na tela antiga | Barra de tempo do palco |  | A fazer |
-| Ficha do clipe com movimento de raiz | Só na tela antiga | Inspetor › Animações |  | A fazer |
-| Baixar pacote | Só na tela antiga | Inspetor |  | A fazer |
+| Atlas e TGA animados | Só na tela antiga | Palco da peça, na Biblioteca e no 2D | Módulo antigo dentro do inspetor | Feita |
+| Sequência numerada | Só na tela antiga | Palco da peça, na Biblioteca e no 2D |  | Feita |
+| Tocar, pausar e FPS de 1 a 60 | Só na tela antiga | Barra de tempo do palco |  | Feita |
+| Lista de cenas de efeito por grupo, com busca | Parcial | Biblioteca › tipo FX | Existe embutida, mas abre com 0 cenas na origem padrão | Feita |
+| Gravação do Godot | Só na tela antiga | Palco do FX |  | Feita |
+| Órbita 3D aproximada | Só na tela antiga | Palco do FX |  | Feita |
+| Tocar, reiniciar, repetir, velocidade e tempo | Só na tela antiga | Barra de tempo do palco |  | Feita |
+| Recentrar | Só na tela antiga | Palco do FX |  | Feita |
+| Emissores, malhas, shaders e duração | Só na tela antiga | Inspetor |  | Feita |
+| Baixar cena | Só na tela antiga | Inspetor |  | Feita |
+| Clipes da biblioteca por pacote, com busca | Parcial | Biblioteca › tipo Rigs | Existe embutido, mas abre com 0 clipes na origem padrão | Feita |
+| Rig original no palco | Só na tela antiga | Palco 3D |  | Feita |
+| Clipe anterior, próximo e avanço automático | Só na tela antiga | Inspetor › Animações |  | Feita |
+| Posição e tempo do clipe | Só na tela antiga | Barra de tempo do palco |  | Feita |
+| Ficha do clipe com movimento de raiz | Só na tela antiga | Inspetor › Animações |  | Feita |
+| Baixar pacote | Só na tela antiga | Inspetor |  | Feita |
 
 ## Music
 

@@ -109,9 +109,22 @@ export async function montar3d({ alvo, tempo, abas, corpo, ctx, opcoes }) {
       const { clips } = cena.modelo, dados = cena.modelo.modelData?.animations || cena.modelo.gltf?.animations || [];
       if (!clips.names.length) return por(corpo, h('p', { class: 'nota' }, 'Este modelo não tem animações.'));
       const lista = h('div', { class: 'lista clipes' }), busca = h('input', { type: 'search', placeholder: 'Buscar animação', 'aria-label': 'Buscar animação', oninput: () => listar() });
+      const achar = (t) => dados.filter((c) => c.name.replaceAll('_', ' ').toLocaleLowerCase().includes(t.replaceAll('_', ' ').trim().toLocaleLowerCase()));
+      if (ctx.buscaClipe && achar(ctx.buscaClipe).length) busca.value = ctx.buscaClipe;
+      // Anterior e próximo seguem para o outro pacote quando há mais de um na lista.
+      const vizinho = (passo) => {
+        const i = clips.names.indexOf(clips.clip?.name), novo = i < 0 ? (passo > 0 ? 0 : clips.names.length - 1) : i + passo;
+        if (!clips.names[novo]) {
+          opcoes.entrada = passo;
+          if (ctx.vizinho?.(passo)) return;
+          opcoes.entrada = 0;
+        }
+        clips.select(clips.names[(novo + clips.names.length) % clips.names.length]);
+        clips.play();
+      };
+      const avancar = chave('Avançar sozinho', opcoes.avancar, (v) => { opcoes.avancar = v; clips.repeat = v ? 'once' : cena.tocador.repeat; cena.tempo(); });
       const listar = () => {
-        const q = busca.value.trim().toLocaleLowerCase();
-        lista.replaceChildren(...dados.filter((c) => c.name.toLocaleLowerCase().includes(q)).map((c) => {
+        lista.replaceChildren(...achar(busca.value).map((c) => {
           const nome = c.name;
           // Um clique em qualquer parte da linha toca. Outro clique na mesma linha pausa.
           const tocar = () => { if (clips.clip?.name === nome && clips.playing) return clips.pause(); if (clips.clip?.name !== nome) clips.select(nome); clips.play(); };
@@ -134,6 +147,10 @@ export async function montar3d({ alvo, tempo, abas, corpo, ctx, opcoes }) {
       const estado = h('p', { class: 'nota', role: 'status' });
       vivo.tempo = () => {
         if (document.activeElement !== posicao || clips.playing) posicao.receber(Number(clips.time.toFixed(3)));
+        const fim = clips.clip && !clips.playing && clips.length > 0 && clips.time >= clips.length - 1e-4;
+        // O tocador pausa um instante antes de marcar o fim. Só conta como fim o que vinha tocando.
+        if (clips.playing) vivo.tocava = performance.now();
+        else if (fim && opcoes.avancar && performance.now() - vivo.tocava < 150) { vivo.tocava = 0; queueMicrotask(() => vizinho(1)); }
         const texto = clips.clip ? (clips.playing ? 'Tocando ' : 'Parada em ') + clips.clip.name : 'Pose base, sem animação';
         if (estado.textContent !== texto) estado.textContent = texto;
       };
@@ -141,9 +158,17 @@ export async function montar3d({ alvo, tempo, abas, corpo, ctx, opcoes }) {
       vivo.sincronizar = () => { vel.querySelector('select').value = String(clips.speed); rep.querySelector('select').value = clips.repeat; };
       por(corpo, 
         bloco('', h('div', { class: 'linha' }, h('b', {}, clips.names.length + (clips.names.length === 1 ? ' animação' : ' animações')), botao('Pose base', () => clips.basePose())), busca, lista),
-        bloco('Reprodução', h('div', { class: 'dois' }, vel, rep), h('label', { class: 'campo' }, h('span', {}, 'Posição (s)'), posicao), h('div', { class: 'dois' }, botao('− 0,05 s', () => { clips.pause(); clips.seek(clips.time - 0.05); }), botao('+ 0,05 s', () => { clips.pause(); clips.seek(clips.time + 0.05); })), estado),
+        bloco('Reprodução', h('div', { class: 'dois' }, botao('Anterior', () => vizinho(-1), { 'aria-label': 'Animação anterior' }), botao('Próxima', () => vizinho(1), { 'aria-label': 'Próxima animação' })), avancar, h('div', { class: 'dois' }, vel, rep), h('label', { class: 'campo' }, h('span', {}, 'Posição (s)'), posicao), h('div', { class: 'dois' }, botao('− 0,05 s', () => { clips.pause(); clips.seek(clips.time - 0.05); }), botao('+ 0,05 s', () => { clips.pause(); clips.seek(clips.time + 0.05); })), estado),
       );
       listar();
+      if (opcoes.avancar) clips.repeat = 'once';
+      if (/^Animations\//.test(entry.path)) corpo.append(bloco('Pacote', ficha([['Movimento de raiz', /(?:^|_)RM\./i.test(entry.name) ? 'Incluído' : 'Sem, é a versão parada'], ['Modelo', 'Rig original do pacote']])));
+      if (opcoes.entrada) {
+        const nome = opcoes.entrada > 0 ? clips.names[0] : clips.names.at(-1);
+        opcoes.entrada = 0;
+        clips.select(nome);
+        clips.play();
+      }
       vivo.tempo();
     },
     hierarquia() {

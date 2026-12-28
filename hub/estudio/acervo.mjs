@@ -33,22 +33,24 @@ export function xadrez(size,a,b){
  return imagem(size,rows)
 }
 // Cubo com textura embutida e material fosco.
-export function glb(texture){
+// Cada clipe sobe a peça em `dura` segundos.
+export function glb(texture,clipes=[],dura=.4){
  const pos=[],uv=[],nor=[],ind=[]
  for(const [n,u,v] of [[[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[1,0,0],[0,0,-1]],[[0,-1,0],[1,0,0],[0,0,1]],[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]]]){
   const base=pos.length/3
   for(const [s,t] of [[-1,-1],[1,-1],[1,1],[-1,1]]){pos.push(...n.map((c,i)=>(c+u[i]*s+v[i]*t)*.5));uv.push((s+1)/2,(1-t)/2);nor.push(...n)}
   ind.push(base,base+1,base+2,base,base+2,base+3)
  }
- const parts=[new Float32Array(pos),new Float32Array(nor),new Float32Array(uv),new Uint16Array(ind)].map(a=>Buffer.from(a.buffer)).concat(texture)
+ const parts=[new Float32Array(pos),new Float32Array(nor),new Float32Array(uv),new Uint16Array(ind)].map(a=>Buffer.from(a.buffer)).concat(texture,clipes.length?[new Float32Array([0,dura]),new Float32Array([0,0,0,0,1,0])].map(a=>Buffer.from(a.buffer)):[])
  let offset=0
  const views=parts.map(p=>{const view={buffer:0,byteOffset:offset,byteLength:p.length};offset+=Math.ceil(p.length/4)*4;return view})
  const bin=Buffer.alloc(offset);parts.forEach((p,i)=>p.copy(bin,views[i].byteOffset))
  const json=Buffer.from(JSON.stringify({asset:{version:'2.0'},scene:0,scenes:[{nodes:[0]}],nodes:[{mesh:0}],
   meshes:[{primitives:[{attributes:{POSITION:0,NORMAL:1,TEXCOORD_0:2},indices:3,material:0}]}],
+  ...(clipes.length?{animations:clipes.map(name=>({name,samplers:[{input:4,output:5}],channels:[{sampler:0,target:{node:0,path:'translation'}}]}))}:{}),
   materials:[{pbrMetallicRoughness:{baseColorTexture:{index:0},metallicFactor:0,roughnessFactor:.9}}],
   textures:[{source:0,sampler:0}],samplers:[{magFilter:9728,minFilter:9728}],images:[{bufferView:4,mimeType:'image/png'}],
-  accessors:[{bufferView:0,componentType:5126,count:24,type:'VEC3',min:[-.5,-.5,-.5],max:[.5,.5,.5]},{bufferView:1,componentType:5126,count:24,type:'VEC3'},{bufferView:2,componentType:5126,count:24,type:'VEC2'},{bufferView:3,componentType:5123,count:36,type:'SCALAR'}],
+  accessors:[{bufferView:0,componentType:5126,count:24,type:'VEC3',min:[-.5,-.5,-.5],max:[.5,.5,.5]},{bufferView:1,componentType:5126,count:24,type:'VEC3'},{bufferView:2,componentType:5126,count:24,type:'VEC2'},{bufferView:3,componentType:5123,count:36,type:'SCALAR'},...(clipes.length?[{bufferView:5,componentType:5126,count:2,type:'SCALAR',min:[0],max:[dura]},{bufferView:6,componentType:5126,count:2,type:'VEC3'}]:[])],
   bufferViews:views,buffers:[{byteLength:offset}]}))
  const text=Buffer.concat([json,Buffer.alloc((4-json.length%4)%4,32)]),head=Buffer.alloc(20),mid=Buffer.alloc(8)
  head.write('glTF');head.writeUInt32LE(2,4);head.writeUInt32LE(28+text.length+bin.length,8);head.writeUInt32LE(text.length,12);head.write('JSON',16)

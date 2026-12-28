@@ -222,3 +222,19 @@ Falhas achadas e corrigidas: a tela quebrava se a leitura do áudio chegasse ant
 O teste antigo da mesa embutida saiu de `midia.test.mjs`. `musica.test.mjs` cobre as mesmas garantias na tela nova.
 
 Próximo passo: Biblioteca, FX e rigs.
+
+## PAR-05 FX, rigs e o que faltava na Biblioteca
+
+Execução em 28/12/2026, no branch `front-unico`.
+
+| Comando | Esperado | Obtido |
+| --- | --- | --- |
+| `node --test hub/estudio/tipos.test.mjs` | FX com órbita e gravação do Godot, rigs com busca por clipe e avanço entre pacotes, atlas TGA, sequência, formatos, texto cortado, filtro lembrado e aviso de versão | 3 de 3, os dois últimos repetidos em separado depois das correções |
+| `node --test hub/estudio/tres.test.mjs` | 3D sem regressão | 7 de 7 em 40 s |
+| `node --test hub/estudio/paridade.test.mjs` | Contraste, toque e sobra lateral, agora com FX e rigs de verdade na tela | 2 de 2 em 53 s |
+
+FX e Rigs viraram tipos da Biblioteca, com palco no centro. Como costumam ser do acervo comum, o tipo já abre com os comuns e a origem anterior volta ao sair. O avanço automático não disparava porque o tocador pausa um instante antes de marcar o fim. As peças de outro projeto não se atualizavam sozinhas em Todos os projetos, e agora se atualizam.
+
+Formatos repetidos: a lista mostra o preferido (GLB, BBModel, GLTF, FBX, OBJ, BLEND) e o inspetor oferece os outros para baixar. Em peças de projeto nada é escondido, porque BBModel e GLB são entregas diferentes.
+
+Próximo passo: Imagens e Kanban.

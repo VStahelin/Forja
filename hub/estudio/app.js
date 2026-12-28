@@ -27,10 +27,12 @@ const nav = {
 const slugs = { projects: 'projetos', library: 'biblioteca', sprite: '2d', cube: '3d', music: 'music', image: 'imagens', board: 'kanban' };
 const pageOf = Object.fromEntries(Object.entries(slugs).map(([k, v]) => [v, k]));
 const oldLinks = { '2d': 'sprite', '3d': 'cube', audio: 'music', music: 'music', imagens: 'image', projetos: 'board', kanban: 'board' };
-const kindSlugs = { sprite: '2d', cube: '3d', music: 'audio', image: 'imagem', file: 'outros' };
+const kindSlugs = { sprite: '2d', cube: '3d', music: 'audio', image: 'imagem', fx: 'fx', rig: 'rigs', file: 'outros' };
 const sources = { both: 'com-comuns', common: 'comuns', all: 'todos' };
 const known = (map, value) => Object.keys(map).find((k) => map[k] === value) || '';
-const labels = { sprite: '2D', cube: '3D', music: 'Áudio', image: 'Imagens', file: 'Outros' };
+const labels = { sprite: '2D', cube: '3D', music: 'Áudio', image: 'Imagens', fx: 'FX', rig: 'Rigs', file: 'Outros' };
+// Efeitos e rigs são tipos da Biblioteca, mas abrem com o palco no centro, como nas outras áreas.
+const area = () => (page !== 'library' ? page : { fx: 'fx', rig: 'cube' }[state.kind] || page);
 const btn = (action, glyph, label = '', title = label, cls = '') =>
   `<button type="button" data-do="${html(action)}" class="${cls}" title="${html(title)}" aria-label="${html(title)}">${glyph ? icon(glyph) : ''}${label ? `<span>${html(label)}</span>` : ''}</button>`;
 const options = (a, val) =>
@@ -159,6 +161,7 @@ function classify(f) {
   if (f.preview === 'model' || f.format === 'bbmodel') return 'cube';
   if (f.preview === 'image') return f.path.includes('/2d/assets/ia/') ? 'image' : 'sprite';
   if (f.preview === 'tga') return 'sprite';
+  if (f.category === 'FX' && f.format === 'tscn' && /\/effects?\//i.test(f.path)) return 'fx';
   return 'file';
 }
 function toast(text) {
@@ -186,7 +189,7 @@ function addressOf() {
     put('som', state.audioKind);
     put('etiquetas', [...(state.tags || [])].join(','));
   }
-  if (page === 'cube') {
+  if (area() === 'cube') {
     const m = state.modelo || {}, v = m.visual || {};
     put('aba', m.aba);
     put('vista', m.vista);
@@ -254,7 +257,10 @@ function openAddress(hash) {
     id: q.get('arquivo') || '',
     picked: q.has('arquivo'),
   });
-  if (page === 'cube') state.modelo = modelFromAddress(q);
+  // Endereço sem filtro na primeira abertura: volta ao que estava em uso no outro dia.
+  if (address === null && !current[3]) Object.assign(state, get('filtro.' + page, {}));
+  if (['fx', 'rig'].includes(state.kind) && !q.get('origem')) Object.assign(state, { source: 'both', borrowed: true });
+  if (area() === 'cube') state.modelo = modelFromAddress(q);
   if (state.id) opening = true;
   panel = studio ? q.get('painel') || '' : '';
   if (['sprite', 'image'].includes(page)) Object.assign(imageOptions(), { aba: ['visual', 'quadros', 'gerar', 'arquivo'].find((x) => x === q.get('aba')) || '' });
@@ -351,6 +357,7 @@ function record(text, owner = project) {
 function receive(data) {
   reading++;
   entries = data.entries.map((f, i) => ({ ...f, kind: f.kind || (f.support ? 'file' : classify(f)), index: i }));
+  joinFormats();
 }
 // Relê sem bloquear a tela. Um painel ou uma janela aberta não é redesenhado por baixo de quem usa.
 async function refreshQuietly() {
@@ -407,7 +414,7 @@ function applyChanges({ changed, removed }) {
   const fresh = new Map(changed.map((f) => [f.path, f])), gone = (path) => removed.some((x) => path === x || path.startsWith(x + '/'));
   const same = (a, b) => a.mtime === b.mtime && a.size === b.size;
   let moved = late, open = late;
-  const mine = (f) => !f.project || f.project === project;
+  const mine = (f) => state.source === 'all' || !f.project || f.project === project;
   const next = [];
   for (const f of entries) {
     const n = fresh.get(f.path);
@@ -428,6 +435,7 @@ function applyChanges({ changed, removed }) {
   }
   if (!moved) return;
   entries = next.sort((a, b) => b.mtime - a.mtime || a.path.localeCompare(b.path));
+  joinFormats();
   entries.forEach((f, i) => (f.index = i));
   reading++;
   const typing = document.activeElement?.closest?.('#main :is(input,select,textarea)');
@@ -520,7 +528,7 @@ function openDialog(title, body) {
   el.querySelector('input,textarea,select')?.focus();
 }
 function viewOf(f) {
-  return f.kind === 'file' ? 'library' : f.kind;
+  return ['file', 'fx'].includes(f.kind) ? 'library' : f.kind;
 }
 async function change(next, id = project, file) {
   if (!(await leave())) return;
@@ -700,11 +708,11 @@ function filtered() {
     (f) =>
       (state.source === 'all' || (f.project === project ? state.source !== 'common' : !f.project && state.source !== 'own')) &&
       (page === 'library'
-        ? (state.aux || f.kind !== 'file') && (!state.kind || state.kind === f.kind)
+        ? (state.aux || f.kind !== 'file') && (!state.kind || state.kind === f.kind || (state.kind === 'rig' && f.kind === 'cube' && f.category === 'Animations')) && (state.aux || !twins.has(f.path))
         : page === 'music' && music ? inMusic(f) && (!state.audioKind || soundOf(f).tipo === state.audioKind) && [...(state.tags ??= new Set())].every((t) => soundOf(f).tags.includes(t))
         : f.kind === page) &&
       (!state.star || starred.has(keyFor(f))) &&
-      matches(f.name + ' ' + f.path + ' ' + (f.category || '') + (page === 'music' && music ? ' ' + [soundOf(f).titulo, soundOf(f).busca, ...soundOf(f).tags].join(' ') : '')),
+      matches(f.name + ' ' + f.path + ' ' + (f.category || '') + (f.clips ? ' ' + f.clips.join(' ').replaceAll('_', ' ') : '') + (page === 'music' && music ? ' ' + [soundOf(f).titulo, soundOf(f).busca, ...soundOf(f).tags].join(' ') : '')),
   );
   categories = [...new Set(scoped.map((f) => f.category).filter(Boolean))].sort();
   if (!categories.includes(state.category)) state.category = '';
@@ -985,7 +993,9 @@ function draw() {
     return;
   }
   const formats = filtered(),
-    lib = page === 'library';
+    lib = area() === 'library';
+  if (state.kind === 'rig') readClips();
+  save('filtro.' + page, { kind: state.kind, category: state.category, source: state.source });
   if (page === 'music') {
     if (state.wanted) state.id = items.find((f) => songOf(f)?.nome === state.wanted)?.path || state.id;
     if (sounds.owner === project) state.wanted = '';
@@ -994,7 +1004,7 @@ function draw() {
   const ix = items.findIndex((f) => f.path === state.id);
   chosen = items[Math.max(0, ix)];
   state.id = chosen?.path || '';
-  const group = lib
+  const group = page === 'library'
     ? `<div class="kinds">${[['', 'Todos'], ...Object.entries(labels).filter(([k]) => k !== 'file' || state.aux)].map(([k, v]) => btn('kind:' + k, '', v, v, state.kind === k ? 'on' : '')).join('')}</div>`
     : page === 'music' && music
       ? `<div class="kinds">${[['', 'Tudo'], ...Object.entries(music.tipos)].map(([k, v]) => btn('som:' + k, '', v, v, (state.audioKind || '') === k ? 'on' : '')).join('')}</div>`
@@ -1031,7 +1041,7 @@ function draw() {
    state.sort,
  )}</select>
  ${state.list ? '' : `<select id="cell" aria-label="Tamanho das miniaturas">${options([['p', 'Miniaturas pequenas'], ['m', 'Miniaturas médias'], ['g', 'Miniaturas grandes']], cellSize())}</select>`}
- ${lib ? `<label><input id="aux" type="checkbox" ${state.aux ? 'checked' : ''}> Auxiliares</label>` : ''}${btn('clear', 'reset', 'Limpar')}</div>`
+ ${page === 'library' ? `<label><input id="aux" type="checkbox" ${state.aux ? 'checked' : ''}> Auxiliares</label>` : ''}${btn('clear', 'reset', 'Limpar')}</div>`
      : ''
  }${more || state.tags?.size ? tagBar() : ''}`;
   main.innerHTML =
@@ -1068,7 +1078,7 @@ const cellSize = () => get('miniatura.' + page, 'm');
 const filesSlot = () => `<div class="files ${state.list ? 'rows' : 'tiles cel-' + cellSize()}"></div>`;
 // A largura da coluna é de cada área e de cada modo. A grade começa mais larga.
 function mountDivider() {
-  const panes = $('.panes'), column = $('.editor .collection'), bar = $('.divisor'), key = 'largura.' + page + (state.list ? '.lista' : '.grade');
+  const panes = $('.panes'), column = $('.editor .collection'), bar = $('.divisor'), key = 'largura.' + area() + (state.list ? '.lista' : '.grade');
   const limit = (px) => Math.round(Math.max(190, Math.min(px, panes.clientWidth - (hidden ? 0 : ($('.inspect')?.offsetWidth || 0)) - 300)));
   const apply = (px) => {
     column.style.flexBasis = px ? limit(px) + 'px' : '';
@@ -1124,12 +1134,13 @@ function wave(seed) {
   return `<div class="wave" aria-hidden="true">${series(70, (i) => `<i style="height:${9 + 80 * jitter(i + seed) * Math.abs(Math.sin(i / 10))}%"></i>`)}</div>`;
 }
 const starMark = `<span class="star">${icon('star')}</span>`;
+const smallText = (f, length) => (!f.project ? 'Comum · ' : state.source === 'all' ? displayName(f.project) + ' · ' : '') + f.format.toUpperCase() + ' · ' + (length ? Math.floor(length / 60) + ':' + String(Math.floor(length % 60)).padStart(2, '0') : f.clips && state.kind === 'rig' ? num(f.clips.length) + (f.clips.length === 1 ? ' clipe' : ' clipes') : size(f.size));
 const playable = (f) => !demo && music && f.preview === 'audio';
 function tile(f) {
   const song = music && page === 'music' ? songOf(f) : null, seal = song && music.selo(song), length = song && soundOf(f).segundos;
   const face = `<button data-do="pick:${f.index}" title="${html(f.path)}" aria-pressed="${f === chosen}" class="tile">
  <div class="thumb">${poster(f)}${starred.has(keyFor(f)) ? starMark : ''}</div>
- <div class="caption"><strong>${html(nameOf(f))}</strong><small>${!f.project ? 'Comum · ' : state.source === 'all' ? html(displayName(f.project)) + ' · ' : ''}${html(f.format.toUpperCase())} · ${length ? Math.floor(length / 60) + ':' + String(Math.floor(length % 60)).padStart(2, '0') : size(f.size)}</small>${seal ? `<em class="selo ${seal[0]}">${html(seal[1])}</em>` : ''}</div></button>`;
+ <div class="caption"><strong>${html(nameOf(f))}</strong><small>${html(smallText(f, length))}</small>${seal ? `<em class="selo ${seal[0]}">${html(seal[1])}</em>` : ''}</div></button>`;
   if (!playable(f)) return face;
   const on = player?.chave === f.path && player.tocando;
   return `<div class="par">${face}${btn('play:' + f.index, on ? 'pause' : 'play', '', (on ? 'Pausar ' : 'Tocar ') + nameOf(f), 'tocar')}</div>`;
@@ -1138,6 +1149,7 @@ const face = (node) => (node.matches('.tile') ? node : node.querySelector('.tile
 const isPicture = (f) => f.preview === 'image' || f.preview === 'tga';
 function preview(f) {
   if (!demo && isPicture(f)) return '<div id="imagem"></div>';
+  if (!demo && f.kind === 'fx') return '<div id="efeito"></div>';
   if (!demo && f.kind === 'cube')
     return '<div id="model"></div>';
   if (f.kind === 'music' || page === 'music')
@@ -1145,27 +1157,27 @@ function preview(f) {
   return poster(f);
 }
 function stage(f) {
-  return `<section class="stage"><div class="toolbar">${btn('return', 'back', '', 'Voltar à lista', 'mobile')}${icon(page)}<strong>${html(nameOf(f))}</strong><span class="spacer"></span>
+  return `<section class="stage"><div class="toolbar">${btn('return', 'back', '', 'Voltar à lista', 'mobile')}${icon(area())}<strong>${html(nameOf(f))}</strong><span class="spacer"></span>
  ${['sprite', 'image'].includes(page) ? btn('minus', 'minus', '', 'Reduzir') + btn('zoom', '', '100%', 'Ajustar à janela') + btn('plus', 'plus', '', 'Ampliar') + btn('checker', 'sprite', '', 'Trocar o fundo') : ''}
- ${page === 'cube' && !demo ? btn('frame3d', 'alvo', '', 'Enquadrar o modelo') + btn('shot3d', 'camera', '', 'Baixar imagem do modelo') : ''}${btn('expand', 'expand', '', 'Alternar foco')}</div>
+ ${area() === 'cube' && !demo ? btn('frame3d', 'alvo', '', 'Enquadrar o modelo') + btn('shot3d', 'camera', '', 'Baixar imagem do modelo') : ''}${btn('expand', 'expand', '', 'Alternar foco')}</div>
  <div class="viewport ${state.grid ? 'checker' : ''}" style="--zoom:${state.zoom}">${preview(f)}</div>
- <div class="stagefoot">${demo ? 'Ilustração de exemplo' : { cube: 'Arraste para orbitar · Roda para aproximar', music: '', sprite: '', image: '' }[page]}</div></section>`;
+ <div class="stagefoot">${demo ? 'Ilustração de exemplo' : { cube: 'Arraste para orbitar · Roda para aproximar' }[area()] || ''}</div></section>`;
 }
 function inspector(f, lib) {
   const field = (k, v) => `<dt>${k}</dt><dd>${html(v)}</dd>`;
   return `<section class="inspect"><div class="toolbar"><b>Inspetor</b><span class="spacer"></span>${btn('favorite', 'star', '', 'Favoritar', starred.has(keyFor(f)) ? 'on' : '')}${btn('hide', 'close', '', 'Fechar inspetor')}</div>
  ${lib ? `<div class="big">${preview(f)}</div>` : ''}
- ${lib && (f.kind === 'cube' || f.kind === 'music' || isPicture(f)) && !demo ? '<div class="stagefoot" id="miniTempo"></div>' : ''}
- ${['cube', 'sprite', 'image', 'music'].includes(page) && !demo ? '<div class="abas" role="tablist" aria-label="Partes do inspetor"></div><div class="details painel" role="tabpanel"></div>' : ''}
+ ${lib && (['cube', 'music', 'fx'].includes(f.kind) || isPicture(f)) && !demo ? '<div class="stagefoot" id="miniTempo"></div>' : ''}
+ ${['cube', 'sprite', 'image', 'music', 'fx'].includes(area()) && !demo ? '<div class="abas" role="tablist" aria-label="Partes do inspetor"></div><div class="details painel" role="tabpanel"></div>' : ''}
  <div class="details" id="ficha"><h2>${html(nameOf(f))}</h2><div class="sub">${html(labels[f.kind])} · ${pretty(f.project)}</div>
  ${lib && isPicture(f) && !demo ? `<div class="actions">${btn('backdrop', 'layers', 'Trocar fundo')}${btn('repeat', 'reset', 'Repetir textura')}</div>` : ''}
- ${lib && f.kind !== 'file' ? btn('open', 'arrow', 'Abrir em ' + nav[f.kind], undefined, 'primary wide') : ''}
+ ${f.kind === 'fx' ? (lib ? btn('kind:fx:' + f.index, 'arrow', 'Abrir em FX', undefined, 'primary wide') : '') : page === 'library' && f.kind !== 'file' ? btn('open', 'arrow', 'Abrir em ' + nav[f.kind], undefined, 'primary wide') : ''}
  ${foreign(f) ? btn('home', 'arrow', 'Abrir no projeto ' + displayName(f.project), undefined, 'wide') : ''}
  <h3>Propriedades</h3><dl>${field('Formato', f.format.toUpperCase())}${field('Tamanho', size(f.size))}${field('Origem', pretty(f.project))}${field('Alterado em', new Date(f.mtime).toLocaleDateString('pt-BR'))}</dl>
  <div id="meta"></div><h3>Caminho</h3><code>${html(f.path)}</code>
  <div class="actions">${btn('copy', 'file', 'Copiar caminho')}${acervo ? btn('copyDisk', 'file', 'Copiar caminho do disco') : ''}${demo ? '' : `<a class="btn" download href="${html(f.url)}?download=1">Baixar</a>`}</div>
  ${related(f)}
- ${!lib ? btn('locate', 'library', 'Ver na Biblioteca') : ''}
+ ${page !== 'library' ? btn('locate', 'library', 'Ver na Biblioteca') : ''}
  </div></section>`;
 }
 async function attachPreview(f, signal) {
@@ -1176,6 +1188,9 @@ async function attachPreview(f, signal) {
   const sound = $('#music');
   musicViewer = null;
   if (sound) mountMusic(sound, f, signal);
+  const effect = $('#efeito');
+  effectViewer = null;
+  if (effect) mountEffect(effect, f, signal);
   const model = $('#model');
   if (model) mountModel(model, f, signal);
   const meta = $('#meta') || document.createElement('div');
@@ -1295,10 +1310,32 @@ async function copyText(text, note = 'Copiado') {
     $('#modal input').select();
   }
 }
+let effectViewer;
+async function mountEffect(target, f, signal) {
+  const lib = area() === 'library', { montarEfeito } = await import(base + 'efeito.js');
+  if (signal.aborted) return;
+  const viewer = await montarEfeito({ alvo: target, pe: lib ? $('#miniTempo') : $('.stagefoot'), abas: $('.abas'), corpo: lib ? null : $('.painel'), opcoes: (state.efeito ??= {}), ctx: { entry: f, entries, signal, icon } });
+  if (!signal.aborted) effectViewer = viewer;
+}
+// Os nomes dos clipes entram na busca dos rigs.
+let clipsFor;
+async function readClips() {
+  if (clipsFor === entries) return;
+  const mine = (clipsFor = entries);
+  await Promise.all(mine.filter((f) => f.kind === 'cube' && f.category === 'Animations').map(async (f) => {
+    f.clips = (await fetch('/api/metadata?' + new URLSearchParams({ path: f.path })).then((r) => (r.ok ? r.json() : null)).catch(() => null))?.clips || [];
+  }));
+  if (mine !== entries || page !== 'library' || state.kind !== 'rig') return;
+  if (state.q) return redraw();
+  for (const tile of document.querySelectorAll('.tile')) {
+    const f = entries[tile.dataset.do.slice(5)];
+    if (f?.clips) tile.querySelector('small').textContent = smallText(f);
+  }
+}
 let viewer3d;
 async function mountModel(target, f, signal) {
   viewer3d = null;
-  const lib = page === 'library', here = state;
+  const lib = area() === 'library', here = state, rigs = state.kind === 'rig' && page === 'library';
   const refs = { alvo: target, tempo: lib ? $('#miniTempo') : $('.stagefoot'), abas: $('.abas'), corpo: lib ? null : $('.painel') };
   try {
     const { montar3d } = await import(base + 'paineis3d.js');
@@ -1310,6 +1347,9 @@ async function mountModel(target, f, signal) {
         entry: f, entries, signal, icon, toast, owner: project, nome: nameOf(f), edit: canEdit() && !foreign(f), arquivo: $('#ficha'), record,
         guardar: () => syncAddress(false),
         abrirArquivo: (file) => change('cube', project, file),
+        // Nos rigs, o clipe seguinte pode estar no próximo pacote.
+        buscaClipe: rigs ? state.q : '',
+        vizinho: rigs ? (step) => { const packs = items.filter((x) => !x.clips || x.clips.length), at = packs.indexOf(f); if (packs.length > 1) pick(packs[(at + step + packs.length) % packs.length]); return packs.length > 1; } : null,
         reler: refreshQuietly,
         comando: (command) => studio.command(command, watchOperations),
         origem: (engine) => studio.origem(engine),
@@ -1335,8 +1375,29 @@ function confirmar(title, text, yes) {
     };
   });
 }
+// O mesmo modelo em outro formato. Fora de Auxiliares, a lista mostra só o preferido.
+const preferred = ['glb', 'bbmodel', 'gltf', 'fbx', 'obj', 'blend'], stemOf = (f) => (f.project || '') + '|' + (/^Models|^Animations/.test(f.path) ? f.path.split('/').slice(0, 2).join('/') : dirOf(f)) + '|' + f.name.replace(/\.[^.]+$/, '').toLowerCase();
+let twins = new Set(),
+  formatsOf = new Map();
+function joinFormats() {
+  formatsOf = new Map();
+  twins = new Set();
+  for (const f of entries) if (preferred.includes(f.format)) formatsOf.set(stemOf(f), [...(formatsOf.get(stemOf(f)) || []), f]);
+  for (const same of formatsOf.values()) {
+    same.sort((a, b) => preferred.indexOf(a.format) - preferred.indexOf(b.format));
+    if (!same[0].project && same[0].kind === 'cube') for (const f of same.slice(1)) if (f.format !== same[0].format) twins.add(f.path);
+  }
+}
+function otherFormats(f) {
+  const same = preferred.includes(f.format) ? (formatsOf.get(stemOf(f)) || []).filter((g) => g !== f && g.format !== f.format) : [];
+  return same.length ? '<h3>Outros formatos</h3>' + same.map((g) => `<a class="btn wide track" download href="${html(g.url)}?download=1">Baixar ${html(g.format.toUpperCase())} · ${size(g.size)}</a>`).join('') : '';
+}
 function related(f) {
-  if (demo || !f.project) return '';
+  if (demo) return '';
+  return otherFormats(f) + neighbors(f);
+}
+function neighbors(f) {
+  if (!f.project) return '';
   if (page === 'sprite') {
     const at = f.path.lastIndexOf('/') + 1, same = entries.filter((g) => g !== f && g.kind !== 'cube' && g.path.startsWith(f.path.slice(0, at)) && !g.path.includes('/', at));
     return same.length ? `<details class="vizinhos" open><summary>Outros arquivos da pasta (${num(same.length)})</summary>${same.slice(0, 60).map((g) => (g.kind === 'sprite' ? btn('peer:' + g.index, 'sprite', g.name, g.name, 'wide track') : `<a class="btn wide track" target="_blank" rel="noopener" href="${html(g.url)}">${html(g.name)}</a>`)).join('')}${same.length > 60 ? `<p class="nota">E mais ${num(same.length - 60)}. Use a busca para ver todos.</p>` : ''}</details>` : '';
@@ -1553,7 +1614,7 @@ document.addEventListener('click', async (e) => {
   if (a === 'card') return editCard(v, w);
   if (a === 'track') return change('music', project, entries[Number(v)]);
   if (a === 'pick') {
-    if (e.detail > 1 && page === 'library' && chosen.kind !== 'file')
+    if (e.detail > 1 && area() === 'library' && chosen.kind !== 'file')
       return change(viewOf(chosen), project, chosen);
     // O aviso de rolagem pode não ter chegado ainda: vale a posição que está na tela.
     if (list?.el.clientHeight) state.scroll = list.el.scrollTop;
@@ -1616,7 +1677,7 @@ document.addEventListener('click', async (e) => {
     opening = false;
     if (
       matchMedia('(max-width:760px)').matches ||
-      (page !== 'library' && matchMedia('(max-width:1000px)').matches)
+      (area() !== 'library' && matchMedia('(max-width:1000px)').matches)
     ) {
       opening = true;
       hidden = false;
@@ -1626,7 +1687,7 @@ document.addEventListener('click', async (e) => {
   }
   if (a === 'hide' || a === 'return') {
     hidden = a === 'hide';
-    opening = page !== 'library' && a !== 'return';
+    opening = area() !== 'library' && a !== 'return';
     if (opening && innerWidth > 760) opening = false;
     document.body.classList.remove('mobileInspect');
   }
@@ -1637,11 +1698,15 @@ document.addEventListener('click', async (e) => {
     if (!save('stars', [...starred])) toast('Favorito mantido apenas nesta sessão.');
   }
   if (a === 'kind') {
+    // Efeitos e rigs costumam estar no acervo comum. Ao sair, a origem anterior volta.
+    const shared = ['fx', 'rig'].includes(v);
+    if (shared && state.source === 'own') Object.assign(state, { source: 'both', borrowed: true });
+    else if (!shared && state.borrowed) Object.assign(state, { source: 'own', borrowed: false });
     state.kind = v;
     state.format = '';
     state.category = '';
-    state.id = '';
-    state.picked = false;
+    state.id = w ? entries[Number(w)].path : '';
+    state.picked = Boolean(w);
     opening = false;
   }
   if (a === 'som') state.audioKind = v;
@@ -1712,11 +1777,15 @@ document.addEventListener('keydown', (e) => {
     $('#search')?.focus();
   }
   if (viewer2d && ['sprite', 'image'].includes(page) && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.key === ' ' && e.target.closest('button,summary,a')) && viewer2d.tecla(e)) return e.preventDefault();
+  if (e.key === ' ' && effectViewer && area() === 'fx' && !e.target.closest('button,summary,a,input,select')) {
+    e.preventDefault();
+    effectViewer.alternar();
+  }
   if (e.key === ' ' && musicViewer && page === 'music' && !e.target.closest('button,summary,a')) {
     e.preventDefault();
     musicViewer.alternar();
   }
-  if (e.key === ' ' && viewer3d && page === 'cube' && !e.target.closest('button,summary,a')) {
+  if (e.key === ' ' && viewer3d && area() === 'cube' && !e.target.closest('button,summary,a')) {
     e.preventDefault();
     viewer3d.alternar();
   }
