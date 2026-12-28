@@ -395,7 +395,7 @@ usage: forge.py [-h] [--all] [--projects-root PROJECTS_ROOT]
                 [--reference REFERENCE]
                 [--view {iso,front,right,side,left,back,top,bottom}]
                 [--wireframe] [--unlit] [--variant VARIANT]
-                [--filter {nearest,linear}]
+                [--filter {nearest,linear}] [--exit-with-parent]
                 [bbmodel]
 
 Forja 3D Model Viewer: view .bbmodel in browser or export to standalone HTML
@@ -427,6 +427,8 @@ options:
                         Texture filtering: nearest (crisp texels) or linear
                         (smooth); default is the asset's registered
                         texture_filter (toggle: Smooth Texture)
+  --exit-with-parent    Global viewer only: stop when standard input closes,
+                        for a server supervised by another program
 ```
 
 ## `forge export`

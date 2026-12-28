@@ -108,7 +108,9 @@ test('ISO-03 | prova de descarte em réplica',{timeout:170000},async t=>{
   a.done.then(()=>{watcher.close();no(Error('A suíte terminou sem exportar\n'+a.log))})
  })
  await exporting
- const alive=processes(id(a))
+ // O visualizador 3D só sobe quando pedido. Até lá, os processos da suíte são os geradores, um de cada vez.
+ let alive=[]
+ await until(()=>(alive=processes(id(a))).length||a.exitCode!==null,30000,'processos da suíte')
  assert.ok(alive.length,'A busca de processos precisa enxergar a suíte viva')
  a.kill('SIGKILL')
  await a.done

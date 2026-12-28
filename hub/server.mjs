@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { portas } from './ambiente.mjs';
 import { rotaDeProjetos } from './projetos/http.mjs';
 import { registro } from './projetos/servico.mjs';
-import { startEngines } from './engines.mjs';
+import { createEngines } from './engines.mjs';
 import { rotaDoCatalogo } from './catalogo/http.mjs';
 import { createCatalog } from './catalogo/store.mjs';
 import { execute as kanban } from './kanban.mjs';
@@ -42,7 +42,7 @@ const files = {
 const started = Date.now();
 const running = new Set();
 const children = new Set();
-const engines = await startEngines();
+const engines = createEngines();
 
 function json(response, value, status = 200) {
   response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -60,7 +60,7 @@ async function announced(event, action) {
   return result;
 }
 
-const { job, run } = createJobs({ children, getOrigin: async engine => engines[engine] });
+const { job, run } = createJobs({ children, getOrigin: engines.origem });
 
 // Uma geração por vez: cada chamada é paga, e um clique repetido não pode cobrar duas.
 async function generateImage(input) {
@@ -69,24 +69,28 @@ async function generateImage(input) {
   try { return await gerarNoPainel(input); } finally { running.delete('image'); }
 }
 
-async function workbench() {
-  const [two, three, projectFolders, records] = await Promise.all([
-    run('2d', ['list', '--json']),
-    fetch(engines['3d'] + '/api/catalog', { signal: AbortSignal.timeout(10000) }).then(res => {
-      if (!res.ok) throw new Error('O catálogo 3D está indisponível.');
-      return res.json();
-    }),
-    readdir(projects, { withFileTypes: true }),
-    registro.list(),
-  ]);
+async function activeProjects() {
+  const [folders, records] = await Promise.all([readdir(projects, { withFileTypes: true }).catch(error => { if (error.code === 'ENOENT') return []; throw error; }), registro.list()]);
   const archived = new Set(records.filter(item => item.state === 'archived').map(item => item.projectId));
+  return folders.filter(entry => entry.isDirectory() && idPattern.test(entry.name) && !archived.has(entry.name)).map(entry => entry.name).sort();
+}
+async function list2d() {
+  const two = await run('2d', ['list', '--json']);
   if (!two.ok) throw new Error(two.stderr || 'O catálogo 2D está indisponível.');
-  return {
-    origins: { '2d': engines['2d'], '3d': engines['3d'] },
-    projects: projectFolders.filter(entry => entry.isDirectory() && idPattern.test(entry.name) && !archived.has(entry.name)).map(entry => entry.name).sort(),
-    two: JSON.parse(two.stdout).projects,
-    three: three.projects,
-  };
+  return JSON.parse(two.stdout).projects;
+}
+async function list3d(origin) {
+  const res = await fetch(origin + '/api/catalog', { signal: AbortSignal.timeout(10000) });
+  if (!res.ok) throw new Error('O catálogo 3D está indisponível.');
+  return (await res.json()).projects;
+}
+// Sobe só o motor pedido. Sem engine, mantém a resposta completa de antes, com os dois.
+async function workbench(engine) {
+  if (engine !== null && !['2d', '3d'].includes(engine)) throw httpError(400, 'Motor inválido.');
+  const usa = nome => engine === null || engine === nome;
+  const [two, three] = await Promise.all([usa('2d') && engines.origem('2d'), usa('3d') && engines.origem('3d')]);
+  const [names, twos, threes] = await Promise.all([activeProjects(), two && engine === null ? list2d() : [], three ? list3d(three) : []]);
+  return { origins: { ...(two && { '2d': two }), ...(three && { '3d': three }) }, projects: names, two: twos, three: threes };
 }
 
 const server = createServer(async (request, response) => {
@@ -109,7 +113,9 @@ const server = createServer(async (request, response) => {
       return json(response, { categories, entries });
     }
     if (method === 'GET' && url.pathname === '/api/metadata') return json(response, await readMetadata(url.searchParams.get('path')));
-    if (method === 'GET' && url.pathname === '/api/workbench') return json(response, await workbench());
+    if (method === 'GET' && url.pathname === '/api/workbench') return json(response, await workbench(url.searchParams.get('engine')));
+    if (method === 'GET' && url.pathname === '/api/v1/engines') return json(response, await engines.estado());
+    if (method === 'GET' && url.pathname === '/api/v1/shell') return json(response, { projects: await activeProjects(), engines: await engines.estado() });
     if (method === 'POST' && url.pathname === '/api/kanban') {
       const { action, ...args } = await body(request);
       return json(response, await kanban(action, args));
@@ -136,8 +142,8 @@ const server = createServer(async (request, response) => {
       return json(response, await announced({ from, to }, () => moveImport(from, to)));
     }
     if (['GET', 'HEAD'].includes(method) && url.pathname.startsWith('/media/')) {
-      if (request.headers.origin === engines['3d']) {
-        response.setHeader('Access-Control-Allow-Origin', engines['3d']);
+      if (request.headers.origin === engines.atual('3d')) {
+        response.setHeader('Access-Control-Allow-Origin', engines.atual('3d'));
         response.setHeader('Vary', 'Origin');
       }
       let path;

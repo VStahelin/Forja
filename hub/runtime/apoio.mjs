@@ -23,8 +23,9 @@ export async function painel(run,env=run.env){
   for(let i=0;i<400&&!/em (http:\S+)\//.test(text)&&child.exitCode===null;i++)await new Promise(r=>setTimeout(r,75));
   const origin=/em (http:\S+)\//.exec(text)?.[1];
   assert.ok(origin,text);
-  return async(method,path,body)=>{
+  const http=async(method,path,body)=>{
     const r=await fetch(origin+path,{method,...(body&&{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});
     return {status:r.status,body:await r.json()};
   };
+  return Object.assign(http,{origin,child,fim});
 }

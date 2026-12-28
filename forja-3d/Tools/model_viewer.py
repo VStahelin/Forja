@@ -205,6 +205,9 @@ def main(argv=None) -> int:
                         help="Texture filtering: nearest (crisp texels) or linear (smooth); "
                              "default is the asset's registered texture_filter (toggle: Smooth Texture)")
 
+    parser.add_argument("--exit-with-parent", action="store_true",
+                        help="Global viewer only: stop when standard input closes, for a server supervised by another program")
+
     args = parser.parse_args(argv)
     if args.view == "side":   # older name of the right view, which the viewer does not know
         args.view = "right"
@@ -237,6 +240,8 @@ def main(argv=None) -> int:
         print(f"Direct link: {target_url}", flush=True)
         if args.open:
             webbrowser.open(target_url)
+        if args.exit_with_parent:
+            threading.Thread(target=lambda: (sys.stdin.buffer.read(), os._exit(0)), daemon=True).start()
         server.start()
         return 0
 
