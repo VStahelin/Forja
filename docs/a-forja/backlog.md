@@ -95,7 +95,7 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 4.4 Conectores | **Concluída** | [CON-01 a 05](testes/motores.md), com dublês no lugar do Godot e do Blender. Falta abrir os programas reais. |
 | 5.1 Identidade | **Concluída** | [UI-06](testes/interface.md): marca e textos próprios. Nomes técnicos e endereços antigos seguem válidos. |
 | 5.2 Navegação | **Concluída** | [UI-07](testes/interface.md): duas janelas, links antigos, rascunho e comando mantêm o projeto certo. |
-| 5.3 a 5.7 | **Reabertas** | O Vitor recusou a tela antiga embutida em 28/12. O aceite passa a exigir cada função nativa no front novo, conforme a [tabela de paridade](paridade-front.md). As linhas abaixo registram a entrega anterior, com telas embutidas. |
+| 5.3 a 5.7 | **Concluídas de novo** | O Vitor recusou a tela antiga embutida em 28/12 e pediu cada função nativa. A [tabela de paridade](paridade-front.md) fechou sem linha A fazer, e o front antigo saiu. Prova em [PAR-08](testes/paridade-front.md#par-08-rodada-única). |
 | 5.3 Biblioteca | **Concluída** | [UI-02](testes/interface.md): amostras do E0 achadas pelos filtros, importar, mover, baixar e prévias. |
 | 5.4 a 5.6 | **Concluídas** | [UI-03, UI-04 e UI-05](testes/interface.md). |
 | 5.7 Paridade | **Concluída** | [UI-10](testes/interface.md): todas as áreas e painéis em 1280, 768 e 360, zoom de 200%, foco e falhas. O front novo é a única tela, conferida em [PAR-08](testes/paridade-front.md#par-08-rodada-única). |
