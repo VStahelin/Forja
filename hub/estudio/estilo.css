@@ -1158,3 +1158,4 @@ body.menuOpen #side button[data-do='compact'] {
 .files:focus{outline:none}
 .thumb > .star{line-height:0;z-index:1}
 .thumb > .star .ico{fill:var(--accent);color:#3e2f25}
+[hidden]{display:none!important}

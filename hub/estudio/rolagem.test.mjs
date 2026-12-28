@@ -45,7 +45,7 @@ test('UI-09 rolar até o fim e voltar, sem repetir, pular nem acumular',{timeout
     return {vistos,maximo,dobrados,faixa:document.querySelector('.range').textContent};
   },para);
   const ordem=(await http('GET','/api/library')).body.entries.filter(e=>e.project==='grande'&&e.format==='bbmodel').map(e=>e.path);
-  assert.equal(ordem.length,total);
+  assert.equal(ordem.length,total);assert.equal(await page.locator('[data-do=thumbs]').isVisible(),false);
   const inicio=await varrer();
   assert.equal(inicio.erro,undefined);assert.deepEqual(inicio.vistos,ordem);assert.equal(inicio.dobrados,0);
   assert.equal(inicio.faixa,'Fim da lista · 1.250 arquivos');assert.ok(inicio.maximo<=90,'itens na página: '+inicio.maximo);
