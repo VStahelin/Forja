@@ -1,0 +1,98 @@
+{
+ "titulo": "Abertura 3: A Noite da Cobrança",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "cutscene",
+  "sombria",
+  "dragão",
+  "queda"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 8,
+ "tom": "d menor",
+ "segundos": 32.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "dragao",
+  "luz",
+  "noite"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "gongo",
+  "harpa",
+  "tambor_gigante",
+  "trombone",
+  "violas",
+  "violinos",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "abertura_3_cobranca.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 32.0,
+    "lufs": -18.0,
+    "pico_db": -1.1,
+    "emenda": 0.05,
+    "mono": 0.68
+   }
+  },
+  {
+   "arquivo": "abertura_3_cobranca__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 32.0,
+    "lufs": -21.4,
+    "pico_db": -11.6,
+    "emenda": 0.03,
+    "mono": 0.94
+   }
+  },
+  {
+   "arquivo": "abertura_3_cobranca__dragao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 32.0,
+    "lufs": -15.7,
+    "pico_db": -1.2,
+    "emenda": 0.0,
+    "mono": 0.4
+   }
+  },
+  {
+   "arquivo": "abertura_3_cobranca__luz.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 32.0,
+    "lufs": -23.6,
+    "pico_db": -4.3,
+    "emenda": 0.0,
+    "mono": 0.4
+   }
+  },
+  {
+   "arquivo": "abertura_3_cobranca__noite.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 32.0,
+    "lufs": -29.8,
+    "pico_db": -13.8,
+    "emenda": 0.08,
+    "mono": 0.15
+   }
+  }
+ ],
+ "avisos": [
+  "contrabaixo: notas fora de d menor: d#",
+  "trombone: notas fora de d menor: d#",
+  "violoncelos: notas fora de d menor: d#"
+ ],
+ "partitura_sha1": "14aac8924d261e8c28617f403fbf651443e15899"
+}

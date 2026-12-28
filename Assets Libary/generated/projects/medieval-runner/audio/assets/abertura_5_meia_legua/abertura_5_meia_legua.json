@@ -1,0 +1,66 @@
+{
+ "titulo": "Abertura 5: Meia Légua",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "cutscene",
+  "sombria",
+  "triste",
+  "vazia"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 8,
+ "tom": "d menor",
+ "segundos": 32.0,
+ "loop": true,
+ "camadas": [
+  "tema",
+  "base"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "harpa",
+  "violas",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "abertura_5_meia_legua.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 32.0,
+    "lufs": -20.0,
+    "pico_db": -6.4,
+    "emenda": 0.12,
+    "mono": 0.42
+   }
+  },
+  {
+   "arquivo": "abertura_5_meia_legua__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 32.0,
+    "lufs": -19.6,
+    "pico_db": -7.0,
+    "emenda": 0.0,
+    "mono": 0.3
+   }
+  },
+  {
+   "arquivo": "abertura_5_meia_legua__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 32.0,
+    "lufs": -27.4,
+    "pico_db": -10.8,
+    "emenda": 0.07,
+    "mono": 0.85
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "99811c4161bbc58637bab08d5513e343ffde0a5d"
+}

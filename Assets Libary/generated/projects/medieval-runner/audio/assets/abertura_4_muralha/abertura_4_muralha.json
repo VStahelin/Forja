@@ -1,0 +1,70 @@
+{
+ "titulo": "Abertura 4: A Muralha",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "cutscene",
+  "sombria",
+  "dragão",
+  "ameaça"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 6,
+ "tom": "d menor",
+ "segundos": 24.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "dragao"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante",
+  "tuba",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "abertura_4_muralha.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 24.0,
+    "lufs": -20.0,
+    "pico_db": -4.8,
+    "emenda": 0.02,
+    "mono": 0.82
+   }
+  },
+  {
+   "arquivo": "abertura_4_muralha__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 24.0,
+    "lufs": -21.8,
+    "pico_db": -10.5,
+    "emenda": 0.02,
+    "mono": 0.95
+   }
+  },
+  {
+   "arquivo": "abertura_4_muralha__dragao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 24.0,
+    "lufs": -23.3,
+    "pico_db": -5.0,
+    "emenda": 0.06,
+    "mono": 0.53
+   }
+  }
+ ],
+ "avisos": [
+  "contrabaixo: notas fora de d menor: d#",
+  "tuba: notas fora de d menor: d#",
+  "violoncelos: notas fora de d menor: d#"
+ ],
+ "partitura_sha1": "92af553db1a60735eeabe5692e6983be530af4c5"
+}

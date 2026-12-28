@@ -1,0 +1,83 @@
+{
+ "titulo": "Abertura 6: A Emboscada",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "cutscene",
+  "sombria",
+  "luta",
+  "rápida"
+ ],
+ "bpm": 120.0,
+ "compasso": "4/4",
+ "compassos": 8,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "tambores",
+  "metais"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante",
+  "trombone_marcado",
+  "tronco",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "abertura_6_emboscada.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -18.0,
+    "pico_db": -1.9,
+    "emenda": 0.17,
+    "mono": 0.55
+   }
+  },
+  {
+   "arquivo": "abertura_6_emboscada__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -19.8,
+    "pico_db": -5.3,
+    "emenda": 0.07,
+    "mono": 0.53
+   }
+  },
+  {
+   "arquivo": "abertura_6_emboscada__tambores.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -23.2,
+    "pico_db": -5.5,
+    "emenda": 0.01,
+    "mono": 0.71
+   }
+  },
+  {
+   "arquivo": "abertura_6_emboscada__metais.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -24.4,
+    "pico_db": -4.5,
+    "emenda": 0.0,
+    "mono": 0.81
+   }
+  }
+ ],
+ "avisos": [
+  "violoncelos: notas fora de d menor: d#",
+  "contrabaixo: notas fora de d menor: d#",
+  "trombone: notas fora de d menor: d#"
+ ],
+ "partitura_sha1": "a72855bd640be3f5f83e2c60591b35b1aeb11d73"
+}

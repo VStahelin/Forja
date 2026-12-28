@@ -1,0 +1,82 @@
+{
+ "titulo": "Abertura 2: A Estrada",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "cutscene",
+  "sombria",
+  "grandiosa",
+  "reino"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 6,
+ "tom": "d menor",
+ "segundos": 24.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "tema",
+  "tambor"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante",
+  "trompa",
+  "violas",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "abertura_2_estrada.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 24.0,
+    "lufs": -18.0,
+    "pico_db": -7.0,
+    "emenda": 0.21,
+    "mono": 0.41
+   }
+  },
+  {
+   "arquivo": "abertura_2_estrada__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 24.0,
+    "lufs": -24.7,
+    "pico_db": -12.1,
+    "emenda": 0.51,
+    "mono": 0.7
+   }
+  },
+  {
+   "arquivo": "abertura_2_estrada__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 24.0,
+    "lufs": -19.0,
+    "pico_db": -9.5,
+    "emenda": 0.17,
+    "mono": 0.32
+   }
+  },
+  {
+   "arquivo": "abertura_2_estrada__tambor.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 24.0,
+    "lufs": -29.8,
+    "pico_db": -9.5,
+    "emenda": 0.04,
+    "mono": 0.46
+   }
+  }
+ ],
+ "avisos": [
+  "contrabaixo: notas fora de d menor: d#",
+  "violas: notas fora de d menor: d#"
+ ],
+ "partitura_sha1": "21d26236f9fdf0669f9310dfafd06b730bedd114"
+}
