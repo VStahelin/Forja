@@ -12,8 +12,9 @@ import {hash} from './files.mjs';
 
 async function fixture(t){
   const run=await session('PRO');
-  t.after(()=>run.finish());
   const root=join(run.dir,'fixtures');
+  // A junction sai antes, mesmo se o teste falhar: a coleta recusa links.
+  t.after(async()=>{await unlink(join(root,'library/atalho')).catch(()=>{});await run.finish();});
   await mkdir(root);
   const library=join(root,'library'),home=join(root,'home'),game=join(root,'game'),target=join(root,'target');
   await Promise.all([library,home,game,target].map(p=>mkdir(p)));

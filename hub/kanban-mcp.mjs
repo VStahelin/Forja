@@ -2,8 +2,18 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { comandosMcp } from './imagem.mjs';
 import { commands, execute, select } from './kanban.mjs';
+import { library } from './workspace.mjs';
+import { descriptions as consultas, mcpError, mcpResult, schemas } from './catalogo/contract.mjs';
+import { createCatalog } from './catalogo/store.mjs';
 
-const server = new McpServer({ name:'forja-projetos', version:'1.0.0' });
+// As consultas validam a própria entrada para devolver INVALID_INPUT no formato do contrato.
+class Servidor extends McpServer {
+  async validateToolInput(tool, args, name) {
+    return Object.hasOwn(schemas, name) ? args ?? {} : super.validateToolInput(tool, args, name);
+  }
+}
+
+const server = new Servidor({ name:'forja-projetos', version:'1.0.0' });
 // Escrita em um card devolve só ele, resumido, e a revisão nova. O painel usa execute direto e recebe tudo.
 const writes = ['create', 'update', 'move', 'comment'];
 const descriptions = {
@@ -41,5 +51,13 @@ for (const [nome, { descricao, entrada, leitura, executar }] of Object.entries(c
       return { content:[{type:'text',text:JSON.stringify(output)}], structuredContent:output };
     } catch(e) { return { isError:true, content:[{type:'text',text:e.message}] }; }
   });
+}
+// Só leitura do índice local. Nenhuma consulta percorre o acervo.
+const catalog = createCatalog({ library });
+for (const [name, inputSchema] of Object.entries(schemas)) {
+  server.registerTool(name, {
+    description:consultas[name], inputSchema,
+    annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false},
+  }, async input => { try { return mcpResult(await catalog.query(name, input)); } catch(e) { return mcpError(e); } });
 }
 await server.connect(new StdioServerTransport());
