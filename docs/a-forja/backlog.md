@@ -79,3 +79,6 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 1.1 Ambiente | Parcial | Pasta própria, com dependências e testes isolados. Fora do `suite.mjs`, os comandos ainda usam `~/.forja` por padrão, a mesma pasta da instalação original. |
 | 1.2 Temporários | Parcial | Execuções paralelas gravam só na própria sessão. Falta isolar a suíte estudio e bloquear a rede de verdade. |
 | 1.3 Coleta | Aceite próprio cumprido, aguarda 1.2 | [ISO-03](testes/isolamento.md) passa inteira. Resíduos antigos seguem intocados. |
+| 2.1 Registro e 2.2 Ciclo de projeto | Parcial, aguardam 0.3 e 1.2 | PRO-01 e PRO-02 passam. Falta provar raiz dupla (`Assets Library` e `Assets Libary`) e ligar o registro ao painel e ao terminal. |
+| 2.3 Arquivos | Aceite próprio cumprido, aguarda 2.2 | [PRO-03 e PRO-04](testes/projetos.md) passam, com dependência quebrada, colisão e saída da raiz recusadas. |
+| 2.4 Migração lógica | Aceite próprio cumprido em réplica sintética, aguarda 2.3 | [PRO-05 e PRO-06](testes/projetos.md) passam. Nenhum dado real foi migrado. |

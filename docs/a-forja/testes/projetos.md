@@ -41,3 +41,18 @@ Mesmo comando filtrado de R01, com permissão para a junction sintética no Wind
 ### PRO-R05 · aprovado no Windows
 
 `node --test hub/projetos/projetos.test.mjs` em 28/12/2026, no clone novo, Node 20.20.2. Esperados e obtidos 3/3 (PRO-01 a PRO-03), sem skips, inclusive a junction sintética de PRO-02. Repetido com o mesmo resultado após o ajuste em `hub/runtime/session.mjs`. Próximo passo: escrever e rodar PRO-04 a PRO-06 sobre `inventario.mjs`, que ainda não tem teste.
+### PRO-R06 · PRO-04 a PRO-06 · falhou em 2 de 7
+
+`node --test hub/projetos/projetos.test.mjs` em 28/12/2026, Windows, Node 20.20.2, após implementar `hub/projetos/migracao.mjs` e a conferência de dependências de glTF em `index.mjs`. Obtidos 5/7. PRO-04 e PRO-06 esperavam só `UNKNOWN_OWNER` em um arquivo solto dentro de `generated`. O inventário acusou também `CHECK_LICENSE`, o que está certo: sem dono, a licença também é desconhecida. Correção apenas na expectativa dos dois testes novos.
+### PRO-R07 · aprovado
+
+Mesmo comando. Obtidos 7/7. Cobertura nova:
+
+- PRO-03: glTF com dependência ausente ou fora da raiz é recusado ao importar, referenciar ou copiar. Dois projetos usam o mesmo comum e o original mantém o hash.
+- PRO-04: duas leituras idênticas, papéis, pendências, exclusões, repetidos e comparação entre raízes.
+- PRO-05: dois ensaios em réplicas com o mesmo plano e os mesmos hashes, queda em cada item, processo encerrado à força, retomada, segundo lote só com mudanças, volta interrompida, edição posterior preservada e volta completa aos hashes iniciais.
+- PRO-06: três vias, plano vencido, mudança de origem ou destino durante a publicação, leitura instável, licença e dono desconhecidos, colisão de caixa e repetidos mantidos nos dois caminhos.
+
+Como funciona: `createMigration({sources,target,state})` oferece `plan`, `apply`, `resume`, `revert`, `readiness` e `resolveAlias`. Origem só em leitura. O estado fica fora do destino, com plano, cópia anterior, diário e resultado por operação. Pendência de licença ou backup só passa com aceite explícito.
+
+Limites: só dados sintéticos em arquivos pequenos. Não há comando de terminal nem tela para migrar, de propósito. O ensaio com cópia autorizada de `wallbox`, `penumbra` e `medieval-runner` pertence à tarefa 6.1. Ainda não há tradução automática dos caminhos antigos nos motores.

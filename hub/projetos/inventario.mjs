@@ -42,7 +42,7 @@ function classify(path){
   return {owner,role,visible};
 }
 
-function relations(path,data){
+export function relations(path,data){
   const refs=[],issues=[];
   if(!data)return {refs,issues};
   const ext=posix.extname(path).toLowerCase();
@@ -103,7 +103,8 @@ async function fingerprint(path,rel,hook){
   return null;
 }
 
-export async function inventory(root,{git=false,afterRead}={}){
+// prefix situa uma raiz antiga no destino dela, por exemplo generated/projects/penumbra/2d/.
+export async function inventory(root,{git=false,afterRead,prefix:start=''}={}){
   if(!await rootAt(root))fail('OFFLINE','Raiz de inventário ausente.',503);
   const files=[],excluded=[],unstable=[];
   const gitState=git?gitFiles(root):new Map();
@@ -127,7 +128,7 @@ export async function inventory(root,{git=false,afterRead}={}){
           throw error;
         });
         if(!result){unstable.push(path);continue;}
-        const file={path,...classify(path),...result,git:gitState.get(path)??'unknown'};
+        const file={path,...classify(path),...result,git:gitState.get(path.slice(start.length))??'unknown'};
         const key=path.normalize('NFKC').toLowerCase();
         if(folded.has(key)){
           file.issues.push('AMBIGUOUS_PATH');
@@ -140,7 +141,7 @@ export async function inventory(root,{git=false,afterRead}={}){
       }else excluded.push({path,reason:'SPECIAL'});
     }
   }
-  await walk(root,'');
+  await walk(root,start);
   const paths=new Set(files.map(f=>f.path));
   const packages=new Set(files.filter(f=>f.role==='license').map(f=>posix.dirname(f.path)));
   const groups=new Map();

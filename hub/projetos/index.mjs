@@ -1,6 +1,8 @@
 import {randomUUID} from 'node:crypto';
 import {readFile, readdir} from 'node:fs/promises';
 import {join} from 'node:path';
+import {posix} from 'node:path';
+import {relations} from './inventario.mjs';
 import {hash, fail, segment, checkPath, disjoint, info, rootAt, safe, json, write, put, locked, validateId} from './files.mjs';
 
 const generated='generated/projects';
@@ -191,6 +193,16 @@ export function createRegistry({library,home}){
     return mutate(id,input,false,input.dir);
   }
 
+  // Um glTF só entra depois dos arquivos que ele usa, para nunca publicar uma peça quebrada.
+  async function dependencies(path,bytes){
+    if(posix.extname(path).toLowerCase()!=='.gltf')return;
+    const {refs,issues}=relations(path,bytes);
+    if(issues.length)fail(issues[0],'Referência externa ou inválida no modelo.',409);
+    for(const ref of refs){
+      checkPath(ref);
+      if(!(await info(await safe(library,ref)))?.isFile())fail('MISSING_DEPENDENCY','Importe antes a dependência '+posix.basename(ref)+'.',409);
+    }
+  }
   async function publish({projectId,scope,category,path,bytes,license=null},origin){
     if(scope==='common'?projectId!==undefined:scope!==undefined||!projectId)fail('INVALID_SCOPE','Escolha um projeto ou escopo comum.');
     segment(category);
@@ -205,6 +217,7 @@ export function createRegistry({library,home}){
     const record={schema:1,assetId,projectId:projectId??null,path:rel,version:1,digest:hash(bytes),license,...(origin?{origin}:{})};
     const receipt=projectId?dir+'catalogo/'+assetId+'.json':assetPath(assetId);
     await safe(library,receipt);
+    await dependencies(dir+rel,bytes);
     await write(library,dir+rel,bytes);
     await put(library,receipt,record);
     return record;
@@ -224,6 +237,7 @@ export function createRegistry({library,home}){
       const bytes=await readFile(await safe(library,file.path));
       if(hash(bytes)!==file.digest)conflict('O arquivo comum mudou.');
       const {assetId,version,digest,license}=file;
+      await dependencies(file.path,bytes);
       if(copy)return publish({projectId:id,category,path:parts.join('/'),bytes,license},{assetId,version,digest});
       const record={schema:1,projectId:id,assetId,version,digest,license};
       const pointer=projectRoot(id)+'/catalogo/referencias/'+assetId+'.json';
