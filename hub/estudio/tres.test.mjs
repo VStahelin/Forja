@@ -25,7 +25,10 @@ test('UI-09 animações e linha do tempo',{timeout:90000},async t=>{
   const {abrir,problemas}=await cenario(t,pecas),page=await abrir3d(abrir);
   assert.equal(await page.locator('iframe').count(),0);assert.equal(await page.el('panel:viewer').count(),0);
   assert.equal(await page.tempo(),0,'abre parado no começo');
-  await page.locator('.clipes [aria-label="Tocar Idle"]').click();await ate(page,async()=>await page.tempo()>0.1,'não tocou');
+  // Um clique no nome toca e outro pausa. O ícone acompanha.
+  const linha=page.locator('.clipes [data-clipe=Idle]');await linha.locator('.nome').click();await ate(page,async()=>await page.tempo()>0.05,'o clique no nome não tocou');
+  await linha.getByLabel('Pausar Idle').waitFor();await linha.locator('.nome').click();await linha.getByLabel('Tocar Idle').waitFor();const quieto=await page.tempo();await page.waitForTimeout(200);assert.equal(await page.tempo(),quieto);
+  await linha.getByLabel('Tocar Idle').click();await ate(page,async()=>await page.tempo()>quieto+.05,'não tocou');
   await page.locator('.tempo [aria-label=Pausar]').click();const parado=await page.tempo();await page.waitForTimeout(200);assert.equal(await page.tempo(),parado);
   await page.getByLabel('Posição em segundos').fill('0.5');await page.keyboard.press('Enter');assert.equal(await page.tempo(),.5);
   await page.locator('.tempo input[type=range]').focus();await page.keyboard.press('ArrowRight');assert.ok(Math.abs(await page.tempo()-.55)<.002);
@@ -134,5 +137,36 @@ test('UI-10 grade e lista em cada área, com largura e escolha guardadas',{timeo
   const col=page.locator('.editor .collection'),w=()=>col.evaluate(e=>e.offsetWidth),b=await page.locator('.divisor').boundingBox(),w0=await w();
   await page.mouse.move(b.x+3,b.y+200);await page.mouse.down();await page.mouse.move(b.x+63,b.y+200,{steps:4});await page.mouse.up();const w1=await w();assert.ok(Math.abs(w1-w0-60)<6,[w0,w1].join());
   await page.reload();await page.locator('.files.tiles').waitFor();assert.equal(await w(),w1);await page.locator('.divisor').dblclick();assert.equal(await w(),w0);
+  assert.deepEqual(problemas,[]);
+});
+
+test('UI-09 pastas, cenas montadas, peça sem modelo e avisos',{timeout:120000},async t=>{
+  const {abrir,run,contexto,problemas}=await cenario(t,async run=>{
+    await pecas(run);await file(run.library,M+'project.json',registro3d('medieval-runner',[PECA,'casa_futura']));
+    await file(run.library,M+'assets/barril/model.bbmodel',bbmodel(png(8,[90,60,30])));
+    await file(run.library,M+'sandboxes/praca/index.html','<title>Praça</title>');
+    const quebrado=JSON.parse(bbmodel(png(8,[1,2,3])));for(const t of quebrado.textures){delete t.source;t.relative_path='sumiu.png';t.path='sumiu.png';}
+    await file(run.library,M+'assets/quebrado/model.bbmodel',JSON.stringify(quebrado));
+  });
+  const page=await abrir3d(abrir);
+  // Árvore: a pasta filtra, a busca abre os ramos.
+  await page.faz('folders');const arvore=page.locator('.arvore');await arvore.locator(`[data-do="folder:${M}assets/barril"]`).click();
+  await page.waitForFunction(()=>document.querySelector('.counter').textContent.startsWith('1 '));await arvore.locator('[data-do="folder:"]').click();
+  await page.faz('branches');assert.equal(await arvore.locator(`[data-do="folder:${M}assets/barril"]`).count(),0);
+  await page.fill('#search','barril');await arvore.locator('span',{hasText:'barril'}).waitFor();await page.fill('#search','');
+  // Peça registrada sem modelo leva direto à etapa que falta.
+  await page.locator('.semModelo summary').click();await page.faz('lab:job:casa_futura');
+  assert.equal(await page.inputValue('#labForm [name=action]'),'model');assert.equal(await page.inputValue('#labForm [name=asset]'),'casa_futura');await page.faz('close');
+  // Cena montada abre em outra aba, no endereço da cena.
+  await page.locator('.tile',{hasText:PECA}).first().click();await page.locator('.tempo').waitFor();await page.aba('gerar');
+  await contexto.route('**/sandbox/**',r=>r.fulfill({contentType:'text/html',body:'<title>Praça</title>'}));
+  const [cena]=await Promise.all([contexto.waitForEvent('page',{timeout:40000}),page.getByRole('button',{name:'praca'}).click()]);
+  await cena.waitForURL(/\/sandbox\/medieval-runner\/praca\/$/,{timeout:40000});await cena.close();
+  // Textura ausente e peça apagada avisam.
+  await page.locator('.tile',{hasText:'quebrado'}).first().click();await page.locator('.model-message',{hasText:'textura'}).waitFor();
+  await rm(join(run.library,M,'assets/quebrado'),{recursive:true});await page.locator('#notice',{hasText:'saiu da biblioteca'}).waitFor({timeout:15000});
+  // Situação da atualização.
+  await contexto.route('**/api/v1/changes*',r=>r.abort());await page.locator('.vivo.off').waitFor({timeout:8000});
+  await contexto.unroute('**/api/v1/changes*');await page.locator('.vivo:not(.off)').waitFor({timeout:8000});
   assert.deepEqual(problemas,[]);
 });

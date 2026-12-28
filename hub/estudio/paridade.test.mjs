@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {file} from '../catalogo/apoio.mjs';
-import {registro3d} from './acervo.mjs';
+import {registro3d,xadrez} from './acervo.mjs';
 import {cenario} from './cenario.mjs';
 
 const P='generated/projects/medieval-runner/';
 const partitura='from musica import Musica\nm = Musica("Marcha", bpm=120, compassos=2, tom="d dorico", tags="teste")\nm.trilha("harpa", "harpa", camada="base").toca(1, "d4:1 a4 f4 a4")\n';
-const telas=[['projetos','#/projetos'],...['biblioteca','2d','3d','music','imagens','kanban','biblioteca?painel=fx','biblioteca?painel=animation','music?painel=audio','imagens?painel=imagens','2d?painel=viewer'].map(a=>[a.replace('?painel=','-'),'#/p/medieval-runner/'+a])];
+const telas=[['projetos','#/projetos'],...['biblioteca','2d','3d','music','imagens','kanban','biblioteca?painel=fx','biblioteca?painel=animation','music?painel=audio','imagens?painel=imagens'].map(a=>[a.replace('?painel=','-'),'#/p/medieval-runner/'+a])];
 const formatos=[['1280',{viewport:{width:1280,height:800}}],['768',{viewport:{width:768,height:1024},hasTouch:true}],['360',{viewport:{width:360,height:740},hasTouch:true,isMobile:true}],['zoom200',{viewport:{width:640,height:400}}]];
 
 // Roda na página: sobra lateral, contraste e alvo de toque, inclusive dentro dos painéis.
@@ -44,6 +44,8 @@ test('UI-10 áreas e painéis em três larguras e zoom de 200%',{timeout:420000}
   const {http,contexto,problemas}=await cenario(t,async run=>{
     await file(run.library,P+'3d/project.json',registro3d('medieval-runner',['char_inimigo_breu_01']));
     await file(run.library,P+'2d/source/_theme.ts','export {}');
+    await file(run.library,P+'2d/assets/fx/fogo.png',xadrez(16,[255,0,0],[0,0,255]));
+    await file(run.library,P+'2d/assets/fx/fogo.json',JSON.stringify({meta:{fps:8},frames:Object.fromEntries([0,1,2,3].map(i=>['frame_'+i,{x:i%2*8,y:i>1?8:0,width:8,height:8}]))}));
     await file(run.library,P+'audio/source/marcha.py',partitura);
     await writeFile(run.env.FORJA_GOOGLE_ENV,'GEMINI_API_KEY=chave-falsa\n');
   });
@@ -55,8 +57,7 @@ test('UI-10 áreas e painéis em três larguras e zoom de 200%',{timeout:420000}
     const c=await contexto.browser().newContext(opcoes),page=await c.newPage();page.on('pageerror',e=>problemas.push(nome+': '+e.message));
     for(const [tela,hash] of telas){
       await page.goto(http.origin+'/estudio/'+hash);await page.reload();
-      if(hash.includes('viewer'))await page.locator('#mounted iframe').waitFor({state:'visible',timeout:40000});
-      else if(/painel|kanban/.test(hash))await page.waitForFunction(()=>{const r=document.querySelector('#mounted')?.shadowRoot;return r&&r.querySelector('button')&&!/^Carregando/.test(r.querySelector('div').textContent);},null,{timeout:20000});
+      if(/painel|kanban/.test(hash))await page.waitForFunction(()=>{const r=document.querySelector('#mounted')?.shadowRoot;return r&&r.querySelector('button')&&!/^Carregando/.test(r.querySelector('div').textContent);},null,{timeout:20000});
       else await page.locator('#main .toolbar').first().waitFor();
       await page.waitForTimeout(400);
       if(process.env.UI_CAPTURAS)await page.screenshot({path:join(process.env.UI_CAPTURAS,nome+'-'+tela+'.png')});
@@ -66,11 +67,24 @@ test('UI-10 áreas e painéis em três larguras e zoom de 200%',{timeout:420000}
     await page.goto(http.origin+'/estudio/#/p/medieval-runner/3d?arquivo='+encodeURIComponent(P+'3d/assets/char_inimigo_breu_01/model.bbmodel'));await page.reload();
     await page.locator('.tempo').waitFor({state:'attached',timeout:40000});
     if(!await page.locator('.abas').isVisible())await page.locator('[data-do=inspect]').first().click();
-    assert.ok(await page.locator('.cena').isVisible(),nome+': o palco some com o inspetor aberto');
+    // A cena é recolocada logo depois de abrir o inspetor.
+    await page.locator('.cena').waitFor({state:'visible',timeout:5000}).catch(()=>assert.fail(nome+': o palco some com o inspetor aberto'));
     for(const aba of await page.locator('.abas button').evaluateAll(b=>b.map(x=>x.dataset.aba))){
       await page.locator('[data-aba='+aba+']').click();await page.waitForTimeout(150);
       if(process.env.UI_CAPTURAS)await page.screenshot({path:join(process.env.UI_CAPTURAS,nome+'-3d-'+aba+'.png')});
       for(const f of await page.evaluate(auditar,{toque:!!opcoes.hasTouch}))falhas.push(`${nome} 3d ${aba}: ${f}`);
+    }
+    // As abas do 2D, com quadros e pastas à vista.
+    await page.goto(http.origin+'/estudio/#/p/medieval-runner/2d?arquivo='+encodeURIComponent(P+'2d/assets/fx/fogo.png'));await page.reload();
+    await page.locator('.prancha canvas').waitFor({state:'attached'});
+    if(await page.locator('[data-do=folders]').first().isVisible())await page.locator('[data-do=folders]').first().click();
+    for(const f of await page.evaluate(auditar,{toque:!!opcoes.hasTouch}))falhas.push(`${nome} 2d pastas: ${f}`);
+    if(!await page.locator('.abas').isVisible())await page.locator('[data-do=inspect]').first().click();
+    await page.locator('.prancha canvas').waitFor({state:'attached'});assert.ok(await page.locator('.palco2d').isVisible(),nome+': o palco 2D some com o inspetor aberto');
+    for(const aba of await page.locator('.abas button').evaluateAll(b=>b.map(x=>x.dataset.aba))){
+      await page.locator('[data-aba='+aba+']').click();await page.waitForTimeout(150);
+      if(process.env.UI_CAPTURAS)await page.screenshot({path:join(process.env.UI_CAPTURAS,nome+'-2d-'+aba+'.png')});
+      for(const f of await page.evaluate(auditar,{toque:!!opcoes.hasTouch}))falhas.push(`${nome} 2d ${aba}: ${f}`);
     }
     await c.close();
   }

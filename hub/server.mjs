@@ -28,6 +28,8 @@ const files = {
   '/estudio/ui.js': [join(estudio, 'ui.js'), 'text/javascript'],
   '/estudio/cena3d.js': [join(estudio, 'cena3d.js'), 'text/javascript'],
   '/estudio/paineis3d.js': [join(estudio, 'paineis3d.js'), 'text/javascript'],
+  '/estudio/midia.js': [join(estudio, 'midia.js'), 'text/javascript'],
+  '/estudio/bancada2d.js': [join(estudio, 'bancada2d.js'), 'text/javascript'],
   '/estudio/estilo.css': [join(estudio, 'estilo.css'), 'text/css'],
   '/kanban.js': [join(ui, 'kanban.js'), 'text/javascript'],
   '/kanban.css': [join(ui, 'kanban.css'), 'text/css'],
@@ -157,7 +159,7 @@ const server = createServer(async (request, response) => {
     // O # do endereço segue junto no redirecionamento, então links antigos como /#3d continuam valendo.
     if (method === 'GET' && ['/', '/estudio'].includes(url.pathname)) { response.writeHead(302, { Location: '/estudio/' + url.search }); return response.end(); }
     // paid diz se há chave para gerar imagem de verdade. A confirmação continua por pedido.
-    if (method === 'GET' && url.pathname === '/api/capabilities') return json(response, { editable: true, paid: estadoDoPainel().pronta });
+    if (method === 'GET' && url.pathname === '/api/capabilities') return json(response, { editable: true, paid: estadoDoPainel().pronta, acervo: library });
     if (method === 'GET' && url.pathname === '/api/v1/operations') return json(response, { items: operations.list() });
     if (method === 'GET' && url.pathname === '/api/v1/engines') return json(response, await engines.estado());
     if (method === 'GET' && url.pathname === '/api/v1/shell') return json(response, { projects: await activeProjects(), engines: await engines.estado() });

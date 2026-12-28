@@ -65,11 +65,15 @@ try {
   await page.waitForSelector('[data-do="project:medieval-runner"]');
   assert.equal(await page.innerText('h1'), 'Projetos');
   await click('area:medieval-runner:sprite');
-  await page.hover('.viewport img');
+  await page.hover('.palco2d canvas');
   await page.waitForFunction(() => document.querySelector('.stagefoot').textContent.includes('#'));
-  await click('plus');
+  const zoom = async () => parseInt(await el('zoom').innerText());
+  await click('zoom');
+  const ajustado = await zoom();
+  await click('minus');
+  assert.ok(Math.abs((await zoom()) - ajustado / 2) <= 1, `${ajustado} → ${await zoom()}`);
   await click('checker');
-  assert.equal(await el('zoom').innerText(), '200%');
+  assert.equal(await page.getAttribute('.palco2d', 'data-fundo'), 'escuro');
   await click('nav:library');
   await page.evaluate(() => { const l = document.querySelector('.files'); l.scrollTop = l.scrollHeight; });
   await page.waitForFunction(() => document.querySelector('.range').textContent.startsWith('Fim da lista'));

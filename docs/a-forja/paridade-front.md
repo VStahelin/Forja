@@ -44,14 +44,14 @@ Recomendo não trazer: o filtro Blur do 2D, a lista com todos os projetos mistur
 | Função da Forja antiga | Hoje | Onde fica no front novo | Observação | Final |
 | --- | --- | --- | --- | --- |
 | Lista de peças com miniatura, busca e contagem | Nativa | Coluna da esquerda |  | Mantida |
-| Pastas em árvore, abrir e fechar, busca abre os ramos | Parcial | Filtro Pasta da coluna | Existe o filtro de pasta, sem árvore nem contagem por pasta | A fazer |
+| Pastas em árvore, abrir e fechar, busca abre os ramos | Parcial | Filtro Pasta da coluna | Existe o filtro de pasta, sem árvore nem contagem por pasta | Feita |
 | Galeria da pasta com miniaturas | Parcial | Modo grade da coluna | Só há lista fora da Biblioteca | Feita |
 | Lista e modelo aberto se atualizam sozinhos quando o arquivo muda | Perdida | Toda a área | Hoje só com o botão de atualizar. O antigo conferia a cada 3 s | Feita |
 | Manter câmera, clipe, tempo e seleção quando o modelo é refeito | Só na tela antiga | Palco |  | Feita |
-| Situação da atualização e nova tentativa após falha | Parcial | Barra de cima | Há aviso de falha, sem situação permanente | A fazer |
+| Situação da atualização e nova tentativa após falha | Parcial | Barra de cima | Há aviso de falha, sem situação permanente | Feita |
 | Trocar entre BBModel e GLBs da mesma peça | Só na tela antiga | 3D, inspetor › Textura e versão | Hoje cada arquivo é um item separado | Feita |
 | Variantes de textura, com aviso das não geradas | Só na tela antiga | 3D, inspetor › Textura e versão |  | Feita |
-| Aviso de textura ausente, peça removida ou modelo ainda não gerado | Só na tela antiga | Palco |  | A fazer |
+| Aviso de textura ausente, peça removida ou modelo ainda não gerado | Só na tela antiga | Palco |  | Feita |
 | Órbita, zoom e mover com o botão direito | Nativa | Palco |  | Mantida |
 | Enquadrar | Nativa | Palco | Botão Recentrar | Mantida |
 | Capturar a imagem em PNG | Só na tela antiga | Barra do palco |  | Feita |
@@ -94,7 +94,7 @@ Recomendo não trazer: o filtro Blur do 2D, a lista com todos os projetos mistur
 | Metadados originais em JSON | Só na tela antiga | 3D, inspetor › Medidas |  | Feita |
 | Abrir por endereço em uma peça ou pasta | Nativa | Endereço |  | Mantida |
 | Endereço com vista, câmera, filtro, malha, variante e órbita | Só na tela antiga | Endereço | A captura do terminal continua usando a página de render por baixo | Feita |
-| Cenas montadas (sandboxes) do projeto | Só na tela antiga | 3D, inspetor › Gerar e exportar | São páginas do projeto, não a tela antiga. Viram atalho | A fazer |
+| Cenas montadas (sandboxes) do projeto | Só na tela antiga | 3D, inspetor › Gerar e exportar | São páginas do projeto, não a tela antiga. Viram atalho | Feita |
 | Etapas do gerador, verificação e exportação | Parcial | 3D, inspetor › Gerar e exportar | Existem na janela Comandos. Vão para o inspetor, com destino à vista. Aviso de edição manual é novo | Feita |
 
 ## 2D
@@ -102,26 +102,26 @@ Recomendo não trazer: o filtro Blur do 2D, a lista com todos os projetos mistur
 | Função da Forja antiga | Hoje | Onde fica no front novo | Observação | Final |
 | --- | --- | --- | --- | --- |
 | Lista com busca e contagem | Nativa | Coluna da esquerda |  | Mantida |
-| Pastas em árvore, abrir e recolher todas | Parcial | Filtro Pasta da coluna | Filtro sem árvore | A fazer |
-| Grade com três tamanhos de miniatura | Parcial | Modo grade da coluna | Só há lista. A régua de largura substitui os três tamanhos | A fazer |
-| Lista e imagem aberta se atualizam sozinhas | Perdida | Toda a área | Provado: peça nova em disco não apareceu em 9 s | A fazer |
-| Outros arquivos da mesma pasta no inspetor | Só na tela antiga | 2D, inspetor › Arquivo |  | A fazer |
-| Fundo quadriculado, escuro, claro e preto | Parcial | 2D, inspetor › Visual | Só quadriculado ou nada | A fazer |
-| Filtro Auto e Nítido | Só na tela antiga | 2D, inspetor › Visual |  | A fazer |
+| Pastas em árvore, abrir e recolher todas | Parcial | Filtro Pasta da coluna | Filtro sem árvore | Feita |
+| Grade com três tamanhos de miniatura | Parcial | Modo grade da coluna | Só há lista. A régua de largura substitui os três tamanhos | Feita |
+| Lista e imagem aberta se atualizam sozinhas | Perdida | Toda a área | Provado: peça nova em disco não apareceu em 9 s | Feita |
+| Outros arquivos da mesma pasta no inspetor | Só na tela antiga | 2D, inspetor › Arquivo |  | Feita |
+| Fundo quadriculado, escuro, claro e preto | Parcial | 2D, inspetor › Visual | Só quadriculado ou nada | Feita |
+| Filtro Auto e Nítido | Só na tela antiga | 2D, inspetor › Visual |  | Feita |
 | Filtro Blur | Só na tela antiga | Sugiro não trazer | Embaça a imagem de propósito, sem medir nada | Decisão do Vitor |
 | Zoom por botões | Nativa | Barra do palco |  | Mantida |
-| Zoom com régua, roda, valores de 10% a 800% e ajustar | Parcial | Barra do palco | Há só dobro, metade e ajustar | A fazer |
-| Arrastar a imagem e centralizar | Só na tela antiga | Palco |  | A fazer |
-| Duplo clique alterna 100% e ajustar | Só na tela antiga | Palco |  | A fazer |
-| Atalhos + − 0 F R B | Só na tela antiga | Palco | B alterna só Auto e Nítido se o Blur sair | A fazer |
+| Zoom com régua, roda, valores de 10% a 800% e ajustar | Parcial | Barra do palco | Há só dobro, metade e ajustar | Feita |
+| Arrastar a imagem e centralizar | Só na tela antiga | Palco |  | Feita |
+| Duplo clique alterna 100% e ajustar | Só na tela antiga | Palco |  | Feita |
+| Atalhos + − 0 F R B | Só na tela antiga | Palco | B alterna só Auto e Nítido se o Blur sair | Feita |
 | Dimensões, formato e tamanho | Nativa | 2D, inspetor › Arquivo |  | Mantida |
-| Copiar o caminho completo do disco | Parcial | 2D, inspetor › Arquivo | Copia o caminho dentro da biblioteca | A fazer |
-| Comando de terminal pronto para exportar | Só na tela antiga | 2D, inspetor › Gerar e exportar | Vira “copiar comando” | A fazer |
-| Lembrar seleção, zoom e fundo ao recarregar | Parcial | Toda a área | A seleção fica no endereço, o resto não | A fazer |
-| Cenas montadas (sandboxes) do projeto | Só na tela antiga | 2D, inspetor › Gerar e exportar |  | A fazer |
+| Copiar o caminho completo do disco | Parcial | 2D, inspetor › Arquivo | Copia o caminho dentro da biblioteca | Feita |
+| Comando de terminal pronto para exportar | Só na tela antiga | 2D, inspetor › Gerar e exportar | Vira “copiar comando” | Feita |
+| Lembrar seleção, zoom e fundo ao recarregar | Parcial | Toda a área | A seleção fica no endereço, o resto não | Feita |
+| Cenas montadas (sandboxes) do projeto | Só na tela antiga | 2D, inspetor › Gerar e exportar |  | Feita |
 | Foco e painéis | Nativa | Barra do palco |  | Mantida |
 | Abrir por endereço em uma peça | Nativa | Endereço |  | Mantida |
-| Verificar e exportar receita | Parcial | 2D, inspetor › Gerar e exportar | Na janela Comandos | A fazer |
+| Verificar e exportar receita | Parcial | 2D, inspetor › Gerar e exportar | Na janela Comandos | Feita |
 
 ## Biblioteca
 

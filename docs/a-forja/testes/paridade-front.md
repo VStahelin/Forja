@@ -185,3 +185,28 @@ Trocas de teste: o quadro embutido do 3D saiu de `bancadas.test.mjs` e virou `tr
 Falta no 3D: árvore de pastas, situação da atualização, aviso de textura ausente no palco e atalho para cenas montadas.
 
 Próximo passo: 2D nativo.
+
+## PAR-03 2D nativo, pastas em árvore e pendências do 3D
+
+Execução em 28/12/2026, no branch `front-unico`.
+
+| Comando | Esperado | Obtido |
+| --- | --- | --- |
+| `node --test hub/estudio/dois.test.mjs` | Zoom, roda no ponteiro, arrasto, fundos, filtro, atalhos, quadros, textura, exportar, folha da pasta, disco, vizinhos, árvore e atualização sozinha | 3 de 3 |
+| `node --test hub/estudio/tres.test.mjs` | Clique na linha toca e pausa, cenas montadas, peça sem modelo, textura ausente, peça apagada e queda da ligação | 7 de 7 |
+| `node --test hub/estudio/paridade.test.mjs` | Contraste, toque e sobra lateral, agora com árvore e quatro abas do 2D | passou |
+| `node --test hub/estudio/replica.test.mjs hub/estudio/bancadas.test.mjs hub/estudio/brilho.test.mjs hub/estudio/rolagem.test.mjs` | Sem regressão | passou |
+| `node hub/estudio/estudio.test.mjs` | Servidor só de leitura | passou |
+
+Falhas achadas e corrigidas:
+
+- Ajustar uma peça de 8 pixels passa de 800%, e o botão de ampliar encolhia a imagem. O limite agora sobe até o tamanho ajustado.
+- A árvore parava na sexta pasta do caminho. Agora usa a pasta real de cada arquivo.
+- Com uma pasta só no resultado da busca, a árvore sumia.
+- `rolagem` passou do tempo uma vez, com três suítes juntas. Sozinha passou.
+
+Trocas de teste: os dois casos do visualizador 2D embutido saíram de `bancadas.test.mjs`. O isolamento por projeto do quadro não existe mais, porque não há quadro. `dois.test.mjs` garante que não há `iframe` e cobre cada comando na tela nova.
+
+O filtro Blur continua fora da tela nova e aguarda resposta de Vitor.
+
+Próximo passo: Music nativa.

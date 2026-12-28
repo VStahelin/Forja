@@ -40,7 +40,7 @@ export function toolbar({page,edit,entry,btn}){
    (importRoot(entry)!==null&&entry?btn('lab:move','file','Mover ou renomear'):'')+
    btn('panel:fx','spark','FX')+btn('panel:animation','play','Rigs e animações')
  }
- if(engines[page])actions=btn('lab:job','gear','Comandos')+(page==='music'?btn('panel:audio','music','Mesa e partituras'):page==='sprite'?btn('panel:viewer','expand','Visualizador completo'):'')
+ if(engines[page])actions=btn('lab:job','gear','Comandos')+(page==='music'?btn('panel:audio','music','Mesa e partituras'):'')
  if(page==='image')actions=btn('panel:imagens','spark','Gerar imagem')
  if(!actions)return ''
  return `<div class="toolbar labrow">${actions}</div>`
@@ -114,12 +114,13 @@ const jobNames={
  '3d':[['init','Ativar 3D com peça'],['create','Nova peça'],['status','Consultar estado'],['model','Modelo'],['uv','UV'],['texture','Textura'],['animation','Animação'],['preview','Prévia'],['export','Exportar']],
  audio:[['novo','Nova partitura'],['tocar','Renderizar partitura']]
 }
-function jobDialog(ctx){
+// Com peça indicada, a janela já abre na etapa que falta.
+function jobDialog(ctx,peca){
  const engine=engines[ctx.page], owner=ctx.owner
  if(!engine)return
  const f=ctx.entry?.project===owner?ctx.entry:null
- const guess=f&&(engine==='3d'&&f.format==='bbmodel'?f.path.split('/').at(-2):engine==='2d'&&f.engine==='2d'?f.path.split('/assets/').at(-1).replace(/\.[^.]+$/,''):engine==='audio'?f.name.split(/[._]{2}|\./)[0]:'')||''
- const form=dialog(ctx,'Comandos · '+owner,`<label>Operação<select name="action">${ctx.options(jobNames[engine],guess?(engine==='3d'?'status':engine==='2d'?'check':'novo'):'')}</select></label><div id="jobOptions"></div><pre id="jobOutput"></pre>`,'Executar',
+ const guess=peca||f&&(engine==='3d'&&f.format==='bbmodel'?f.path.split('/').at(-2):engine==='2d'&&f.engine==='2d'?f.path.split('/assets/').at(-1).replace(/\.[^.]+$/,''):engine==='audio'?f.name.split(/[._]{2}|\./)[0]:'')||''
+ const form=dialog(ctx,peca?'Gerar '+peca:'Comandos · '+owner,`<label>Operação<select name="action">${ctx.options(jobNames[engine],peca?'model':guess?(engine==='3d'?'status':engine==='2d'?'check':'novo'):'')}</select></label><div id="jobOptions"></div><pre id="jobOutput"></pre>`,'Executar',
  async(data,form)=>{
   const out=form.querySelector('pre')
   out.textContent=''
@@ -188,7 +189,7 @@ function moveDialog(ctx){
 export function action(key,id,ctx){
  if(key==='project')return projectDialog(ctx,id)
  if(!ctx.edit)throw Error('Escolha um projeto ativo.')
- return ({import:importDialog,move:moveDialog,job:jobDialog})[key]?.(ctx)
+ return ({import:importDialog,move:moveDialog,job:jobDialog})[key]?.(ctx,id)
 }
 
 const embeddedStyles=`
@@ -234,19 +235,9 @@ function legacyRoot(target,key){
  shadow.innerHTML=`<link rel="stylesheet" href="/legacy/styles.css">${board?'<link rel="stylesheet" href="/legacy/kanban.css">':key==='imagens'?'<link rel="stylesheet" href="/legacy/images.css">':''}<style>${embeddedStyles}</style><div class="${board?'kb':key==='imagens'?'page im-page':'page'}"></div>`
  return shadow.querySelector('div')
 }
-// Quadros numerados de fumaça formam uma sequência.
-function sequenceOf(file,entries){
- const stem=f=>f.category==='Smokes'?f.path.match(/^(.*?)(\d{2,3})\.png$/i)?.[1]:undefined
- const mine=stem(file)
- if(!mine)return []
- const all=entries.filter(f=>stem(f)===mine).sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}))
- return all.length<=100?all:[]
-}
-export const isEffect=(file,entries)=>Boolean(file.preview==='tga'||file.columns||sequenceOf(file,entries).length>1)
 export async function mount(target,key,ctx){
  const {signal,owner}=ctx
  if(!ctx.edit)throw Error('Escolha um projeto ativo.')
- if(key==='viewer')return mountViewer(target,ctx)
  const root=legacyRoot(target,key)
  root.textContent='Carregando…'
  const svg=k=>ctx.icon(({sound:'music',grid:'library',previous:'back',refresh:'reset',repeat:'reset',comment:'file',folder:'projects'})[k]||k).replace('class="ico"','class="icon"')
@@ -301,49 +292,12 @@ export async function mount(target,key,ctx){
  const tools=await import('/legacy/media-tools.js')
  if(signal.aborted)return
  if(key==='fx')return tools.fxWorkbench(root,scoped,signal)
- if(key==='sheet'){
-  const file=ctx.entry,sequence=sequenceOf(file,ctx.entries)
-  root.innerHTML='<div class="preview"></div>'
-  await tools.attachEffectPreview(root.firstElementChild,file,sequence,signal)
- }
+
 }
-async function mountViewer(target,ctx){
- const engine=engines[ctx.page], project=ctx.owner
- const nonce=operationId()
- target.textContent='Iniciando visualizador de '+project+'…'
- const {origins}=await request('/api/workbench?'+new URLSearchParams({engine,project}),{signal:ctx.signal})
+// Endereço local do motor, usado só para abrir as cenas montadas de um projeto.
+export async function origem(engine){
+ const {origins}=await request('/api/workbench?'+new URLSearchParams({engine}))
  const url=new URL(origins[engine])
- if(url.protocol!=='http:'||url.hostname!=='127.0.0.1'||url.username||url.password)throw Error('Origem inválida do visualizador.')
- url.pathname=engine==='2d'?'/viewer/':'/'
- const base=`generated/projects/${project}/${engine}/assets/`,inside=ctx.entry?.project===project&&ctx.entry.path.startsWith(base)?ctx.entry.path.slice(base.length):''
- const model=inside.match(/^([^/]+)\/model\.bbmodel$/)
- const start=engine==='2d'?inside&&{asset:inside}:model?{asset:model[1]}:/\.glb$/i.test(inside)&&{glb:inside}
- url.search=new URLSearchParams({project,embed:1,studioNonce:nonce,studioOrigin:location.origin,...start})
- const frame=document.createElement('iframe')
- frame.title='Visualizador '+engine+' · '+project
- frame.hidden=true
- const status=document.createElement('p')
- const fail=text=>{
-  clearTimeout(timer)
-  const note=document.createElement('p'),again=document.createElement('button')
-  note.setAttribute('role','alert');note.textContent=text
-  again.textContent='Tentar de novo';again.onclick=()=>mountViewer(target,ctx).catch(error=>{if(!ctx.signal.aborted)fail(error.message)})
-  target.replaceChildren(note,again)
- }
- const timer=setTimeout(()=>fail('O visualizador não confirmou o projeto. Tente novamente.'),30000)
- ctx.signal.addEventListener('abort',()=>clearTimeout(timer),{once:true})
- window.addEventListener('message',event=>{
-  const msg=event.data
-  if(event.origin!==url.origin||event.source!==frame.contentWindow||msg?.nonce!==nonce||msg?.v!==1||msg?.project!==project)return
-  if(msg.type==='ready'){
-   frame.contentWindow.postMessage({type:'context',v:1,project,nonce},url.origin)
-  }else if(msg.type==='acknowledged'){
-   clearTimeout(timer)
-   frame.hidden=false
-   status.remove()
-  }else if(msg.type==='failed')fail(String(msg.error||'O visualizador não abriu este projeto.'))
- },{signal:ctx.signal})
- frame.src=url.href
- status.textContent='Confirmando projeto '+project+'…'
- target.replaceChildren(status,frame)
+ if(url.protocol!=='http:'||url.hostname!=='127.0.0.1'||url.username||url.password)throw Error('Origem inválida do gerador.')
+ return url
 }

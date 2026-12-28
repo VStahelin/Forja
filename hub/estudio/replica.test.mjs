@@ -108,13 +108,13 @@ test('UI-02 biblioteca: amostras localizáveis, importar, mover, baixar e prévi
   // Filtros combinados chegam ao mesmo arquivo sem busca por nome.
   await page.evaluate(()=>{location.hash='#/p/medieval-runner/biblioteca?origem=comuns&categoria=VFX&pasta=VFX%2Fpacote&formato=tga';});
   await page.waitForFunction(()=>document.querySelector('.counter')?.textContent==='1 arquivos'||document.querySelector('.counter')?.textContent==='1 arquivo');
-  await page.locator('#effect canvas').waitFor();
+  await page.locator('#imagem canvas').waitFor();
   assert.match(await page.innerText('.details'),/4 em 2 × 2/);
   await page.evaluate(()=>{location.hash='#/p/medieval-runner/biblioteca?origem=comuns&categoria=Smokes&pasta=Smokes%2Fleve';});
   await page.waitForFunction(()=>/f0[123]\.png/.test(document.querySelector('.details h2')?.textContent));
-  await page.locator('#effect canvas').waitFor();
+  await page.locator('#imagem canvas').waitFor();
   await page.evaluate(()=>{location.hash='#/p/medieval-runner/biblioteca?origem=comuns&categoria=Masks&pasta=Masks%2Fm';});
-  await page.faz('backdrop');assert.equal(await page.locator('.big').getAttribute('data-back'),'1');
+  await page.locator('.palco2d canvas').waitFor();await page.faz('backdrop');assert.equal(await page.locator('.palco2d').getAttribute('data-fundo'),'claro');
   await page.evaluate(()=>{location.hash='#/p/medieval-runner/biblioteca?origem=comuns&auxiliares=1&q=cena.tscn';});
   await page.getByText('Dependências').click();await page.getByText('res://x/fogo.png',{exact:true}).waitFor();
   // Importar no projeto: fica privado, não sobrescreve e pode mudar de lugar.

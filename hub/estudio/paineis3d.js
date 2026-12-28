@@ -1,5 +1,6 @@
 // Inspetor e barra de tempo da Forja 3D. A cena fica em cena3d.js.
 import { abrirCena, filhosDe, nomesDeTipo, tipoDe, visualPadrao, vistas } from './cena3d.js';
+import { cenasMontadas } from './bancada2d.js';
 import { h, bloco, botao, ficha, chave, escolha, segmentos, regua, campoNumero, numero, segundos, baixar, nomeDeArquivo } from './ui.js';
 
 export const abas3d = [['animacoes', 'Animações'], ['hierarquia', 'Hierarquia'], ['rig', 'Rig'], ['textura', 'Textura'], ['visual', 'Visual'], ['medidas', 'Medidas'], ['gerar', 'Gerar'], ['arquivo', 'Arquivo']];
@@ -11,20 +12,30 @@ const fps = (clipe) => clipe?.snapping || 24;
 
 // project.json do 3D: peças, variantes e filtro de textura de cada uma.
 const registros = new Map();
-export async function pecaDe(entry, entries, signal) {
+async function registroDe(projeto, entries) {
+  const arquivo = entries.find((e) => e.path === `generated/projects/${projeto}/3d/project.json`);
+  if (!arquivo) return null;
+  const versao = arquivo.path + arquivo.mtime;
+  if (!registros.has(versao)) registros.set(versao, fetch(arquivo.url).then((r) => r.json()).catch(() => { registros.delete(versao); return {}; }));
+  return (await registros.get(versao)).assets || {};
+}
+// Peças registradas que ainda não têm modelo gravado.
+export async function semModelo(projeto, entries) {
+  const raiz = `generated/projects/${projeto}/3d/assets/`, prontas = new Set(entries.filter((e) => e.kind === 'cube' && e.path.startsWith(raiz)).map((e) => e.path.slice(raiz.length).split('/')[0]));
+  return Object.keys((await registroDe(projeto, entries)) || {}).filter((id) => !prontas.has(id)).sort();
+}
+export async function pecaDe(entry, entries) {
   const raiz = `generated/projects/${entry.project}/3d/`;
   if (!entry.project || !entry.path.startsWith(raiz + 'assets/')) return null;
-  const id = entry.path.slice(raiz.length + 7).split('/')[0], arquivo = entries.find((e) => e.path === raiz + 'project.json');
-  if (!arquivo) return { id, raiz };
-  const versao = arquivo.path + arquivo.mtime;
-  if (!registros.has(versao)) registros.set(versao, fetch(arquivo.url, { signal }).then((r) => r.json()).catch(() => { registros.delete(versao); return {}; }));
-  const dados = (await registros.get(versao)).assets?.[id];
+  const id = entry.path.slice(raiz.length + 7).split('/')[0], pecas = await registroDe(entry.project, entries);
+  if (!pecas) return { id, raiz };
+  const dados = pecas[id];
   return { id, raiz, cadastrada: Boolean(dados), dados: dados || {} };
 }
 
 export async function montar3d({ alvo, tempo, abas, corpo, ctx, opcoes }) {
   const { entry, entries, signal } = ctx, completo = Boolean(corpo);
-  const peca = await pecaDe(entry, entries, signal);
+  const peca = await pecaDe(entry, entries);
   const variantes = eBB(entry) ? Object.entries(peca?.dados?.variants || {}).map(([id, v]) => ({ id, arquivo: entries.find((e) => e.path === peca.raiz + v.path) })) : [];
   if (!variantes.some((v) => v.id === opcoes.variante && v.arquivo)) opcoes.variante = '';
   const cena = await abrirCena(alvo);
@@ -102,7 +113,9 @@ export async function montar3d({ alvo, tempo, abas, corpo, ctx, opcoes }) {
         const q = busca.value.trim().toLocaleLowerCase();
         lista.replaceChildren(...dados.filter((c) => c.name.toLocaleLowerCase().includes(q)).map((c) => {
           const nome = c.name;
-          return h('div', { class: 'item', 'data-clipe': nome }, h('button', { type: 'button', class: 'mini', svg: ctx.icon('play'), 'aria-label': 'Tocar ' + nome, onclick: () => { if (clips.clip?.name === nome && clips.playing) return clips.pause(); if (clips.clip?.name !== nome) clips.select(nome); clips.play(); } }), botao(nome, () => { clips.select(nome); cena.tempo(); }, { class: 'nome' }), h('small', {}, segundos(c.length ?? c.duration) + ' s'));
+          // Um clique em qualquer parte da linha toca. Outro clique na mesma linha pausa.
+          const tocar = () => { if (clips.clip?.name === nome && clips.playing) return clips.pause(); if (clips.clip?.name !== nome) clips.select(nome); clips.play(); };
+          return h('div', { class: 'item', 'data-clipe': nome }, h('button', { type: 'button', class: 'mini', svg: ctx.icon('play'), 'aria-label': 'Tocar ' + nome, onclick: tocar }), botao(nome, tocar, { class: 'nome' }), h('small', {}, segundos(c.length ?? c.duration) + ' s'));
         }));
         if (!lista.childElementCount) lista.append(h('p', { class: 'nota' }, 'Nenhuma animação com esse nome.'));
         vivo.clipe();
@@ -112,7 +125,9 @@ export async function montar3d({ alvo, tempo, abas, corpo, ctx, opcoes }) {
           const atual = item.dataset.clipe === clips.clip?.name;
           item.classList.toggle('on', atual);
           item.querySelector('.nome').setAttribute('aria-pressed', String(atual));
-          item.querySelector('.mini').innerHTML = ctx.icon(atual && clips.playing ? 'pause' : 'play');
+          const mini = item.querySelector('.mini'), tocando = atual && clips.playing;
+          mini.innerHTML = ctx.icon(tocando ? 'pause' : 'play');
+          mini.setAttribute('aria-label', (tocando ? 'Pausar ' : 'Tocar ') + item.dataset.clipe);
         }
       };
       const posicao = campoNumero('Posição em segundos', clips.time, { passo: 0.05, min: 0, mudar: (v) => { clips.pause(); clips.seek(v); } });
@@ -491,7 +506,7 @@ function painelDeGeracao({ corpo, ctx, entry, entries, peca, signal, opcoes }) {
     bloco('Peça', ficha([['Identificador', peca.id], ['Receita', peca.dados.scripts || 'scripts/' + peca.id], ['Filtro', peca.dados.texture_filter === 'linear' ? 'Suave' : 'Pixel']]), acao('status', 'Verificar', null, { class: 'wide' })),
     bloco('Etapas da receita', h('div', { class: 'dois' }, etapas.map(([k, n]) => acao(k, n, null, { disabled: !receita(k), 'data-sem': receita(k) ? undefined : '', title: receita(k) ? 'Roda ' + receita(k).name : 'Esta peça não tem receita desta etapa' }))), acao('preview', 'Prévia', null, { class: 'wide' })),
     bloco('Exportar', formato, h('span', { class: 'nota' }, 'Destino'), caminho, acao('export', 'Exportar', () => ({ format: formato.querySelector('select').value }), { class: 'primary wide' })),
-    estado, saida,
+    estado, saida, cenasMontadas(ctx, '3d'),
   );
   const modelo = receita('model');
   if (modelo) fetch(modelo.url, { signal }).then((r) => r.text()).then((t) => {

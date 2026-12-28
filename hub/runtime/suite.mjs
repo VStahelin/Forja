@@ -11,7 +11,7 @@ const suites={
  'imagem-ui':['hub/imagem-ui.test.mjs'],
  audio:['hub/cli.mjs','audio','testar'],
  estudio:['hub/estudio/estudio.test.mjs'],
- front:['--test','--test-concurrency=1','hub/estudio/brilho.test.mjs','hub/estudio/rolagem.test.mjs','hub/estudio/replica.test.mjs','hub/estudio/bancadas.test.mjs','hub/estudio/tres.test.mjs','hub/estudio/midia.test.mjs','hub/estudio/quadro.test.mjs','hub/estudio/paridade.test.mjs'],
+ front:['--test','--test-concurrency=1','hub/estudio/brilho.test.mjs','hub/estudio/rolagem.test.mjs','hub/estudio/replica.test.mjs','hub/estudio/bancadas.test.mjs','hub/estudio/dois.test.mjs','hub/estudio/tres.test.mjs','hub/estudio/midia.test.mjs','hub/estudio/quadro.test.mjs','hub/estudio/paridade.test.mjs'],
  'gerador-2d':['hub/runtime/geradores.mjs','2d'],
  'gerador-3d':['hub/runtime/geradores.mjs','3d'],
  projetos:['--test','--test-concurrency=1','hub/ambiente.test.mjs','hub/projetos/projetos.test.mjs','hub/projetos/entradas.test.mjs'],

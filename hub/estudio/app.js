@@ -7,7 +7,7 @@ const $ = (q) => document.querySelector(q),
     );
 const demo = location.protocol === 'file:' || location.search === '?demo';
 const base = new URL('.', document.currentScript.src).href;
-let studio, registry=[], mode='Leitura', panel=''
+let studio, acervo='', registry=[], mode='Leitura', panel=''
 const activeProject = () => registry.find(item => item.projectId === project)
 const canEdit = () => Boolean(studio && project && activeProject()?.state!=='archived')
 // Projeto sem cadastro tem o ID como nome.
@@ -188,6 +188,7 @@ function addressOf() {
     put('variante', m.variante);
     put('visual', Object.entries(v).map(([k, x]) => k + '.' + (x === true ? 1 : x === false ? 0 : x)).join('~'));
   }
+  if (page === 'sprite' || page === 'image') put('aba', state.imagem?.aba);
   return `#/p/${project}/${slugs[page]}` + (q.size ? '?' + q : '');
 }
 function syncAddress(push) {
@@ -252,8 +253,9 @@ function openAddress(hash) {
   if (page === 'cube') state.modelo = modelFromAddress(q);
   if (state.id) opening = true;
   panel = studio ? q.get('painel') || '' : '';
-  // O visualizador antigo do 3D saiu: o endereço dele abre a peça na tela nova.
-  if (page === 'cube') panel = '';
+  if (['sprite', 'image'].includes(page)) Object.assign(imageOptions(), { aba: ['visual', 'quadros', 'gerar', 'arquivo'].find((x) => x === q.get('aba')) || '' });
+  // Os visualizadores antigos saíram: o endereço deles abre a peça na tela nova.
+  if (panel === 'viewer') panel = '';
   return true;
 }
 // Só passam valores conhecidos. Os nomes de vista e de câmera do visualizador anterior continuam valendo.
@@ -274,6 +276,8 @@ function modelFromAddress(q) {
     ...(orbit.length === 2 && orbit.every(Number.isFinite) && { orbita: orbit }),
   };
 }
+// Zoom, fundo, filtro e grade são de cada área e voltam depois de recarregar.
+const imageOptions = () => (state.imagem ??= get('visao.' + page, {}));
 function remember() {
   // A lista de arquivos guarda a própria posição enquanto rola.
   if (state && $('.scroll')) state.scroll = $('.scroll').scrollTop;
@@ -356,11 +360,24 @@ async function refreshQuietly() {
 let seenMark = null,
   version = '',
   late = false;
+let online = true;
+const liveText = () => (online ? 'Lista atualizada sozinha' : 'Sem contato com a Forja. Tentando de novo…');
+function connection(on) {
+  if (online === on) return;
+  online = on;
+  const el = $('.vivo');
+  if (el) {
+    el.textContent = liveText();
+    el.classList.toggle('off', !on);
+  }
+  toast(on ? 'A Forja voltou a responder.' : 'A Forja parou de responder.');
+}
 async function watchChanges() {
   clearTimeout(watchChanges.timer);
   try {
     if (studio && !busy && !failed && !document.hidden) {
       const r = await fetch('/api/v1/changes' + (seenMark ? '?desde=' + seenMark : '')).then((x) => (x.ok ? x.json() : Promise.reject()));
+      connection(true);
       if (version && r.version !== version) offerReload();
       version ||= r.version;
       const first = !seenMark;
@@ -370,7 +387,9 @@ async function watchChanges() {
       else if (r.changed.length || r.removed.length) applyChanges(r);
       else if (late) applyChanges({ changed: [], removed: [] });
     }
-  } catch {}
+  } catch {
+    connection(false);
+  }
   watchChanges.timer = setTimeout(watchChanges, 2000);
 }
 function applyChanges({ changed, removed }) {
@@ -387,6 +406,7 @@ function applyChanges({ changed, removed }) {
       moved ||= mine(f);
       open ||= f.path === chosen?.path;
     } else if (gone(f.path)) {
+      if (f.path === chosen?.path && state.picked) toast(`“${nameOf(f)}” saiu da biblioteca.`);
       moved ||= mine(f);
       open ||= f.path === chosen?.path;
     } else next.push(f);
@@ -440,6 +460,7 @@ async function load(preferred) {
     if(!demo){
       const caps=await fetch('/api/capabilities').then(r=>r.ok?r.json():{}).catch(()=>({}))
       if(caps.editable===true){
+        acervo=caps.acervo||''
         studio=await import(base+'operacoes.js')
         registry=await studio.projects()
         mode='Biblioteca local'
@@ -558,12 +579,62 @@ function matches(str) {
     .every((t) => value.includes(t));
 }
 // Pacote do comum, ou pasta da peça no projeto.
-let folders = [];
+let folders = [],
+  tally = new Map();
 function folderOf(f) {
   const segments = f.path.split('/').slice(0, -1);
   return segments.slice(0, f.project ? 6 : 2).join('/');
 }
+const dirOf = (f) => f.path.slice(0, f.path.lastIndexOf('/'));
 const folderName = (path) => path.split('/').slice(path.startsWith('generated/') ? 3 : 0).filter((s) => s !== 'assets').join(' / ');
+// Pastas em árvore. Um degrau que só tem uma pasta dentro aparece junto dela.
+const hasTree = () => tally.size > 1 || (tally.size === 1 && Boolean(state.q || state.folder));
+function tree() {
+  if (!get('pastas.' + page, false) || !hasTree()) return '';
+  const root = { sub: new Map(), count: 0 }, skip = (path) => (path.startsWith('generated/') ? 3 : 0);
+  for (const path of tally.keys()) {
+    const parts = path.split('/');
+    let node = root;
+    root.count += tally.get(path);
+    for (let i = skip(path); i < parts.length; i++) {
+      if (!node.sub.has(parts[i])) node.sub.set(parts[i], { sub: new Map(), count: 0, path: parts.slice(0, i + 1).join('/'), name: parts[i] });
+      node = node.sub.get(parts[i]);
+      node.count += tally.get(path);
+    }
+  }
+  // A busca abre os ramos para mostrar onde estão os resultados.
+  if (state.q && state.searched !== state.q) state.closed = new Set();
+  state.searched = state.q;
+  const closed = state.closed || new Set();
+  branches = [];
+  const draw = (node, level) =>
+    [...node.sub.values()]
+      .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { numeric: true }))
+      .map((n) => {
+        let name = n.name;
+        while (n.sub.size === 1 && n.count === [...n.sub.values()][0].count) {
+          n = [...n.sub.values()][0];
+          name = name === 'assets' ? n.name : name + ' / ' + n.name;
+        }
+        const open = !closed.has(n.path), kids = n.sub.size > 0;
+        if (kids) branches.push(n.path);
+        return `<li><div class="ramo${state.folder === n.path ? ' on' : ''}" style="--nivel:${level}">${kids ? `<button type="button" data-do="${html('branch:' + n.path)}" class="dobra" aria-expanded="${open}" aria-label="${html((open ? 'Recolher ' : 'Abrir ') + name)}">${icon(open ? 'down' : 'next')}</button>` : '<i></i>'}<button type="button" data-do="${html('folder:' + n.path)}" aria-pressed="${state.folder === n.path}" title="${html(n.path)}"><span>${html(name)}</span><small>${num(n.count)}</small></button></div>${kids && open ? `<ul>${draw(n, level + 1)}</ul>` : ''}</li>`;
+      })
+      .join('');
+  let body = draw(root, 0);
+  if (!state.closed) {
+    // Acervo grande começa recolhido.
+    state.closed = closed;
+    if (branches.length > 15) {
+      for (const p of branches) closed.add(p);
+      branches = [];
+      body = draw(root, 0);
+    }
+  }
+  const all = branches.length && branches.every((p) => closed.has(p));
+  return `<nav class="arvore" aria-label="Pastas"><div class="linha"><button type="button" data-do="folder:" aria-pressed="${!state.folder}"><span>Todas as pastas</span><small>${num(root.count)}</small></button>${branches.length ? btn('branches', all ? 'plus' : 'minus', '', all ? 'Abrir todas as pastas' : 'Recolher todas as pastas') : ''}</div><ul>${body}</ul></nav>`;
+}
+let branches = [];
 function filtered() {
   const scoped = entries.filter(
     (f) =>
@@ -578,8 +649,12 @@ function filtered() {
   if (!categories.includes(state.category)) state.category = '';
   const typed = scoped.filter((f) => !state.category || f.category === state.category);
   folders = [...new Set(typed.map(folderOf))].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
-  if (!folders.includes(state.folder)) state.folder = '';
-  const result = typed.filter((f) => !state.folder || folderOf(f) === state.folder);
+  // Uma pasta da árvore vale também para tudo o que está dentro dela.
+  const inside = (path) => path === state.folder || path.startsWith(state.folder + '/');
+  tally = new Map();
+  for (const f of typed) tally.set(dirOf(f), (tally.get(dirOf(f)) || 0) + 1);
+  if (![...tally.keys()].some(inside)) state.folder = '';
+  const result = typed.filter((f) => !state.folder || inside(dirOf(f)));
   const formats = [...new Set(result.map((f) => f.format))].sort();
   if (!formats.includes(state.format)) state.format = '';
   items = result.filter((f) => !state.format || f.format === state.format);
@@ -868,6 +943,7 @@ function draw() {
    state.source,
  )}</select>
  ${btn('filters', 'filter', 'Filtros', 'Filtros e ordem', more || state.format || state.category || state.folder || state.aux ? 'on' : '')}
+ ${hasTree() ? btn('folders', 'projects', '', 'Pastas', get('pastas.' + page, false) ? 'on' : '') : ''}
  ${btn('starOnly', 'star', '', 'Só favoritos', state.star ? 'on' : '')}
  <span class="spacer"></span><small class="counter" role="status">${num(items.length)} arquivos</small>
  ${btn('grid', 'library', '', 'Grade', !state.list ? 'on' : '') + btn('list', 'list', '', 'Lista', state.list ? 'on' : '')}
@@ -877,7 +953,7 @@ function draw() {
    more
      ? `<div class="toolbar filters"><select id="format" aria-label="Formato">${options([['', 'Todos os formatos'], ...formats.map((x) => [x, x.toUpperCase()])], state.format)}</select>
  ${categories.length ? `<select id="category" aria-label="Categoria">${options([['', 'Todas as categorias'], ...categories.map((x) => [x, x])], state.category)}</select>` : ''}
- ${folders.length > 1 ? `<select id="folder" aria-label="Pasta">${options([['', 'Todas as pastas'], ...folders.map((x) => [x, folderName(x)])], state.folder)}</select>` : ''}
+ ${folders.length > 1 ? `<select id="folder" aria-label="Pasta">${options([['', 'Todas as pastas'], ...[...new Set([...folders, state.folder])].filter(Boolean).map((x) => [x, folderName(x)])], state.folder)}</select>` : ''}
  <select id="sort" aria-label="Ordenar">${options(
    [
      ['recent', 'Recentes'],
@@ -896,7 +972,7 @@ function draw() {
     (studio ? studio.toolbar(bindings()):'')+
     (chosen
       ? `<div class="panes ${lib ? 'lib' : 'editor'} ${hidden ? 'noins' : ''} ${opening ? 'opening' : ''}">
- <section class="collection" aria-label="Arquivos">${filesSlot()}
+ <section class="collection" aria-label="Arquivos">${tree()}${filesSlot()}
  <div class="pager"><span class="range">${num(items.length)} arquivos</span>${btn('thumbs', 'reset', 'Tentar prévias de novo')}</div></section>
  ${lib ? '' : `<div class="divisor" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largura da lista" title="Arraste para mudar a largura. Dois cliques voltam ao padrão"></div>` + stage(chosen)}${!hidden ? inspector(chosen, lib) : ''}</div>`
       : empty(
@@ -905,11 +981,20 @@ function draw() {
           btn('clear', 'reset', 'Limpar filtros') + btn('common', 'layers', 'Ver comuns'),
         )) +
     footer();
+  if (page === 'cube' && studio) pendingModels();
   if (!chosen) return dropList();
   $('[data-do=thumbs]').hidden = true;
   if (!lib) mountDivider();
   mountList();
   attachPreview(chosen, controller.signal);
+}
+async function pendingModels() {
+  const { signal } = controller, { semModelo } = await import(base + 'paineis3d.js'), ids = await semModelo(project, entries);
+  if (signal.aborted || !ids.length) return;
+  const note = document.createElement('details');
+  note.className = 'semModelo';
+  note.innerHTML = `<summary>${num(ids.length)} ${ids.length === 1 ? 'peça ainda sem modelo' : 'peças ainda sem modelo'}</summary><p class="nota">Estão no registro do projeto, mas falta gerar. Abra uma para rodar a etapa Modelo.</p>${ids.map((id) => btn('lab:job:' + id, 'cube', id, 'Gerar ' + id, 'wide')).join('')}`;
+  ($('.collection') || $('#main .empty'))?.append(note);
 }
 const cellSize = () => get('miniatura.' + page, 'm');
 const filesSlot = () => `<div class="files ${state.list ? 'rows' : 'tiles cel-' + cellSize()}"></div>`;
@@ -949,7 +1034,7 @@ function empty(title, copy, actions = '') {
   return `<div class="empty">${icon('search')}<h2>${html(title)}</h2><p>${html(copy)}</p><div>${actions}</div></div>`;
 }
 function footer() {
-  if(studio)return `<footer><i></i>Destino · ${html(project&&page!=='projects'?displayName(project):'escolha um projeto')}<span class="spacer"></span>${html(mode)}</footer>`
+  if(studio)return `<footer><i></i>Destino · ${html(project&&page!=='projects'?displayName(project):'escolha um projeto')}<span class="vivo ${online?'':'off'}" role="status">${liveText()}</span><span class="spacer"></span>${html(mode)}</footer>`
   return `<footer><i></i>${demo ? 'Exemplos fictícios' : 'Acervo local'}<span> / </span>${html(project)}<span class="spacer"></span>${page === 'board' ? 'Rascunho neste navegador' : 'Consulta'} · ${demo ? 'Sem serviços' : 'Sem escrita no acervo'}</footer>`;
 }
 function nameOf(f) {
@@ -974,9 +1059,9 @@ function tile(f) {
  <div class="thumb">${poster(f)}${starred.has(keyFor(f)) ? starMark : ''}</div>
  <div class="caption"><strong>${html(nameOf(f))}</strong><small>${!f.project ? 'Comum · ' : ''}${html(f.format.toUpperCase())} · ${size(f.size)}</small></div></button>`;
 }
-const effect = (f) => Boolean(studio?.isEffect(f, entries));
+const isPicture = (f) => f.preview === 'image' || f.preview === 'tga';
 function preview(f) {
-  if (effect(f)) return '<div id="effect"></div>';
+  if (!demo && isPicture(f)) return '<div id="imagem"></div>';
   if (!demo && f.kind === 'cube')
     return '<div id="model"></div>';
   if (f.kind === 'music')
@@ -985,34 +1070,32 @@ function preview(f) {
 }
 function stage(f) {
   return `<section class="stage"><div class="toolbar">${btn('return', 'back', '', 'Voltar à lista', 'mobile')}${icon(page)}<strong>${html(nameOf(f))}</strong><span class="spacer"></span>
- ${['sprite', 'image'].includes(page) ? btn('minus', 'minus', '', 'Reduzir') + btn('zoom', '', Math.round(state.zoom * 100) + '%', 'Ajustar à janela') + btn('plus', 'plus', '', 'Ampliar') + btn('checker', 'sprite', '', 'Grade de transparência', state.grid ? 'on' : '') : ''}
+ ${['sprite', 'image'].includes(page) ? btn('minus', 'minus', '', 'Reduzir') + btn('zoom', '', '100%', 'Ajustar à janela') + btn('plus', 'plus', '', 'Ampliar') + btn('checker', 'sprite', '', 'Trocar o fundo') : ''}
  ${page === 'cube' && !demo ? btn('frame3d', 'alvo', '', 'Enquadrar o modelo') + btn('shot3d', 'camera', '', 'Baixar imagem do modelo') : ''}${btn('expand', 'expand', '', 'Alternar foco')}</div>
  <div class="viewport ${state.grid ? 'checker' : ''}" style="--zoom:${state.zoom}">${preview(f)}</div>
- <div class="stagefoot">${demo ? 'Ilustração de exemplo' : { cube: 'Arraste para orbitar · Roda para aproximar', music: 'Reprodução local · Selecione uma posição na onda', sprite: 'Passe o ponteiro para medir o pixel', image: 'Galeria local' }[page]}</div></section>`;
+ <div class="stagefoot">${demo ? 'Ilustração de exemplo' : { cube: 'Arraste para orbitar · Roda para aproximar', music: 'Reprodução local · Selecione uma posição na onda', sprite: '', image: '' }[page]}</div></section>`;
 }
 function inspector(f, lib) {
   const field = (k, v) => `<dt>${k}</dt><dd>${html(v)}</dd>`;
   return `<section class="inspect"><div class="toolbar"><b>Inspetor</b><span class="spacer"></span>${btn('favorite', 'star', '', 'Favoritar', starred.has(keyFor(f)) ? 'on' : '')}${btn('hide', 'close', '', 'Fechar inspetor')}</div>
  ${lib ? `<div class="big">${preview(f)}</div>` : ''}
- ${lib && f.kind === 'cube' && !demo ? '<div class="stagefoot" id="miniTempo"></div>' : ''}
- ${page === 'cube' && !demo ? '<div class="abas" role="tablist" aria-label="Partes do inspetor"></div><div class="details painel" role="tabpanel"></div>' : ''}
+ ${lib && (f.kind === 'cube' || isPicture(f)) && !demo ? '<div class="stagefoot" id="miniTempo"></div>' : ''}
+ ${['cube', 'sprite', 'image'].includes(page) && !demo ? '<div class="abas" role="tablist" aria-label="Partes do inspetor"></div><div class="details painel" role="tabpanel"></div>' : ''}
  <div class="details" id="ficha"><h2>${html(nameOf(f))}</h2><div class="sub">${html(labels[f.kind])} · ${pretty(f.project)}</div>
- ${f.preview === 'image' && !effect(f) ? `<div class="actions">${f.category === 'Masks' ? btn('backdrop', 'layers', 'Alternar fundo') : btn('repeat', 'grid', 'Repetir textura')}</div>` : ''}
+ ${lib && isPicture(f) && !demo ? `<div class="actions">${btn('backdrop', 'layers', 'Trocar fundo')}${btn('repeat', 'reset', 'Repetir textura')}</div>` : ''}
  ${lib && f.kind !== 'file' ? btn('open', 'arrow', 'Abrir em ' + nav[f.kind], undefined, 'primary wide') : ''}
  <h3>Propriedades</h3><dl>${field('Formato', f.format.toUpperCase())}${field('Tamanho', size(f.size))}${field('Origem', pretty(f.project))}${field('Alterado em', new Date(f.mtime).toLocaleDateString('pt-BR'))}</dl>
  <div id="meta"></div><h3>Caminho</h3><code>${html(f.path)}</code>
- <div class="actions">${btn('copy', 'file', 'Copiar caminho')}${demo ? '' : `<a class="btn" download href="${html(f.url)}?download=1">Baixar</a>`}</div>
+ <div class="actions">${btn('copy', 'file', 'Copiar caminho')}${acervo ? btn('copyDisk', 'file', 'Copiar caminho do disco') : ''}${demo ? '' : `<a class="btn" download href="${html(f.url)}?download=1">Baixar</a>`}</div>
  ${related(f)}
  ${!lib ? btn('locate', 'library', 'Ver na Biblioteca') : ''}
  </div></section>`;
 }
 async function attachPreview(f, signal) {
   if (demo) return;
-  const target = $('#effect');
-  if (target)
-    studio.mount(target, 'sheet', bindings()).catch(() => {
-      if (!signal.aborted) target.textContent = 'Prévia do efeito indisponível.';
-    });
+  const picture = $('#imagem');
+  viewer2d = null;
+  if (picture) mountPicture(picture, f, signal);
   if (f.kind === 'music') drawWave(f, signal);
   const model = $('#model');
   if (model) mountModel(model, f, signal);
@@ -1048,6 +1131,35 @@ async function attachPreview(f, signal) {
   }
 }
 // A cena continua viva entre um desenho e outro da tela. Aqui só entram as opções desta área.
+let viewer2d;
+async function mountPicture(target, f, signal) {
+  const lib = page === 'library', { montar2d } = await import(base + 'bancada2d.js');
+  if (signal.aborted) return;
+  const opcoes = lib ? (state.imagem ??= { fundo: 'escuro' }) : imageOptions();
+  const viewer = await montar2d({
+    alvo: target, pe: lib ? $('#miniTempo') : $('.stagefoot'), barra: lib ? null : $('.stage .toolbar'), abas: $('.abas'), corpo: lib ? null : $('.painel'), opcoes,
+    ctx: {
+      entry: f, entries, signal, icon, toast, owner: project, nome: nameOf(f), edit: canEdit(), arquivo: $('#ficha'), record, gerador: Boolean(studio) && page === 'sprite',
+      guardar: () => {
+        if (lib) return;
+        const { zoom, fundo, filtro, repetir, grade, passo, ciclo } = opcoes;
+        save('visao.' + page, { zoom, fundo, filtro, repetir, grade, passo, ciclo });
+        syncAddress(false);
+      },
+      copiar: copyText, reler: refreshQuietly, comando: (command) => studio.command(command, watchOperations), origem: (engine) => studio.origem(engine),
+    },
+  });
+  if (!signal.aborted) viewer2d = viewer;
+}
+async function copyText(text, note = 'Copiado') {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(note);
+  } catch {
+    openDialog('Copiar', '<input readonly aria-label="Texto para copiar" value="' + html(text) + '">');
+    $('#modal input').select();
+  }
+}
 let viewer3d;
 async function mountModel(target, f, signal) {
   viewer3d = null;
@@ -1065,6 +1177,7 @@ async function mountModel(target, f, signal) {
         abrirArquivo: (file) => change('cube', project, file),
         reler: refreshQuietly,
         comando: (command) => studio.command(command, watchOperations),
+        origem: (engine) => studio.origem(engine),
         confirmar,
       },
     });
@@ -1088,7 +1201,12 @@ function confirmar(title, text, yes) {
   });
 }
 function related(f) {
-  if (demo || f.kind !== 'music' || !f.project) return '';
+  if (demo || !f.project) return '';
+  if (page === 'sprite') {
+    const at = f.path.lastIndexOf('/') + 1, same = entries.filter((g) => g !== f && g.kind !== 'cube' && g.path.startsWith(f.path.slice(0, at)) && !g.path.includes('/', at));
+    return same.length ? `<details class="vizinhos" open><summary>Outros arquivos da pasta (${num(same.length)})</summary>${same.slice(0, 60).map((g) => (g.kind === 'sprite' ? btn('peer:' + g.index, 'sprite', g.name, g.name, 'wide track') : `<a class="btn wide track" target="_blank" rel="noopener" href="${html(g.url)}">${html(g.name)}</a>`)).join('')}${same.length > 60 ? `<p class="nota">E mais ${num(same.length - 60)}. Use a busca para ver todos.</p>` : ''}</details>` : '';
+  }
+  if (f.kind !== 'music') return '';
   const folder = f.path.slice(0, f.path.lastIndexOf('/') + 1);
   const peers = entries.filter((g) => g !== f && g.path.startsWith(folder) && g.kind === 'music');
   return peers.length
@@ -1308,31 +1426,20 @@ document.addEventListener('click', async (e) => {
   }
   if (a === 'open' || a === 'locate')
     return change(a === 'open' ? viewOf(chosen) : 'library', project, chosen);
-  if (a === 'copy') {
-    try {
-      await navigator.clipboard.writeText(chosen.path);
-      toast('Caminho copiado');
-    } catch {
-      openDialog('Copiar caminho', '<input readonly value="' + html(chosen.path) + '">');
-    }
-    return;
-  }
+  if (a === 'peer') return pick(entries[Number(v)]);
+  if (a === 'copy') return copyText(chosen.path, 'Caminho copiado');
+  if (a === 'copyDisk') return copyText(acervo.includes('\\') ? (acervo + '/' + chosen.path).replaceAll('/', '\\') : acervo + '/' + chosen.path, 'Caminho do disco copiado');
   if (a === 'repeat' || a === 'backdrop') {
-    const box = $('.big') || $('.viewport'),
-      image = box?.querySelector('img');
-    if (!image) return;
-    if (a === 'repeat') {
-      const on = box.classList.toggle('repeat');
-      box.style.backgroundImage = on ? `url("${image.src}")` : '';
-      el.classList.toggle('on', on);
-      el.setAttribute('aria-pressed', on);
-    } else box.dataset.back = (Number(box.dataset.back || 0) + 1) % 3;
+    if (a === 'repeat') el.setAttribute('aria-pressed', String(Boolean(viewer2d?.repetir())));
+    else viewer2d?.fundo();
     return;
   }
   if (a === 'expand') {
     document.body.classList.toggle('focus');
     return;
   }
+  if (viewer2d && ['minus', 'plus', 'zoom', 'checker'].includes(a)) return viewer2d[{ minus: 'menos', plus: 'mais', zoom: 'ajustar', checker: 'fundo' }[a]]();
+  // Na demonstração a imagem é um desenho fixo.
   if (a === 'minus' || a === 'plus' || a === 'zoom' || a === 'checker') {
     if (a === 'checker') state.grid = !state.grid;
     else state.zoom = a === 'zoom' ? 1 : Math.max(0.25, Math.min(8, state.zoom * (a === 'plus' ? 2 : 0.5)));
@@ -1347,6 +1454,24 @@ document.addEventListener('click', async (e) => {
     context();
     if (a === 'common') state.source = 'common';
     return render();
+  }
+  if (a === 'folders') save('pastas.' + page, !get('pastas.' + page, false));
+  if (a === 'branch' || a === 'branches') {
+    const path = el.dataset.do.slice(7), closed = state.closed;
+    if (a === 'branches') state.closed = new Set(branches.every((p) => closed.has(p)) ? [] : branches);
+    else if (!closed.delete(path)) closed.add(path);
+    // Só a árvore muda: o palco continua como está.
+    const nav = $('.arvore'), top = nav.scrollTop;
+    nav.outerHTML = tree();
+    $('.arvore').scrollTop = top;
+    return document.querySelector(a === 'branches' ? '[data-do=branches]' : '[data-do="' + CSS.escape(el.dataset.do) + '"]')?.focus({ preventScroll: true });
+  }
+  if (a === 'folder') {
+    const path = el.dataset.do.slice(7);
+    state.folder = state.folder === path ? '' : path;
+    state.picked = false;
+    state.id = '';
+    opening = false;
   }
   if (a === 'filters') more = !more;
   if (a === 'inspect') {
@@ -1439,6 +1564,7 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     $('#search')?.focus();
   }
+  if (viewer2d && ['sprite', 'image'].includes(page) && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.key === ' ' && e.target.closest('button,summary,a')) && viewer2d.tecla(e)) return e.preventDefault();
   if (e.key === ' ' && viewer3d && page === 'cube' && !e.target.closest('button,summary,a')) {
     e.preventDefault();
     viewer3d.alternar();
@@ -1536,27 +1662,3 @@ async function drawWave(f, signal) {
     if (!signal.aborted) box.textContent = 'Forma de onda indisponível. Use o player.';
   }
 }
-document.addEventListener('pointermove', (e) => {
-  if (!e.target.matches('.viewport img') || page !== 'sprite') return;
-  const img = e.target,
-    w = img.naturalWidth,
-    h = img.naturalHeight;
-  if (!w || !h) return;
-  const scale = Math.min(img.clientWidth / w, img.clientHeight / h);
-  const x = Math.floor((e.offsetX - (img.clientWidth - w * scale) / 2) / scale);
-  const y = Math.floor((e.offsetY - (img.clientHeight - h * scale) / 2) / scale);
-  const info = $('.stagefoot');
-  if (x < 0 || x >= w || y < 0 || y >= h) {
-    info.textContent = w + ' × ' + h + ' px';
-    return;
-  }
-  const ctx = (img.probe ??= document
-    .createElement('canvas')
-    .getContext('2d', { willReadFrequently: true }));
-  ctx.clearRect(0, 0, 1, 1);
-  ctx.drawImage(img, x, y, 1, 1, 0, 0, 1, 1);
-  const color = Array.from(ctx.getImageData(0, 0, 1, 1).data, (v) => v.toString(16).padStart(2, '0')).join(
-    '',
-  );
-  info.textContent = `X ${x}   Y ${y}   ·   #${color.toUpperCase()}   ·   ${w} × ${h} px`;
-});
