@@ -6275,6 +6275,83 @@
       },
       "default_variant": "default",
       "texture_filter": "nearest"
+    },
+    "prop_run_pocao_casca_quente_01": {
+      "name": "prop_run_pocao_casca_quente_01",
+      "model": "assets/prop_run_pocao_casca_quente_01/model.bbmodel",
+      "scripts": "scripts/prop_run_pocao_casca_quente_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_pocao_casca_quente_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_pocao_pe_de_pedra_01": {
+      "name": "prop_run_pocao_pe_de_pedra_01",
+      "model": "assets/prop_run_pocao_pe_de_pedra_01/model.bbmodel",
+      "scripts": "scripts/prop_run_pocao_pe_de_pedra_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_pocao_pe_de_pedra_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_pocao_sangue_grosso_01": {
+      "name": "prop_run_pocao_sangue_grosso_01",
+      "model": "assets/prop_run_pocao_sangue_grosso_01/model.bbmodel",
+      "scripts": "scripts/prop_run_pocao_sangue_grosso_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_pocao_sangue_grosso_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_pocao_folego_de_raposa_01": {
+      "name": "prop_run_pocao_folego_de_raposa_01",
+      "model": "assets/prop_run_pocao_folego_de_raposa_01/model.bbmodel",
+      "scripts": "scripts/prop_run_pocao_folego_de_raposa_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_pocao_folego_de_raposa_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_pocao_tinta_da_cobranca_01": {
+      "name": "prop_run_pocao_tinta_da_cobranca_01",
+      "model": "assets/prop_run_pocao_tinta_da_cobranca_01/model.bbmodel",
+      "scripts": "scripts/prop_run_pocao_tinta_da_cobranca_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_pocao_tinta_da_cobranca_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_pocao_sonifero_01": {
+      "name": "prop_run_pocao_sonifero_01",
+      "model": "assets/prop_run_pocao_sonifero_01/model.bbmodel",
+      "scripts": "scripts/prop_run_pocao_sonifero_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_pocao_sonifero_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_pocao_lua_01": {
+      "name": "prop_run_pocao_lua_01",
+      "model": "assets/prop_run_pocao_lua_01/model.bbmodel",
+      "scripts": "scripts/prop_run_pocao_lua_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_pocao_lua_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }
