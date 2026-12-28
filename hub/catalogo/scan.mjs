@@ -25,7 +25,27 @@ function kind(path,ext){
  if(/^(tscn|tres|gdshader|anim)$/.test(ext))return 'fx';
  return 'other';
 }
-function metadata(buffer,ext){
+// Quem já foi medido por esta versão não é aberto de novo.
+const medida=2,mediveis=/^(ogg|jpe?g|tga)$/;
+function metadata(buffer,ext,fim=buffer){
+ if(ext==='ogg'){
+   // Taxa no primeiro pacote e posição da última página.
+   const vorbis=buffer.subarray(0,200).indexOf('\x01vorbis','latin1'),opus=buffer.subarray(0,200).indexOf('OpusHead','latin1');
+   const rate=vorbis>0?buffer.readUInt32LE(vorbis+12):opus>0?48000:0,page=fim.lastIndexOf('OggS','latin1');
+   if(!rate||page<0||page+14>fim.length)return {};
+   const last=Number(fim.readBigInt64LE(page+6))-(opus>0?buffer.readUInt16LE(opus+10):0);
+   return last>0?{duration:last/rate}:{};
+ }
+ if(ext==='tga'&&buffer.length>=18){
+   const wide=buffer.readUInt16LE(12),high=buffer.readUInt16LE(14);
+   return wide&&high?{dimensions:[wide,high]}:{};
+ }
+ if(/^jpe?g$/.test(ext)&&buffer.length>4&&buffer.readUInt16BE(0)===0xffd8){
+   for(let i=2;i+9<buffer.length&&buffer[i]===0xff;i+=2+buffer.readUInt16BE(i+2)){
+     const mark=buffer[i+1];
+     if(mark>=0xc0&&mark<=0xcf&&![0xc4,0xc8,0xcc].includes(mark))return {dimensions:[buffer.readUInt16BE(i+7),buffer.readUInt16BE(i+5)]};
+   }
+ }
  if(ext==='png'&&buffer.length>=24&&buffer.toString('ascii',1,4)==='PNG'){
    return {dimensions:[buffer.readUInt32BE(16),buffer.readUInt32BE(20)]};
  }
@@ -47,7 +67,7 @@ async function inspect(entry,prior,verify){
  if(!before.isFile())throw error('LIBRARY_UNAVAILABLE');
  const signature=stamp(before);
  const json=['json','gltf'].includes(format(entry.path))&&before.size<=metadataLimit;
- if(!verify&&!json&&prior?.stamp===signature){
+ if(!verify&&!json&&prior?.stamp===signature&&(prior.medida===medida||!mediveis.test(format(entry.path)))){
    const {role,...reused}=prior;
    entry.file=reused;
    return;
@@ -55,7 +75,7 @@ async function inspect(entry,prior,verify){
  const handle=await open(entry.full,'r');
  try {
   if(stamp(await handle.stat())!==signature)throw error('LIBRARY_UNAVAILABLE');
-  let head=Buffer.alloc(0),digest;
+  let head=Buffer.alloc(0),tail,digest;
   if(before.size<=65536||json){
     head=await handle.readFile();
     digest=hash(head);
@@ -63,12 +83,13 @@ async function inspect(entry,prior,verify){
     const h=createHash('sha256');
     for await(const chunk of handle.createReadStream({autoClose:false})){
       if(!head.length)head=chunk;
+      tail=tail&&chunk.length<65536?Buffer.concat([tail,chunk]):chunk;
       h.update(chunk);
     }
     digest=h.digest('hex');
   }
   if(stamp(await handle.stat())!==signature||stamp(await lstat(entry.full))!==signature)throw error('LIBRARY_UNAVAILABLE');
-  entry.file={path:entry.path,stamp:signature,size:before.size,digest,...metadata(head,format(entry.path))};
+  entry.file={path:entry.path,stamp:signature,size:before.size,digest,...metadata(head,format(entry.path),tail),...(mediveis.test(format(entry.path))?{medida}:{})};
   if(json){
    try{entry.data=JSON.parse(head.toString('utf8').replace(/^\uFEFF/,''))}
    catch{entry.data=null}

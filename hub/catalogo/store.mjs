@@ -62,6 +62,16 @@ export function createCatalog({library,home=catalogoHome(),maxAge=15*minute,stal
     return querySnapshot({...s.found.snapshot,syncedAt:s.syncedAt},tool,a,s.reason);
   }
 
+  // Medidas de cada arquivo, com o tamanho de quando foi lido: [bytes, largura, altura, segundos].
+  async function medidas(){
+    const s=await status();
+    if(!s.available)throw error('INDEX_UNAVAILABLE');
+    const itens={};
+    for(const {asset} of s.found.snapshot.rows)for(const f of asset.files)
+      if(f.dimensions||f.duration)itens[(asset.owner?'generated/projects/'+asset.owner+'/':'')+f.path]=[f.size,f.dimensions?.[0]??0,f.dimensions?.[1]??0,f.duration??0];
+    return {rev:s.rev,itens};
+  }
+
   // Intenção durável de uma escrita. Repetir o mesmo id não tem efeito.
   async function notify({id=randomUUID(),owner=null,from=null,to=null}={}){
     if(!/^[\w-]{1,100}$/.test(id)||!owned(owner)||[from,to].some(p=>p!==null&&!safePath(p)))throw error('INVALID_INPUT');
@@ -183,5 +193,5 @@ export function createCatalog({library,home=catalogoHome(),maxAge=15*minute,stal
     return {ready,lose,idle:async()=>{await delay(debounce+50);while(running)await running;},
       close:async()=>{closed=true;clearInterval(periodic);clearTimeout(timer);watcher?.close();await running;}};
   }
-  return {dir,query,status,notify,sync,watch};
+  return {dir,query,medidas,status,notify,sync,watch};
 }

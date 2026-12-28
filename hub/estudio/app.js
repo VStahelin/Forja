@@ -6,6 +6,7 @@ const $ = (q) => document.querySelector(q),
       (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[x],
     );
 const demo = location.protocol === 'file:' || location.search === '?demo';
+const { ordens, periodos, tamanhos, noPeriodo, naFaixa, ordenar } = Ordem;
 const base = new URL('.', document.currentScript.src).href;
 let studio, acervo='', registry=[], mode='Leitura'
 const activeProject = () => registry.find(item => item.projectId === project)
@@ -104,7 +105,6 @@ function context() {
       kind: '',
       source: 'own',
       format: '',
-      sort: 'recent',
       list: get('modo.' + page, page === 'library' ? 'grade' : 'lista') === 'lista',
       id: '',
       zoom: 1,
@@ -116,9 +116,15 @@ function context() {
     });
   state = states.get(ctx());
   if (['library', 'sprite', 'image'].includes(page) && !demo && !state.initialized) {
-    state.sort = 'visual';
     state.initialized = true;
   }
+  useOrder();
+}
+// A ordem escolhida vale para a área inteira e volta no outro dia.
+function useOrder(sort, side) {
+  const kept = get('ordem.' + page, {});
+  const by = [sort, kept.por, ['library', 'sprite', 'image'].includes(page) && !demo ? 'visual' : 'recent'].find((x) => ordens[x]);
+  Object.assign(state, { sort: by, side: [side, by === kept.por && kept.sentido].find((x) => x === 1 || x === -1) || ordens[by][1] });
 }
 const keyFor = (f) => project + '|' + f.path;
 let starred = new Set(get('stars', []));
@@ -179,6 +185,8 @@ function addressOf() {
   put('origem', sources[state.source]);
   put('formato', state.format);
   put('categoria', state.category);
+  put('periodo', state.period);
+  put('tamanho', state.bytes);
   put('pasta', state.folder);
   put('favoritos', state.star && '1');
   put('auxiliares', state.aux && '1');
@@ -250,6 +258,8 @@ function openAddress(hash) {
     source: known(sources, q.get('origem')) || 'own',
     format: q.get('formato') || '',
     category: q.get('categoria') || '',
+    period: periodos[q.get('periodo')] ? q.get('periodo') : '',
+    bytes: tamanhos[q.get('tamanho')] ? q.get('tamanho') : '',
     folder: q.get('pasta') || '',
     star: q.has('favoritos'),
     aux: q.has('auxiliares'),
@@ -704,6 +714,58 @@ function tagBar() {
   const shown = [...new Set([...state.tags, ...[...count].sort((a, b) => b[1] - a[1]).map(([t]) => t)])].slice(0, 24);
   return `<div class="toolbar etiquetas" role="group" aria-label="Etiquetas">${shown.map((t) => `<button type="button" data-do="tag:${html(t)}" aria-pressed="${state.tags.has(t)}">${html(t)}</button>`).join('')}</div>`;
 }
+// Duração e dimensões vêm do índice, que já mediu os arquivos. Só são lidas quando alguém ordena por elas.
+let measures = { reading: -1, map: new Map() };
+const measured = () => ['duration', 'dimensions'].includes(state.sort);
+async function readMeasures() {
+  const now = reading;
+  if (!studio || !measured() || measures.reading === now || measures.busy) return;
+  measures.busy = true;
+  const data = await fetch('/api/v1/medidas').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!data) {
+    // O índice ainda está sendo feito: tenta de novo em pouco tempo.
+    measures = { reading: -1, map: measures.map };
+    toast('Medindo os arquivos. A ordem se ajusta sozinha em instantes.');
+    return void setTimeout(readMeasures, 4000);
+  }
+  measures = { reading: now, map: new Map(Object.entries(data.itens)) };
+  if (!measured() || page === 'projects' || page === 'board' || $('#modal').open) return;
+  reading++;
+  measures.reading = reading;
+  const typing = document.activeElement?.closest?.('#main :is(input,select,textarea)')?.id;
+  redraw();
+  if (typing) $('#' + typing)?.focus();
+}
+// O índice guarda o tamanho do arquivo medido. Se ele mudou depois, a medida não vale mais.
+function measureOf(f) {
+  const m = measures.map.get(f.path);
+  return m && m[0] === f.size ? { width: m[1], height: m[2], seconds: m[3] } : {};
+}
+function orderValue(f) {
+  const by = state.sort;
+  if (by === 'recent') return f.mtime;
+  if (by === 'size') return f.size;
+  if (by === 'format') return f.format;
+  if (by === 'project') return f.project ? displayName(f.project) : '';
+  if (by === 'duration') return (music && page === 'music' ? soundOf(f).segundos : 0) || measureOf(f).seconds;
+  const { width, height } = measureOf(f);
+  return width * height || undefined;
+}
+// Só aparece a ordem que faz sentido na área.
+function orderChoices() {
+  const sound = page === 'music' || (page === 'library' && ['', 'music'].includes(state.kind)), picture = ['sprite', 'image'].includes(page) || (page === 'library' && ['', 'sprite', 'image'].includes(state.kind));
+  return Object.entries(ordens).filter(([k]) => (k !== 'duration' || (sound && !demo)) && (k !== 'dimensions' || (picture && !demo)) && (k !== 'project' || state.source !== 'own')).map(([k, v]) => [k, v[0]]);
+}
+function orderBar() {
+  const [, , up, down] = ordens[state.sort], now = state.side === 1 ? up : down, other = state.side === 1 ? down : up;
+  return `<span class="ordem"><label for="sort">Ordenar por</label><select id="sort">${options(orderChoices(), state.sort)}</select><button type="button" data-do="invert" title="Inverter a ordem: ${other}" aria-label="Ordem: ${now}. Inverter para ${other}"><b aria-hidden="true">${state.side === 1 ? '↑' : '↓'}</b><span>${now}</span></button></span>`;
+}
+// Cada filtro em uso vira uma etiqueta que sai com um clique.
+const chips = { format: (v) => v.toUpperCase(), category: (v) => v, folder: folderName, period: (v) => periodos[v][0], bytes: (v) => tamanhos[v][0], star: () => 'Só favoritos', aux: () => 'Com auxiliares' };
+function chipBar() {
+  const on = Object.keys(chips).filter((k) => state[k]);
+  return on.length ? `<div class="toolbar chips" role="group" aria-label="Filtros em uso">${on.map((k) => `<button type="button" data-do="unfilter:${k}" title="Tirar o filtro" aria-label="Tirar o filtro ${html(chips[k](state[k]))}">${html(chips[k](state[k]))}<b aria-hidden="true">×</b></button>`).join('')}${btn('unfilter', 'reset', 'Limpar', 'Limpar os filtros')}</div>` : '';
+}
 function filtered() {
   const scoped = entries.filter(
     (f) =>
@@ -713,6 +775,8 @@ function filtered() {
         : page === 'music' && music ? inMusic(f) && (!state.audioKind || soundOf(f).tipo === state.audioKind) && [...(state.tags ??= new Set())].every((t) => soundOf(f).tags.includes(t))
         : f.kind === page) &&
       (!state.star || starred.has(keyFor(f))) &&
+      noPeriodo(f, state.period) &&
+      naFaixa(f, state.bytes) &&
       matches(f.name + ' ' + f.path + ' ' + (f.category || '') + (f.clips ? ' ' + f.clips.join(' ').replaceAll('_', ' ') : '') + (page === 'music' && music ? ' ' + [soundOf(f).titulo, soundOf(f).busca, ...soundOf(f).tags].join(' ') : '')),
   );
   categories = [...new Set(scoped.map((f) => f.category).filter(Boolean))].sort();
@@ -728,8 +792,8 @@ function filtered() {
   const formats = [...new Set(result.map((f) => f.format))].sort();
   if (!formats.includes(state.format)) state.format = '';
   items = result.filter((f) => !state.format || f.format === state.format);
-  if (state.sort === 'name') items.sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'pt-BR', { numeric: true }));
-  if (state.sort === 'size') items.sort((a, b) => b.size - a.size);
+  if (!orderChoices().some(([k]) => k === state.sort)) useOrder('recent');
+  if (state.sort !== 'visual') items = ordenar(items, { por: state.sort, sentido: state.side, nome: nameOf, valor: orderValue });
   if (state.sort === 'visual') {
     const groups = new Map(),
       rank = new Map();
@@ -752,7 +816,7 @@ function filtered() {
           count * 100000,
       );
     }
-    items.sort((a, b) => rank.get(a) - rank.get(b));
+    items.sort((a, b) => (rank.get(a) - rank.get(b)) * state.side);
   }
   return formats;
 }
@@ -763,7 +827,7 @@ let list = null,
   modelTools;
 const models = () => import('/model.js').then((m) => (modelTools = m));
 const placeKey = () =>
-  JSON.stringify([project, page, state.q, state.kind, state.source, state.format, state.category, state.folder, state.star, state.aux, state.sort]);
+  JSON.stringify([project, page, state.q, state.kind, state.source, state.format, state.category, state.folder, state.star, state.aux, state.period, state.bytes, state.sort, state.side]);
 function mountList() {
   const slot = $('.files'),
     place = placeKey(),
@@ -1010,7 +1074,8 @@ function draw() {
    ],
    state.source,
  )}</select>
- ${btn('filters', 'filter', 'Filtros', 'Filtros e ordem', more || state.tags?.size || state.format || state.category || state.folder || state.aux ? 'on' : '')}
+ ${btn('filters', 'filter', 'Filtros', 'Filtros', more || state.tags?.size || Object.keys(chips).some((k) => state[k]) ? 'on' : '')}
+ ${orderBar()}
  ${hasTree() ? btn('folders', 'projects', '', 'Pastas', get('pastas.' + page, false) ? 'on' : '') : ''}
  ${btn('starOnly', 'star', '', 'Só favoritos', state.star ? 'on' : '')}
  <span class="spacer"></span><small class="counter" role="status">${num(items.length)} arquivos</small>
@@ -1022,19 +1087,12 @@ function draw() {
      ? `<div class="toolbar filters"><select id="format" aria-label="Formato">${options([['', 'Todos os formatos'], ...formats.map((x) => [x, x.toUpperCase()])], state.format)}</select>
  ${categories.length ? `<select id="category" aria-label="Categoria">${options([['', 'Todas as categorias'], ...categories.map((x) => [x, x])], state.category)}</select>` : ''}
  ${folders.length > 1 ? `<select id="folder" aria-label="Pasta">${options([['', 'Todas as pastas'], ...[...new Set([...folders, state.folder])].filter(Boolean).map((x) => [x, folderName(x)])], state.folder)}</select>` : ''}
- <select id="sort" aria-label="Ordenar">${options(
-   [
-     ['recent', 'Recentes'],
-     ['name', 'Nome'],
-     ['size', 'Maior tamanho'],
-     ['visual', 'Destaques por pasta'],
-   ],
-   state.sort,
- )}</select>
+ <select id="period" aria-label="Alterado em">${options([['', 'Qualquer data'], ...Object.entries(periodos).map(([k, v]) => [k, v[0]])], state.period)}</select>
+ <select id="bytes" aria-label="Tamanho do arquivo">${options([['', 'Qualquer tamanho'], ...Object.entries(tamanhos).map(([k, v]) => [k, v[0]])], state.bytes)}</select>
  ${state.list ? '' : `<select id="cell" aria-label="Tamanho das miniaturas">${options([['p', 'Miniaturas pequenas'], ['m', 'Miniaturas médias'], ['g', 'Miniaturas grandes']], cellSize())}</select>`}
- ${page === 'library' ? `<label><input id="aux" type="checkbox" ${state.aux ? 'checked' : ''}> Auxiliares</label>` : ''}${btn('clear', 'reset', 'Limpar')}</div>`
+ ${page === 'library' ? `<label><input id="aux" type="checkbox" ${state.aux ? 'checked' : ''}> Auxiliares</label>` : ''}</div>`
      : ''
- }${more || state.tags?.size ? tagBar() : ''}`;
+ }${more || state.tags?.size ? tagBar() : ''}${chipBar()}`;
   main.innerHTML =
     tools +
     (studio ? studio.toolbar(bindings()):'')+
@@ -1050,6 +1108,7 @@ function draw() {
         )) +
     footer();
   if (page === 'cube' && studio) pendingModels();
+  readMeasures();
   if (page === 'music' && (sounds.owner !== project || sounds.all !== (state.source === 'all'))) watchSounds();
   if (!chosen) {
     if ($('.painel') && page === 'image') mountRequest($('.painel'), controller.signal);
@@ -1149,7 +1208,15 @@ function wave(seed) {
   return `<div class="wave" aria-hidden="true">${series(70, (i) => `<i style="height:${9 + 80 * jitter(i + seed) * Math.abs(Math.sin(i / 10))}%"></i>`)}</div>`;
 }
 const starMark = `<span class="star">${icon('star')}</span>`;
-const smallText = (f, length) => (!f.project ? 'Comum · ' : state.source === 'all' ? displayName(f.project) + ' · ' : '') + f.format.toUpperCase() + ' · ' + (length ? Math.floor(length / 60) + ':' + String(Math.floor(length % 60)).padStart(2, '0') : f.clips && state.kind === 'rig' ? num(f.clips.length) + (f.clips.length === 1 ? ' clipe' : ' clipes') : size(f.size));
+const smallText = (f, length) => (!f.project ? 'Comum · ' : state.source === 'all' ? displayName(f.project) + ' · ' : '') + f.format.toUpperCase() + ' · ' + (length ? Math.floor(length / 60) + ':' + String(Math.floor(length % 60)).padStart(2, '0') : f.clips && state.kind === 'rig' ? num(f.clips.length) + (f.clips.length === 1 ? ' clipe' : ' clipes') : size(f.size)) + orderNote(f);
+// Mostra na peça o dado que está mandando na ordem.
+function orderNote(f) {
+  if (state.sort === 'recent') return ' · ' + new Date(f.mtime).toLocaleDateString('pt-BR');
+  const { width, height, seconds } = measured() ? measureOf(f) : {};
+  if (state.sort === 'dimensions') return width ? ` · ${width} × ${height}` : '';
+  return state.sort === 'duration' && seconds && page !== 'music' ? ' · ' + clock(seconds) : '';
+}
+const clock = (s) => (s < 10 ? s.toFixed(1).replace('.', ',') + ' s' : Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'));
 const playable = (f) => !demo && music && f.preview === 'audio';
 function tile(f) {
   const song = music && page === 'music' ? songOf(f) : null, seal = song && music.selo(song), length = song && soundOf(f).segundos;
@@ -1712,6 +1779,13 @@ document.addEventListener('click', async (e) => {
     opening = false;
   }
   if (a === 'filters') more = !more;
+  if (a === 'invert') setOrder(state.sort, -state.side);
+  if (a === 'unfilter') {
+    for (const k of v ? [v] : Object.keys(chips)) state[k] = ['star', 'aux'].includes(k) ? false : '';
+    if (!state.picked) state.id = '';
+    redraw();
+    return ($('.chips button') || $('[data-do=filters]'))?.focus({ preventScroll: true });
+  }
   if (a === 'inspect') {
     hidden = !hidden;
     opening = false;
@@ -1772,6 +1846,12 @@ document.addEventListener('click', async (e) => {
   redraw();
   document.querySelector('[data-do="' + CSS.escape(el.dataset.do) + '"]')?.focus({ preventScroll: true });
 });
+// Reordenar mantém a peça aberta. Sem peça aberta, vale a primeira da ordem nova.
+function setOrder(sort, side) {
+  useOrder(sort, side);
+  save('ordem.' + page, { por: state.sort, sentido: state.side });
+  if (!state.picked) state.id = '';
+}
 document.addEventListener('input', (e) => {
   if (e.target.id !== 'search' || busy) return;
   state.q = e.target.value;
@@ -1792,7 +1872,12 @@ document.addEventListener('change', (e) => {
     redraw();
     return $('#cell')?.focus();
   }
-  if (!['source', 'format', 'sort', 'category', 'folder', 'aux'].includes(id)) return;
+  if (id === 'sort') {
+    setOrder(e.target.value, ordens[e.target.value][1]);
+    redraw();
+    return $('#sort')?.focus();
+  }
+  if (!['source', 'format', 'category', 'folder', 'aux', 'period', 'bytes'].includes(id)) return;
   state[id] = id === 'aux' ? e.target.checked : e.target.value;
   if (id === 'aux' && !state.aux && state.kind === 'file') state.kind = '';
   state.picked = false;

@@ -2,6 +2,7 @@
 //   GET /api/v1/assets?projectId=jogo&kind=image&limit=20          lista
 //   GET /api/v1/assets?projectId=jogo&any=chave&any=porta          busca
 //   GET /api/v1/assets/details?scope=common&id=a_1&fields=files     detalhes
+//   GET /api/v1/medidas                                         dimensões e durações, para ordenar
 //   GET /api/v1/catalog                                             estado do índice
 import {error} from './contract.mjs';
 const listas={any:'any',id:'ids',fields:'fields'},logicos=['includeCommon','requireFresh'];
@@ -20,13 +21,14 @@ function entrada(params){
   return input;
 }
 export async function rotaDoCatalogo(method,url,catalogo){
-  const rota={'/api/v1/assets':'lista','/api/v1/assets/details':'asset_detalhar','/api/v1/catalog':'estado'}[url.pathname];
+  const rota={'/api/v1/assets':'lista','/api/v1/assets/details':'asset_detalhar','/api/v1/catalog':'estado','/api/v1/medidas':'medidas'}[url.pathname];
   if(!rota)return null;
   if(method!=='GET')throw Object.assign(new Error('Operação indisponível neste endereço.'),{status:405,code:'METHOD'});
   if(rota==='estado'){
     const {found,...estado}=await catalogo.status();
     return estado;
   }
+  if(rota==='medidas')return catalogo.medidas();
   const input=entrada(url.searchParams);
   return catalogo.query(rota==='lista'?(input.any?'asset_buscar':'asset_listar'):rota,input);
 }

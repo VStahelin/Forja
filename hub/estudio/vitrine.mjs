@@ -1,6 +1,6 @@
 // Demonstração do front novo com acervo de exemplo. Não lê a biblioteca nem os quadros reais e não sai para a rede.
 //   node hub/estudio/vitrine.mjs [pasta com modelos para juntar ao Medieval Runner]
-import {cp,readdir,readFile} from 'node:fs/promises';
+import {cp,readdir,readFile,utimes} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {painel} from '../runtime/apoio.mjs';
@@ -40,8 +40,11 @@ try{
   }
   // Quantidade suficiente para experimentar a rolagem.
   for(let i=0;i<1200;i++){
-    const tom=n=>60+(i*37+n*71)%150,cor=[tom(0),tom(1),tom(2)],textura=xadrez(8,cor,cor.map(c=>Math.round(c*.78))),nome='exemplo_'+String(i).padStart(4,'0');
-    await file(run.library,jogo+(i%4?nome+'/model.bbmodel':'engine/'+nome+'.glb'),i%4?bbmodel(textura):glb(textura));
+    const tom=n=>60+(i*37+n*71)%150,cor=[tom(0),tom(1),tom(2)],textura=xadrez(8,cor,cor.map(c=>Math.round(c*.78))),dia=new Date(Date.now()-(i*7919%700)*864e5),nome='exemplo_'+String(i).padStart(4,'0');
+    const peca=jogo+(i%4?nome+'/model.bbmodel':'engine/'+nome+'.glb');
+    await file(run.library,peca,i%4?bbmodel(textura):glb(textura));
+    // Datas espalhadas em quase dois anos, para a ordem e o filtro por data terem o que mostrar.
+    await utimes(join(run.library,peca),dia,dia);
   }
   const pastas=(await readdir(join(run.library,jogo),{withFileTypes:true})).map(d=>d.name).filter(n=>n!=='engine');
   await file(run.library,'generated/projects/medieval-runner/3d/project.json',await registro(pastas));
