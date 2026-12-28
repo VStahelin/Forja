@@ -109,7 +109,7 @@ export async function session(suite){
  }
  Object.assign(env,{
   FORJA_RUN:dir,ASSET_LIBRARY_ROOT:library,FORGE_PROJECTS_ROOT:join(library,'generated/projects'),FORGE_INSTRUMENTOS:join(dir,'instruments'),
-  FORJA_KANBAN_HOME:join(home,'kanban'),FORJA_CATALOG_HOME:join(home,'catalog'),FORJA_GOOGLE_ENV:join(home,'fake.env'),FORJA_GOOGLE_TESTE:'http://127.0.0.1:1',
+  FORJA_KANBAN_HOME:join(home,'kanban'),FORJA_REGISTRO_HOME:join(home,'registro'),FORJA_CATALOG_HOME:join(home,'catalog'),FORJA_GOOGLE_ENV:join(home,'fake.env'),FORJA_GOOGLE_TESTE:'http://127.0.0.1:1',
   HOME:home,USERPROFILE:home,APPDATA:join(home,'roaming'),LOCALAPPDATA:join(home,'local'),TEMP:tmp,TMP:tmp,TMPDIR:tmp,XDG_CACHE_HOME:cache,NUMBA_CACHE_DIR:join(cache,'numba'),
   PYTHONDONTWRITEBYTECODE:'1',PYTHONUTF8:'1',FORGE_PORT:'0',ESTUDIO_PORT:'0',FORJA_RUNTIME:join(dir,'cache'),npm_config_cache:join(cache,'npm'),FORJA_TEST_GAME:join(dir,'game')
  })

@@ -81,7 +81,8 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 1.1 Ambiente | **Concluída** | [AMB-01 a 04](testes/isolamento.md). Dados em `.dados/`, portas próprias e recusa da original, com as duas abertas ao mesmo tempo. |
 | 1.2 Temporários | **Concluída** | [REDE, ISO-03, UI-01 e geradores](testes/isolamento.md). Limite registrado: programas nativos só recebem proxy morto, sem bloqueio de socket. |
 | 1.3 Coleta | **Concluída** | [ISO-03](testes/isolamento.md) passa inteira. Resíduos antigos seguem intocados. |
-| 2.1 Registro e 2.2 Ciclo de projeto | Parcial | PRO-01 e PRO-02 passam. Falta provar raiz dupla (`Assets Library` e `Assets Libary`) e ligar o registro ao painel, ao terminal e ao MCP. |
+| 2.1 Registro | **Concluída** | [PRO-01, PRO-02, PRO-07 e PRO-08](testes/projetos.md): mesmo ID no painel, no terminal e no MCP, com raiz dupla e homônimos bloqueados. |
+| 2.2 Ciclo de projeto | **Concluída** | [PRO-01, PRO-07 e PRO-09](testes/projetos.md): repetição sem duplicar, revisão vencida recusada e arquivado sem novas gerações. |
 | 2.3 Arquivos | Aceite próprio cumprido, aguarda 2.2 | [PRO-03 e PRO-04](testes/projetos.md) passam, com dependência quebrada, colisão e saída da raiz recusadas. |
 | 2.4 Migração lógica | Aceite próprio cumprido em réplica sintética, aguarda 2.3 | [PRO-05 e PRO-06](testes/projetos.md) passam. Nenhum dado real foi migrado. |
 | 3.1 Índice | Aceite próprio cumprido, aguarda 2.3 | [CAT-01](testes/catalogo.md). Variantes, fontes e auxiliares reunidos por peça, IDs iguais após reconstruir. |

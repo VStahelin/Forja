@@ -79,7 +79,7 @@ async function atomic(path, data) {
     await rename(temp, path);
   } finally { await unlink(temp).catch(() => {}); }
 }
-async function gameRoot(path) {
+export async function gameRoot(path) {
   const dir = await realpath(path);
   const forge = await realpath(root);
   if (process.env.FORJA_RUN) {
@@ -101,6 +101,7 @@ export async function link(name, dir) {
   await mkdir(home, { recursive:true });
   await atomic(connection(name), { dir: await gameRoot(dir) });
 }
+export const vinculo = async name => (await read(connection(name)))?.dir ?? null;
 async function backupPath(name, create) {
   const config = await read(connection(name));
   if (!config) fail('Vincule a pasta do jogo pelo comando npm run quadro:vincular.');

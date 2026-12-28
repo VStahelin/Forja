@@ -7,13 +7,15 @@ import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { portas } from './ambiente.mjs';
+import { rotaDeProjetos } from './projetos/http.mjs';
+import { registro } from './projetos/servico.mjs';
 import { startEngines } from './engines.mjs';
 import { createCatalog } from './catalogo/store.mjs';
 import { execute as kanban } from './kanban.mjs';
 import { audioState } from './audio.mjs';
 import { estadoDoPainel, gerarNoPainel, listarImagens } from './imagem.mjs';
 import { getCategories, httpError, importFile, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
-import { forge3d, idPattern, launch, library, projects, projectPath, sourcePattern } from './workspace.mjs';
+import { forge3d, idPattern, launch, library, projects, raizUnica } from './workspace.mjs';
 
 const ui = fileURLToPath(new URL('./ui/', import.meta.url));
 const files = {
@@ -67,18 +69,20 @@ async function generateImage(input) {
 }
 
 async function workbench() {
-  const [two, three, projectFolders] = await Promise.all([
+  const [two, three, projectFolders, records] = await Promise.all([
     run('2d', ['list', '--json']),
     fetch(engines['3d'] + '/api/catalog', { signal: AbortSignal.timeout(10000) }).then(res => {
       if (!res.ok) throw new Error('O catálogo 3D está indisponível.');
       return res.json();
     }),
     readdir(projects, { withFileTypes: true }),
+    registro.list(),
   ]);
+  const archived = new Set(records.filter(item => item.state === 'archived').map(item => item.projectId));
   if (!two.ok) throw new Error(two.stderr || 'O catálogo 2D está indisponível.');
   return {
     origins: { '2d': engines['2d'], '3d': engines['3d'] },
-    projects: projectFolders.filter(entry => entry.isDirectory() && idPattern.test(entry.name)).map(entry => entry.name).sort(),
+    projects: projectFolders.filter(entry => entry.isDirectory() && idPattern.test(entry.name) && !archived.has(entry.name)).map(entry => entry.name).sort(),
     two: JSON.parse(two.stdout).projects,
     three: three.projects,
   };
@@ -90,7 +94,7 @@ const server = createServer(async (request, response) => {
     const hosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
     if (!hosts.has(request.headers.host)) throw httpError(403, 'Abra a forja por localhost.');
     const method = request.method;
-    if (['POST', 'PUT'].includes(method) && request.headers.origin && request.headers.origin !== `http://${request.headers.host}`) {
+    if (!['GET', 'HEAD'].includes(method) && request.headers.origin && request.headers.origin !== `http://${request.headers.host}`) {
       throw httpError(403, 'Origem da operação inválida.');
     }
     const url = new URL(request.url, `http://127.0.0.1:${port}`);
@@ -109,6 +113,8 @@ const server = createServer(async (request, response) => {
       const { action, ...args } = await body(request);
       return json(response, await kanban(action, args));
     }
+    const projeto = await rotaDeProjetos(method, url, () => body(request));
+    if (projeto) return json(response, projeto.value, projeto.status);
     if (method === 'GET' && url.pathname === '/api/audio') return json(response, await audioState());
     if (method === 'GET' && url.pathname === '/api/images') {
       const project = url.searchParams.get('project');
@@ -117,10 +123,12 @@ const server = createServer(async (request, response) => {
     if (method === 'POST' && url.pathname === '/api/images') return json(response, await generateImage(await body(request, 60 * 1024 * 1024)), 201);
     if (method === 'POST' && url.pathname === '/api/job') return json(response, await job(await body(request)));
     if (method === 'PUT' && url.pathname === '/api/import') {
+      raizUnica();
       const path = url.searchParams.get('path');
       return json(response, await announced({ to: path }, () => importFile(path, request)), 201);
     }
     if (method === 'POST' && url.pathname === '/api/move') {
+      raizUnica();
       const { from, to } = await body(request);
       return json(response, await announced({ from, to }, () => moveImport(from, to)));
     }
@@ -143,7 +151,7 @@ const server = createServer(async (request, response) => {
     }
     throw httpError(404, 'Página não encontrada.');
   } catch (error) {
-    if (!response.headersSent && !response.destroyed) json(response, { error: error.message }, error.status || 500);
+    if (!response.headersSent && !response.destroyed) json(response, { error: error.message, ...(error.code && { code: error.code }) }, error.status || 500);
     else response.destroy();
   }
 });

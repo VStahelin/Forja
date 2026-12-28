@@ -52,5 +52,7 @@ export function conferirArgumentos(args, cwd) {
   }
 }
 export const kanbanHome = () => proprio(process.env.FORJA_KANBAN_HOME || join(dados, 'kanban'));
+// Registro de projetos, vínculos e travas ficam ao lado dos quadros.
+export const registroHome = () => proprio(process.env.FORJA_REGISTRO_HOME || dirname(kanbanHome()));
 export const catalogoHome = () => proprio(process.env.FORJA_CATALOG_HOME || join(dados, 'catalogos'));
 export const chaveGoogle = () => proprio(process.env.FORJA_GOOGLE_ENV || join(dados, 'google-ai-studio.env'));

@@ -1,6 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { comandosMcp } from './imagem.mjs';
+import { comandosDeProjeto } from './projetos/mcp.mjs';
 import { commands, execute, select } from './kanban.mjs';
 import { library } from './workspace.mjs';
 import { descriptions as consultas, mcpError, mcpResult, schemas } from './catalogo/contract.mjs';
@@ -41,10 +42,10 @@ for (const [action, schema] of Object.entries(commands)) {
     } catch(e) { return { isError:true, content:[{type:'text',text:e.message}] }; }
   });
 }
-for (const [nome, { descricao, entrada, leitura, executar }] of Object.entries(comandosMcp)) {
+for (const [nome, { descricao, entrada, leitura, executar }] of Object.entries({ ...comandosMcp, ...comandosDeProjeto })) {
   server.registerTool(nome, {
     description:descricao, inputSchema:entrada,
-    annotations:{readOnlyHint:leitura,destructiveHint:false,idempotentHint:leitura,openWorldHint:!leitura},
+    annotations:{readOnlyHint:leitura,destructiveHint:false,idempotentHint:leitura,openWorldHint:nome === 'imagem_gerar'},
   }, async input => {
     try {
       const output = await executar(input);

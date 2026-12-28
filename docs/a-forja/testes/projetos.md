@@ -56,3 +56,24 @@ Mesmo comando. Obtidos 7/7. Cobertura nova:
 Como funciona: `createMigration({sources,target,state})` oferece `plan`, `apply`, `resume`, `revert`, `readiness` e `resolveAlias`. Origem só em leitura. O estado fica fora do destino, com plano, cópia anterior, diário e resultado por operação. Pendência de licença ou backup só passa com aceite explícito.
 
 Limites: só dados sintéticos em arquivos pequenos. Não há comando de terminal nem tela para migrar, de propósito. O ensaio com cópia autorizada de `wallbox`, `penumbra` e `medieval-runner` pertence à tarefa 6.1. Ainda não há tradução automática dos caminhos antigos nos motores.
+
+## PRO-07 a PRO-09 · registro nas três entradas
+
+`node --test hub/projetos/entradas.test.mjs`, cerca de 26 s, com os geradores reais e biblioteca sintética. O registro fica em `hub/projetos/servico.mjs`, usado pelo painel (`http.mjs`), pelo terminal (`cli.mjs`, `npm run projeto`) e pelo MCP (`mcp.mjs`).
+
+| Teste | Esperado | Obtido em 28/12/2026 |
+| --- | --- | --- |
+| PRO-07 | O mesmo ID traz o mesmo registro nas três. Repetir a criação não duplica. Revisão vencida falha. Prévia de ativação não grava. 2D, 3D e áudio ativam pelos inicializadores existentes. Arquivado recusa geração por painel, terminal, MCP e imagem, e os hashes dos arquivos não mudam | Passou |
+| PRO-08 | Com `Assets Library` e `Assets Libary` juntas, ler funciona e toda escrita é recusada até definir `ASSET_LIBRARY_ROOT` | Passou |
+| PRO-09 | Terminal e MCP ativando o 3D ao mesmo tempo deixam uma peça só e nenhuma trava | Passou |
+
+Falhas encontradas e corrigidas nesta rodada:
+
+- O registro na sessão de teste caía na pasta pessoal falsa, que contém o `.forja` protegido. A sessão ganhou `FORJA_REGISTRO_HOME`. A proteção não mudou.
+- A limpeza rodava antes de o painel encerrar e o Windows recusava (EPERM). O teste agora encerra os processos primeiro.
+- O teste esperava saída 0 de `3d status` numa peça vazia. O gerador devolve 1 nesse caso, por projeto. O teste confere a resposta.
+- A trava do registro não vencia se o dono caísse. Passou a usar `proper-lockfile`, com vencimento de 10 s.
+
+Reteste: `hub`, `quadro`, `quadro-ui`, `imagem`, `imagem-ui`, `estudio`, `isolamento`, `gerador-2d`, `ambiente`, `projetos` e `catalogo` passaram. `descarte` passou rodando direto, como manda [isolamento.md](isolamento.md). Pelo `suite.mjs` ele falha, porque a sessão interna não acha os pacotes do Python.
+
+Sobraram em `temp/` duas sessões de execuções interrompidas, `04af4422…` e `e1154d1f…`. A limpeza segura só as aceita depois de 24 horas: `node hub/runtime/session.mjs <id> --aplicar`.

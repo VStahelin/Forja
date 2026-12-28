@@ -157,6 +157,8 @@ const faixa = (f) => (f ? `de US$ ${f.map((v) => v.toFixed(3).replace('.', ','))
 const dolar = (v) => (v === null ? 'preço não cadastrado para este modelo' : `cerca de US$ ${v.toFixed(3).replace('.', ',')}`);
 
 async function gerar(op) {
+  // Antes de cobrar: projeto arquivado ou em conflito não recebe imagem.
+  await (await import('./projetos/servico.mjs')).liberar(op.jogo);
   let { saida, receita } = caminhos(op);
   if (!op.forcar && !op.numerar) for (const f of [saida, receita]) if (existsSync(f)) throw new ErroDeUso(`Já existe ${f}. Troque o nome ou use --forcar.`);
   const resposta = await chamar('/interactions', montarPedido(op));

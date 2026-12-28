@@ -42,7 +42,7 @@ async function dirs(root,folder){
   return await info(p)?readdir(p,{withFileTypes:true}):[];
 }
 
-export function createRegistry({library,home}){
+export function createRegistry({library,home,boards:boardDir=join(home,'kanban')}){
   proprio(library);proprio(home);
   disjoint(library,home);
   const base=async()=>{if(!await rootAt(library))fail('OFFLINE','Biblioteca indisponível.',503);};
@@ -82,7 +82,7 @@ export function createRegistry({library,home}){
   async function list(){
     const libraryId=await identity(false);
     const folders=await dirs(library,generated);
-    const boards=(await dirs(home,'kanban')).filter(f=>f.isFile()&&/^[a-z0-9][a-z0-9_-]{0,79}\.json$/.test(f.name)).map(f=>f.name.slice(0,-5));
+    const boards=(await readdir(boardDir,{withFileTypes:true}).catch(e=>{if(e.code==='ENOENT')return [];throw e;})).filter(f=>f.isFile()&&/^[a-z0-9][a-z0-9_-]{0,79}\.json$/.test(f.name)).map(f=>f.name.slice(0,-5));
     const ids=new Set(boards);
     const collisions=new Set();
     for(const f of folders){

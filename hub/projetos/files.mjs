@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { join, relative, resolve, isAbsolute, dirname } from 'node:path';
 import { lstat, realpath, mkdir, readFile, rename, link, unlink, open, rmdir, copyFile, constants } from 'node:fs/promises';
-import { setTimeout as delay } from 'node:timers/promises';
+import lockfile from 'proper-lockfile';
 
 export const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 export function fail(code, message, status = 400) {
@@ -104,16 +104,17 @@ export async function write(root,path,bytes,replace=false) {
 }
 export const put = (root,path,value,replace=false)=>write(root,path,JSON.stringify(value,null,2)+'\n',replace);
 
+// Trava entre processos. Vence sozinha se o dono cair, e quem a perder no meio não segue calado.
 export async function locked(root, path, action) {
   const lock = await safe(root,path,{parents:true});
-  for (let i=0;;i++) {
-    try {await mkdir(lock);break;} catch (e) {
-      if (e.code!=='EEXIST')throw e;
-      if (i>=80)fail('BUSY','Operação em andamento ou trava pendente de conferência.',423);
-      await delay(25);
-    }
-  }
-  try {return await action();} finally {await rmdir(lock);}
+  let release,lost=null;
+  try {release=await lockfile.lock(root,{lockfilePath:lock,stale:10000,update:3000,retries:{retries:60,factor:1,minTimeout:40,maxTimeout:60},onCompromised:e=>{lost=e;}});}
+  catch(e){if(e.code==='ELOCKED')fail('BUSY','Operação em andamento. Tente de novo em instantes.',423);throw e;}
+  try {
+    const result=await action();
+    if(lost)fail('BUSY','A trava foi perdida durante a operação. Confira o registro.',423);
+    return result;
+  } finally {if(!lost)await release();}
 }
 
 export function validateId(id) {

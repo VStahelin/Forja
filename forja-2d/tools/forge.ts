@@ -85,7 +85,8 @@ function newProject(positionals: string[], flags: Record<string, string | true>)
     fail('project names use lowercase letters, digits, "-" and "_", and must start with a letter or digit.');
   }
   const target = projectDirectory(ROOT, name);
-  if (existsSync(target)) fail(`project "${name}" already exists. Nothing was changed.`);
+  // A folder with only images (for example, from prompts) can still receive the generator.
+  if (existsSync(resolve(target, 'source'))) fail(`project "${name}" already exists. Nothing was changed.`);
 
   // Only the theme is required. STYLE.md and PROJECT.md are optional and added on request.
   cpSync(resolve(TEMPLATES, 'project'), target, { recursive: true, errorOnExist: true, force: false });

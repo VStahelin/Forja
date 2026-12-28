@@ -1,7 +1,8 @@
 import {lstat} from 'node:fs/promises'
 import {join} from 'node:path'
 import {httpError} from '../library.mjs'
-import {idPattern,sourcePattern,projectPath,projects,launch} from '../workspace.mjs'
+import {executar} from '../projetos/servico.mjs'
+import {capturar,idPattern,sourcePattern,projectPath,projects} from '../workspace.mjs'
 export async function body(request, limit = 65536) {
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers['content-type'] || '')) {
     throw httpError(415, 'Envie os dados como JSON.');
@@ -20,20 +21,7 @@ export async function body(request, limit = 65536) {
 
 export function createJobs({getOrigin, children = new Set()}) {
 const running=new Set()
-function run(engine, args) {
-  return new Promise((resolve, reject) => {
-    const child = launch(engine, args);
-    children.add(child)
-    const timer=setTimeout(()=>child.kill(),180000)
-    child.once('close',()=>clearTimeout(timer))
-    let stdout = '';
-    let stderr = '';
-    child.stdout.setEncoding('utf8').on('data', chunk => { stdout = (stdout + chunk).slice(-1000000); });
-    child.stderr.setEncoding('utf8').on('data', chunk => { stderr = (stderr + chunk).slice(-64000); });
-    child.on('error', error => { children.delete(child); reject(error); });
-    child.on('close', code => { children.delete(child); resolve({ ok: code === 0, code, stdout, stderr }); });
-  });
-}
+const run=(engine,args)=>capturar(engine,args,children)
 
 async function checkProjectDirectory(id, engine) {
   for (const folder of [join(projects, id), projectPath(id, engine)]) {
@@ -106,7 +94,7 @@ async function job(input) {
     if (action !== 'init' && action !== 'novo' && !(await lstat(join(projectPath(project, engine), existing)).catch(error => {
       if (error.code !== 'ENOENT') throw error;
     }))?.isFile()) throw httpError(404, engine === 'audio' ? 'Esta música não tem partitura.' : 'Ative o gerador neste projeto primeiro.');
-    return await run(engine, args);
+    return await executar(engine, args, () => run(engine, args));
   } finally { running.delete(key); }
 }
 return {job,run}
