@@ -4,7 +4,7 @@
 
 [Guias de execução](agentes.md) · [Mapa](README.md)
 
-Planejamento exclusivamente documental. Todas as tarefas abaixo estão propostas e pendentes. Cada linha é uma tarefa do épico indicado. As ações a e b são subtarefas executáveis em sequência, identificadas pelo número da linha mais a letra. As dependências exigem o aceite da tarefa inteira. Registrar aqui evidência, revisão e estado ao executar. P0 protege dados e continuidade, P1 entrega a nova experiência, P2 habilita troca controlada. Não há prazo presumido.
+A [situação verificada](#situação-verificada-em-28122026) diz o que já foi concluído. As demais tarefas estão pendentes. Cada linha é uma tarefa do épico indicado. As ações a e b são subtarefas executáveis em sequência, identificadas pelo número da linha mais a letra. As dependências exigem o aceite da tarefa inteira. Registrar aqui evidência, revisão e estado ao executar. P0 protege dados e continuidade, P1 entrega a nova experiência, P2 habilita troca controlada. Não há prazo presumido.
 
 ## E0 · P0 · Conhecer a instalação
 
@@ -20,7 +20,7 @@ Planejamento exclusivamente documental. Todas as tarefas abaixo estão propostas
 | --- | --- | --- | --- |
 | 1.1 Ambiente | 0.2 | a Preparar pasta irmã com código selecionado e dependências próprias. b Isolar home, MCP, dados sintéticos, portas e rede. | Duas instâncias coexistem sem raiz gravável compartilhada nem alteração da configuração ativa. |
 | 1.2 Temporários | 1.1 | a Criar inicializador e regra Git da raiz. b Migrar suites Node, browser e Python e propagar ambiente a filhos. | Duas execuções paralelas produzem saídas apenas em temp, sem chave ou instrumento real. |
-| 1.3 Coleta | 1.2 | a Implementar simulação, lease e validação física. b Testar interrupção, link, marcador falso, descarte e reabertura. | Toda a [prova de descarte](isolamento.md) passa. Resíduos antigos permanecem inventariados e intocados. |
+| 1.3 Coleta | **Concluída** | [ISO-03](testes/isolamento.md) passa inteira. Resíduos antigos seguem intocados. |
 
 ## E2 · P0 · Identidade e gestão
 
@@ -75,11 +75,13 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 
 | Tarefa | Situação | Evidência e o que falta |
 | --- | --- | --- |
-| 0.1 a 0.3 | Parcial | [Levantamento](levantamento.md) e [conciliação](conciliacao.md) têm contagens, raízes e divergências. Faltam o relatório repetível sobre o acervo atual e a matriz de equivalência por superfície. |
-| 1.1 Ambiente | Parcial | Pasta própria, com dependências e testes isolados. Fora do `suite.mjs`, os comandos ainda usam `~/.forja` por padrão, a mesma pasta da instalação original. |
-| 1.2 Temporários | Parcial | Execuções paralelas gravam só na própria sessão. Falta isolar a suíte estudio e bloquear a rede de verdade. |
+| 0.1 Origem | **Concluída** | [LEV-01](testes/levantamento.md). Contadores com escopo, filtro e instante, e leituras indisponíveis declaradas. |
+| 0.2 Inventário | **Concluída** | [LEV-02 e LEV-03](testes/levantamento.md). Duas passagens idênticas, saldo de 656 explicado, Penumbra 2D, dependências e mudanças locais registradas. |
+| 0.3 Baseline | Pronta, aguarda aprovação do Vitor | [Matriz, contagem por dono e critérios](equivalencia.md), com [109 amostras](testes/amostras.json). Falta ele aprovar os critérios. |
+| 1.1 Ambiente | **Concluída** | [AMB-01 a 04](testes/isolamento.md). Dados em `.dados/`, portas próprias e recusa da original, com as duas abertas ao mesmo tempo. |
+| 1.2 Temporários | **Concluída** | [REDE, ISO-03, UI-01 e geradores](testes/isolamento.md). Limite registrado: programas nativos só recebem proxy morto, sem bloqueio de socket. |
 | 1.3 Coleta | Aceite próprio cumprido, aguarda 1.2 | [ISO-03](testes/isolamento.md) passa inteira. Resíduos antigos seguem intocados. |
-| 2.1 Registro e 2.2 Ciclo de projeto | Parcial, aguardam 0.3 e 1.2 | PRO-01 e PRO-02 passam. Falta provar raiz dupla (`Assets Library` e `Assets Libary`) e ligar o registro ao painel e ao terminal. |
+| 2.1 Registro e 2.2 Ciclo de projeto | Parcial, aguardam 0.3 | PRO-01 e PRO-02 passam. Falta provar raiz dupla (`Assets Library` e `Assets Libary`) e ligar o registro ao painel, ao terminal e ao MCP. |
 | 2.3 Arquivos | Aceite próprio cumprido, aguarda 2.2 | [PRO-03 e PRO-04](testes/projetos.md) passam, com dependência quebrada, colisão e saída da raiz recusadas. |
 | 2.4 Migração lógica | Aceite próprio cumprido em réplica sintética, aguarda 2.3 | [PRO-05 e PRO-06](testes/projetos.md) passam. Nenhum dado real foi migrado. |
 | 3.1 Índice | Aceite próprio cumprido, aguarda 2.3 | [CAT-01](testes/catalogo.md). Variantes, fontes e auxiliares reunidos por peça, IDs iguais após reconstruir. |
@@ -87,4 +89,4 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 3.3 MCP | Aceite próprio cumprido, aguarda 3.2 | [CAT-02, 04, 05 e 06](testes/catalogo.md). 20 mil arquivos, p95 abaixo de 10 ms, nenhuma leitura do acervo nas consultas. |
 | Demais | Pendentes | Sem execução nesta campanha, além do piloto do front. |
 
-Nenhuma tarefa está marcada como concluída: as que cumprem o próprio aceite dependem de 0.1 a 0.3, 1.1 e 1.2.
+As tarefas 2.3, 2.4 e 3.1 a 3.3 cumprem o próprio aceite, mas dependem de 2.1 e 2.2, que dependem da aprovação de 0.3.
