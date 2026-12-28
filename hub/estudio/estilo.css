@@ -1201,7 +1201,7 @@ body.menuOpen #side button[data-do='compact'] {
 .escolhido{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:4px;max-width:calc(100% - 20px);background:#17191fe6;border:1px solid #393d47;border-radius:6px;padding:2px 4px 2px 10px;font-size:12px}
 .escolhido span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--accent)}
 .stagefoot.tempo{white-space:nowrap;justify-content:flex-start;gap:3px;padding:5px 8px;flex-wrap:wrap}
-.stagefoot.tempo input[type=range]{flex:1;min-width:64px;padding:0;min-height:24px;border:0;background:none}
+.stagefoot.tempo input[type=range]{flex:1 1 64px;width:64px;min-width:64px;padding:0;min-height:24px;border:0;background:none}
 .stagefoot.tempo select{max-width:112px;min-height:28px;padding-block:2px}
 .stagefoot.tempo .relogio{min-width:118px;text-align:right;font-variant-numeric:tabular-nums;padding:0 6px}
 #miniTempo:empty{display:none}
