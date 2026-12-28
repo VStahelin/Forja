@@ -107,6 +107,8 @@ export async function session(suite){
   if(existsSync(site))env.PYTHONPATH=site
   env.PLAYWRIGHT_BROWSERS_PATH??=join(local,'ms-playwright')
  }
+ // Sessão dentro de sessão: o perfil já é falso, então os pacotes do Python vêm da sessão de fora.
+ if(process.env.FORJA_RUN&&process.env.PYTHONPATH)env.PYTHONPATH=process.env.PYTHONPATH
  Object.assign(env,{
   FORJA_RUN:dir,ASSET_LIBRARY_ROOT:library,FORGE_PROJECTS_ROOT:join(library,'generated/projects'),FORGE_INSTRUMENTOS:join(dir,'instruments'),
   FORJA_KANBAN_HOME:join(home,'kanban'),FORJA_REGISTRO_HOME:join(home,'registro'),FORJA_CATALOG_HOME:join(home,'catalog'),FORJA_GOOGLE_ENV:join(home,'fake.env'),FORJA_GOOGLE_TESTE:'http://127.0.0.1:1',

@@ -53,7 +53,7 @@ Um clique em um cartão de modelo carrega a prévia e os metadados à direita. *
 
 ## Sonoplastia e serviços locais
 
-O `npm start` inicia o painel e os visualizadores 2D e 3D. A biblioteca, o quadro de projetos, as imagens e a aba Music usam o servidor do painel. Os comandos de áudio executam o Python sob demanda e funcionam com o painel fechado. O [MCP de projetos](#agentes-via-mcp) é iniciado pelo cliente de agentes. O Blender e seu complemento são independentes.
+O `npm start` inicia o painel. Os visualizadores 2D e 3D ligam na primeira vez que a bancada é aberta. A biblioteca, o quadro de projetos, as imagens e a aba Music usam o servidor do painel. Os comandos de áudio executam o Python sob demanda e funcionam com o painel fechado. O [MCP de projetos](#agentes-via-mcp) é iniciado pelo cliente de agentes. O Blender e seu complemento são independentes.
 
 Após [instalar a Forja Music](forja-music/README.md#instalar), procure no acervo, [crie o efeito](forja-music/docs/criar-efeitos.md), [edite a gravação](forja-music/docs/sonoplastia.md) e [misture a cena](forja-music/docs/mesa.md). Os controles avançados ficam na linha de comando.
 

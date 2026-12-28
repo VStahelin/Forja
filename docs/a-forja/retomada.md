@@ -10,7 +10,7 @@ As menções ao worktree nos demais documentos descrevem o ambiente anterior.
 
 ## Estado em 28/12/2026 no Windows
 
-Todas as suítes passam, menos integracao, que ainda não foi escrita. Situação de cada tarefa em [backlog](backlog.md#situação-verificada-em-28122026).
+Todas as suítes passam. Situação de cada tarefa em [backlog](backlog.md#situação-verificada-em-28122026).
 
 | Área | Código | Comando |
 | --- | --- | --- |
@@ -20,6 +20,8 @@ Todas as suítes passam, menos integracao, que ainda não foi escrita. Situaçã
 | Catálogo | `hub/catalogo/` | `node --test hub/catalogo/catalogo.test.mjs hub/catalogo/http.test.mjs hub/catalogo/volume.test.mjs` |
 | Painel e MCP atuais | `hub/` | `node hub/runtime/suite.mjs hub quadro quadro-ui imagem imagem-ui audio` |
 | Rede e geradores | `hub/runtime/rede/` e `hub/runtime/geradores.mjs` | `node hub/runtime/suite.mjs rede estudio gerador-2d gerador-3d` |
+| Motores, geradores, imagens e conectores | `hub/engines.mjs`, `hub/imagem-operacoes.mjs` | `node hub/runtime/suite.mjs motores` |
+| Ponta a ponta | `hub/runtime/integration.test.mjs` | `node hub/runtime/suite.mjs integracao` |
 | Dados e portas próprios | `hub/ambiente.mjs` | `node --test hub/ambiente.test.mjs` |
 | Levantamento da original | `hub/levantamento/` | Ver [LEV](testes/levantamento.md) |
 
@@ -27,9 +29,10 @@ A base está fechada. Os critérios de [equivalência](equivalencia.md) foram ap
 
 Próximo passo:
 
-1. 4.1: motores sob demanda, com a biblioteca abrindo sem Python ou Vite.
-2. Suíte integracao: INT-01 depende de 4.1. Depois, 4.2 a 4.4.
-3. E5, com os testes UI-02 a UI-05.
+1. E5, na ordem do backlog, com os testes UI-02 a UI-05.
+2. Repetir INT-03 sobre o front novo.
+
+Pendente, sem travar o E5: abrir o kit Godot e o complemento do Blender nos programas reais. Os testes usam dublês, porque o bloqueio de rede recusa os dois.
 
 ## Decisões fáceis de desfazer
 
@@ -41,6 +44,9 @@ O Vitor pediu para ser chamado só no que for muito importante. As escolhas abai
 | Pasta antiga sem registro continua recebendo gerações | Nenhum jogo atual trava antes da migração |
 | Arquivado some dos seletores do painel e recusa gerações, mas os arquivos seguem na Biblioteca | Arquivar não pode parecer perda |
 | 3D e áudio pedem a primeira peça ao ativar | Os inicializadores existentes exigem isso |
+| Os motores 2D e 3D ligam só quando alguém abre a bancada | O painel abre mais rápido e sem depender do Python |
+| Pedido de imagem sem resposta trava os iguais até alguém liberar | Um reenvio poderia cobrar duas vezes |
+| O complemento do Blender desta pasta não abre porta nem procura atualização sozinho | Nada inicia sem um clique. O que está instalado no Blender não mudou |
 | Com as duas pastas de acervo, ler funciona e gravar é recusado | Evita gravar na errada |
 
 ## Regras herdadas

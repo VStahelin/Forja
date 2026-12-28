@@ -70,7 +70,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | Atualizar o índice que os agentes consultam, ou ver se ele está em dia | `npm run catalogo -- sincronizar`, `conferir` ou `estado`. No MCP `a-forja`: `projeto_listar`, `asset_listar`, `asset_buscar` e `asset_detalhar` | Revisão, contagens e pendências. As consultas não abrem o acervo |
 | Cadastrar, arquivar, restaurar ou vincular um projeto, ou ativar um motor nele | `npm run projeto -- listar`, `criar <jogo> --nome "Nome"`, `ativar <jogo> 3d --peca <id> --simular`. No MCP `a-forja`: `projeto_abrir`, `projeto_criar`, `projeto_alterar` e `projeto_ativar` | Registro do projeto, igual no painel e no MCP |
 | Testar os geradores e o painel | `npm test` | Passou ou falhou |
-| Testar em pasta temporária e [sem rede](docs/a-forja/testes/isolamento.md) | `node hub/runtime/suite.mjs <suíte>`, com `hub`, `quadro`, `quadro-ui`, `imagem`, `imagem-ui`, `audio`, `estudio`, `rede`, `isolamento`, `gerador-2d` ou `gerador-3d` | Passou ou falhou. Tentativa de sair para a rede reprova |
+| Testar em pasta temporária e [sem rede](docs/a-forja/testes/isolamento.md) | `node hub/runtime/suite.mjs <suíte>`, com `hub`, `quadro`, `quadro-ui`, `imagem`, `imagem-ui`, `audio`, `estudio`, `rede`, `isolamento`, `projetos`, `catalogo`, `motores`, `integracao`, `gerador-2d` ou `gerador-3d` | Passou ou falhou. Tentativa de sair para a rede reprova |
 | [Levantar o acervo da Forja original](docs/a-forja/testes/levantamento.md), só leitura | `node hub/levantamento/levantar.mjs "<Forja original>"` | Contagens, hashes e diferenças em `.dados/levantamento/` |
 
 ### Acervo pronto
