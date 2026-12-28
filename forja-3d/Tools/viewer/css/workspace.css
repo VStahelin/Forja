@@ -243,6 +243,8 @@ h2, h3, p { margin: 0; }
 .workspace-embed .sidebar{width:212px;min-width:212px;max-width:212px}
 .workspace-embed .library-heading{min-height:60px}
 .workspace-embed button,.workspace-embed select,.workspace-embed input:not([type=checkbox]):not([type=range]){border-color:var(--border);background:var(--bg-card)}
+.workspace-embed .primary-button{background:var(--accent-primary);border-color:var(--accent-primary);color:#17120d}
+.workspace-embed .primary-button:hover{filter:brightness(1.08)}
 .workspace-embed .asset-list button,.workspace-embed .inspector-tabs button,.workspace-embed .quiet-button,.workspace-embed .icon-button{background:transparent}
 .workspace-embed .asset-list :is(.explorer-folder,.asset-item).selected,.workspace-embed .outliner-node.selected,.workspace-embed .rig-tree button.active{background:var(--bg-active);color:var(--accent-primary)}
 .workspace-embed .folder-symbol,.workspace-embed .rig-modes button.active{border-color:var(--accent-primary);color:var(--accent-primary)}

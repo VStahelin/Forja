@@ -84,6 +84,8 @@ Falhas encontradas e corrigidas: ao confirmar, a página movia o frame e o recar
 
 Na primeira rodada, com seis suítes ao mesmo tempo, dois testes estouraram o tempo (um de UI-03 e `test_viewer_session.py`). Repetidos sozinhos, passaram: 3 de 3 e 84 de 84 arquivos. Não testado aqui: exportação para Godot e Blender reais.
 
+Correção em 28/12/2026: dentro do front novo, o texto de “Reproduzir” ficava escuro sobre fundo escuro. O botão agora usa a cor de destaque, e o teste mede o contraste.
+
 ### UI-04 · Music e Imagens · passou
 
 28/12/2026. A aba Imagens usa a mesma tela do painel anterior (`hub/ui/images.js`), presa ao projeto ativo. Gerar passou a pedir um segundo clique, com o projeto e o valor máximo. Clique duplo só abre a pergunta, e mudar tamanho, texto, referência ou projeto desfaz a pergunta. Nenhuma chamada real foi feita.

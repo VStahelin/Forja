@@ -32,6 +32,9 @@ test('UI-03 visualizador preso ao projeto, na peça aberta, com rig e clipes',{t
   assert.deepEqual(await seletor(tres),{visivel:false,opcoes:['medieval-runner']});
   assert.doesNotMatch(await tres.locator('body').innerText(),/penumbra|removido/i);
   await tres.locator('#clip-list',{hasText:'Idle'}).waitFor({state:'attached'});
+  // O botão principal precisa contrastar com o próprio fundo dentro do front novo.
+  const contraste=await tres.locator('#animation-play').evaluate(b=>{const c=getComputedStyle(b),l=v=>v.match(/[\d.]+/g).slice(0,3).map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0),[a,z]=[l(c.color),l(c.backgroundColor)].sort((x,y)=>y-x);return (a+.05)/(z+.05);});
+  assert.ok(contraste>=4.5,'Reproduzir ilegível: '+contraste.toFixed(1));
   await tres.locator('[data-inspector-tab=rig]').click();
   await tres.locator('#rig-tree',{hasText:'raiz'}).waitFor();
   // Outro projeto, outro visualizador, sem sobra do anterior.
