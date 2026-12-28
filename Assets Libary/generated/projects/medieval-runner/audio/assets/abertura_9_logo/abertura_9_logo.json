@@ -9,10 +9,10 @@
   "logo"
  ],
  "bpm": 60.0,
- "compasso": "4/4",
- "compassos": 5,
+ "compasso": "5/4",
+ "compassos": 1,
  "tom": "d menor",
- "segundos": 17.379,
+ "segundos": 6.453,
  "loop": false,
  "camadas": [
   "base"
@@ -32,14 +32,14 @@
    "arquivo": "abertura_9_logo.ogg",
    "falhas": [],
    "medidas": {
-    "segundos": 17.379,
-    "lufs": -18.0,
-    "pico_db": -7.0,
+    "segundos": 6.453,
+    "lufs": -18.1,
+    "pico_db": -6.1,
     "emenda": 0.0,
-    "mono": 0.46
+    "mono": 0.6
    }
   }
  ],
  "avisos": [],
- "partitura_sha1": "81fbc9478b4f4af88d33121eb10b8b23968e46d1"
+ "partitura_sha1": "42d19fd9b7b70ec3ad40712f29e588a77a025829"
 }
