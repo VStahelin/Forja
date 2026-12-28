@@ -1,4 +1,5 @@
 import { createJobs, body } from './runtime/jobs.mjs';
+import { randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { createServer } from 'node:http';
 import { lstat, mkdir, readdir } from 'node:fs/promises';
@@ -6,6 +7,7 @@ import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { startEngines } from './engines.mjs';
+import { createCatalog } from './catalogo/store.mjs';
 import { execute as kanban } from './kanban.mjs';
 import { audioState } from './audio.mjs';
 import { estadoDoPainel, gerarNoPainel, listarImagens } from './imagem.mjs';
@@ -41,6 +43,17 @@ const engines = await startEngines();
 function json(response, value, status = 200) {
   response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   response.end(JSON.stringify(value));
+}
+
+// O índice acompanha o acervo em segundo plano. Uma falha dele não impede o uso do painel.
+const catalog = createCatalog({ library });
+const warn = error => console.error('Catálogo: ' + error.message);
+async function announced(event, action) {
+  const id = randomUUID();
+  await catalog.notify({ id, ...event }).catch(warn);
+  const result = await action();
+  await catalog.notify({ id: id + '-fim', ...event }).catch(warn);
+  return result;
 }
 
 const { job, run } = createJobs({ children, getOrigin: async engine => engines[engine] });
@@ -103,11 +116,12 @@ const server = createServer(async (request, response) => {
     if (method === 'POST' && url.pathname === '/api/images') return json(response, await generateImage(await body(request, 60 * 1024 * 1024)), 201);
     if (method === 'POST' && url.pathname === '/api/job') return json(response, await job(await body(request)));
     if (method === 'PUT' && url.pathname === '/api/import') {
-      return json(response, await importFile(url.searchParams.get('path'), request), 201);
+      const path = url.searchParams.get('path');
+      return json(response, await announced({ to: path }, () => importFile(path, request)), 201);
     }
     if (method === 'POST' && url.pathname === '/api/move') {
       const { from, to } = await body(request);
-      return json(response, await moveImport(from, to));
+      return json(response, await announced({ from, to }, () => moveImport(from, to)));
     }
     if (['GET', 'HEAD'].includes(method) && url.pathname.startsWith('/media/')) {
       if (request.headers.origin === engines['3d']) {
@@ -134,10 +148,12 @@ const server = createServer(async (request, response) => {
 });
 
 await mkdir(library, { recursive: true });
+const watcher = catalog.watch({ onError: warn });
 const port = Number(process.env.FORGE_PORT ?? 8780);
 server.on('error', async error => {
   console.error(error.message);
   await engines.close();
+  await watcher.close();
   process.exitCode = 1;
 });
 server.listen(port, '127.0.0.1', () => console.log(`Forja e biblioteca em http://127.0.0.1:${server.address().port}/`));
@@ -149,6 +165,7 @@ async function stop() {
   server.close();
   for (const child of children) child.kill();
   await engines.close();
+  await watcher.close();
 }
 process.on('SIGINT', stop);
 process.on('SIGTERM', stop);
