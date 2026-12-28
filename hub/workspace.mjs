@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { basename, delimiter, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
@@ -38,7 +38,7 @@ export function launch(engine, args, options = {}) {
     // Roda na raiz para os caminhos digitados valerem a partir dela.
     const target = args[0] === 'testar' ? [join(forgeAudio, 'tests', 'test_audio.py'), ...args.slice(1)] : ['-m', 'musica', ...args];
     return spawn(python, [...pythonFlags, ...target], { ...common, cwd: root,
-      env: { ...common.env, ASSET_LIBRARY_ROOT: library, PYTHONPATH: forgeAudio } });
+      env: { ...common.env, ASSET_LIBRARY_ROOT: library, PYTHONPATH: [forgeAudio, process.env.PYTHONPATH].filter(Boolean).join(delimiter) } });
   }
   throw new Error('Gerador inválido.');
 }

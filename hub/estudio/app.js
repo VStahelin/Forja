@@ -1,0 +1,944 @@
+'use strict';
+const $ = (q) => document.querySelector(q),
+  html = (s) =>
+    String(s ?? '').replace(
+      /[&<>"']/g,
+      (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[x],
+    );
+const demo = location.protocol === 'file:' || location.search === '?demo';
+let studio, registry=[], mode='Leitura', panel=''
+const activeProject = () => registry.find(item => item.projectId === project)
+const canEdit = () => Boolean(studio && project && activeProject()?.state!=='archived')
+const displayName = id=>registry.find(item=>item.projectId===id)?.name||pretty(id)
+const nav = {
+  projects: 'Projetos',
+  library: 'Biblioteca',
+  sprite: 'Forja 2D',
+  cube: 'Forja 3D',
+  music: 'Music',
+  image: 'Imagens',
+  board: 'Kanban',
+};
+const labels = { sprite: '2D', cube: '3D', music: 'Áudio', image: 'Imagens', file: 'Outros' };
+const btn = (action, glyph, label = '', title = label, cls = '') =>
+  `<button type="button" data-do="${html(action)}" class="${cls}" title="${html(title)}" aria-label="${html(title)}">${glyph ? icon(glyph) : ''}${label ? `<span>${html(label)}</span>` : ''}</button>`;
+const options = (a, val) =>
+  a
+    .map(
+      ([key, text]) =>
+        `<option value="${html(key)}" ${key === val ? 'selected' : ''}>${html(text)}</option>`,
+    )
+    .join('');
+const pretty = (id) =>
+  id
+    ? id
+        .split('-')
+        .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+        .join(' ')
+    : 'Comum';
+const size = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.ceil(n / 1024) + ' KB');
+const fold = (s) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+const num = (n) => n.toLocaleString('pt-BR');
+const storage = 'a-forja.estudio.1.' + (demo ? 'demo.' : 'worktree.');
+function get(key, otherwise) {
+  try {
+    return JSON.parse(localStorage.getItem(storage + key)) ?? otherwise;
+  } catch {
+    return otherwise;
+  }
+}
+function save(key, value) {
+  try {
+    localStorage.setItem(storage + key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+let ids = [],
+  entries = [],
+  project = '',
+  page = 'library',
+  controller,
+  op = [],
+  job = 0,
+  busy = false,
+  failed = false,
+  noteTimer,
+  logo = 0;
+const states = new Map();
+let state,
+  items = [],
+  categories = [],
+  chosen,
+  compact = false,
+  hidden = false,
+  more = false,
+  opening = false;
+const columns = ['A fazer', 'Fazendo', 'Em revisão', 'Feito'];
+const ctx = () => project + ':' + page;
+function context() {
+  if (!states.has(ctx()))
+    states.set(ctx(), {
+      q: '',
+      kind: '',
+      source: 'own',
+      format: '',
+      sort: 'recent',
+      list: page === 'music',
+      start: 0,
+      id: '',
+      zoom: 1,
+      grid: false,
+      star: false,
+      aux: false,
+    });
+  state = states.get(ctx());
+  if (['library', 'sprite', 'image'].includes(page) && !demo && !state.initialized) {
+    state.sort = 'visual';
+    state.initialized = true;
+  }
+}
+const keyFor = (f) => project + '|' + f.path;
+let starred = new Set(get('stars', []));
+function samples() {
+  const ds = ['vale-lunar', 'bruma', 'caderno'];
+  const rows = [
+    ['night', 'Cidadela da Lua', 'image'],
+    ['blade', 'Lâmina do Norte', 'sprite'],
+    ['forest', 'Bosque de jade', 'image'],
+    ['gem', 'Cristal de mana', 'sprite'],
+    ['bottle', 'Elixir violeta', 'sprite'],
+    ['dawn', 'Último sol', 'image'],
+    ['shield', 'Escudo da guarda', 'cube'],
+    ['tide', 'Farol da enseada', 'image'],
+    ['key', 'Chave de âmbar', 'sprite'],
+    ['orb', 'Núcleo solar', 'cube'],
+    ['night', 'Vigília', 'music'],
+    ['forest', 'Clareira', 'music'],
+  ];
+  return {
+    ids: ds,
+    entries: [...rows, ...rows.slice(3, 8), ...rows.slice(7, 11)].map(([art, name, kind], i) => {
+      const project = i < 12 ? ds[0] : i < 17 ? ds[1] : null;
+      const format = { cube: 'glb', music: 'ogg' }[kind] || 'png';
+      return {
+        art,
+        name: name + '.' + format,
+        kind,
+        format,
+        project,
+        size: (i + 1) * 31921,
+        path: (project || 'comum') + '/' + kind + '/' + name + '.' + format,
+        mtime: 1798000000000 - i * 1000,
+      };
+    }),
+  };
+}
+function classify(f) {
+  if (f.preview === 'audio') return 'music';
+  if (f.preview === 'model' || f.format === 'bbmodel') return 'cube';
+  if (f.preview === 'image') return f.path.includes('/2d/assets/ia/') ? 'image' : 'sprite';
+  return 'file';
+}
+function toast(text) {
+  clearTimeout(noteTimer);
+  $('#notice').textContent = text;
+  noteTimer = setTimeout(() => ($('#notice').textContent = ''), 3900);
+}
+function record(text, owner = project) {
+  op.unshift({ text, owner, time: new Date().toLocaleTimeString('pt-BR') });
+  op = op.slice(0, 40);
+}
+async function load(preferred) {
+  if (busy) return;
+  controller?.abort();
+  $('audio')?.pause();
+  busy = true;
+  failed = false;
+  $('#main').innerHTML = '<p role="status" class="empty">Lendo o catálogo local…</p>';
+  try {
+    const data = demo
+      ? samples()
+      : await fetch('/api/library').then((r) => {
+          if (!r.ok) throw Error();
+          return r.json();
+        });
+    if(!demo){
+      const caps=await fetch('/api/capabilities').then(r=>r.ok?r.json():{}).catch(()=>({}))
+      if(caps.editable===true&&caps.paid===false){
+        studio=await import('/operacoes.js')
+        registry=await studio.projects()
+        mode='Réplica isolada'
+      } else {studio=null;registry=[];mode='Leitura'}
+    }
+    ids = studio?registry.filter(p=>p.state!=='archived').map(p=>p.projectId):data.ids
+    if (!ids.length&&!studio) throw Error();
+    if(!ids.length)page='projects'
+    entries = data.entries.map((f, i) => ({ ...f, kind: f.kind || classify(f), index: i }));
+    const prefer = preferred || project || get('project', 'medieval-runner');
+    project = ids.includes(prefer) ? prefer : (ids[0]||'');
+    panel=''
+    record('Catálogo atualizado · ' + num(entries.length) + ' arquivos');
+  } catch {
+    failed = true;
+    record('Erro de leitura');
+  }
+  busy = false;
+  render();
+}
+// Adapters get a snapshot of the owner. Late responses may never redirect writes.
+function bindings() {
+ const owner=project
+ return {owner,page,signal:controller.signal,entry:chosen,registry,entries,source:state.source,edit:canEdit(),
+   toast,record,load,btn,html,icon,options,pretty,openDialog,empty,matches,displayName,
+   reload:async(id)=>{if(owner===project)await load(id||owner)}
+ }
+}
+function openDialog(title, body) {
+  const el = $('#modal');
+  el.innerHTML = `<div class="line"><h2 id="modalTitle">${html(title)}</h2>${btn('close', 'close', '', 'Fechar')}</div><div class="dialogBody">${body}</div>`;
+  if (!el.open) el.showModal();
+  el.querySelector('input,textarea,select')?.focus();
+}
+function viewOf(f) {
+  return f.kind === 'file' ? 'library' : f.kind;
+}
+function change(next, id = project, file) {
+  if(!id && next!=='projects'){toast('Cadastre ou restaure um projeto antes de continuar.');return}
+  panel=''
+  opening = false;
+  more = false;
+  document.body.classList.remove('focus', 'mobileInspect');
+  project = id;
+  page = next;
+  save('project', project);
+  context();
+  if (file) {
+    Object.assign(state, {
+      q: '',
+      kind: '',
+      category: '',
+      format: '',
+      star: false,
+      source: file.project ? 'own' : 'common',
+      id: file.path,
+      start: 0,
+      aux: file.kind === 'file',
+    });
+    opening = true;
+    hidden = false;
+  }
+  render();
+  $('#main').focus({ preventScroll: true });
+}
+function render() {
+  controller?.abort();
+  controller = new AbortController();
+  $('audio')?.pause();
+  context();
+  document.body.classList.toggle('collapsed', compact);
+  document.title = nav[page] + ' · ' + pretty(project) + ' · A Forja';
+  $('#side').innerHTML =
+    `<button class="brand" data-do="logo" title="Identidade visual" aria-label="A Forja · Identidade visual">${mark(logo)}<b>A Forja</b></button>
+ <button class="switch" data-do="switch" title="Trocar projeto" aria-label="Trocar projeto"><i class="stamp">${html(project.slice(0, 2).toUpperCase()||'+')}</i><span><small>Projeto ativo</small><strong>${html(project?displayName(project):'Escolher projeto')}</strong></span>${icon('down')}</button>
+ <nav>${Object.entries(nav)
+   .map(
+     ([k, v], i) =>
+       (i === 2 ? '<small>Ferramentas</small>' : i === 6 ? '<small>Planejamento</small>' : '') +
+       btn('nav:' + k, k, v, v, page === k ? 'active' : ''),
+   )
+   .join('')}</nav>
+ <div class="spacer"></div>
+ ${btn('help', 'info', 'Guia e atalhos')}${btn('compact', 'menu', 'Recolher barra', compact ? 'Expandir barra' : 'Recolher barra')}`;
+  $('#side .active')?.setAttribute('aria-current', 'page');
+  $('#bar').innerHTML =
+    `${btn('menu', 'menu', '', 'Navegação', 'mobile')}<button data-do="switch" class="crumb">${pretty(project) || 'Projeto'}</button>${icon('next')}<h1>${nav[page]}</h1>
+ <label class="search">${icon('search')}<input type="search" id="search" aria-label="Buscar nesta área" value="${html(state.q)}" placeholder="Buscar em ${nav[page]}"><kbd>/</kbd></label>
+ <div class="spacer"></div><span class="mode">${demo ? 'Demonstração' : studio ? mode : 'Worktree · Leitura'}</span>
+ ${btn('refresh', 'reset', '', 'Atualizar catálogo')}${btn('ops', 'clock', 'Operações', 'Operações da sessão', 'ops')}`;
+  redraw();
+}
+function matches(str) {
+  const value = fold(str);
+  return fold(state.q)
+    .trim()
+    .split(/\s+/)
+    .every((t) => value.includes(t));
+}
+function filtered() {
+  const scoped = entries.filter(
+    (f) =>
+      (f.project === project ? state.source !== 'common' : !f.project && state.source !== 'own') &&
+      (page === 'library'
+        ? (state.aux || f.kind !== 'file') && (!state.kind || state.kind === f.kind)
+        : f.kind === page) &&
+      (!state.star || starred.has(keyFor(f))) &&
+      matches(f.name + ' ' + f.path + ' ' + (f.category || '')),
+  );
+  categories = [...new Set(scoped.map((f) => f.category).filter(Boolean))].sort();
+  if (!categories.includes(state.category)) state.category = '';
+  const result = scoped.filter((f) => !state.category || f.category === state.category);
+  const formats = [...new Set(result.map((f) => f.format))].sort();
+  if (!formats.includes(state.format)) state.format = '';
+  items = result.filter((f) => !state.format || f.format === state.format);
+  if (state.sort === 'name') items.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { numeric: true }));
+  if (state.sort === 'size') items.sort((a, b) => b.size - a.size);
+  if (state.sort === 'visual') {
+    const groups = new Map(),
+      rank = new Map();
+    const weight = (f) => (f.size > 2800000 ? (2800000 * 2800000) / f.size : f.size);
+    items.sort((a, b) => weight(b) - weight(a));
+    for (const f of items) {
+      const folder = f.path.split('/').slice(0, -1).join('/');
+      const count = groups.get(folder) || 0;
+      groups.set(folder, count + 1);
+      rank.set(
+        f,
+        (f.kind === 'image'
+          ? 0
+          : f.preview === 'image' && f.engine !== '3d'
+            ? 1
+            : f.kind === 'cube'
+              ? 2
+              : 3) *
+          10000 +
+          count * 100000,
+      );
+    }
+    items.sort((a, b) => rank.get(a) - rank.get(b));
+  }
+  return formats;
+}
+const perPage = 48;
+function redraw() {
+  controller?.abort();
+  controller = new AbortController();
+  $('audio')?.pause();
+  const main = $('#main');
+  if (failed) {
+    main.innerHTML = empty(
+      'Catálogo indisponível',
+      'Verifique o servidor local e tente novamente.',
+      btn('refresh', 'reset', 'Tentar novamente'),
+    );
+    return;
+  }
+  if (page === 'projects') {
+    main.innerHTML = studio ? studio.projectTable(bindings(), registry) + footer(): projectsPage();
+    return;
+  }
+  if(studio && (page==='board'||panel)){
+    $('#search').disabled=true
+    $('#search').placeholder='Busca no painel aberto'
+    main.innerHTML=`<div class="toolbar">${page==='board'?'<b>Quadro da réplica</b>':btn('panel:','back','Voltar aos arquivos')} <span class="spacer"></span><small>${html(project)}</small></div><div id="mounted"></div>`+footer()
+    const target=$('#mounted')
+    const params=bindings()
+    studio.mount(target,panel||'board',params).catch(error=>{
+      if(!params.signal.aborted)target.innerHTML=empty('Não foi possível abrir a área',error.message,btn('retry','reset','Tentar novamente'))
+    })
+    return
+  }
+  if (page === 'board') {
+    main.innerHTML = boardPage();
+    return;
+  }
+  const formats = filtered(),
+    lib = page === 'library';
+  const ix = items.findIndex((f) => f.path === state.id);
+  if (ix >= 0) state.start = Math.floor(ix / perPage) * perPage;
+  if (state.start >= items.length) state.start = 0;
+  chosen = items[ix >= 0 ? ix : state.start];
+  state.id = chosen?.path || '';
+  const group = lib
+    ? `<div class="kinds">${[['', 'Todos'], ...Object.entries(labels).filter(([k]) => k !== 'file' || state.aux)].map(([k, v]) => btn('kind:' + k, '', v, v, state.kind === k ? 'on' : '')).join('')}</div>`
+    : '';
+  const tools = `<div class="toolbar">${group}
+ <select aria-label="Origem" id="source">${options(
+   [
+     ['own', 'Projeto'],
+     ['both', 'Projeto + comuns'],
+     ['common', 'Só comuns'],
+   ],
+   state.source,
+ )}</select>
+ ${btn('filters', 'filter', 'Filtros', 'Filtros e ordem', more || state.format || state.category || state.aux ? 'on' : '')}
+ ${btn('starOnly', 'star', '', 'Só favoritos', state.star ? 'on' : '')}
+ <span class="spacer"></span><small class="counter" role="status">${num(items.length)} arquivos</small>
+ ${lib ? btn('grid', 'library', '', 'Grade', !state.list ? 'on' : '') + btn('list', 'list', '', 'Lista', state.list ? 'on' : '') : ''}
+ ${page === 'image' ? btn('estimate', 'spark', 'Simular', 'Simular pedido sem cobrança', 'primary') : ''}
+ ${btn('inspect', 'layers', '', 'Alternar inspetor', hidden ? '' : 'on')}</div>
+ ${
+   more
+     ? `<div class="toolbar filters"><select id="format" aria-label="Formato">${options([['', 'Todos os formatos'], ...formats.map((x) => [x, x.toUpperCase()])], state.format)}</select>
+ ${categories.length ? `<select id="category" aria-label="Categoria">${options([['', 'Todas as categorias'], ...categories.map((x) => [x, x])], state.category)}</select>` : ''}
+ <select id="sort" aria-label="Ordenar">${options(
+   [
+     ['recent', 'Recentes'],
+     ['name', 'Nome'],
+     ['size', 'Maior tamanho'],
+     ['visual', 'Destaques por pasta'],
+   ],
+   state.sort,
+ )}</select>
+ ${lib ? `<label><input id="aux" type="checkbox" ${state.aux ? 'checked' : ''}> Auxiliares</label>` : ''}${btn('clear', 'reset', 'Limpar')}</div>`
+     : ''
+ }`;
+  main.innerHTML =
+    tools +
+    (studio ? studio.toolbar(bindings()):'')+
+    (chosen
+      ? `<div class="panes ${lib ? 'lib' : 'editor'} ${hidden ? 'noins' : ''} ${opening ? 'opening' : ''}">
+ <section class="collection" aria-label="Arquivos"><div class="files ${lib && !state.list ? 'tiles' : 'rows'}">${items
+   .slice(state.start, state.start + perPage)
+   .map(tile)
+   .join('')}</div>
+ <div class="pager">${btn('prev', 'back', '', 'Página anterior')}<span>${state.start + 1}–${Math.min(state.start + perPage, items.length)} de ${num(items.length)}</span>${btn('next', 'arrow', '', 'Próxima página')}</div></section>
+ ${lib ? '' : stage(chosen)}${!hidden ? inspector(chosen, lib) : ''}</div>`
+      : empty(
+          'Nenhum arquivo encontrado',
+          'Tente outra origem ou remova os filtros desta área.',
+          btn('clear', 'reset', 'Limpar filtros') + btn('common', 'layers', 'Ver comuns'),
+        )) +
+    footer();
+  if (!chosen) return;
+  $('[data-do=prev]').disabled = state.start === 0;
+  $('[data-do=next]').disabled = state.start + perPage >= items.length;
+  attachPreview(chosen, controller.signal);
+}
+function empty(title, copy, actions = '') {
+  return `<div class="empty">${icon('search')}<h2>${html(title)}</h2><p>${html(copy)}</p><div>${actions}</div></div>`;
+}
+function footer() {
+  if(studio)return `<footer><i></i>Réplica · ${html(project||'Projetos')}<span class="spacer"></span>Dados isolados · Sem cobrança</footer>`
+  return `<footer><i></i>${demo ? 'Exemplos fictícios' : 'Acervo local'}<span> / </span>${html(project)}<span class="spacer"></span>${page === 'board' ? 'Rascunho neste navegador' : 'Consulta'} · ${demo ? 'Sem serviços' : 'Sem escrita no acervo'}</footer>`;
+}
+function nameOf(f) {
+  return /^(model\.bbmodel|texture.*\.png)$/i.test(f.name)
+    ? f.path.split('/').at(-2) + ' · ' + f.name
+    : f.name;
+}
+function poster(f) {
+  if (f.art) return art(f.art);
+  if (f.preview === 'image') return `<img loading="lazy" decoding="async" src="${html(f.url)}" alt="">`;
+  if (f.kind === 'music') return `<div class="symbol musicIcon">${icon('music')}</div>`;
+  return `<div class="symbol">${icon(f.kind)}<small>${html(f.format.toUpperCase())}</small></div>`;
+}
+function wave(seed) {
+  return `<div class="wave" aria-hidden="true">${series(70, (i) => `<i style="height:${9 + 80 * jitter(i + seed) * Math.abs(Math.sin(i / 10))}%"></i>`)}</div>`;
+}
+function tile(f) {
+  return `<button data-do="pick:${f.index}" title="${html(f.path)}" aria-pressed="${f === chosen}" class="tile">
+ <div class="thumb">${poster(f)}${starred.has(keyFor(f)) ? icon('star') : ''}</div>
+ <div class="caption"><strong>${html(nameOf(f))}</strong><small>${!f.project ? 'Comum · ' : ''}${html(f.format.toUpperCase())} · ${size(f.size)}</small></div></button>`;
+}
+function preview(f) {
+  if (!demo && f.kind === 'cube')
+    return '<div id="model"><span class="model-message">Carregando 3D…</span></div>';
+  if (f.kind === 'music')
+    return `<div class="player">${demo ? wave(f.index) + '<p>Prévia silenciosa · demonstração</p>' : `<strong>${html(f.name)}</strong><div class="signal">Lendo forma de onda…</div><audio controls preload="metadata" src="${html(f.url)}"></audio>`}</div>`;
+  return poster(f);
+}
+function stage(f) {
+  return `<section class="stage"><div class="toolbar">${btn('return', 'back', '', 'Voltar à lista', 'mobile')}${icon(page)}<strong>${html(nameOf(f))}</strong><span class="spacer"></span>
+ ${['sprite', 'image'].includes(page) ? btn('minus', 'minus', '', 'Reduzir') + btn('zoom', '', Math.round(state.zoom * 100) + '%', 'Ajustar à janela') + btn('plus', 'plus', '', 'Ampliar') + btn('checker', 'sprite', '', 'Grade de transparência', state.grid ? 'on' : '') : ''}
+ ${btn('expand', 'expand', '', 'Alternar foco')}</div>
+ <div class="viewport ${state.grid ? 'checker' : ''}" style="--zoom:${state.zoom}">${preview(f)}</div>
+ <div class="stagefoot">${demo ? 'Ilustração de exemplo' : { cube: 'Arraste para orbitar · Roda para aproximar', music: 'Reprodução local · Selecione uma posição na onda', sprite: 'Passe o ponteiro para medir o pixel', image: 'Galeria local · Sem geração' }[page]}</div></section>`;
+}
+function inspector(f, lib) {
+  const field = (k, v) => `<dt>${k}</dt><dd>${html(v)}</dd>`;
+  return `<section class="inspect"><div class="toolbar"><b>Inspetor</b><span class="spacer"></span>${btn('favorite', 'star', '', 'Favoritar', starred.has(keyFor(f)) ? 'on' : '')}${btn('hide', 'close', '', 'Fechar inspetor')}</div>
+ ${lib ? `<div class="big">${preview(f)}</div>` : ''}
+ <div class="details"><h2>${html(nameOf(f))}</h2><div class="sub">${html(labels[f.kind])} · ${pretty(f.project)}</div>
+ ${lib && f.kind !== 'file' ? btn('open', 'arrow', 'Abrir em ' + nav[f.kind], undefined, 'primary wide') : ''}
+ <h3>Propriedades</h3><dl>${field('Formato', f.format.toUpperCase())}${field('Tamanho', size(f.size))}${field('Origem', pretty(f.project))}${field('Alterado em', new Date(f.mtime).toLocaleDateString('pt-BR'))}</dl>
+ <div id="meta"></div><h3>Caminho</h3><code>${html(f.path)}</code>
+ <div class="actions">${btn('copy', 'file', 'Copiar caminho')}${demo ? '' : `<a class="btn" download href="${html(f.url)}?download=1">Baixar</a>`}</div>
+ ${related(f)}
+ ${!lib ? btn('locate', 'library', 'Ver na Biblioteca') : ''}
+ </div></section>`;
+}
+async function attachPreview(f, signal) {
+  if (demo) return;
+  if (f.kind === 'music') drawWave(f, signal);
+  const model = $('#model');
+  const modelReady = model
+    ? import('/model.js')
+        .then((m) => m.showModel(model, f.url, signal))
+        .catch(() => {
+          if (!signal.aborted) model.textContent = 'Prévia indisponível. Confira o WebGL.';
+        })
+    : null;
+  const observer = new IntersectionObserver((changes) =>
+    changes.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      observer.unobserve(target);
+      const entry = entries[target.closest('button').dataset.do.split(':')[1]];
+      if (entry.kind === 'cube')
+        import('/model.js')
+          .then((m) => m.modelThumbnail(entry.url, signal))
+          .then((src) => {
+            if (!signal.aborted && src) {
+              const img = new Image();
+              img.alt = '';
+              img.src = src;
+              target.replaceWith(img);
+            }
+          })
+          .catch(() => {});
+    }),
+  );
+  document.querySelectorAll('.tile .symbol').forEach((el) => observer.observe(el));
+  signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+  const meta = $('#meta') || document.createElement('div');
+  if (!model && !meta.isConnected) return;
+  try {
+    const r = await fetch('/api/metadata?' + new URLSearchParams({ path: f.path }), { signal });
+    if (!r.ok) throw Error();
+    const m = await r.json();
+    meta.innerHTML =
+      '<dl>' +
+      Object.entries({
+        Largura: m.width,
+        Altura: m.height,
+        Malhas: m.meshes,
+        Materiais: m.materials,
+        Clipes: m.clips?.length,
+        Hz: m.sampleRate,
+        Canais: m.channels,
+      })
+        .filter(([, v]) => v != null)
+        .map(([k, v]) => `<dt>${k}</dt><dd>${html(v)}</dd>`)
+        .join('') +
+      '</dl>' +
+      (m.text ? `<details><summary>Prévia do texto</summary><pre>${html(m.text)}</pre></details>` : '');
+    if (model && f.format === 'bbmodel' && m.clips?.length) {
+      const viewer = await modelReady;
+      if (!viewer || signal.aborted) return;
+      const select = document.createElement('select');
+      select.ariaLabel = 'Animação';
+      select.add(new Option('Escolher animação', ''));
+      for (const name of m.clips) select.add(new Option(name, name));
+      select.onchange = () => {
+        if (select.value) viewer.select(select.value, false);
+      };
+      model.querySelector('.preview-tools')?.append(select);
+    }
+  } catch {
+    if (!signal.aborted) meta.textContent = 'Sem metadados disponíveis.';
+  }
+}
+function related(f) {
+  if (demo || f.kind !== 'music' || !f.project) return '';
+  const folder = f.path.slice(0, f.path.lastIndexOf('/') + 1);
+  const peers = entries.filter((g) => g !== f && g.path.startsWith(folder) && g.kind === 'music');
+  return peers.length
+    ? '<h3>Outras faixas da pasta</h3>' +
+        peers
+          .map((g) => btn('track:' + g.index, 'music', g.name.split('__').at(-1), g.name, 'wide track'))
+          .join('')
+    : '';
+}
+function projectsPage() {
+  const view = ids.filter((id) => matches(pretty(id) + ' ' + id));
+  return (
+    `<div class="toolbar"><b>Projetos do acervo</b><span class="spacer"></span><small>${view.length} projetos</small></div>` +
+    (view.length
+      ? `<section class="scroll"><table><thead><tr><th>Projeto</th><th>2D</th><th>3D</th><th>Music</th><th>Imagens</th><th>Arquivos</th><th>Acesso</th></tr></thead><tbody>${view
+          .map((id) => {
+            const group = entries.filter((f) => f.project === id);
+            return `<tr class="${id === project ? 'here' : ''}"><td><strong>${pretty(id)}</strong><small>${id}</small></td>${['sprite', 'cube', 'music', 'image'].map((k) => `<td>${btn('area:' + id + ':' + k, k, num(group.filter((f) => f.kind === k).length), pretty(id) + ' · ' + nav[k])}</td>`).join('')}<td>${num(group.length)}</td><td>${btn('project:' + id, 'arrow', id === project ? 'Continuar' : 'Abrir')}</td></tr>`;
+          })
+          .join(
+            '',
+          )}</tbody></table><p class="hint">Contagens por tipo de prévia. O total inclui arquivos auxiliares.</p></section>`
+      : empty('Nenhum projeto encontrado', 'Revise a busca.', btn('clear', 'reset', 'Limpar'))) +
+    footer()
+  );
+}
+function board() {
+  return get('board.' + project, {
+    rev: 0,
+    cards: demo
+      ? [
+          'Revisar paleta da floresta',
+          'Preparar inventário de itens',
+          'Conferir silhueta',
+          'Escolher referências',
+        ].map((title, i) => ({
+          title,
+          status: i,
+          id: i + 1,
+          body: '',
+          priority: i === 1 ? 'Alta' : 'Normal',
+        }))
+      : [],
+  });
+}
+function boardPage() {
+  const b = board();
+  return (
+    `<div class="toolbar"><b>Rascunho local</b><small>Sem vínculo com o quadro ativo</small><span class="spacer"></span>${btn('card:new', 'plus', 'Novo card', undefined, 'primary')}</div><div class="boards">${columns
+      .map((label, i) => {
+        const list = b.cards.filter((c) => c.status === i && matches(c.title + ' ' + c.body));
+        return `<section><div class="toolbar"><i class="dot d${i}"></i><b>${label}</b><small>${list.length}</small><span class="spacer"></span>${btn('card:new:' + i, 'plus', '', 'Adicionar em ' + label)}</div>${list.map((c) => `<button class="ticket" data-do="card:${c.id}"><small>#${c.id} · ${html(c.priority)}</small><strong>${html(c.title)}</strong><span>${html(c.body.slice(0, 120))}</span></button>`).join('') || '<p class="hint">Sem cards</p>'}</section>`;
+      })
+      .join('')}</div>` + footer()
+  );
+}
+function editCard(id, column) {
+  const b = board(),
+    c = b.cards.find((item) => item.id === Number(id)) || {
+      id: b.cards.length + 1,
+      title: '',
+      body: '',
+      status: Number(column || 0),
+      priority: 'Normal',
+    };
+  openDialog(
+    'Rascunho · ' + pretty(project),
+    `<form id="card"><label>Título<input name="title" required maxlength="150" value="${html(c.title)}"></label><label>Descrição<textarea name="body" rows="4" maxlength="2000">${html(c.body)}</textarea></label><label>Coluna<select name="status">${options(
+      columns.map((v, i) => [i, v]),
+      c.status,
+    )}</select></label><label>Prioridade<select name="priority">${options(
+      ['Baixa', 'Normal', 'Alta'].map((v) => [v, v]),
+      c.priority,
+    )}</select></label><p role="alert"></p><button class="primary">Salvar neste navegador</button></form>`,
+  );
+  $('#card').onsubmit = (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    const error = (msg) => ($('#card p').textContent = msg);
+    if (!data.title.trim()) return error('Digite um título.');
+    if (board().rev !== b.rev)
+      return error('Outro editor alterou o rascunho. Copie o texto e reabra o card.');
+    Object.assign(c, data, { status: Number(data.status) });
+    if (id === 'new') b.cards.push(c);
+    b.rev++;
+    if (!save('board.' + project, b)) return error('O navegador bloqueou o armazenamento local.');
+    $('#modal').close();
+    record('Rascunho #' + c.id + ' salvo');
+    redraw();
+    toast('Salvo somente neste navegador.');
+  };
+}
+function simulate() {
+  const owner = project;
+  openDialog(
+    'Pedido simulado · ' + pretty(owner),
+    `<form id="estimate"><label>Descrição<textarea name="prompt" maxlength="1000" required rows="4"></textarea></label><label>Resolução<select name="res"><option>1K</option><option>2K</option><option>4K</option></select></label><p>Uma imagem fictícia · US$ 0,00 · Sem envio de dados</p><button class="primary">Simular operação</button></form>`,
+  );
+  $('#estimate').onsubmit = (e) => {
+    e.preventDefault();
+    $('#modal').close();
+    const n = ++job;
+    record('Simulação ' + n + ' iniciada', owner);
+    toast('Simulação em curso · ' + pretty(owner));
+    setTimeout(() => {
+      record('Simulação ' + n + ' concluída sem gerar arquivo', owner);
+      toast('Simulação concluída · ' + pretty(owner));
+    }, 4000);
+  };
+}
+function logoDialog() {
+  openDialog(
+    'Identidade · A Forja',
+    `<p>Experimente uma assinatura nesta sessão.</p><div class="marks">${['Bigorna e faísca', 'Monograma A', 'Bloco modular'].map((l, i) => `<button class="${logo === i ? 'on' : ''}" data-do="logo:${i}">${mark(i)}${l}</button>`).join('')}</div>`,
+  );
+}
+function pick(f) {
+  state.id = f.path;
+  opening = true;
+  document.body.classList.remove('mobileInspect');
+  if (page === 'library') hidden = false;
+  const offset = $('.files')?.scrollTop || 0;
+  redraw();
+  if ($('.files')) $('.files').scrollTop = offset;
+  const destination =
+    innerWidth <= 760 ? $('.lib .inspect button,.stage .mobile') : $('button[aria-pressed=true]');
+  destination?.focus({ preventScroll: true });
+}
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-do]');
+  if (!el) return;
+  const [a, v, w] = el.dataset.do.split(':');
+  if (a === 'close') return $('#modal').close();
+  if (a === 'refresh') {
+    if ($('#modal').open) $('#modal').close();
+    return load();
+  }
+  if (busy) return;
+  if (a === 'menu') return document.body.classList.toggle('menuOpen');
+  document.body.classList.remove('menuOpen');
+  if(studio){
+    if(a==='panel'){panel=v;return render()}
+    if(a==='retry')return render()
+    if(a==='lab'||a==='estimate'){
+      try{await studio.action(a==='estimate'?'image':v,w,bindings())}catch(error){toast(error.message)}
+      return
+    }
+  }
+  if (a === 'nav') return change(v);
+  if (a === 'switch')
+    return openDialog(
+      'Trocar projeto',
+      ids
+        .map((id) => btn('switchTo:' + id, id === project ? 'check' : 'projects', displayName(id), id, 'wide'))
+        .join('')+(studio?btn('lab:project','plus','Novo projeto'):''),
+    );
+  if (a === 'switchTo' || a === 'project' || a === 'area') {
+    $('#modal').close();
+    return change(a === 'area' ? w : a === 'project' ? 'library' : page, v);
+  }
+  if (a === 'compact') {
+    compact = !compact;
+    document.body.classList.toggle('collapsed', compact);
+    el.title = compact ? 'Expandir barra' : 'Recolher barra';
+    el.setAttribute('aria-label', el.title);
+    return;
+  }
+  if (a === 'logo') {
+    if (v === undefined) return logoDialog();
+    logo = Number(v);
+    $('#modal').close();
+    return render();
+  }
+  if (a === 'help')
+    return openDialog(
+      'Guia e atalhos',
+      `<p>Use / para buscar, Tab para navegar, Enter para abrir e Esc para sair. Clique no símbolo para experimentar outras marcas.</p><p>${demo ? 'Exemplos fictícios, sem áudio ou modelos reais.' : studio ? 'Réplica isolada. Projetos, arquivos, comandos e quadros só mudam nesta réplica.' : 'O acervo deste worktree permite consulta e download. Favoritos e cards ficam neste navegador.'} Não há chamadas pagas.</p>${location.protocol !== 'file:' ? `<a class="btn" href="${demo ? '/' : '/?demo'}">${demo ? 'Voltar ao servidor' : 'Abrir demonstração'}</a>` : ''}`,
+    );
+  if (a === 'ops')
+    return openDialog(
+      'Operações da sessão',
+      op
+        .map((o) => `<div class="log"><small>${o.time} · ${pretty(o.owner)}</small>${html(o.text)}</div>`)
+        .join('') + btn('error', 'info', 'Simular erro de leitura'),
+    );
+  if (a === 'error') {
+    $('#modal').close();
+    failed = true;
+    record('Erro simulado');
+    return redraw();
+  }
+  if (a === 'estimate') return simulate();
+  if (a === 'card') return editCard(v, w);
+  if (a === 'track') return change('music', project, entries[Number(v)]);
+  if (a === 'pick') {
+    if (e.detail > 1 && page === 'library' && chosen.kind !== 'file')
+      return change(viewOf(chosen), project, chosen);
+    return pick(entries[Number(v)]);
+  }
+  if (a === 'open' || a === 'locate')
+    return change(a === 'open' ? viewOf(chosen) : 'library', project, chosen);
+  if (a === 'copy') {
+    try {
+      await navigator.clipboard.writeText(chosen.path);
+      toast('Caminho copiado');
+    } catch {
+      openDialog('Copiar caminho', '<input readonly value="' + html(chosen.path) + '">');
+    }
+    return;
+  }
+  if (a === 'expand') {
+    document.body.classList.toggle('focus');
+    return;
+  }
+  if (a === 'minus' || a === 'plus' || a === 'zoom' || a === 'checker') {
+    if (a === 'checker') state.grid = !state.grid;
+    else state.zoom = a === 'zoom' ? 1 : Math.max(0.25, Math.min(8, state.zoom * (a === 'plus' ? 2 : 0.5)));
+    $('.viewport').style.setProperty('--zoom', state.zoom);
+    $('.viewport').classList.toggle('checker', state.grid);
+    $('[data-do=checker]').classList.toggle('on', state.grid);
+    $('[data-do=zoom] span').textContent = Math.round(state.zoom * 100) + '%';
+    return;
+  }
+  if (a === 'clear' || a === 'common') {
+    states.delete(ctx());
+    context();
+    if (a === 'common') state.source = 'common';
+    return render();
+  }
+  if (a === 'filters') more = !more;
+  if (a === 'inspect') {
+    hidden = !hidden;
+    opening = false;
+    if (
+      matchMedia('(max-width:760px)').matches ||
+      (page !== 'library' && matchMedia('(max-width:1000px)').matches)
+    ) {
+      opening = true;
+      hidden = false;
+      document.body.classList.toggle('mobileInspect');
+      if (!document.body.classList.contains('mobileInspect')) opening = false;
+    }
+  }
+  if (a === 'hide' || a === 'return') {
+    hidden = a === 'hide';
+    opening = page !== 'library' && a !== 'return';
+    if (opening && innerWidth > 760) opening = false;
+    document.body.classList.remove('mobileInspect');
+  }
+  if (a === 'favorite') {
+    const key = keyFor(chosen);
+    if (starred.has(key)) starred.delete(key);
+    else starred.add(key);
+    if (!save('stars', [...starred])) toast('Favorito mantido apenas nesta sessão.');
+  }
+  if (a === 'kind') {
+    state.kind = v;
+    state.format = '';
+    state.category = '';
+    state.id = '';
+    state.start = 0;
+    opening = false;
+  }
+  if (a === 'starOnly') {
+    state.star = !state.star;
+    state.start = 0;
+    state.id = '';
+  }
+  if (a === 'grid' || a === 'list') state.list = a === 'list';
+  if (a === 'prev' || a === 'next') {
+    state.start += a === 'prev' ? -perPage : perPage;
+    state.id = '';
+  }
+  redraw();
+  document.querySelector('[data-do="' + CSS.escape(el.dataset.do) + '"]')?.focus({ preventScroll: true });
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'search' || busy) return;
+  state.q = e.target.value;
+  state.start = 0;
+  state.id = '';
+  opening = false;
+  redraw();
+});
+document.addEventListener('change', (e) => {
+  const id = e.target.id;
+  if (!['source', 'format', 'sort', 'category', 'aux'].includes(id)) return;
+  state[id] = id === 'aux' ? e.target.checked : e.target.value;
+  if (id === 'aux' && !state.aux && state.kind === 'file') state.kind = '';
+  state.start = 0;
+  state.id = '';
+  redraw();
+  $('#' + id)?.focus();
+});
+document.addEventListener('keydown', (e) => {
+  if ($('#modal').open || e.target.closest('#mounted')) return;
+  if (e.key === 'Escape') {
+    if (document.body.classList.contains('focus')) {
+      document.body.classList.remove('focus');
+      return;
+    }
+    document.body.classList.remove('menuOpen', 'mobileInspect');
+    if (opening) {
+      opening = false;
+      redraw();
+      $('.tile[aria-pressed=true]')?.focus();
+    }
+    return;
+  }
+  if (e.target.matches('input,textarea,select')) return;
+  if (e.key === '/' && !$('#search')?.disabled) {
+    e.preventDefault();
+    $('#search')?.focus();
+  }
+  if (e.target.matches('.tile') && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+    e.preventDefault();
+    const grid = $('.files'),
+      cols = grid.classList.contains('tiles')
+        ? getComputedStyle(grid).gridTemplateColumns.split(' ').length
+        : 1;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
+    const index = items.indexOf(entries[e.target.dataset.do.split(':')[1]]) + step;
+    if (index >= 0 && index < items.length) {
+      pick(items[index]);
+      $('button[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (
+    e.key === 'Enter' &&
+    e.target.matches('.tile[aria-pressed=true]') &&
+    page === 'library' &&
+    chosen.kind !== 'file'
+  ) {
+    e.preventDefault();
+    change(viewOf(chosen), project, chosen);
+  }
+});
+window.addEventListener('storage', (e) => {
+  if (page === 'board' && e.key === storage + 'board.' + project && !$('#modal').open) redraw();
+});
+document.addEventListener(
+  'error',
+  (e) => {
+    if (e.target.matches?.('img,audio'))
+      e.target.replaceWith(document.createTextNode('Prévia indisponível'));
+  },
+  true,
+);
+load();
+// Leitura do primeiro canal, separada do player. Não envia nem cria arquivos.
+async function drawWave(f, signal) {
+  const box = $('.signal'),
+    audio = $('audio');
+  if (!box || !audio) return;
+  try {
+    if (f.size > 16000000) throw Error();
+    const data = await fetch(f.url, { signal }).then((r) => r.arrayBuffer());
+    const pcm = await new OfflineAudioContext(1, 1, 12000).decodeAudioData(data);
+    if (signal.aborted) return;
+    const samples = pcm.getChannelData(0),
+      n = 160;
+    const values = Array.from({ length: n }, (_, i) => {
+      let peak = 0;
+      for (let j = Math.floor((i * samples.length) / n); j < ((i + 1) * samples.length) / n; j++)
+        peak = Math.max(peak, Math.abs(samples[j]));
+      return peak;
+    });
+    const max = Math.max(0.001, ...values);
+    box.innerHTML = values.map((v) => `<i style="height:${Math.max(2, (95 * v) / max)}%"></i>`).join('');
+    box.classList.add('loaded');
+    box.onclick = (e) => {
+      if (Number.isFinite(audio.duration))
+        audio.currentTime =
+          (audio.duration * (e.clientX - box.getBoundingClientRect().left)) / box.clientWidth;
+    };
+    audio.ontimeupdate = () => {
+      const progress = audio.currentTime / audio.duration;
+      Array.from(box.children).forEach((bar, i) => bar.classList.toggle('past', i / n < progress));
+    };
+  } catch {
+    if (!signal.aborted) box.textContent = 'Forma de onda indisponível. Use o player.';
+  }
+}
+document.addEventListener('pointermove', (e) => {
+  if (!e.target.matches('.viewport img') || page !== 'sprite') return;
+  const img = e.target,
+    w = img.naturalWidth,
+    h = img.naturalHeight;
+  if (!w || !h) return;
+  const scale = Math.min(img.clientWidth / w, img.clientHeight / h);
+  const x = Math.floor((e.offsetX - (img.clientWidth - w * scale) / 2) / scale);
+  const y = Math.floor((e.offsetY - (img.clientHeight - h * scale) / 2) / scale);
+  const info = $('.stagefoot');
+  if (x < 0 || x >= w || y < 0 || y >= h) {
+    info.textContent = w + ' × ' + h + ' px';
+    return;
+  }
+  const ctx = (img.probe ??= document
+    .createElement('canvas')
+    .getContext('2d', { willReadFrequently: true }));
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.drawImage(img, x, y, 1, 1, 0, 0, 1, 1);
+  const color = Array.from(ctx.getImageData(0, 0, 1, 1).data, (v) => v.toString(16).padStart(2, '0')).join(
+    '',
+  );
+  info.textContent = `X ${x}   Y ${y}   ·   #${color.toUpperCase()}   ·   ${w} × ${h} px`;
+});

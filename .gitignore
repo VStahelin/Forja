@@ -1,4 +1,5 @@
 .runtime/
+/temp/
 **/__pycache__/
 **/.forge-project.lock
 **/*.bak

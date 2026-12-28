@@ -1,0 +1,294 @@
+// Loaded only by a server that explicitly declares an editable, non-billing lab.
+const $=selector=>document.querySelector(selector)
+const request=async(path,options={})=>{
+ const result=await fetch(path,options)
+ const body=await result.json()
+ if(!result.ok)throw Error(body.error?.message||body.error||body.message||'Falha no servidor da réplica.')
+ return body
+}
+const write=(path,body,method='POST')=>request(path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+const operationId=()=>crypto.randomUUID()
+export async function projects(){
+ const {items}=await request('/api/v1/projects')
+ if(!Array.isArray(items)||!items.every(p=>/^[a-z0-9][a-z0-9_-]{0,79}$/.test(p.projectId)))throw Error('Registro inválido')
+ return items
+}
+export function projectTable({btn,matches,html,owner,entries,empty,pretty},registry){
+ const rows=registry.filter(p=>matches([p.projectId,p.name,p.state].join(' ')))
+ return `<div class="toolbar"><b>Projetos da réplica</b><small>${rows.length} registros</small><span class="spacer"></span>${btn('lab:project','plus','Novo projeto',undefined,'primary')}</div>`+
+ (rows.length?`<section class="scroll"><table><thead><tr><th>Projeto</th><th>Estado</th><th>2D</th><th>3D</th><th>Music</th><th>Imagens</th><th>Arquivos</th><th>Gestão</th></tr></thead><tbody>
+ ${rows.map(p=>{
+  const id=p.projectId, files=entries.filter(e=>e.project===id), archived=p.state==='archived'
+  return `<tr class="${owner===id?'here':''}"><td><strong>${html(p.name||pretty(id))}</strong><small>${id}</small></td>
+  <td>${archived?'Arquivado':p.state==='active'?'Ativo':'Legado'}<small>rev. ${html(p.revision)}</small></td>
+  ${['sprite','cube','music','image'].map(k=>`<td>${archived?'—':btn('area:'+id+':'+k,k,String(files.filter(f=>f.kind===k).length),id+' · '+({sprite:'2D',cube:'3D',music:'Music',image:'Imagens'})[k])}</td>`).join('')}
+  <td>${files.length}</td><td>${!archived?btn('project:'+id,'arrow',id===owner?'Continuar':'Abrir'):''}${btn('lab:project:'+id,'filter','Configurar','Configurar '+id)}</td></tr>`
+ }).join('')}</tbody></table><p class="hint">As colunas mostram arquivos disponíveis por tipo de prévia. Para ativar um motor, abra a área e escolha Comandos.</p></section>`:empty('Nenhum registro encontrado','Cadastre um projeto ou ajuste os filtros.',btn('clear','reset','Limpar')))
+}
+const engines={sprite:'2d',cube:'3d',music:'audio'}
+export function toolbar({page,edit,entry,btn}){
+ if(!edit)return ''
+ let actions=''
+ if(page==='library'){
+  actions=btn('lab:import','upload','Importar')+
+   (entry&&!entry.project?btn('lab:move','file','Mover ou renomear'):'')+
+   btn('panel:fx','spark','FX')+btn('panel:animation','play','Rigs e animações')
+  if(entry?.preview==='tga'||entry?.columns||entry?.category==='Smokes')actions+=btn('panel:sheet','grid','Sequência')
+ }
+ if(engines[page])actions=btn('lab:job','gear','Comandos')+(page==='music'?btn('panel:audio','music','Mesa e partituras'):btn('panel:viewer','expand','Visualizador completo'))
+ if(!actions)return ''
+ return `<div class="toolbar labrow"><small>Réplica</small>${actions}</div>`
+}
+function dialog(ctx,title,fields,label,submit){
+ ctx.openDialog(title,`<form id="labForm">${fields}<p role="alert"></p><button class="primary" type="submit">${ctx.html(label)}</button></form>`)
+ const form=$('#labForm'), modal=$('#modal'), alert=form.querySelector('[role=alert]'), submitter=form.querySelector('button[type=submit]')
+ let busy=false
+ form.onsubmit=async e=>{
+   e.preventDefault()
+   if(busy||ctx.signal.aborted)return
+   busy=true;submitter.disabled=true;alert.textContent='Em andamento…'
+   try{
+    const data=Object.fromEntries(new FormData(form))
+    const result=await submit(data,form)
+    if(!result)return
+    if(form.isConnected&&modal.open)modal.close()
+    ctx.record(result.message,ctx.owner)
+    ctx.toast(result.message)
+    if(result.refresh)await ctx.reload(result.id)
+   }catch(error){
+    ctx.record('Falha · '+title,ctx.owner)
+    if(form.isConnected&&modal.open)alert.textContent=error.message
+    else ctx.toast(error.message)
+   }finally{
+    busy=false;submitter.disabled=false
+   }
+ }
+ return form
+}
+function projectDialog(ctx,id){
+ const p=ctx.registry.find(item=>item.projectId===id), esc=ctx.html
+ const operation=operationId()
+ if(id&&!p)throw Error('Projeto ausente.')
+ dialog(ctx,p?'Configurar · '+id:'Novo projeto',`<label>ID do projeto<input name="projectId" value="${id||''}" pattern="[a-z0-9][a-z0-9_\x2d]{0,79}" required ${p?'readonly':''}></label>
+ <label>Nome<input name="name" required maxlength="100" value="${esc(p?.name||'')}"></label>
+ ${p?`<label>Estado<select name="state">${ctx.options([['active','Ativo'],['archived','Arquivado']],p.state)}</select></label>
+ <p>Motores · ${esc(p.engines?.join(', ')||'Nenhum registrado')}<br>Arquivar mantém os arquivos e bloqueia novas operações.</p>`:'<p>O projeto será criado na réplica, sem ativar motores.</p>'}`,
+ p?'Salvar alterações':'Criar na réplica',async data=>{
+   const name=data.name.trim()
+   if(!name)throw Error('Digite um nome.')
+   const key=p?id:data.projectId
+   if(p)await write('/api/v1/projects/'+id,{name,revision:p.revision,state:data.state,operationId:operation},'PATCH')
+   else await write('/api/v1/projects',{projectId:key,name,operationId:operation})
+   return {refresh:true,id:p?ctx.owner:key,message:key+' · '+(p?'Registro atualizado':'Projeto criado')}
+ })
+}
+const jobNames={
+ '2d':[['init','Ativar 2D'],['create','Nova receita'],['sandbox','Nova sandbox'],['check','Verificar'],['export','Exportar']],
+ '3d':[['init','Ativar 3D com peça'],['create','Nova peça'],['status','Consultar estado'],['model','Modelo'],['uv','UV'],['texture','Textura'],['animation','Animação'],['preview','Prévia'],['export','Exportar']],
+ audio:[['novo','Nova partitura'],['tocar','Renderizar partitura']]
+}
+function jobDialog(ctx){
+ const engine=engines[ctx.page], owner=ctx.owner
+ if(!engine)return
+ const f=ctx.entry?.project===owner?ctx.entry:null
+ const guess=f&&(engine==='3d'&&f.format==='bbmodel'?f.path.split('/').at(-2):engine==='2d'&&f.engine==='2d'?f.path.split('/assets/').at(-1).replace(/\.[^.]+$/,''):engine==='audio'?f.name.split(/[._]{2}|\./)[0]:'')||''
+ const form=dialog(ctx,'Comandos · '+owner,`<label>Operação<select name="action">${ctx.options(jobNames[engine],guess?(engine==='3d'?'status':engine==='2d'?'check':'novo'):'')}</select></label><div id="jobOptions"></div><pre id="jobOutput"></pre>`,'Executar na réplica',
+ async(data,form)=>{
+  const out=form.querySelector('pre')
+  out.textContent=''
+  const command={engine,project:owner,...data}
+  if(command.mockup)command.mockup=true
+  for(const key of ['frames','fps'])if(key in command)command[key]=Number(command[key])
+  const result=await write('/api/job',command)
+  const text=(result.stderr||result.stdout||result.message||'').slice(-4000)
+  if(result.ok===false)throw Error(text||'Comando recusado.')
+  const msg=owner+' · '+data.action+' concluído'
+  if(!form.isConnected||!$('#modal').open)return {message:msg}
+  ctx.record(msg,owner)
+  out.textContent=text||msg
+  form.querySelector('[role=alert]').textContent='Concluído · Atualize o catálogo para ver as alterações.'
+ })
+ const select=form.elements.action, area=form.querySelector('#jobOptions')
+ const update=()=>{
+  const a=select.value, newAsset=['create','init'].includes(a)
+  let fields=''
+  if(engine!=='2d'||['create','export'].includes(a)){
+    fields+=`<label>Identificador da peça<input name="asset" maxlength="160" value="${ctx.html(newAsset?'':guess)}" placeholder="${engine==='2d'?'icones/item':'item_01'}" required></label>`
+  }
+  if(engine==='2d'&&a==='create')fields+='<label>Motor<select name="mode"><option>pixel</option><option>brush</option></select></label><label>Tamanho<input name="size" required value="128x128"></label><label>Quadros<input type="number" name="frames" min="1" max="128" value="1"></label><label>FPS<input name="fps" type="number" min="1" value="6"></label>'
+  if(engine==='3d'&&newAsset)fields+='<label>Modo<select name="mode"><option>free</option><option>box</option><option>mixed</option></select></label>'
+  if(a==='export')fields+=engine==='3d'?'<label>Formato<select name="format"><option>glb</option><option>bbmodel</option><option>png</option></select></label>':'<label>Formato<select name="format"><option>png</option><option>jpeg</option></select></label><label>Folha<select name="sheet"><option value="">Padrão</option><option value="grid">Grade</option><option value="compact">Compacta</option></select></label><label><input type="checkbox" name="mockup"> Simular apresentação</label>'
+  area.innerHTML=fields
+ }
+ select.onchange=update;update()
+}
+function importDialog(ctx){
+ const owner=ctx.owner
+ dialog(ctx,'Importar na réplica',`<label>Destino<select name="target"><option value="project">${ctx.html(owner)} · privado</option><option value="common">Acervo comum</option></select></label>
+ <label>Categoria e pasta<input name="folder" required value="Textures"></label>
+ <label>Arquivos<input type="file" multiple name="files"></label><label>Ou pasta<input type="file" multiple webkitdirectory name="directory"></label>
+ <p>Importações são independentes. Em caso de erro, preserve os itens já recebidos e confira a lista.</p>`,'Importar',async(data,form)=>{
+  const files=[...form.elements.files.files,...form.elements.directory.files]
+  if(!files.length)throw Error('Escolha arquivos ou uma pasta.')
+  let count=0
+  for(const file of files){
+    const params=new URLSearchParams({path:data.folder.replace(/\/+$/,'')+'/'+(file.webkitRelativePath||file.name)})
+    if(data.target==='project')params.set('project',owner)
+    try{await request('/api/import?'+params,{method:'PUT',body:file})}
+    catch(error){throw Error(count+' de '+files.length+' importados. '+error.message)}
+    count++
+  }
+  return {refresh:true,message:count+' arquivos importados'}
+ })
+}
+function moveDialog(ctx){
+ const f=ctx.entry
+ if(!f||f.project)throw Error('Escolha um arquivo comum.')
+ const folder=f.path.split('/').slice(0,-1).join('/')
+ dialog(ctx,'Mover ou renomear · Comum',`<p>${ctx.html(f.path)}</p>${folder.includes('/')?'<label><input type="checkbox" name="folder"> Mover a pasta inteira</label>':''}<label>Destino completo<input name="to" required value="${ctx.html(f.path)}"></label>`,'Mover no comum',async data=>{
+  await write('/api/move',{from:data.folder?folder:f.path,to:data.to})
+  return {refresh:true,message:'Caminho atualizado'}
+ })
+}
+function imageDialog(ctx){
+ const owner=ctx.owner
+ const form=dialog(ctx,'Simulação local · '+owner,`<label>Descrição<textarea name="prompt" maxlength="4000" required></textarea></label><label>Nome<input name="nome" value="simulacao" required></label>
+ <label>Tamanho<select name="tamanho"><option>1K</option><option>2K</option><option>4K</option><option>8K</option></select></label>
+ <p>1 imagem simulada · custo real US$ 0,00. Nenhum pedido externo será feito.</p><output></output>`,'Simular uma imagem',async data=>{
+   const result=await write('/api/images',{...data,jogo:owner,operationId:operationId()})
+   if(result.simulated!==true||result.paid!==false)throw Error('A réplica não confirmou a simulação.')
+   const detail=Array.isArray(result.estimated)?' · estimativa de produção US$ '+result.estimated.join(' a '):''
+   ctx.record('Pedido simulado · US$ 0,00',owner)
+   form.querySelector('output').textContent='Simulação concluída sem cobrança'+detail
+   form.querySelector('[role=alert]').textContent=''
+ })
+ form.oninput=()=>form.querySelector('output').textContent=''
+}
+export function action(key,id,ctx){
+ if(key==='project')return projectDialog(ctx,id)
+ if(!ctx.edit)throw Error('Escolha um projeto ativo.')
+ return ({import:importDialog,move:moveDialog,job:jobDialog,image:imageDialog})[key]?.(ctx)
+}
+
+const embeddedStyles=`
+:host{display:block;overflow:auto;--surface:#1a1d23;--raised:#20232b;--sidebar:#17191f;--green-shadow:#34271f;--radius:6px;--rail:0px}
+.page,.kb{max-width:none;width:100%;margin:0;font:13px/1.45 "Segoe UI",system-ui,sans-serif}
+.page{padding:10px}
+.kb{grid-template-columns:minmax(0,1fr);min-height:0;--bg:#101115;--surface:#17191f;--raised:#20232b;--line:#2d3039;--text:#edf0f7;--muted:#a1a8b8;--accent:#ffad72;--well:#141519}
+.kb .kb-side{position:static;height:auto;flex-direction:row;align-items:center;gap:8px;overflow:auto;padding:4px 8px;border-right:0;border-bottom:1px solid var(--line)}
+.kb-project,.kb-local,.kb-side h2,.kb-breadcrumb,.kb-head h1{display:none}
+.kb-side .kb-views,.kb-side .kb-links{display:flex;white-space:nowrap;align-items:center;background:transparent;padding:0;gap:3px}
+.kb .kb-side button{padding:4px 8px;min-height:30px;gap:6px;width:auto}
+.kb .kb-side button[aria-current]{background:#372922;color:#ffad72}
+.kb-main{padding:8px 10px}.kb-tools,.kb-epics{margin:8px 0}
+.kb .kb-columns{grid-template-columns:repeat(4,minmax(218px,1fr));gap:8px;overflow:auto}
+.kb .kb-card{margin-bottom:6px}.kb-dialog{max-width:94vw}
+.kb .btn.primary:hover{background:#ffc090}
+.af-page #af-view{padding:12px}
+.af-page .af-explorer{width:205px;height:calc(100dvh - 130px)}
+.af-page .af-bar{bottom:22px;left:var(--studio-side);margin:0}
+.page.af-page h1{font-size:17px}
+@media(max-width:760px){.kb .kb-side{display:flex}.af-page .af-explorer{width:100%;height:auto}}
+`
+let markdown
+function loadMarkdown(){
+ if(window.markdownit)return
+ return markdown??=new Promise((resolve,reject)=>{
+   const script=document.createElement('script')
+   script.src='/vendor/markdown-it.min.js'
+   script.onload=resolve;script.onerror=()=>{markdown=null;reject(Error('Falha ao carregar o Markdown local.'))}
+   document.head.append(script)
+ })
+}
+function legacyRoot(target,board){
+ const shadow=target.attachShadow({mode:'open'})
+ shadow.innerHTML=`<link rel="stylesheet" href="/legacy/styles.css">${board?'<link rel="stylesheet" href="/legacy/kanban.css">':''}<style>${embeddedStyles}</style><div class="${board?'kb':'page'}"></div>`
+ return shadow.querySelector('div')
+}
+export async function mount(target,key,ctx){
+ const {signal,owner}=ctx
+ if(!ctx.edit)throw Error('Escolha um projeto ativo.')
+ if(key==='viewer')return mountViewer(target,ctx)
+ const root=legacyRoot(target,key==='board')
+ root.textContent='Carregando…'
+ const svg=k=>ctx.icon(({sound:'music',grid:'library',previous:'back',refresh:'reset',repeat:'reset',comment:'file',folder:'projects'})[k]||k).replace('class="ico"','class="icon"')
+ const scoped=ctx.entries.filter(e=>e.project===owner?ctx.source!=='common':!e.project&&ctx.source!=='own')
+ if(key==='board'){
+  await loadMarkdown()
+  const {mount}=await import('/legacy/kanban.js')
+  if(signal.aborted)return
+  const post=async(path,input)=>{
+   signal.throwIfAborted()
+   if(input.action==='list')return {projects:[owner]}
+   if(input.project!==owner)throw Error('Quadro fora deste projeto.')
+   const result=await write('/api/kanban',input)
+   if(input.action!=='read')ctx.record('Quadro · '+input.action,owner)
+   return result
+  }
+  await mount(root,{post,svg,esc:ctx.html,announce:ctx.toast,signal})
+  return
+ }
+ if(key==='audio'){
+  const {audioForge}=await import('/legacy/audio.js')
+  if(signal.aborted)return
+  const previous=location.hash
+  history.replaceState(null,'','#audio')
+  signal.addEventListener('abort',()=>{if(location.hash.startsWith('#audio'))history.replaceState(null,'',location.pathname+location.search+previous)},{once:true})
+  const api=async()=>{
+   const result=await request('/api/audio?project='+encodeURIComponent(owner),{signal})
+   return {...result,projetos:ctx.source==='common'?[]:result.projetos.filter(p=>p.id===owner),historico:result.historico.filter(run=>run.jogo===owner)}
+  }
+  const post=async(path,input)=>{
+   signal.throwIfAborted()
+   if(path!=='/api/job'||input.project!==owner||input.engine!=='audio'||input.action!=='tocar')throw Error('Comando incompatível com o projeto.')
+   return write(path,input)
+  }
+  await audioForge(root,{api,post,entries:scoped,esc:ctx.html,svg,announce:ctx.toast},signal)
+  return
+ }
+ if(key==='animation'){
+   const {animationWorkbench}=await import('/legacy/animations.js')
+   if(!signal.aborted)await animationWorkbench(root,scoped,signal)
+   return
+ }
+ const tools=await import('/legacy/media-tools.js')
+ if(signal.aborted)return
+ if(key==='fx')return tools.fxWorkbench(root,scoped,signal)
+ if(key==='sheet'){
+  const file=ctx.entry,stem=file.path.match(/^(.*?)(\d{2,3})\.png$/i)?.[1]
+  const sequence=stem&&file.category==='Smokes'?scoped.filter(item=>item.path.match(/^(.*?)(\d{2,3})\.png$/i)?.[1]===stem).sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true})):[]
+  root.innerHTML='<div class="preview"></div>'
+  await tools.attachEffectPreview(root.firstElementChild,file,sequence,signal)
+ }
+}
+async function mountViewer(target,ctx){
+ const engine=engines[ctx.page], project=ctx.owner
+ const nonce=operationId()
+ target.textContent='Iniciando visualizador de '+project+'…'
+ const {origins}=await request('/api/workbench?'+new URLSearchParams({engine,project}),{signal:ctx.signal})
+ const url=new URL(origins[engine])
+ if(url.protocol!=='http:'||url.hostname!=='127.0.0.1'||url.username||url.password)throw Error('Origem inválida do visualizador.')
+ url.pathname=engine==='2d'?'/viewer/':'/'
+ url.search=new URLSearchParams({project,embed:1,studioNonce:nonce,studioOrigin:location.origin})
+ const frame=document.createElement('iframe')
+ frame.title='Visualizador '+engine+' · '+project
+ frame.hidden=true
+ const timer=setTimeout(()=>{target.textContent='O visualizador não confirmou o projeto. Tente novamente.'},30000)
+ ctx.signal.addEventListener('abort',()=>clearTimeout(timer),{once:true})
+ window.addEventListener('message',event=>{
+  const msg=event.data
+  if(event.origin!==url.origin||event.source!==frame.contentWindow||msg?.nonce!==nonce||msg?.v!==1||msg?.project!==project)return
+  if(msg.type==='ready'){
+   frame.contentWindow.postMessage({type:'context',v:1,project,nonce},url.origin)
+  }else if(msg.type==='acknowledged'){
+   clearTimeout(timer)
+   frame.hidden=false
+   target.replaceChildren(...Array.from(target.childNodes).filter(n=>n!==frame),frame)
+   target.querySelector('p')?.remove()
+  }
+ },{signal:ctx.signal})
+ frame.src=url.href
+ const status=document.createElement('p')
+ status.textContent='Confirmando projeto '+project+'…'
+ target.replaceChildren(status,frame)
+}

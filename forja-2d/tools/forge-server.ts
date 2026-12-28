@@ -51,7 +51,7 @@ export async function ensureForgeServer(preferredUrl?: string, scope: string | n
     if (await isForgeServer(origin, scope)) return { origin, stop: async () => {} };
   }
 
-  const registry = resolve(process.cwd(), '.runtime', process.env.FORGE_PROJECTS_ROOT ? 'library-server.json' : 'viewer-server.json');
+  const registry = resolve(process.env.FORJA_RUNTIME || resolve(process.cwd(), '.runtime'), process.env.FORGE_PROJECTS_ROOT ? 'library-server.json' : 'viewer-server.json');
   if (!scope) {
     try {
       const saved = JSON.parse(await readFile(registry, 'utf8'));

@@ -1,0 +1,36 @@
+# PRO · Projetos, conciliação e migração
+
+[Índice das suítes](README.md) · [Guia geral](../retomada.md)
+
+## Retomada
+
+Em implantação em `hub/projetos/`. Usar apenas raízes sintéticas em `temp/<uuid>/`. Nenhuma troca de dados em produção. Próximo passo inicial: implementar os contratos descritos em [Projetos](../projetos.md) e [Conciliação](../conciliacao.md).
+
+## Casos e expectativas
+
+Comando previsto na raiz: `node --test hub/projetos/projetos.test.mjs`.
+
+| Caso | Resultado esperado |
+| --- | --- |
+| PRO-01 | Listagem de legados sem escrita, criação idempotente, edição com revisão, arquivo e restauração sem apagar dados. |
+| PRO-02 | Bloquear colisões, caminhos externos, links e escrita concorrente perdida. |
+| PRO-03 | Importação por escopo, referência e cópia com origem independente, vínculos externos validados. |
+| PRO-04 | Inventário determinístico por caminho e SHA-256 distingue iguais, divergentes, ausentes e auxiliares. |
+| PRO-05 | Ensaio incremental, retomada após interrupção e volta preservam conteúdos e detectam conflitos. |
+| PRO-06 | Alterações concorrentes e instáveis impedem corte. Deduplicação não remove originais nem mistura papéis. |
+
+## Execuções
+
+Pendente de implementação. Registrar tentativas aqui na ordem em que ocorrerem.
+### Preparação de PRO-01 a PRO-03
+
+Registro e auxiliares em `hub/projetos/index.mjs` e `files.mjs`. O comando comum será filtrado por `--test-name-pattern="PRO-0[123]"` antes do nome do arquivo. Expectativas nas linhas correspondentes. Fixture local com pastas falsas de jogo, acervo e estado. Próximo passo: testar o registro e concluir o inventário.
+### PRO-R01 · falhou
+
+`node --test --test-name-pattern="PRO-0[123]" hub/projetos/projetos.test.mjs` em Node 20 no Windows. Esperados três passes. Obtidos 0/3 em 247 ms. O volume recusou a publicação via hardlink local com EPERM em files.mjs, linha 93, antes da criação do registro. Próximo passo: usar cópia exclusiva com COPYFILE_EXCL quando o volume não suportar link e integrar o inicializador compartilhado. Retestar o mesmo comando.
+### PRO-R02 · correção parcial
+
+Mesmo comando filtrado de R01. Publicação por cópia exclusiva quando o volume recusa link, sessões agora usam `hub/runtime/session.mjs`. Obtidos 2/3 em 1.880 ms. PRO-01 e PRO-03 passaram. PRO-02 comprovou a revisão concorrente, mas o sandbox recusou criar a junction de teste com EPERM em projetos.test.mjs:57. Reteste necessário com permissão de junction, somente diretórios sintéticos da execução.
+### PRO-R03 · aprovado
+
+Mesmo comando filtrado de R01, com permissão para a junction sintética no Windows. Obtidos 3/3 em 1.306 ms, sem skips. O bloqueio de links retornou status 403 e a pasta de jogo permaneceu vazia. Próximo passo: PRO-04 a PRO-06 com `node --test --test-name-pattern="PRO-0[456]" hub/projetos/projetos.test.mjs` na mesma sessão lógica de validação, cada caso em nova árvore temporária.

@@ -14,7 +14,7 @@ import { forge2d, library, root } from './workspace.mjs';
 
 const { chromium } = createRequire(join(forge2d, 'package.json'))('playwright');
 const chave = 'chave-de-teste-123';
-const png = await readFile(join(library, 'generated/projects/medieval-runner/2d/assets/ICO_Icon_Sword_01.png'));
+const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
 const pedidos = [];
 let falhar = false;
 const google = createServer(async (req, res) => {

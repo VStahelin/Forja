@@ -81,6 +81,13 @@ async function atomic(path, data) {
 async function gameRoot(path) {
   const dir = await realpath(path);
   const forge = await realpath(root);
+  if (process.env.FORJA_RUN) {
+    const run = await realpath(process.env.FORJA_RUN);
+    if (run.startsWith(join(forge, 'temp') + sep) && dir.startsWith(run + sep) &&
+        (dir === join(run,'game') || dir.startsWith(join(run,'tmp') + sep)) &&
+        (await lstat(dir)).isDirectory()) return dir;
+    fail('O vínculo de teste deve permanecer dentro da sessão isolada.');
+  }
   if (dir === forge || dir.startsWith(forge + sep) || !(await lstat(dir)).isDirectory())
     fail('Escolha a pasta do jogo fora da Forja.');
   return dir;

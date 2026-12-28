@@ -4,6 +4,7 @@ import { forgeApi } from './tools/viewer-api';
 import { storageRoot } from './tools/project-storage';
 
 export default defineConfig({
+  ...(process.env.FORJA_RUNTIME ? { cacheDir: resolve(process.env.FORJA_RUNTIME, 'vite') } : {}),
   plugins: [forgeApi()],
   resolve: {
     alias: {
