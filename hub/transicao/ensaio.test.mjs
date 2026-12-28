@@ -58,6 +58,9 @@ test('TRO-01 pull, quadros, troca de nome e volta sem perder arquivo',{timeout:3
   const importar=(raiz,...a)=>roda(raiz,process.execPath,['hub/transicao/quadros.mjs',quadros,...a],env);
   assert.match(importar(velha).stdout,/Simulação/);assert.ok(!existsSync(join(velha,'.dados')));
   const copia=importar(velha,'--gravar');assert.equal(copia.status,0,copia.texto);assert.equal(importar(velha,'--gravar').status,0);
+  // Uma janela antiga ainda gravou no lugar velho: a cópia que ninguém mexeu aqui acompanha.
+  const tarde=quadro(8,[card,{...card,id:2,title:'Portão'},{...card,id:3,title:'Torre'}]);await grava(join(quadros,'ensaio.json'),tarde);
+  assert.match(importar(velha,'--gravar').stdout,/atualizar/);assert.deepEqual(JSON.parse(await readFile(join(velha,'.dados/kanban/ensaio.json'),'utf8')),tarde);
 
   const mcp=async(raiz,uso)=>{
     const client=new Client({name:'ensaio',version:'1.0.0'});
@@ -68,11 +71,11 @@ test('TRO-01 pull, quadros, troca de nome e volta sem perder arquivo',{timeout:3
   cli(velha,'hub/projetos/cli.mjs','criar','inedito','--nome','Inédito');cli(velha,'hub/catalogo/cli.mjs','sincronizar');
   const consulta=raiz=>mcp(raiz,async call=>({
     projetos:(await call('projeto_listar')).items.map(p=>p.projectId??p.id).sort(),
-    pecas:(await call('asset_listar',{projeto:'ensaio'})).items.map(a=>a.id).sort(),
+    pecas:(await call('asset_listar',{projectId:'ensaio'})).items.map(a=>a.id).sort(),
     quadro:(await call('kanban_read',{project:'ensaio'})).board}));
-  const a=await consulta(velha);assert.ok(a.pecas.length>=2);assert.equal(a.quadro.revision,7);
-  await mcp(velha,call=>call('kanban_backup',{project:'ensaio',revision:7}));
-  assert.equal(JSON.parse(await readFile(join(jogo,'docs/planejamento/kanban-ensaio.json'),'utf8')).cards.length,2);
+  const a=await consulta(velha);assert.ok(a.pecas.length>=2);assert.equal(a.quadro.revision,8);
+  await mcp(velha,call=>call('kanban_backup',{project:'ensaio',revision:8}));
+  assert.equal(JSON.parse(await readFile(join(jogo,'docs/planejamento/kanban-ensaio.json'),'utf8')).cards.length,3);
   const identidade=await readFile(join(velha,'Assets Libary/.forja/library.json'),'utf8');
 
   // Troca de nome: índice, identidade, vínculo e quadro continuam, sem sincronizar de novo.
@@ -80,11 +83,12 @@ test('TRO-01 pull, quadros, troca de nome e volta sem perder arquivo',{timeout:3
   assert.deepEqual(await consulta(nova),a);
   cli(nova,'hub/projetos/cli.mjs','editar','inedito','--nome','Outro nome');cli(nova,'hub/catalogo/cli.mjs','sincronizar');
   assert.deepEqual((await consulta(nova)).pecas,a.pecas);assert.equal(await readFile(join(nova,'Assets Libary/.forja/library.json'),'utf8'),identidade);
-  await mcp(nova,async call=>{const {board}=await call('kanban_update',{project:'ensaio',revision:7,id:1,patch:{status:'done'}});await call('kanban_backup',{project:'ensaio',revision:board.revision});});
+  await mcp(nova,async call=>{const {board}=await call('kanban_update',{project:'ensaio',revision:8,id:1,patch:{status:'done'}});await call('kanban_backup',{project:'ensaio',revision:board.revision});});
   assert.equal((await readdir(join(nova,'.dados/catalogos'))).length,1);
-  // O quadro mudou aqui: importar de novo recusa em vez de voltar atrás.
+  // O quadro andou aqui: importar de novo não volta atrás. Se andou nos dois lados, recusa.
+  assert.match(importar(nova,'--gravar').stdout,/mais novo aqui/);await grava(join(quadros,'ensaio.json'),{...tarde,revision:9});
   const recusa=importar(nova,'--gravar');assert.equal(recusa.status,1);assert.match(recusa.stdout,/Nada foi gravado/);
-  assert.equal(JSON.parse(await readFile(join(quadros,'ensaio.json'),'utf8')).revision,7);
+  assert.equal(JSON.parse(await readFile(join(nova,'.dados/kanban/ensaio.json'),'utf8')).cards[0].status,'done');
 
   // Volta: o código antigo retorna por um commit novo, e o conteúdo fica, inclusive o que foi feito depois.
   await grava(join(nova,'Assets Libary/generated/projects/ensaio/2d/assets/tardio.png'),png);
