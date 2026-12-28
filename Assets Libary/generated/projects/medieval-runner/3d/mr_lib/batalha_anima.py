@@ -1,7 +1,7 @@
 """Clipes de batalha (23/12/2026), somados aos modelos originais sem mexer nos clipes que já existiam.
 
 Heróis: Hurt em todos. Guerreiro: Axe_Sweep_L, Axe_Sweep_R, Axe_Chop e as variações (Axe_Cross, Axe_Upper,
-Axe_Thrust, Shield_Bash, Axe_Spin, Axe_Quake), Roll_L e Roll_R (rolagem do dash para o lado), golpes de perto com o machado na mão esquerda. O jogo estica o tempo deles para casar com o acerto (scripts/hero_combat.gd): a lâmina entra em
+Axe_Thrust, Shield_Bash, Axe_Spin, Axe_Quake), Roll_L, Roll_R e Roll_B (rolagem do dash para os lados e para trás), golpes de perto com o machado na mão esquerda. O jogo estica o tempo deles para casar com o acerto (scripts/hero_combat.gd): a lâmina entra em
 GOLPE_ENTRA e termina o arco em GOLPE_SAI.
 Inimigos: Windup (arma e segura) e Strike (solta), Hit_L, Hit_R e Hit_F (reação para cada lado), Death_Fly,
 Death_Spin e Death_Slam. O deslocamento pelo chão fica com o jogo.
@@ -138,6 +138,13 @@ ROLA_BACIA = [
     (-1.61, -5.13, -1.33), (-1.56, -3.89, -1.68), (-1.51, -3.61, -1.71), (-1.17, -2.66, -1.49), (-0.66, -1.35, -1.02),
     (-0.25, -0.35, -0.49), (-0.05, -0.05, -0.14), (0.0, -0.27, -0.01), (0.0, -0.47, 0.0)]
 
+ROLA_BACIA_TRAS = [
+    (0.0, -0.47, 0.0), (0.0, -1.03, -0.27), (0.0, -4.14, -1.34), (0.0, -6.12, -2.58), (0.0, -6.75, -2.39), (0.0,
+    -6.85, -0.59), (0.0, -7.89, 1.55), (0.0, -7.27, 3.75), (0.0, -7.32, 5.91), (0.0, -7.78, 7.5), (0.0, -3.73, 7.89),
+    (0.0, -0.47, 7.02), (0.0, 2.09, 5.05), (0.0, 4.69, 2.38), (0.0, 3.68, -1.59), (0.0, -1.49, -4.17), (0.0, -2.35,
+    -4.22), (0.0, -2.35, -3.7), (0.0, -2.29, -3.56), (0.0, -1.88, -2.99), (0.0, -1.31, -1.93), (0.0, -0.82, -0.9),
+    (0.0, -0.55, -0.24), (0.0, -0.47, -0.02), (0.0, -0.47, 0.0)]
+
 
 def _rolagem(editor, g, base):
     pe = dict(base, Body=(12, 0, 0), Head=(-8, 0, 0), Shoulder_R=(-12, 0, -14), Cape=(16, 0, 0), Hem=(8, 0, 0), Pelvis=(0, 0, 0),
@@ -168,6 +175,28 @@ def _rolagem(editor, g, base):
         direita.append((t, dict(outra, Pelvis=(outra['Pelvis'], (-x, y, z))), 'lin'))
     suave(editor, g, 'Roll_L', esquerda, 50)
     suave(editor, g, 'Roll_R', direita, 50)
+
+    # Para trás: senta, passa por cima das costas e dos ombros e cai agachado, sem virar de lado.
+    senta = dict(pe, Pelvis=(-14, 0, 0), Body=(44, 0, 0), Head=(18, 0, 0), Shoulder_L=(-52, 0, 12), Elbow_L=(-70, 0, 0),
+                 Shoulder_R=(-52, 0, -12), Elbow_R=(-70, 0, 0), Hip_L=(-88, 0, 5), Knee_L=(104, 0, 0), Ankle_L=(-6, 0, 0),
+                 Hip_R=(-80, 0, -5), Knee_R=(100, 0, 0), Ankle_R=(-6, 0, 0), Cape=(4, 0, 0), Hem=(0, 0, 0))
+    bola = dict(senta, Pelvis=(-108, 0, 0), Body=(62, 0, 0), Head=(46, 0, 0), Shoulder_L=(-60, 0, 8), Elbow_L=(-100, 0, 0),
+                Shoulder_R=(-60, 0, -8), Elbow_R=(-100, 0, 0), Hip_L=(-114, 0, 6), Knee_L=(120, 0, 0), Ankle_L=(20, 0, 0),
+                Hip_R=(-108, 0, -6), Knee_R=(116, 0, 0), Ankle_R=(20, 0, 0), Cape=(0, 0, 0))
+    agachado = dict(pe, Pelvis=(-346, 0, 0), Body=(40, 0, 0), Head=(-30, 0, 0), Shoulder_L=(-24, 0, 34), Elbow_L=(-50, 0, 0),
+                    Shoulder_R=(-24, 0, -36), Elbow_R=(-50, 0, 0), Hip_L=(-96, 0, 8), Knee_L=(96, 0, 0), Ankle_L=(-14, 0, 0),
+                    Hip_R=(-40, 0, -8), Knee_R=(98, 0, 0), Ankle_R=(-40, 0, 0), Cape=(8, 0, 0), Hem=(10, 0, 0))
+    poses = [(0, pe), (.07, senta, 'out'), (.15, bola, 'lin'), (.27, dict(bola, Pelvis=(-262, 0, 0)), 'lin'),
+             (.35, agachado, 'out'), (.48, dict(pe, Pelvis=(-360, 0, 0)), 'io')]
+    tras = []
+    for i, bacia in enumerate(ROLA_BACIA_TRAS):
+        t = round(.02 * i, 2)
+        k = next(k for k in range(1, len(poses)) if t <= poses[k][0] + 1e-6)
+        a, b = poses[k - 1], poses[k]
+        u = EASE[b[2]](min(1, (t - a[0]) / (b[0] - a[0])))
+        pose = {j: _mistura(a[1][j], b[1][j], u) for j in pe}
+        tras.append((t, dict(pose, Pelvis=(pose['Pelvis'], bacia)), 'lin'))
+    suave(editor, g, 'Roll_B', tras, 50)
 
 
 def _dor(editor, g):
