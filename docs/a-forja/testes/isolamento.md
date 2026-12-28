@@ -9,3 +9,5 @@ ISO-00 execução 1 falhou. ENOTCACHED em zod-to-json-schema e vite no cache ef�
 ISO-00 execução 2 passou. 278 pacotes na raiz e 24 no 2D com lockfiles, sem lifecycle scripts. Aviso de depreciação do glob 10.5.0. Próximo passo testar os módulos instalados.
 
 ISO-01 e ISO-02 · Execução 1. `node hub/runtime/suite.mjs isolamento imagem audio hub`. Esperado recusar alvo inválido, proteger segundo processo, descartar órfão, aprovar imagens sem crédito, áudio com amostra técnica e pipeline legado completo.
+
+ISO-01 · Execução 2. `node --test hub/runtime/session.test.mjs` em 28/12/2026, no clone novo, Node 22.24.0 em Linux. Obtido 1/1. O resultado da execução 1 não foi registrado pelo agente anterior. ISO-02 continua sem resultado. Próximo passo: repetir ISO-01 e ISO-02 no Windows, com `node hub/runtime/suite.mjs isolamento imagem audio hub`.

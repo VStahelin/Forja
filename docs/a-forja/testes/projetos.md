@@ -34,3 +34,6 @@ Mesmo comando filtrado de R01. Publicação por cópia exclusiva quando o volume
 ### PRO-R03 · aprovado
 
 Mesmo comando filtrado de R01, com permissão para a junction sintética no Windows. Obtidos 3/3 em 1.306 ms, sem skips. O bloqueio de links retornou status 403 e a pasta de jogo permaneceu vazia. Próximo passo: PRO-04 a PRO-06 com `node --test --test-name-pattern="PRO-0[456]" hub/projetos/projetos.test.mjs` na mesma sessão lógica de validação, cada caso em nova árvore temporária.
+### PRO-R04 · aprovado em Linux
+
+`node --test hub/projetos/projetos.test.mjs` em 28/12/2026, no clone novo, Node 22.24.0 em Linux. Obtidos 3/3 (PRO-01 a PRO-03). Não substitui R03, feito no Windows. PRO-04 a PRO-06 ainda não têm teste escrito, embora `inventario.mjs` já exista.
