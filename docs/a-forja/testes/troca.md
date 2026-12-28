@@ -40,7 +40,7 @@ Não coberto: troca de nome com o painel aberto e registro real do MCP.
 | Painel na 8790 | Biblioteca, bancada 3D e Kanban abrem com o acervo real, sem erro na página. `/antigo/` responde |
 | MCP | Lista os 6 projetos, acha peças do Medieval Runner e do Penumbra e lê os quadros |
 
-`hub`, `integracao` e `projetos` passam nesta pasta. AMB-04, de `projetos`, usa a porta 8790: feche o painel antes de rodar. Às 18:08 uma janela antiga criou um card em `~/.forja`, e a importação foi repetida: revisão 629, 242 cards.
+`hub`, `integracao` e `projetos` passam nesta pasta. AMB-04, de `projetos`, usa a porta 8790: feche o painel antes de rodar. Ele também supunha que a pasta não tinha quadros, e agora confere que os existentes não mudam. Às 18:08 uma janela antiga criou um card em `~/.forja`, e a importação foi repetida: revisão 629, 242 cards.
 
 O catálogo deixou de fora 11 itens com nome reservado ou oculto. Eles continuam no disco, e a lista deles não foi levantada.
 

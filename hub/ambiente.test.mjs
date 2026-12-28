@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, readdir, symlink, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, symlink, unlink, writeFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { userInfo } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -88,8 +88,11 @@ test('AMB-03 backup do jogo feito por outra instalação não é sobrescrito', a
   assert.ok(!(await chamar('backup', { revision: salvo })).isError);
 });
 
+// Nome, tamanho e data dos quadros desta instalação, que nenhum teste pode tocar.
+const quadrosDaqui = async () => { const p = join(root, '.dados/kanban'); return existsSync(p) ? Promise.all((await readdir(p)).sort().map(async n => { const s = await stat(join(p, n)); return [n, s.size, s.mtimeMs]; })) : null; };
+
 test('AMB-04 painel com as portas padrão convive com outra instalação', { timeout: 60000 }, async t => {
-  const run = await session('AMB'), ocupadas = [];
+  const run = await session('AMB'), ocupadas = [], antes = await quadrosDaqui();
   t.after(async () => { for (const s of ocupadas) s.close(); await run.finish(); });
   // Se a original estiver aberta, as portas dela já estão ocupadas. Senão, o teste as ocupa.
   for (const porta of [8780, 5174]) {
@@ -108,5 +111,5 @@ test('AMB-04 painel com as portas padrão convive com outra instalação', { tim
     const vite = Number(new URL(origins['2d']).port);
     assert.ok(vite >= portas.vite && vite < portas.vite + 10, String(vite));
   } finally { if (child.connected) child.disconnect(); await fim; }
-  assert.ok(!existsSync(join(root, '.dados')) || !(await readdir(join(root, '.dados'))).includes('kanban'));
+  assert.deepEqual(await quadrosDaqui(), antes);
 });
