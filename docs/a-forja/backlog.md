@@ -83,11 +83,12 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 1.3 Coleta | **Concluída** | [ISO-03](testes/isolamento.md) passa inteira. Resíduos antigos seguem intocados. |
 | 2.1 Registro | **Concluída** | [PRO-01, PRO-02, PRO-07 e PRO-08](testes/projetos.md): mesmo ID no painel, no terminal e no MCP, com raiz dupla e homônimos bloqueados. |
 | 2.2 Ciclo de projeto | **Concluída** | [PRO-01, PRO-07 e PRO-09](testes/projetos.md): repetição sem duplicar, revisão vencida recusada e arquivado sem novas gerações. |
-| 2.3 Arquivos | Aceite próprio cumprido, aguarda 2.2 | [PRO-03 e PRO-04](testes/projetos.md) passam, com dependência quebrada, colisão e saída da raiz recusadas. |
-| 2.4 Migração lógica | Aceite próprio cumprido em réplica sintética, aguarda 2.3 | [PRO-05 e PRO-06](testes/projetos.md) passam. Nenhum dado real foi migrado. |
-| 3.1 Índice | Aceite próprio cumprido, aguarda 2.3 | [CAT-01](testes/catalogo.md). Variantes, fontes e auxiliares reunidos por peça, IDs iguais após reconstruir. |
-| 3.2 Atualização | Aceite próprio cumprido, aguarda 3.1 | [CAT-03](testes/catalogo.md). Queda em qualquer ponto mantém revisão válida, acervo fora do ar não apaga itens. |
-| 3.3 MCP | Aceite próprio cumprido, aguarda 3.2 | [CAT-02, 04, 05 e 06](testes/catalogo.md). 20 mil arquivos, p95 abaixo de 10 ms, nenhuma leitura do acervo nas consultas. |
+| 2.3 Arquivos | **Concluída** | [PRO-03 e PRO-04](testes/projetos.md) passam, com dependência quebrada, colisão e saída da raiz recusadas. |
+| 2.4 Migração lógica | **Concluída**, em réplica sintética | [PRO-05 e PRO-06](testes/projetos.md) passam. Nenhum dado real foi migrado. |
+| 3.1 Índice | **Concluída** | [CAT-01](testes/catalogo.md). Variantes, fontes e auxiliares reunidos por peça, IDs iguais após reconstruir. |
+| 3.2 Atualização | **Concluída** | [CAT-03](testes/catalogo.md). Queda em qualquer ponto mantém revisão válida, acervo fora do ar não apaga itens. |
+| 3.3 MCP | **Concluída** | [CAT-02, 04, 05 e 06](testes/catalogo.md). 20 mil arquivos, p95 abaixo de 10 ms, nenhuma leitura do acervo nas consultas. |
+| 3.4 HTTP | **Concluída** | [CAT-07](testes/catalogo.md): paginação estável, arquivos, donos e auxiliares conferidos com a leitura antiga, que segue ativa. |
 | Demais | Pendentes | Sem execução nesta campanha, além do piloto do front. |
 
-As tarefas 2.3, 2.4 e 3.1 a 3.3 cumprem o próprio aceite, mas dependem de 2.1 e 2.2.
+Os épicos E0 a E3 estão fechados. Nenhum dado real foi migrado.

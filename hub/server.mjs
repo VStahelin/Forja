@@ -10,6 +10,7 @@ import { portas } from './ambiente.mjs';
 import { rotaDeProjetos } from './projetos/http.mjs';
 import { registro } from './projetos/servico.mjs';
 import { startEngines } from './engines.mjs';
+import { rotaDoCatalogo } from './catalogo/http.mjs';
 import { createCatalog } from './catalogo/store.mjs';
 import { execute as kanban } from './kanban.mjs';
 import { audioState } from './audio.mjs';
@@ -113,6 +114,8 @@ const server = createServer(async (request, response) => {
       const { action, ...args } = await body(request);
       return json(response, await kanban(action, args));
     }
+    const consulta = await rotaDoCatalogo(method, url, catalog);
+    if (consulta) return json(response, consulta);
     const projeto = await rotaDeProjetos(method, url, () => body(request));
     if (projeto) return json(response, projeto.value, projeto.status);
     if (method === 'GET' && url.pathname === '/api/audio') return json(response, await audioState());

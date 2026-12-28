@@ -24,6 +24,22 @@
 
 CAT-06 carrega no servidor MCP um registro de toda operação de arquivo dentro do acervo. Nas 100 consultas medidas, nenhuma apareceu.
 
+- CAT-07, execução 1, passou em 28/12/2026. `node --test hub/catalogo/http.test.mjs`, com painel e MCP de verdade e 97 arquivos sintéticos. Mesmos itens no HTTP e no MCP, paginação sem repetir nem pular, cursor vencido após mudança (409) e entradas inválidas recusadas (400). `/api/library` continua funcionando.
+
+### Diferenças de agrupamento entre a leitura antiga e o índice (3.4)
+
+`node hub/catalogo/comparar.mjs <endereço do painel>` compara as duas arquivo por arquivo e termina com erro se faltar algum, ou se dono ou tamanho divergir.
+
+| Assunto | Leitura antiga, `/api/library` | Índice, `/api/v1/assets` |
+| --- | --- | --- |
+| Unidade | Um item por arquivo | Um item por peça, com os arquivos em `details?fields=files` |
+| Receita, textura, camada, MIDI e backup | Itens soltos | Arquivos da peça, com papel `recipe`, `texture`, `layer`, `midi` ou `backup` |
+| Dependência de GLTF usada por duas peças | Uma vez | Uma vez em cada peça, com papel `dependency` |
+| Fontes em `source/` e `scripts/`, e `imports/` | Não aparecem | Aparecem. São os únicos arquivos a mais |
+| Temas e manifestos sem peça (`_theme.ts`, `project.json`) | Não aparecem | Não aparecem |
+| Ordem | Mais recente primeiro | Nome e ID, estável entre páginas |
+| Página | Tudo de uma vez | Até 30 itens, com cursor |
+
 ## Decisões
 
 - **Formato.** SQLite não foi adotado. O Node 20 não traz o módulo e um driver externo exigiria instalar binário. O índice é um JSON por revisão, com hash, trocado por um ponteiro, e a revisão anterior fica guardada. As medidas acima cumprem a meta. Reavaliar se o acervo passar muito de 20 mil arquivos.
@@ -33,4 +49,4 @@ CAT-06 carrega no servidor MCP um registro de toda operação de arquivo dentro 
 
 ## Retomada
 
-Índice, atualização e MCP prontos em `hub/catalogo/` (`store.mjs`, `scan.mjs`, `contract.mjs`, `cli.mjs`). O painel acompanha o acervo e avisa importações e movimentações. Jobs, imagens e comandos de terminal ainda não avisam: entram pelo observador ou pela próxima sincronização. A primeira sincronização do acervo real lê todos os arquivos e ainda não foi medida. O MCP registrado no computador aponta para a instalação original e ainda não tem estas ferramentas. Próximo passo: 3.4, os mesmos casos por HTTP.
+Índice, atualização e MCP prontos em `hub/catalogo/` (`store.mjs`, `scan.mjs`, `contract.mjs`, `cli.mjs`). O painel acompanha o acervo e avisa importações e movimentações. Jobs, imagens e comandos de terminal ainda não avisam: entram pelo observador ou pela próxima sincronização. A primeira sincronização do acervo real lê todos os arquivos e ainda não foi medida. O MCP registrado no computador aponta para a instalação original e ainda não tem estas ferramentas. As consultas por HTTP estão em `http.mjs`. Jobs e comandos de terminal já avisam o índice, por `hub/projetos/servico.mjs`.

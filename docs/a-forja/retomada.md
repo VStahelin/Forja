@@ -16,7 +16,8 @@ Todas as suítes passam, menos integracao, que ainda não foi escrita. Situaçã
 | --- | --- | --- |
 | Temporários | `hub/runtime/` | `node --test hub/runtime/descarte.test.mjs` e `node hub/runtime/suite.mjs isolamento` |
 | Projetos e migração | `hub/projetos/` | `node --test hub/projetos/projetos.test.mjs` |
-| Catálogo | `hub/catalogo/` | `node --test hub/catalogo/catalogo.test.mjs hub/catalogo/volume.test.mjs` |
+| Entradas de projeto | `hub/projetos/{servico,http,mcp,cli}.mjs` | `node --test hub/projetos/entradas.test.mjs` |
+| Catálogo | `hub/catalogo/` | `node --test hub/catalogo/catalogo.test.mjs hub/catalogo/http.test.mjs hub/catalogo/volume.test.mjs` |
 | Painel e MCP atuais | `hub/` | `node hub/runtime/suite.mjs hub quadro quadro-ui imagem imagem-ui audio` |
 | Rede e geradores | `hub/runtime/rede/` e `hub/runtime/geradores.mjs` | `node hub/runtime/suite.mjs rede estudio gerador-2d gerador-3d` |
 | Dados e portas próprios | `hub/ambiente.mjs` | `node --test hub/ambiente.test.mjs` |
@@ -26,9 +27,21 @@ A base está fechada. Os critérios de [equivalência](equivalencia.md) foram ap
 
 Próximo passo:
 
-1. 2.1 e 2.2: raiz dupla, e o registro de projetos ligado ao painel, ao terminal e ao MCP. Isso libera 2.3, 2.4 e 3.1 a 3.3, que já cumprem o próprio aceite.
-2. 3.4: consultas do catálogo por HTTP.
-3. Escrever a suíte integracao e os testes UI-02 a UI-05.
+1. 4.1: motores sob demanda, com a biblioteca abrindo sem Python ou Vite.
+2. Suíte integracao: INT-01 depende de 4.1. Depois, 4.2 a 4.4.
+3. E5, com os testes UI-02 a UI-05.
+
+## Decisões fáceis de desfazer
+
+O Vitor pediu para ser chamado só no que for muito importante. As escolhas abaixo foram minhas e podem ser trocadas.
+
+| Decisão | Motivo |
+| --- | --- |
+| O registro fica ao lado dos quadros, em `.dados/`, ou em `FORJA_REGISTRO_HOME` | Uma pasta só para guardar e recuperar |
+| Pasta antiga sem registro continua recebendo gerações | Nenhum jogo atual trava antes da migração |
+| Arquivado some dos seletores do painel e recusa gerações, mas os arquivos seguem na Biblioteca | Arquivar não pode parecer perda |
+| 3D e áudio pedem a primeira peça ao ativar | Os inicializadores existentes exigem isso |
+| Com as duas pastas de acervo, ler funciona e gravar é recusado | Evita gravar na errada |
 
 ## Regras herdadas
 

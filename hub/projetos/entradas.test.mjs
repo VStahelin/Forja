@@ -1,43 +1,17 @@
 // O mesmo projeto visto e alterado pelo painel, pelo terminal e pelo MCP, com os geradores reais e dados sintéticos.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
-import {once} from 'node:events';
 import {existsSync} from 'node:fs';
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {connect} from '../catalogo/apoio.mjs';
-import {repo,session} from '../runtime/session.mjs';
+import {painel,sessao,terminal} from '../runtime/apoio.mjs';
+import {repo} from '../runtime/session.mjs';
 import {escolherRaiz} from '../workspace.mjs';
 import {inventory} from './inventario.mjs';
 
-async function terminal(env,script,...args){
-  const child=spawn(process.execPath,[script,...args],{cwd:repo,env,windowsHide:true,stdio:['ignore','pipe','pipe']});
-  let out='',err='';child.stdout.on('data',c=>out+=c);child.stderr.on('data',c=>err+=c);
-  const [code]=await once(child,'close');
-  return {code,out,err,json:()=>JSON.parse(out)};
-}
-// Encerra os processos antes de recolher a pasta: no Windows, um processo vivo impede a remoção.
-async function sessao(t){
-  const run=await session('PRO');run.aoSair=[];
-  t.after(async()=>{for(const fim of run.aoSair)await fim();await run.finish();});
-  return run;
-}
-async function painel(run,env=run.env){
-  const child=spawn(process.execPath,['hub/server.mjs'],{cwd:repo,env,windowsHide:true,stdio:['ignore','pipe','pipe','ipc']}),fim=once(child,'exit');
-  run.aoSair.push(async()=>{if(child.connected)child.disconnect();await fim;});
-  let text='';for(const c of [child.stdout,child.stderr])c.on('data',d=>text+=d);
-  for(let i=0;i<400&&!/em (http:\S+)\//.test(text)&&child.exitCode===null;i++)await new Promise(r=>setTimeout(r,75));
-  const origin=/em (http:\S+)\//.exec(text)?.[1];
-  assert.ok(origin,text);
-  return async(method,path,body)=>{
-    const r=await fetch(origin+path,{method,...(body&&{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});
-    return {status:r.status,body:await r.json()};
-  };
-}
-
 test('PRO-07 mesmo registro no painel, no terminal e no MCP',{timeout:120000},async t=>{
-  const run=await sessao(t);
+  const run=await sessao(t,'PRO');
   const http=await painel(run),{call,data}=await connect(t,run),cli=(...a)=>terminal(run.env,'hub/projetos/cli.mjs',...a);
   const V='/api/v1/projects';
   // Criar repetido não duplica, e outro pedido com o mesmo ID é recusado.
@@ -113,7 +87,7 @@ test('PRO-07 mesmo registro no painel, no terminal e no MCP',{timeout:120000},as
 });
 
 test('PRO-08 duas pastas de acervo bloqueiam toda escrita',{timeout:60000},async t=>{
-  const run=await sessao(t);
+  const run=await sessao(t,'PRO');
   const pasta=join(run.dir,'tmp/duas');
   assert.deepEqual(escolherRaiz(pasta),{library:join(pasta,'Assets Libary'),duplicada:false});
   for(const nome of ['Assets Library','Assets Libary'])await mkdir(join(pasta,nome,'generated/projects/jogo/2d/source'),{recursive:true});
@@ -134,7 +108,7 @@ test('PRO-08 duas pastas de acervo bloqueiam toda escrita',{timeout:60000},async
 });
 
 test('PRO-09 terminal e MCP ao mesmo tempo no mesmo projeto',{timeout:60000},async t=>{
-  const run=await sessao(t);
+  const run=await sessao(t,'PRO');
   const {call,data}=await connect(t,run);
   await data('projeto_criar',{projeto:'jogo'});
   const [a,b]=await Promise.all([terminal(run.env,'hub/projetos/cli.mjs','ativar','jogo','3d','--peca','um','--revisao','1'),call('projeto_ativar',{projeto:'jogo',revision:1,motor:'3d',peca:'dois'})]);
