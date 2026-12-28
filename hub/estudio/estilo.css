@@ -1427,3 +1427,6 @@ div.etiquetas>span{font-size:11px;color:#c3c9d6;background:#242831;border-radius
 .palcoFx{display:grid;place-items:center;overflow:hidden;background:#101824}
 .palcoFx canvas{position:absolute;inset:0;touch-action:none}
 .palcoFx video{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+/* Sem abas, o painel e a ficha rolam juntos. */
+.inspect:has(>.abas[hidden]){overflow:auto}
+.inspect:has(>.abas[hidden])>.painel{flex:none;overflow:visible;max-height:none}

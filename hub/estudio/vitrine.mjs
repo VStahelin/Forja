@@ -33,6 +33,11 @@ try{
     const de=join(process.argv[2],'../..',motor,parte);
     if(existsSync(de))await cp(de,join(run.library,'generated/projects/medieval-runner',motor,parte),{recursive:true});
   }
+  // Efeitos, rigs e texturas comuns, quando a pasta de origem tem o acervo inteiro.
+  for(const parte of ['Animations','FX','VFX','Smokes','Models'])if(process.argv[2]){
+    const de=join(process.argv[2],'../../../../..',parte);
+    if(existsSync(de))await cp(de,join(run.library,parte),{recursive:true});
+  }
   // Quantidade suficiente para experimentar a rolagem.
   for(let i=0;i<1200;i++){
     const tom=n=>60+(i*37+n*71)%150,cor=[tom(0),tom(1),tom(2)],textura=xadrez(8,cor,cor.map(c=>Math.round(c*.78))),nome='exemplo_'+String(i).padStart(4,'0');

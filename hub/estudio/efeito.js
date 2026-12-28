@@ -50,7 +50,9 @@ function particleSpec(document, node) {
   return {
     name: node.name, particle, shader, type: mesh?.type, mesh: mesh?.fields || {},
     origin: vector(fields.transform, []), position: vector(fields.position, [0, 0, 0]),
-    direction: vector(process.direction, [1, 0, 0]), gravity: vector(process.gravity, [0, -9.8, 0]),
+    direction: vector(process.direction, [1, 0, 0]), 
+    // Só partícula cai. Malha fica parada onde a cena a pôs.
+    gravity: particle ? vector(process.gravity, [0, -9.8, 0]) : [0, 0, 0],
     offset: vector(process.emission_shape_offset, [0, 0, 0]), extents: vector(process.emission_box_extents, [1, 1, 1]),
     spread: Number(process.spread ?? 45), shape: Number(process.emission_shape || 0),
     radius: Number(process.emission_sphere_radius || process.emission_ring_radius || 0.4),
