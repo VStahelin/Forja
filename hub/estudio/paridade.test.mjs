@@ -59,12 +59,19 @@ test('UI-10 áreas e painéis em três larguras e zoom de 200%',{timeout:420000}
     const c=await contexto.browser().newContext(opcoes),page=await c.newPage();page.on('pageerror',e=>problemas.push(nome+': '+e.message));
     for(const [tela,hash] of telas){
       await page.goto(http.origin+'/estudio/'+hash);await page.reload();
-      if(/painel|kanban/.test(hash))await page.waitForFunction(()=>{const r=document.querySelector('#mounted')?.shadowRoot;return r&&r.querySelector('button')&&!/^Carregando/.test(r.querySelector('div').textContent);},null,{timeout:20000});
+      if(/kanban/.test(hash))await page.locator('.kb-card').first().waitFor({timeout:20000});
       else await page.locator('#main .toolbar').first().waitFor();
+      if(/aba=/.test(hash)){if(!await page.locator('.abas').isVisible())await page.locator('[data-do=inspect]').first().click();await page.locator(/gerar/.test(hash)?'.pedidoImagem':'.pedidoTexto').waitFor();}
       await page.waitForTimeout(400);
       if(process.env.UI_CAPTURAS)await page.screenshot({path:join(process.env.UI_CAPTURAS,nome+'-'+tela+'.png')});
       for(const f of await page.evaluate(auditar,{toque:!!opcoes.hasTouch}))falhas.push(`${nome} ${tela}: ${f}`);
     }
+    // Card aberto e card novo, com os formulários à vista.
+    await page.goto(http.origin+'/estudio/#/p/medieval-runner/kanban');await page.locator('.kb-card .kb-open').first().click();await page.locator('.kb-blank').click();await page.locator('[data-draft=comment]').click();await page.locator('[data-draft=child]').click();
+    if(process.env.UI_CAPTURAS)await page.screenshot({path:join(process.env.UI_CAPTURAS,nome+'-card.png')});
+    for(const f of await page.evaluate(auditar,{toque:!!opcoes.hasTouch}))falhas.push(`${nome} card: ${f}`);
+    await page.locator('.kb-top [data-close]').click();await page.locator('.kb-tools [data-new]').click();
+    for(const f of await page.evaluate(auditar,{toque:!!opcoes.hasTouch}))falhas.push(`${nome} card novo: ${f}`);
     // As oito abas do 3D, com o inspetor aberto.
     await page.goto(http.origin+'/estudio/#/p/medieval-runner/3d?arquivo='+encodeURIComponent(P+'3d/assets/char_inimigo_breu_01/model.bbmodel'));await page.reload();
     await page.locator('.tempo').waitFor({state:'attached',timeout:40000});

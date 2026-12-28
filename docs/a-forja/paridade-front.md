@@ -228,18 +228,18 @@ Recomendo não trazer: o filtro Blur do 2D, a lista com todos os projetos mistur
 | Função da Forja antiga | Hoje | Onde fica no front novo | Observação | Final |
 | --- | --- | --- | --- | --- |
 | Trocar e criar projeto | Nativa | Barra lateral e Projetos |  | Mantida |
-| Tudo, Épicos, Tarefas e Subtarefas com contagem | Só na tela antiga | Barra do Kanban |  | A fazer |
-| Busca, épico e responsável | Só na tela antiga | Barra do Kanban | A busca passa a ser a da barra de cima | A fazer |
-| Faixa de épicos com progresso | Só na tela antiga | Quadro |  | A fazer |
-| Progresso geral | Só na tela antiga | Barra do Kanban |  | A fazer |
-| Quatro colunas e subtarefas aninhadas | Só na tela antiga | Quadro |  | A fazer |
-| Arrastar com posição | Só na tela antiga | Quadro |  | A fazer |
-| Criar card com todos os campos | Só na tela antiga | Quadro |  | A fazer |
-| Card: título, situação, prioridade, responsável, tipo e pai | Só na tela antiga | Janela do card |  | A fazer |
-| Descrição em Markdown, duplo clique e Ctrl+Enter | Só na tela antiga | Janela do card |  | A fazer |
-| Lista de itens, com esconder feitos | Só na tela antiga | Janela do card |  | A fazer |
-| Comentários com assinatura lembrada | Só na tela antiga | Janela do card |  | A fazer |
-| Arquivar, restaurar e ver arquivados | Só na tela antiga | Barra do Kanban |  | A fazer |
-| Backups: salvar e restaurar | Só na tela antiga | Barra do Kanban |  | A fazer |
-| Rascunho por card e aviso de conflito | Só na tela antiga | Janela do card |  | A fazer |
-| Atualizar a cada 3 s sem apagar texto | Só na tela antiga | Quadro |  | A fazer |
+| Tudo, Épicos, Tarefas e Subtarefas com contagem | Só na tela antiga | Barra do Kanban |  | Feita |
+| Busca, épico e responsável | Só na tela antiga | Barra do Kanban | A busca passa a ser a da barra de cima | Feita |
+| Faixa de épicos com progresso | Só na tela antiga | Quadro |  | Feita |
+| Progresso geral | Só na tela antiga | Barra do Kanban |  | Feita |
+| Quatro colunas e subtarefas aninhadas | Só na tela antiga | Quadro |  | Feita |
+| Arrastar com posição | Só na tela antiga | Quadro |  | Feita |
+| Criar card com todos os campos | Só na tela antiga | Quadro |  | Feita |
+| Card: título, situação, prioridade, responsável, tipo e pai | Só na tela antiga | Janela do card |  | Feita |
+| Descrição em Markdown, duplo clique e Ctrl+Enter | Só na tela antiga | Janela do card |  | Feita |
+| Lista de itens, com esconder feitos | Só na tela antiga | Janela do card |  | Feita |
+| Comentários com assinatura lembrada | Só na tela antiga | Janela do card |  | Feita |
+| Arquivar, restaurar e ver arquivados | Só na tela antiga | Barra do Kanban |  | Feita |
+| Backups: salvar e restaurar | Só na tela antiga | Barra do Kanban |  | Feita |
+| Rascunho por card e aviso de conflito | Só na tela antiga | Janela do card |  | Feita |
+| Atualizar a cada 3 s sem apagar texto | Só na tela antiga | Quadro |  | Feita |

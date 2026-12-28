@@ -252,3 +252,16 @@ O teste achou um defeito: ao sair de um campo de texto, o formulário se redesen
 As referências não cabem no rascunho da aba, então ficam só enquanto a página estiver aberta. O rascunho guarda um resumo do pedido, para a repetição não cobrar duas vezes. Pedidos sem resposta vêm do servidor e aparecem mesmo depois de fechar o navegador.
 
 Próximo passo: Kanban.
+
+## PAR-07 Kanban nativo
+
+Execução em 28/12/2026.
+
+| Comando | Esperado | Obtido |
+| --- | --- | --- |
+| `node --test hub/estudio/quadro.test.mjs` | Teclado, hierarquia, rascunho, conflito, backup e restauração; visões, filtros, Markdown, itens, comentários, arraste com posição, arquivo e card com todos os campos | 2 de 2, cada um em processo próprio |
+| `node --test hub/estudio/paridade.test.mjs` | Contraste, toque e sobra lateral em três larguras e zoom de 200%, com receita, pedido, quadro, card aberto e card novo | Primeira parte reprovou em dois alvos de toque, corrigida e repetida; segunda parte aprovada |
+
+O quadro deixou de usar Shadow DOM e os estilos antigos. A busca é a da barra de cima e ignora acento. As perguntas saíram das janelas do navegador e usam a janela da Forja. A visão fica no endereço, como em `?ver=subtarefas`.
+
+Próximo passo: conferir a tabela e remover o front antigo.

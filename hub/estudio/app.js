@@ -7,7 +7,7 @@ const $ = (q) => document.querySelector(q),
     );
 const demo = location.protocol === 'file:' || location.search === '?demo';
 const base = new URL('.', document.currentScript.src).href;
-let studio, acervo='', registry=[], mode='Leitura', panel=''
+let studio, acervo='', registry=[], mode='Leitura'
 const activeProject = () => registry.find(item => item.projectId === project)
 // Peça de outro projeto aparece só para ver. Os comandos valem no projeto dela.
 const foreign = (f) => Boolean(f?.project && f.project !== project);
@@ -183,7 +183,7 @@ function addressOf() {
   put('favoritos', state.star && '1');
   put('auxiliares', state.aux && '1');
   put('arquivo', state.picked && state.id);
-  put('painel', panel);
+  if (page === 'board') put('ver', state.quadro?.archived ? 'arquivados' : state.quadro?.type ? boardViews[state.quadro.type] : '');
   if (page === 'music') {
     put('aba', state.som?.aba);
     put('som', state.audioKind);
@@ -215,7 +215,6 @@ function syncAddress(push) {
 function openAddress(hash) {
   const old = /^#(2d|3d|audio|music|imagens|projetos|kanban)(?:\/(.*))?$/.exec(hash);
   const current = /^#\/p\/([a-z0-9][a-z0-9_-]{0,79})\/([a-z0-9]+)(?:\?(.*))?$/.exec(hash);
-  panel = '';
   pending = '';
   if (current && !ids.includes(current[1])) {
     page = 'projects';
@@ -262,7 +261,6 @@ function openAddress(hash) {
   if (['fx', 'rig'].includes(state.kind) && !q.get('origem')) Object.assign(state, { source: 'both', borrowed: true });
   if (area() === 'cube') state.modelo = modelFromAddress(q);
   if (state.id) opening = true;
-  panel = studio ? q.get('painel') || '' : '';
   if (['sprite', 'image'].includes(page)) Object.assign(imageOptions(), { aba: ['visual', 'quadros', 'receita', 'gerar', 'arquivo'].find((x) => x === q.get('aba')) || '' });
   if (page === 'music') {
     state.som = { aba: ['ficha', 'camadas', 'gerar', 'partitura', 'arquivo'].find((x) => x === q.get('aba')) || '' };
@@ -271,9 +269,12 @@ function openAddress(hash) {
     // Endereço da mesa antiga: a chave é projeto/nome.
     state.wanted = (q.get('musica') || '').split('/').at(-1);
   }
-  // Os visualizadores antigos saíram: o endereço deles abre a peça na tela nova.
-  if (panel === 'imagens' && page === 'image') imageOptions().aba = 'gerar';
-  if (panel) panel = '';
+  if (page === 'board') {
+    const view = q.get('ver');
+    state.quadro = { ...state.quadro, archived: view === 'arquivados', type: known(boardViews, view) };
+  }
+  // Os painéis antigos saíram: o endereço deles abre a peça na tela nova.
+  if (q.get('painel') === 'imagens' && page === 'image') imageOptions().aba = 'gerar';
   return true;
 }
 // Só passam valores conhecidos. Os nomes de vista e de câmera do visualizador anterior continuam valendo.
@@ -367,7 +368,7 @@ async function refreshQuietly() {
     if (!answer.ok) throw Error();
     receive(await answer.json());
     if ($('#modal').open) stale = true;
-    else if (!panel && !busy && page !== 'board') {
+    else if (!busy && page !== 'board') {
       if ($('.scroll')) state.scroll = $('.scroll').scrollTop;
       redraw();
     }
@@ -441,7 +442,7 @@ function applyChanges({ changed, removed }) {
   reading++;
   const typing = document.activeElement?.closest?.('#main :is(input,select,textarea)');
   late = false;
-  if (page === 'projects' || page === 'board' || panel) return void (stale = page !== 'projects');
+  if (page === 'projects' || page === 'board') return void (stale = page !== 'projects');
   // Quem está digitando ou com uma janela aberta recebe a mudança depois.
   if ($('#modal').open || (open && typing)) return void (late = true);
   if ($('.scroll')) state.scroll = $('.scroll').scrollTop;
@@ -535,7 +536,6 @@ async function change(next, id = project, file) {
   if (!(await leave())) return;
   remember();
   if(!id && next!=='projects'){toast('Escolha um projeto antes de continuar.');return}
-  panel=''
   opening = false;
   more = false;
   document.body.classList.remove('focus', 'mobileInspect');
@@ -958,7 +958,7 @@ function redraw(push) {
 function draw() {
   controller?.abort();
   controller = new AbortController();
-  if (stale && !panel && !busy && page !== 'board') {
+  if (stale && !busy && page !== 'board') {
     stale = false;
     refreshQuietly();
   }
@@ -975,19 +975,9 @@ function draw() {
     main.innerHTML = studio ? studio.projectTable(bindings(), registry) + footer(): projectsPage();
     return;
   }
-  if(studio && (page==='board'||panel)){
-    $('#search').disabled=true
-    $('#search').placeholder='Busca no painel aberto'
-    main.innerHTML=`<div class="toolbar">${page==='board'?'<b>Quadro do projeto</b>':btn('panel:','back','Voltar aos arquivos')} <span class="spacer"></span><small>${html(project)}</small></div><div id="mounted"></div>`+footer()
-    const target=$('#mounted')
-    const params=bindings()
-    studio.mount(target,panel||'board',params).catch(error=>{
-      if(params.signal.aborted)return
-      // Um painel que já abriu a própria raiz esconderia o aviso.
-      const vazio=target.cloneNode(false);target.replaceWith(vazio)
-      vazio.innerHTML=empty('Não foi possível abrir a área',error.message,btn('retry','reset','Tentar novamente'))
-    })
-    return
+  if (page === 'board' && studio) {
+    main.innerHTML = '<div id="quadro" class="kb"></div>' + footer();
+    return void mountBoard($('#quadro'), bindings());
   }
   if (page === 'board') {
     main.innerHTML = boardPage();
@@ -1475,6 +1465,24 @@ function board() {
       : [],
   });
 }
+let boardViewer;
+const boardViews = { epic: 'epicos', task: 'tarefas', subtask: 'subtarefas' };
+async function mountBoard(target, params) {
+  boardViewer = null;
+  $('#search').placeholder = 'Buscar no quadro';
+  try {
+    if (!canEdit()) throw Error('Este projeto está arquivado. Restaure em Projetos para usar o quadro.');
+    const { montarQuadro } = await import(base + 'quadro.js');
+    if (params.signal.aborted) return;
+    const viewer = await montarQuadro(target, {
+      ...params, estado: (state.quadro ??= {}), confirmar, enviar: (path, input) => studio.write(path, input), busca: () => state.q,
+      limparBusca: () => { state.q = $('#search').value = ''; }, guardar: () => syncAddress(false),
+    });
+    if (!params.signal.aborted) boardViewer = viewer;
+  } catch (error) {
+    if (!params.signal.aborted) target.innerHTML = empty('O quadro não abriu', error.message, btn('retry', 'reset', 'Tentar novamente'));
+  }
+}
 function boardPage() {
   const b = board();
   return (
@@ -1587,7 +1595,6 @@ document.addEventListener('click', async (e) => {
   if (a === 'menu') return document.body.classList.toggle('menuOpen');
   document.body.classList.remove('menuOpen');
   if(studio){
-    if(a==='panel'){if(!(await leave()))return;remember();panel=v;return render(true)}
     if(a==='retry')return render()
     if(a==='pedido'){
       imageOptions().aba='gerar';hidden=false;opening=Boolean(chosen)
@@ -1768,6 +1775,10 @@ document.addEventListener('click', async (e) => {
 document.addEventListener('input', (e) => {
   if (e.target.id !== 'search' || busy) return;
   state.q = e.target.value;
+  if (page === 'board' && studio) {
+    boardViewer?.buscar();
+    return syncAddress(false);
+  }
   state.picked = false;
   state.id = '';
   opening = false;
@@ -1790,7 +1801,7 @@ document.addEventListener('change', (e) => {
   $('#' + id)?.focus();
 });
 document.addEventListener('keydown', (e) => {
-  if ($('#modal').open || e.target.closest('#mounted')) return;
+  if ($('#modal').open || e.target.closest('dialog')) return;
   if (e.key === 'Escape') {
     if (document.body.classList.contains('focus')) {
       document.body.classList.remove('focus');
