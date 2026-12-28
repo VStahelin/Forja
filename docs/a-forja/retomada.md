@@ -8,6 +8,18 @@ A refatoração saiu do worktree 1328 do Codex e continua em `C:\Users\Dicks\pro
 
 As menções ao worktree nos demais documentos descrevem o ambiente anterior.
 
+## Estado em 28/12/2026 no Windows
+
+Passam: sessão, PRO-01 a PRO-03, imagem, imagem-ui, audio, hub e quadro-ui. Falham por parte ainda não implementada: quadro (ferramentas MCP do catálogo) e integracao (teste não escrito). Falha por falta do acervo: estudio. Motivos e retestes em [isolamento](testes/isolamento.md).
+
+Próximo passo, na ordem do [backlog](backlog.md):
+
+1. 1.3, completar a prova de descarte em `hub/runtime/session.test.mjs`.
+2. 2.3 e 2.4, escrever PRO-04 a PRO-06 em `hub/projetos/projetos.test.mjs` para `inventario.mjs`.
+3. 3.1 a 3.3, índice do catálogo e as quatro ferramentas MCP, que liberam a suíte quadro.
+
+Rodar cada suíte com `node hub/runtime/suite.mjs <nome>`. Suítes diferentes podem rodar ao mesmo tempo, pois cada uma tem a própria sessão.
+
 ## Regras herdadas
 
 Base do worktree 1328 em 59d2d841 com alterações de assets preexistentes. Não restaurar ou limpar a árvore. O piloto da porta 8796 está em uso para leitura do worktree. Não alterar a instalação original, quadros pessoais, MCP instalado ou jogos. Não trocar, publicar ou cobrar. [Índice de execução](testes/README.md) e [tarefas](backlog.md).

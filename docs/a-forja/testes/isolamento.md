@@ -11,3 +11,31 @@ ISO-00 execução 2 passou. 278 pacotes na raiz e 24 no 2D com lockfiles, sem li
 ISO-01 e ISO-02 · Execução 1. `node hub/runtime/suite.mjs isolamento imagem audio hub`. Esperado recusar alvo inválido, proteger segundo processo, descartar órfão, aprovar imagens sem crédito, áudio com amostra técnica e pipeline legado completo.
 
 ISO-01 · Execução 2. `node --test hub/runtime/session.test.mjs` em 28/12/2026, no clone novo, Node 22.24.0 em Linux. Obtido 1/1. O resultado da execução 1 não foi registrado pelo agente anterior. ISO-02 continua sem resultado. Próximo passo: repetir ISO-01 e ISO-02 no Windows, com `node hub/runtime/suite.mjs isolamento imagem audio hub`.
+
+## Rodada no Windows em 28/12/2026
+
+Clone `C:\Users\Dicks\projects\forja`, branch `reestruturacao`, a partir de 36599f36, Node 20.20.2. `node_modules` da raiz e de `forja-2d`, copiados do worktree 1328, funcionaram sem `npm ci`.
+
+ISO-01 · Execução 3 passou. `node --test hub/runtime/session.test.mjs`. Esperado e obtido 1/1.
+
+ISO-02 · Execução 2. `node hub/runtime/suite.mjs <suíte>`, uma suíte por comando. Esperado que todas passassem, exceto `quadro` (ferramentas de catálogo ausentes) e `integracao` (arquivo ausente).
+
+| Suíte | Obtido | Motivo da falha |
+| --- | --- | --- |
+| isolamento | passou, 1/1 | |
+| imagem | passou, 6/6 | |
+| audio | passou | |
+| hub | passou, com 2D, 3D, áudio e navegador | |
+| quadro-ui | passou | |
+| imagem-ui | falhou | `Rode com npm run imagem:testar`: a sessão retira `npm_execpath` do ambiente e o teste passa pelo npm de verdade |
+| quadro | falhou, 0/1 | `projeto_listar` não está registrada no MCP. Ver CAT-05 em [catálogo](catalogo.md) |
+| estudio | falhou | `Assets Libary` ausente. Ver UI-01 em [interface](interface.md) |
+| integracao | falhou | `hub/runtime/integration.test.mjs` não existe. Ver [integração](integracao.md) |
+
+Correção: `session()` em `hub/runtime/session.mjs` informa em `npm_execpath` o npm herdado ou o que acompanha o Node. Nenhum teste foi alterado.
+
+ISO-02 · Execução 3, reteste após a correção. imagem-ui passou. isolamento, imagem, audio, hub e quadro-ui passaram de novo, e quadro falhou no mesmo ponto. estudio e integracao não foram repetidas, pois a correção não muda o motivo delas. Nenhuma sessão ficou em `temp/` e nenhum processo do clone continuou aberto.
+
+Limite: as suítes trocam chaves e o endereço do Google por valores fictícios, mas não há bloqueio de rede no sistema. A regra de bloquear saída externa em [isolamento](../isolamento.md) segue sem implementação.
+
+Próximo passo: concluir a [prova de descarte](../isolamento.md) da tarefa 1.3. Faltam casos para link dentro da execução, marcador adulterado com órfã válida, interrupção durante exportação e duas suítes simultâneas com comparação de hashes.

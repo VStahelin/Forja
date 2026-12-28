@@ -37,3 +37,7 @@ Mesmo comando filtrado de R01, com permissão para a junction sintética no Wind
 ### PRO-R04 · aprovado em Linux
 
 `node --test hub/projetos/projetos.test.mjs` em 28/12/2026, no clone novo, Node 22.24.0 em Linux. Obtidos 3/3 (PRO-01 a PRO-03). Não substitui R03, feito no Windows. PRO-04 a PRO-06 ainda não têm teste escrito, embora `inventario.mjs` já exista.
+
+### PRO-R05 · aprovado no Windows
+
+`node --test hub/projetos/projetos.test.mjs` em 28/12/2026, no clone novo, Node 20.20.2. Esperados e obtidos 3/3 (PRO-01 a PRO-03), sem skips, inclusive a junction sintética de PRO-02. Repetido com o mesmo resultado após o ajuste em `hub/runtime/session.mjs`. Próximo passo: escrever e rodar PRO-04 a PRO-06 sobre `inventario.mjs`, que ainda não tem teste.

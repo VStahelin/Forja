@@ -14,6 +14,10 @@
 
 Registro aberto antes do primeiro teste. As entradas a seguir preservam falhas e correções na ordem.
 
+### UI-01 · execução 1 no clone · falhou
+
+`node hub/runtime/suite.mjs estudio` em 28/12/2026, Windows, Node 20.20.2. Esperado o piloto abrir em leitura. Obtido ENOENT em `hub/estudio/server.mjs`, linha 11, ao resolver `Assets Libary`, que está fora da pasta por sparse-checkout. O servidor fixa essa pasta e ignora `ASSET_LIBRARY_ROOT`, e o teste espera os projetos reais `medieval-runner` e `penumbra`. Nada foi contornado. Próximo passo: na integração do front (5.2 e 5.3), aceitar a raiz da sessão e criar uma amostra sintética com os mesmos casos. UI-02 a UI-05 dependem de `hub/estudio/replica.test.mjs`, que não existe.
+
 ## Retomada
 
 Implementação em curso no front de `hub/estudio`. Não iniciar a instalação original nem usar o quadro pessoal. Confirmar as capacidades da réplica antes de ensaiar escritas.
