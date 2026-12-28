@@ -211,16 +211,16 @@ Recomendo não trazer: o filtro Blur do 2D, a lista com todos os projetos mistur
 | Função da Forja antiga | Hoje | Onde fica no front novo | Observação | Final |
 | --- | --- | --- | --- | --- |
 | Galeria do que foi gerado | Nativa | Coluna da esquerda |  | Mantida |
-| Pedido: descrição, pasta e nome, proporção, tamanho, transparência | Só na tela antiga | Inspetor › Gerar |  | A fazer |
-| Até 14 referências, 30 MB, com remover | Só na tela antiga | Inspetor › Gerar |  | A fazer |
-| Usar uma imagem gerada como referência | Só na tela antiga | Inspetor da imagem |  | A fazer |
-| Estimativa e aviso de cobrança, com tabela de preços | Só na tela antiga | Inspetor › Gerar |  | A fazer |
-| Confirmação antes de cobrar | Só na tela antiga | Inspetor › Gerar |  | A fazer |
-| Operação incerta e liberação | Só na tela antiga | Inspetor › Gerar |  | A fazer |
-| Repetir um pedido | Só na tela antiga | Inspetor da imagem |  | A fazer |
-| Custo de cada imagem e receita | Só na tela antiga | Inspetor da imagem |  | A fazer |
-| Rascunho do pedido por projeto | Só na tela antiga | Inspetor › Gerar |  | A fazer |
-| Esperar uma geração em andamento | Só na tela antiga | Inspetor › Gerar |  | A fazer |
+| Pedido: descrição, pasta e nome, proporção, tamanho, transparência | Só na tela antiga | Inspetor › Gerar |  | Feita |
+| Até 14 referências, 30 MB, com remover | Só na tela antiga | Inspetor › Gerar |  | Feita |
+| Usar uma imagem gerada como referência | Só na tela antiga | Inspetor da imagem |  | Feita |
+| Estimativa e aviso de cobrança, com tabela de preços | Só na tela antiga | Inspetor › Gerar |  | Feita |
+| Confirmação antes de cobrar | Só na tela antiga | Inspetor › Gerar |  | Feita |
+| Operação incerta e liberação | Só na tela antiga | Inspetor › Gerar |  | Feita |
+| Repetir um pedido | Só na tela antiga | Inspetor da imagem |  | Feita |
+| Custo de cada imagem e receita | Só na tela antiga | Inspetor da imagem |  | Feita |
+| Rascunho do pedido por projeto | Só na tela antiga | Inspetor › Gerar |  | Feita |
+| Esperar uma geração em andamento | Só na tela antiga | Inspetor › Gerar |  | Feita |
 | Baixar | Nativa | Inspetor da imagem |  | Mantida |
 
 ## Kanban

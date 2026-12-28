@@ -9,7 +9,7 @@ import {cenario} from './cenario.mjs';
 
 const P='generated/projects/medieval-runner/';
 const partitura='from musica import Musica\nm = Musica("Marcha", bpm=120, compassos=2, tom="d dorico", tags="teste")\nm.trilha("harpa", "harpa", camada="base").toca(1, "d4:1 a4 f4 a4")\n';
-const telas=[['projetos','#/projetos'],...['biblioteca','2d','3d','music','imagens','kanban','biblioteca?tipo=fx','biblioteca?tipo=rigs','imagens?painel=imagens'].map(a=>[a.replace(/\?\w+=/,'-'),'#/p/medieval-runner/'+a])];
+const telas=[['projetos','#/projetos'],...['biblioteca','2d','3d','music','imagens','kanban','biblioteca?tipo=fx','biblioteca?tipo=rigs','imagens?aba=receita','imagens?aba=gerar'].map(a=>[a.replace(/\?\w+=/,'-'),'#/p/medieval-runner/'+a])];
 const formatos=[['1280',{viewport:{width:1280,height:800}}],['768',{viewport:{width:768,height:1024},hasTouch:true}],['360',{viewport:{width:360,height:740},hasTouch:true,isMobile:true}],['zoom200',{viewport:{width:640,height:400}}]];
 
 // Roda na página: sobra lateral, contraste e alvo de toque, inclusive dentro dos painéis.

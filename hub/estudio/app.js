@@ -263,7 +263,7 @@ function openAddress(hash) {
   if (area() === 'cube') state.modelo = modelFromAddress(q);
   if (state.id) opening = true;
   panel = studio ? q.get('painel') || '' : '';
-  if (['sprite', 'image'].includes(page)) Object.assign(imageOptions(), { aba: ['visual', 'quadros', 'gerar', 'arquivo'].find((x) => x === q.get('aba')) || '' });
+  if (['sprite', 'image'].includes(page)) Object.assign(imageOptions(), { aba: ['visual', 'quadros', 'receita', 'gerar', 'arquivo'].find((x) => x === q.get('aba')) || '' });
   if (page === 'music') {
     state.som = { aba: ['ficha', 'camadas', 'gerar', 'partitura', 'arquivo'].find((x) => x === q.get('aba')) || '' };
     state.audioKind = ['musica', 'voz', 'efeito'].find((x) => x === q.get('som')) || '';
@@ -272,7 +272,8 @@ function openAddress(hash) {
     state.wanted = (q.get('musica') || '').split('/').at(-1);
   }
   // Os visualizadores antigos saíram: o endereço deles abre a peça na tela nova.
-  if (['viewer', 'audio'].includes(panel)) panel = '';
+  if (panel === 'imagens' && page === 'image') imageOptions().aba = 'gerar';
+  if (panel) panel = '';
   return true;
 }
 // Só passam valores conhecidos. Os nomes de vista e de câmera do visualizador anterior continuam valendo.
@@ -1052,7 +1053,7 @@ function draw() {
  <section class="collection" aria-label="Arquivos">${tree()}${filesSlot()}
  <div class="pager"><span class="range">${num(items.length)} arquivos</span>${btn('thumbs', 'reset', 'Tentar prévias de novo')}</div></section>
  ${lib ? '' : `<div class="divisor" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largura da lista" title="Arraste para mudar a largura. Dois cliques voltam ao padrão"></div>` + stage(chosen)}${!hidden ? inspector(chosen, lib) : ''}</div>`
-      : empty(
+      : page === 'image' && canEdit() && !demo ? emptyGallery() : empty(
           'Nenhum arquivo encontrado',
           'Tente outra origem ou remova os filtros desta área.',
           btn('clear', 'reset', 'Limpar filtros') + btn('common', 'layers', 'Ver comuns'),
@@ -1060,7 +1061,10 @@ function draw() {
     footer();
   if (page === 'cube' && studio) pendingModels();
   if (page === 'music' && (sounds.owner !== project || sounds.all !== (state.source === 'all'))) watchSounds();
-  if (!chosen) return dropList();
+  if (!chosen) {
+    if ($('.painel') && page === 'image') mountRequest($('.painel'), controller.signal);
+    return dropList();
+  }
   $('[data-do=thumbs]').hidden = true;
   if (!lib) mountDivider();
   mountList();
@@ -1107,6 +1111,27 @@ function mountDivider() {
     apply(column.offsetWidth + step);
     save(key, column.offsetWidth);
   };
+}
+// Sem imagem na lista, o pedido continua à mão no inspetor.
+function emptyGallery() {
+  const none = !entries.some((f) => f.project === project && f.kind === 'image');
+  return `<div class="panes editor semImagem ${hidden ? 'noins' : ''}"><section class="stage">${empty(none ? 'Nenhuma imagem neste projeto ainda' : 'Nenhum arquivo encontrado', none ? 'Descreva a primeira no inspetor. O arquivo já nasce salvo aqui.' : 'Tente outra origem ou remova os filtros desta área.', none ? '' : btn('clear', 'reset', 'Limpar filtros'))}</section>${hidden ? '' : `<section class="inspect"><div class="toolbar"><b>Gerar imagem</b><span class="spacer"></span>${btn('hide', 'close', '', 'Fechar inspetor')}</div><div class="details painel"></div></section>`}</div>`;
+}
+// O que o pedido de imagem precisa da área. `vigente` evita que uma resposta tardia cubra outra aba.
+function requestContext(f, signal, current = () => true) {
+  const owner = project;
+  return {
+    owner, entry: f, signal, toast, record, drafts, copiar: copyText, edit: canEdit(), vigente: current, pedir: studio.request,
+    enviar: (path, input) => studio.write(path, input),
+    pronta: async (path, from) => {
+      if (project === from && page === 'image') Object.assign(state, { id: path, picked: true, scroll: 0, q: '', format: '', folder: '', star: false, source: state.source === 'common' ? 'own' : state.source });
+      await refreshQuietly();
+    },
+  };
+}
+async function mountRequest(body, signal) {
+  const { painelGerar } = await import(base + 'pedido.js');
+  if (!signal.aborted) painelGerar({ corpo: body, ctx: requestContext(null, signal) });
 }
 function empty(title, copy, actions = '') {
   return `<div class="empty">${icon('search')}<h2>${html(title)}</h2><p>${html(copy)}</p><div>${actions}</div></div>`;
@@ -1284,12 +1309,14 @@ async function mountMusic(target, f, signal) {
 let viewer2d;
 async function mountPicture(target, f, signal) {
   const lib = page === 'library', { montar2d } = await import(base + 'bancada2d.js');
+  const request = studio && page === 'image' && !foreign(f) ? await import(base + 'pedido.js') : null;
   if (signal.aborted) return;
   const opcoes = lib ? (state.imagem ??= { fundo: 'escuro' }) : imageOptions();
   const viewer = await montar2d({
     alvo: target, pe: lib ? $('#miniTempo') : $('.stagefoot'), barra: lib ? null : $('.stage .toolbar'), abas: $('.abas'), corpo: lib ? null : $('.painel'), opcoes,
     ctx: {
       entry: f, entries, signal, icon, toast, owner: project, nome: nameOf(f), edit: canEdit() && !foreign(f), arquivo: $('#ficha'), record, gerador: Boolean(studio) && page === 'sprite',
+      pedido: request && { ...request, para: (tab, o) => requestContext(f, signal, () => o.aba === tab) },
       guardar: () => {
         if (lib) return;
         const { zoom, fundo, filtro, repetir, grade, passo, ciclo } = opcoes;
@@ -1562,6 +1589,12 @@ document.addEventListener('click', async (e) => {
   if(studio){
     if(a==='panel'){if(!(await leave()))return;remember();panel=v;return render(true)}
     if(a==='retry')return render()
+    if(a==='pedido'){
+      imageOptions().aba='gerar';hidden=false;opening=Boolean(chosen)
+      redraw(true)
+      if(matchMedia('(max-width:1000px)').matches)document.body.classList.add('mobileInspect')
+      return
+    }
     if(a==='lab'){
       try{await studio.action(v,w,bindings())}catch(error){toast(error.message)}
       return

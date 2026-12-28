@@ -1430,3 +1430,25 @@ div.etiquetas>span{font-size:11px;color:#c3c9d6;background:#242831;border-radius
 /* Sem abas, o painel e a ficha rolam juntos. */
 .inspect:has(>.abas[hidden]){overflow:auto}
 .inspect:has(>.abas[hidden])>.painel{flex:none;overflow:visible;max-height:none}
+/* Pedido de imagem */
+.pedidoImagem textarea{width:100%;min-height:104px;resize:vertical;font:inherit;font-size:12.5px;line-height:1.45}
+.pedidoTexto{margin:0;font-size:12.5px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.referencias{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.referencias:empty,.avisosPedido:empty,.cobranca[hidden]{display:none}
+.referencias li{display:flex;align-items:center;gap:8px;font-size:12px}
+.referencias img{width:34px;height:34px;object-fit:contain;background:var(--bg);border-radius:4px}
+.referencias span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.custo{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:12.5px}
+.custo small{grid-column:1/-1;color:var(--muted);line-height:1.4}
+.cobranca{display:grid;grid-template-columns:1fr 1fr;gap:7px;border:1px solid #66502f;background:#2b2418;border-radius:6px;padding:10px;font-size:12.5px}
+.cobranca p{grid-column:1/-1;margin:0}
+.avisosPedido{display:grid;gap:7px;padding-top:8px}
+.pendente{display:grid;gap:7px}.pendente p{margin:0}
+.semImagem .stage{display:grid;place-items:center}
+@media(max-width:760px){.semImagem{flex-direction:column}.semImagem .stage{display:grid;flex:none}.semImagem .inspect{display:flex;width:100%;flex:1;position:static;min-height:0}}
+.abas:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}
+#notice{pointer-events:none}
+.referencias.referencias{padding:0}.referencias li{padding:0}
+.escolherArquivos{position:relative;justify-content:center;cursor:pointer}
+.escolherArquivos input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.escolherArquivos:focus-within{outline:2px solid var(--accent);outline-offset:1px}

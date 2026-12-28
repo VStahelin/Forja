@@ -2,7 +2,7 @@
 import { abrirImagem, recortar } from './midia.js';
 import { h, bloco, botao, ficha, chave, escolha, segmentos, campoNumero, numero, regua as reguaDe } from './ui.js';
 
-export const abas2d = [['visual', 'Visual'], ['quadros', 'Quadros'], ['gerar', 'Gerar'], ['arquivo', 'Arquivo']];
+export const abas2d = [['visual', 'Visual'], ['quadros', 'Quadros'], ['receita', 'Receita'], ['gerar', 'Gerar'], ['arquivo', 'Arquivo']];
 export const fundos2d = [['quadriculado', 'Quadriculado'], ['escuro', 'Escuro'], ['claro', 'Claro'], ['preto', 'Preto']];
 const MIN = 0.1, MAX = 8, porcento = (z) => Math.round(z * 100) + '%';
 
@@ -242,10 +242,11 @@ export async function montar2d({ alvo, pe, barra, abas, corpo, ctx, opcoes }) {
       );
       vivo.quadro();
     },
-    gerar: () => painelDeReceita({ corpo, ctx, opcoes, entry, entries, signal }),
+    receita: () => ctx.pedido.painelReceita({ corpo, ctx: ctx.pedido.para('receita', opcoes), irGerar: () => { opcoes.aba = 'gerar'; guardar(); mostrar(); } }),
+    gerar: () => (ctx.pedido ? ctx.pedido.painelGerar({ corpo, ctx: ctx.pedido.para('gerar', opcoes) }) : painelDeReceita({ corpo, ctx, opcoes, entry, entries, signal })),
     arquivo() {},
   };
-  const disponiveis = abas2d.filter(([k]) => k !== 'gerar' || ctx.gerador);
+  const disponiveis = abas2d.filter(([k]) => (k === 'receita' ? ctx.pedido : k !== 'gerar' || ctx.gerador || ctx.pedido));
   const mostrar = () => {
     if (!completo) return;
     vivo.zoom = vivo.quadro = vivo.duracao = null;

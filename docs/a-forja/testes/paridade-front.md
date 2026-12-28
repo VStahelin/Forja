@@ -238,3 +238,17 @@ FX e Rigs viraram tipos da Biblioteca, com palco no centro. Como costumam ser do
 Formatos repetidos: a lista mostra o preferido (GLB, BBModel, GLTF, FBX, OBJ, BLEND) e o inspetor oferece os outros para baixar. Em peças de projeto nada é escondido, porque BBModel e GLB são entregas diferentes.
 
 Próximo passo: Imagens e Kanban.
+
+## PAR-06 Imagens nativa
+
+Execução em 28/12/2026, com um Google falso. Nenhuma chamada paga.
+
+| Comando | Esperado | Obtido |
+| --- | --- | --- |
+| `node --test hub/estudio/midia.test.mjs` | Pedido no inspetor, referências, estimativa, confirmação, rascunho por projeto, resultado tardio, espera em outra janela, receita, repetição, recusa e envio incerto | 1 de 1 em 8,5 s |
+
+O teste achou um defeito: ao sair de um campo de texto, o formulário se redesenhava e o primeiro clique num botão se perdia. Só o tamanho redesenha agora. O aviso no canto também deixou de cobrir o botão de confirmar.
+
+As referências não cabem no rascunho da aba, então ficam só enquanto a página estiver aberta. O rascunho guarda um resumo do pedido, para a repetição não cobrar duas vezes. Pedidos sem resposta vêm do servidor e aparecem mesmo depois de fechar o navegador.
+
+Próximo passo: Kanban.

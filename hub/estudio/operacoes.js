@@ -1,12 +1,12 @@
 // Carregado só quando o servidor declara que aceita escrita.
 const $=selector=>document.querySelector(selector)
-const request=async(path,options={})=>{
+export const request=async(path,options={})=>{
  const result=await fetch(path,options)
  const body=await result.json()
  if(!result.ok)throw Object.assign(Error(body.error?.message||body.error||body.message||'O servidor não respondeu.'),{status:result.status,code:body.code??body.error?.code,operationId:body.operationId})
  return body
 }
-const write=(path,body,method='POST')=>request(path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+export const write=(path,body,method='POST')=>request(path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
 const operationId=()=>crypto.randomUUID()
 export async function projects(){
  const {items}=await request('/api/v1/projects')
@@ -40,7 +40,7 @@ export function toolbar({page,edit,entry,btn}){
    (importRoot(entry)!==null&&entry?btn('lab:move','file','Mover ou renomear'):'')
  }
  if(engines[page])actions=btn('lab:job','gear','Comandos')
- if(page==='image')actions=btn('panel:imagens','spark','Gerar imagem')
+ if(page==='image')actions=btn('pedido','spark','Gerar imagem')
  if(!actions)return ''
  return `<div class="toolbar labrow">${actions}</div>`
 }
@@ -231,7 +231,7 @@ function loadMarkdown(){
 function legacyRoot(target,key){
  const board=key==='board'
  const shadow=target.attachShadow({mode:'open'})
- shadow.innerHTML=`<link rel="stylesheet" href="/legacy/styles.css">${board?'<link rel="stylesheet" href="/legacy/kanban.css">':key==='imagens'?'<link rel="stylesheet" href="/legacy/images.css">':''}<style>${embeddedStyles}</style><div class="${board?'kb':key==='imagens'?'page im-page':'page'}"></div>`
+ shadow.innerHTML=`<link rel="stylesheet" href="/legacy/styles.css">${board?'<link rel="stylesheet" href="/legacy/kanban.css">':''}<style>${embeddedStyles}</style><div class="${board?'kb':'page'}"></div>`
  return shadow.querySelector('div')
 }
 export async function mount(target,key,ctx){
@@ -254,18 +254,6 @@ export async function mount(target,key,ctx){
    return result
   }
   await mount(root,{post,svg,esc:ctx.html,announce:ctx.toast,signal,drafts:{read:()=>ctx.drafts.read('quadro.'+owner),write:value=>ctx.drafts.write('quadro.'+owner,value)}})
-  return
- }
- if(key==='imagens'){
-  const {mount}=await import('/legacy/images.js')
-  if(signal.aborted)return
-  const post=(path,input)=>{
-   signal.throwIfAborted()
-   if(path==='/api/images'&&input.jogo!==owner)throw Error('Pedido fora deste projeto.')
-   return write(path,input)
-  }
-  await mount(root,{api:request,post,esc:ctx.html,svg,announce:ctx.toast,signal,projects:[owner],owner,confirm:true,saved:ctx.saved,
-   draft:{read:()=>ctx.drafts.read('imagem.'+owner),write:value=>ctx.drafts.write('imagem.'+owner,value)}})
   return
  }
 
