@@ -27,4 +27,6 @@ if __name__ == '__main__':
     ciclos(editor, _grupos(paths.model), 'guerreiro')
     from mr_lib.batalha_anima import heroi
     heroi(editor, _grupos(paths.model), 'guerreiro')  # Hurt e, no guerreiro, os golpes de perto
+    from mr_lib.passos_luta import guerreiro
+    guerreiro(editor, _grupos(paths.model))  # passos de luta da praça do chefe
     editor.save()

@@ -57,3 +57,5 @@ Estados: A fazer, Conceito, Gerado, Na cena, Testado.
 [Abertura, reino e peças da corrida](lotes/2026-12-27-abertura-reino.md) · 52 modelos e uma imagem da vila · Exportações parciais do Credor na segunda versão
 
 [Patrulheira refeita](lotes/2026-12-28-patrulheira.md) · 12 modelos novos, arco e aljava repintados e animações próprias · No jogo · aguardando revisão do Vitor
+
+[Hamsters melhorados e variações](lotes/2026-12-28-hamsters.md) · 14 hamsters e 9 itens de mão · No jogo · aprovado pelo Vitor em 28/12/2026

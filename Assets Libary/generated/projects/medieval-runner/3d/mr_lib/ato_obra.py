@@ -621,6 +621,36 @@ def anima_breu(editor):
     varre = dict(pe, Pelvis=((0, 34, 0), (0, -2.2, 1.6)), Body=(14, 62, 0), Head=(-8, -70, 0), Shoulder_R=(-78, 52, 0), Elbow_R=(-8, 0, 0), Wrist_R=(74, 0, 0), Shoulder_L=(-40, 30, 20), Elbow_L=(-50, 0, 0))
     suave(editor, g, 'Sweep_Windup', [(0, base), (.3, lado, 'out'), (1.0, dict(lado, Body=(8, -66, 0)), 'lin')])
     suave(editor, g, 'Sweep', [(0, lado), (.06, dict(lado, Body=(10, -20, 0), Shoulder_R=(-76, 0, 0), Pelvis=((0, 0, 0), (0, -2, .6))), 'in'), (.15, varre, 'lin'), (.36, varre), (.66, base)], 60)
+    # Luta a pé de perto. O tempo do contato de cada clipe é o de mestre_breu.gd (GOLPES).
+    # Corte da direita para a esquerda, volta da esquerda para a direita e esmagada: cada um parte da pose em que o outro acaba.
+    dir_ = dict(pe, Pelvis=((0, -34, 0), (-0.8, -1.4, -1.6)), Body=(-4, -52, -6), Head=(4, 74, 0), Shoulder_R=(-104, -40, -16), Elbow_R=(-44, 0, 0), Wrist_R=(34, 0, 0), Shoulder_L=(-84, -26, 0), Elbow_L=(-64, 0, 0))
+    meio = dict(pe, Pelvis=((6, 0, 0), (0, -2.6, 2.4)), Body=(24, 4, 0), Head=(-18, 0, 0), Shoulder_R=(-74, 0, 0), Elbow_R=(-6, 0, 0), Wrist_R=(74, 0, 0), Shoulder_L=(-58, 0, 0), Elbow_L=(-40, 0, 0))
+    esq = dict(pe, Pelvis=((4, 36, 0), (0.8, -2.0, 2.0)), Body=(12, 58, 6), Head=(-10, -72, 0), Shoulder_R=(-88, 50, 10), Elbow_R=(-20, 0, 0), Wrist_R=(60, 0, 0), Shoulder_L=(-34, 26, 26), Elbow_L=(-58, 0, 0),
+               Hip_L=(-44, 0, 8), Knee_L=(48, 0, 0), Hip_R=(26, 0, -8), Knee_R=(14, 0, 0))
+    esq2 = dict(esq, Pelvis=((-2, 40, 0), (0.8, -1.2, 0.6)), Body=(2, 66, 6), Shoulder_R=(-104, 58, 14), Elbow_R=(-40, 0, 0))
+    fim_d = dict(pe, Pelvis=((4, -30, 0), (-0.8, -2.2, 2.6)), Body=(14, -50, -4), Head=(-10, 66, 0), Shoulder_R=(-74, -44, -10), Elbow_R=(-8, 0, 0), Wrist_R=(70, 0, 0), Shoulder_L=(-60, -20, 0), Elbow_L=(-50, 0, 0),
+                 Hip_R=(-46, 0, -8), Knee_R=(50, 0, 0), Ankle_R=(-6, 0, 0), Hip_L=(24, 0, 8), Knee_L=(16, 0, 0), Ankle_L=(-34, 0, 0))
+    suave(editor, g, 'Cut_R', [(0, base), (.34, dir_, 'out'), (.5, dict(dir_, Body=(-6, -60, -6)), 'lin'), (.55, meio, 'in'), (.61, esq, 'lin'), (.75, esq2, 'out')], 60)
+    suave(editor, g, 'Cut_L', [(0, esq2), (.38, dict(esq2, Body=(0, 72, 8), Pelvis=((-4, 44, 0), (0.8, -0.8, -0.4))), 'out'), (.5, meio, 'in'), (.56, fim_d, 'lin'), (.72, fim_d)], 60)
+    suave(editor, g, 'Smash', [(0, fim_d), (.3, arma, 'out'), (.6, dict(arma, Body=(-34, -14, 0), Pelvis=((-8, -10, 0), (0, 0.6, -2.4))), 'lin'), (.7, solta, 'in'), (.78, dict(solta, Pelvis=((9, 8, 0), (0, -2.6, 3.2))), 'out'), (.85, solta), (1.15, solta), (1.5, base)], 60)
+    # Empurrão com o cabo atravessado: contra-ataque curto.
+    encolhe = dict(pe, Pelvis=((-4, -16, 0), (0, -2.2, -2.0)), Body=(-8, -24, 0), Head=(6, 26, 0), Shoulder_R=(-34, -30, -6), Elbow_R=(-118, 0, 0), Wrist_R=(-10, 70, 0), Shoulder_L=(-40, -20, 0), Elbow_L=(-112, 0, 0))
+    estica = dict(pe, Pelvis=((8, 10, 0), (0, -2.8, 4.4)), Body=(22, 12, 0), Head=(-20, -10, 0), Shoulder_R=(-84, -14, -4), Elbow_R=(-14, 0, 0), Wrist_R=(0, 84, 0), Shoulder_L=(-86, 0, 6), Elbow_L=(-12, 0, 0), Hip_L=(-58, 0, 6), Knee_L=(54, 0, 0))
+    suave(editor, g, 'Shove', [(0, base), (.24, encolhe, 'out'), (.37, dict(encolhe, Body=(-12, -28, 0)), 'lin'), (.44, estica, 'in'), (.6, estica), (.9, base)], 60)
+    # Guarda: marreta atravessada na frente do peito. Aguenta, treme e quebra.
+    guarda = dict(pe, Pelvis=((2, 0, 0), (0, -2.6, -0.4)), Body=(14, 0, 0), Head=(-12, 0, 0), Shoulder_R=(-62, 6, 0), Elbow_R=(-68, 0, 0), Wrist_R=(0, 88, 0), Shoulder_L=(-66, 0, 4), Elbow_L=(-62, 0, 0))
+    laco('Guard', 1.2, lambda p: dict(guarda, Body=(14 + 2 * sin(p), 2 * sin(p), 0), Pelvis=((2, 0, 0), (0, -2.6 - 0.3 * sin(p), -0.4))))
+    suave(editor, g, 'Guard_Hit', [(0, guarda), (.05, dict(guarda, Pelvis=((-6, 4, 0), (0, -3.2, -2.4)), Body=(2, 6, 0), Head=(6, 0, 0), Shoulder_R=(-48, 6, 0), Elbow_R=(-88, 0, 0)), 'out'), (.24, guarda)], 60)
+    abre = dict(Pelvis=((-14, 12, 0), (0, -1.8, -3.4)), Body=(-26, 20, 8), Head=(-18, -20, 8), Shoulder_L=(-70, 0, 70), Elbow_L=(-24, 0, 0), Shoulder_R=(-120, 0, -62), Elbow_R=(-20, 0, 0), Wrist_R=(30, 0, 0),
+                Hip_L=(-34, 0, 10), Knee_L=(30, 0, 0), Hip_R=(24, 0, -12), Knee_R=(34, 0, 0), Ankle_R=(-30, 0, 0))
+    curva = dict(pe, Pelvis=((6, 0, 0), (0, -3.4, -1.6)), Body=(34, -6, 0), Head=(-2, 8, 6), Shoulder_L=(-50, 0, 20), Elbow_L=(-24, 0, 0), Shoulder_R=(-40, 0, -14), Elbow_R=(-14, 0, 0), Wrist_R=(66, 0, 0))
+    suave(editor, g, 'Guard_Break', [(0, guarda), (.1, abre, 'out'), (.34, dict(abre, Body=(-30, 24, 10))), (.62, curva, 'in'), (1.1, dict(curva, Body=(38, 4, 0), Head=(6, -8, -6))), (1.4, base)], 60)
+    # Salto com a marreta: agacha, voa e crava.
+    agacha = dict(Pelvis=((10, 0, 0), (0, -5.0, -1.0)), Body=(30, -10, 0), Head=(-28, 8, 0), Shoulder_R=(16, 0, -20), Elbow_R=(-60, 0, 0), Wrist_R=(30, 0, 0), Shoulder_L=(20, 0, 20), Elbow_L=(-50, 0, 0),
+                  Hip_L=(-74, 0, 12), Knee_L=(96, 0, 0), Ankle_L=(-26, 0, 0), Hip_R=(-74, 0, -12), Knee_R=(96, 0, 0), Ankle_R=(-26, 0, 0))
+    voa = dict(arma, Pelvis=((-12, 0, 0), (0, 1.0, 0)), Body=(-34, 0, 0), Hip_L=(-50, 0, 10), Knee_L=(84, 0, 0), Hip_R=(10, 0, -10), Knee_R=(70, 0, 0), Ankle_R=(20, 0, 0))
+    crava = dict(solta, Pelvis=((18, 6, 0), (0, -5.6, 3.0)), Hip_L=(-88, 0, 10), Knee_L=(88, 0, 0), Hip_R=(-8, 0, -8), Knee_R=(84, 0, 0), Ankle_R=(10, 0, 0))
+    suave(editor, g, 'Leap', [(0, base), (.4, agacha, 'out'), (.5, agacha), (.62, voa, 'out'), (.92, dict(voa, Body=(-38, 0, 0)), 'lin'), (1.0, crava, 'in'), (1.4, crava), (1.8, base)], 60)
     # Balde de piche: busca atrás e despeja à frente, com a esquerda.
     pega = dict(Body=(-10, 44, 0), Head=(8, -34, 0), Shoulder_L=(58, 0, 20), Elbow_L=(-30, 0, 0), Shoulder_R=(-18, 0, -20), Elbow_R=(-116, 0, 0), Wrist_R=(-18, 0, 0))
     joga = dict(pega, Body=(30, -34, 0), Head=(-20, 26, 0), Shoulder_L=(-118, 0, 6), Elbow_L=(-4, 0, 0))

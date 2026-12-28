@@ -5782,6 +5782,499 @@
         }
       },
       "default_variant": "default"
+    },
+    "char_hamster_dourado_02": {
+      "name": "char_hamster_dourado_02",
+      "model": "assets/char_hamster_dourado_02/model.bbmodel",
+      "scripts": "scripts/char_hamster_dourado_02",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_dourado_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_dourado_quatro_02": {
+      "name": "char_hamster_dourado_quatro_02",
+      "model": "assets/char_hamster_dourado_quatro_02/model.bbmodel",
+      "scripts": "scripts/char_hamster_dourado_quatro_02",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_dourado_quatro_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_branco_01": {
+      "name": "char_hamster_branco_01",
+      "model": "assets/char_hamster_branco_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_branco_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_branco_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_pretobranco_01": {
+      "name": "char_hamster_pretobranco_01",
+      "model": "assets/char_hamster_pretobranco_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_pretobranco_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_pretobranco_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_siames_01": {
+      "name": "char_hamster_siames_01",
+      "model": "assets/char_hamster_siames_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_siames_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_siames_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_gordinho_01": {
+      "name": "char_hamster_gordinho_01",
+      "model": "assets/char_hamster_gordinho_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_gordinho_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_gordinho_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_filhote_01": {
+      "name": "char_hamster_filhote_01",
+      "model": "assets/char_hamster_filhote_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_filhote_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_filhote_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_padeiro_01": {
+      "name": "char_hamster_padeiro_01",
+      "model": "assets/char_hamster_padeiro_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_padeiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_padeiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_ferreiro_01": {
+      "name": "char_hamster_ferreiro_01",
+      "model": "assets/char_hamster_ferreiro_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_ferreiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_ferreiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_bardo_01": {
+      "name": "char_hamster_bardo_01",
+      "model": "assets/char_hamster_bardo_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_bardo_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_bardo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_mago_01": {
+      "name": "char_hamster_mago_01",
+      "model": "assets/char_hamster_mago_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_mago_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_mago_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_arqueiro_01": {
+      "name": "char_hamster_arqueiro_01",
+      "model": "assets/char_hamster_arqueiro_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_arqueiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_arqueiro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_mercador_01": {
+      "name": "char_hamster_mercador_01",
+      "model": "assets/char_hamster_mercador_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_mercador_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_mercador_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_vigia_01": {
+      "name": "char_hamster_vigia_01",
+      "model": "assets/char_hamster_vigia_01/model.bbmodel",
+      "scripts": "scripts/char_hamster_vigia_01",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_vigia_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_rolo_01": {
+      "name": "prop_hamster_rolo_01",
+      "model": "assets/prop_hamster_rolo_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_rolo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_rolo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_pao_01": {
+      "name": "prop_hamster_pao_01",
+      "model": "assets/prop_hamster_pao_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_pao_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_pao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_martelo_01": {
+      "name": "prop_hamster_martelo_01",
+      "model": "assets/prop_hamster_martelo_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_martelo_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_martelo_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_alaude_01": {
+      "name": "prop_hamster_alaude_01",
+      "model": "assets/prop_hamster_alaude_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_alaude_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_alaude_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_cajado_01": {
+      "name": "prop_hamster_cajado_01",
+      "model": "assets/prop_hamster_cajado_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_cajado_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_cajado_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_arco_01": {
+      "name": "prop_hamster_arco_01",
+      "model": "assets/prop_hamster_arco_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_arco_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_arco_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_moeda_01": {
+      "name": "prop_hamster_moeda_01",
+      "model": "assets/prop_hamster_moeda_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_moeda_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_moeda_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_lanterna_01": {
+      "name": "prop_hamster_lanterna_01",
+      "model": "assets/prop_hamster_lanterna_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_lanterna_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_lanterna_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_lanca_01": {
+      "name": "prop_hamster_lanca_01",
+      "model": "assets/prop_hamster_lanca_01/model.bbmodel",
+      "scripts": "scripts/prop_hamster_lanca_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_lanca_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "env_castelo_corvalto_principal_01": {
+      "name": "env_castelo_corvalto_principal_01",
+      "model": "assets/env_castelo_corvalto_principal_01/model.bbmodel",
+      "scripts": "scripts/env_castelo_corvalto_principal_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_castelo_corvalto_principal_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_castelo_corvalto_palacio_01": {
+      "name": "env_castelo_corvalto_palacio_01",
+      "model": "assets/env_castelo_corvalto_palacio_01/model.bbmodel",
+      "scripts": "scripts/env_castelo_corvalto_palacio_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_castelo_corvalto_palacio_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_castelo_corvalto_portaria_01": {
+      "name": "env_castelo_corvalto_portaria_01",
+      "model": "assets/env_castelo_corvalto_portaria_01/model.bbmodel",
+      "scripts": "scripts/env_castelo_corvalto_portaria_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_castelo_corvalto_portaria_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_castelo_corvalto_muro_01": {
+      "name": "env_castelo_corvalto_muro_01",
+      "model": "assets/env_castelo_corvalto_muro_01/model.bbmodel",
+      "scripts": "scripts/env_castelo_corvalto_muro_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_castelo_corvalto_muro_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_castelo_corvalto_torre_canto_01": {
+      "name": "env_castelo_corvalto_torre_canto_01",
+      "model": "assets/env_castelo_corvalto_torre_canto_01/model.bbmodel",
+      "scripts": "scripts/env_castelo_corvalto_torre_canto_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_castelo_corvalto_torre_canto_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_castelo_corvalto_torre_alta_01": {
+      "name": "env_castelo_corvalto_torre_alta_01",
+      "model": "assets/env_castelo_corvalto_torre_alta_01/model.bbmodel",
+      "scripts": "scripts/env_castelo_corvalto_torre_alta_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_castelo_corvalto_torre_alta_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_castelo_corvalto_torre_esguia_01": {
+      "name": "env_castelo_corvalto_torre_esguia_01",
+      "model": "assets/env_castelo_corvalto_torre_esguia_01/model.bbmodel",
+      "scripts": "scripts/env_castelo_corvalto_torre_esguia_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_castelo_corvalto_torre_esguia_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_castelo_corvalto_muro_02": {
+      "name": "env_castelo_corvalto_muro_02",
+      "model": "assets/env_castelo_corvalto_muro_02/model.bbmodel",
+      "scripts": "scripts/env_castelo_corvalto_muro_02",
+      "variants": {
+        "default": {
+          "path": "assets/env_castelo_corvalto_muro_02/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_castelo_corvalto_torrinha_01": {
+      "name": "env_castelo_corvalto_torrinha_01",
+      "model": "assets/env_castelo_corvalto_torrinha_01/model.bbmodel",
+      "scripts": "scripts/env_castelo_corvalto_torrinha_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_castelo_corvalto_torrinha_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_castelo_corvalto_torrinha_02": {
+      "name": "env_castelo_corvalto_torrinha_02",
+      "model": "assets/env_castelo_corvalto_torrinha_02/model.bbmodel",
+      "scripts": "scripts/env_castelo_corvalto_torrinha_02",
+      "variants": {
+        "default": {
+          "path": "assets/env_castelo_corvalto_torrinha_02/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_castelo_corvalto_agulha_01": {
+      "name": "env_castelo_corvalto_agulha_01",
+      "model": "assets/env_castelo_corvalto_agulha_01/model.bbmodel",
+      "scripts": "scripts/env_castelo_corvalto_agulha_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_castelo_corvalto_agulha_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_castelo_corvalto_principal_telhado_01": {
+      "name": "env_castelo_corvalto_principal_telhado_01",
+      "model": "assets/env_castelo_corvalto_principal_telhado_01/model.bbmodel",
+      "scripts": "scripts/env_castelo_corvalto_principal_telhado_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_castelo_corvalto_principal_telhado_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_vila_casa_fileira_01": {
+      "name": "env_vila_casa_fileira_01",
+      "model": "assets/env_vila_casa_fileira_01/model.bbmodel",
+      "scripts": "scripts/env_vila_casa_fileira_01",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_casa_fileira_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_vila_casa_fileira_02": {
+      "name": "env_vila_casa_fileira_02",
+      "model": "assets/env_vila_casa_fileira_02/model.bbmodel",
+      "scripts": "scripts/env_vila_casa_fileira_02",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_casa_fileira_02/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_vila_casa_fileira_03": {
+      "name": "env_vila_casa_fileira_03",
+      "model": "assets/env_vila_casa_fileira_03/model.bbmodel",
+      "scripts": "scripts/env_vila_casa_fileira_03",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_casa_fileira_03/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_vila_casa_fileira_04": {
+      "name": "env_vila_casa_fileira_04",
+      "model": "assets/env_vila_casa_fileira_04/model.bbmodel",
+      "scripts": "scripts/env_vila_casa_fileira_04",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_casa_fileira_04/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_vila_casa_fileira_05": {
+      "name": "env_vila_casa_fileira_05",
+      "model": "assets/env_vila_casa_fileira_05/model.bbmodel",
+      "scripts": "scripts/env_vila_casa_fileira_05",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_casa_fileira_05/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "env_vila_casa_fileira_06": {
+      "name": "env_vila_casa_fileira_06",
+      "model": "assets/env_vila_casa_fileira_06/model.bbmodel",
+      "scripts": "scripts/env_vila_casa_fileira_06",
+      "variants": {
+        "default": {
+          "path": "assets/env_vila_casa_fileira_06/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "prop_vila_braseiro_01": {
+      "name": "prop_vila_braseiro_01",
+      "model": "assets/prop_vila_braseiro_01/model.bbmodel",
+      "scripts": "scripts/prop_vila_braseiro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_vila_braseiro_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
+    },
+    "prop_vila_espantalho_01": {
+      "name": "prop_vila_espantalho_01",
+      "model": "assets/prop_vila_espantalho_01/model.bbmodel",
+      "scripts": "scripts/prop_vila_espantalho_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_vila_espantalho_01/texture.png"
+        }
+      },
+      "default_variant": "default",
+      "texture_filter": "nearest"
     }
   }
 }
