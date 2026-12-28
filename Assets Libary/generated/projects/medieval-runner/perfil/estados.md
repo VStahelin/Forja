@@ -55,3 +55,5 @@ Estados: A fazer, Conceito, Gerado, Na cena, Testado.
 [Necromante](lotes/2026-12-24-necromante.md) · herói, pá, lanterna e caixão · Modelo no jogo, fora da escolha de heróis · aguardando revisão do Vitor
 
 [Abertura, reino e peças da corrida](lotes/2026-12-27-abertura-reino.md) · 52 modelos e uma imagem da vila · Exportações parciais do Credor na segunda versão
+
+[Patrulheira refeita](lotes/2026-12-28-patrulheira.md) · 12 modelos novos, arco e aljava repintados e animações próprias · No jogo · aguardando revisão do Vitor

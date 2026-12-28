@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from lib import ModelBuilder, MeshDraft
 
-PALETA = dict(
+PALETA = dict(gut='c8ba96', resina='c47a22', 
     skin="c08a63", skinb="8e5c3f", hairb="4a3020", hairg="8d8a84", hairr="8e4a24", hairk="2a2420",
     linen="b9a786", wool="6d5b45", red="7c2f26", green="4b5a33", blue="3f4f63", ochre="9b7a3e",
     purple="4f3a5c", leather="60422d", dark="2f2822", steel="858987", iron="535960", brass="af8557",

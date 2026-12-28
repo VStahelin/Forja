@@ -258,8 +258,141 @@ def manoplas_pancada(k):
         f('plate', 0, 1, 3.3, 5.6, 4.2, 0.9); f('brass', 0, 1, 3.9, 2.2, 2.2, 0.7, 45)
 
 
+def capuz_orla(k):
+    """O capuz da vigia: verde-musgo remendado, folhas presas na borda, ponta caída e uma pena branca."""
+    b = _b(k)
+    b('moss', 0, 7.4, -0.6, 11, 3.4, 11); b('moss', 0, 9.2, -3.6, 7.6, 3, 7, -18); b('moss', 0, 8.6, -7.6, 5, 3.4, 5, -44)
+    b('moss', 0.8, 4.8, -9.8, 3, 5, 3, -10, 0, 8); b('moss', 1.4, 1.4, -10, 1.7, 3.4, 1.7, 0, 0, 14)
+    b('moss', 0, 0.4, -5.6, 12, 13, 3); b('dark', 0, 1, -3.6, 9, 12, 1)
+    for s in (-1, 1):
+        b('moss', s * 5.6, 1, 0, 2.6, 12.6, 11.4); b('leather', s * 4.7, 1.4, 5.9, 1.6, 11, 1.2, 0, 0, s * -4)
+        b('moss', s * 7.4, -7.2, 0, 6, 3.4, 12, 0, 0, s * -20)
+        # Folhas presas na borda e nos ombros, uma por cima da outra.
+        for i, (x, y, z, r) in enumerate(((5.6, 6.6, 5.6, 40), (6.6, 3.4, 5.2, 16), (6.9, 0, 5.0, -4), (6.6, -3.4, 5.2, -18), (9, -6.6, 3.8, -34), (10.2, -7.8, 0, -40), (8.8, -7, -4, -34))):
+            b('folha' if i % 2 else 'folhac', s * x, y, z + 0.1 * i, 2.6, 3.8, 0.8, 0, s * 18, s * r)
+    b('leather', 0, 7, 6, 9.6, 1.6, 1.2)
+    b('ochre', -3.4, 8.8, 3.4, 3.4, 1, 3.6, 0, 14, 0); b('linen', 5.2, 3.4, -6.4, 0.6, 5, 2.2, 0, 0, 12)
+    for y in (4.4, 2.8, 1.2):
+        b('linen', 3.6, y, -7.2, 2.6, 0.5, 0.5, 0, 0, 24)
+    b('moss', 0, -7, 0, 12, 4, 13); b('green', 0, -8.8, 0, 13, 1.2, 14); b('osso', 0, -5.4, 6.9, 1.2, 4, 1.2, 0, 0, 64)
+    b('pena', -7.4, 8.2, 1.2, 2.2, 8.4, 0.6, 24, 0, 24); b('osso', -7, 7, 1.6, 0.6, 9, 0.8, 24, 0, 24)
+
+
+def mascara_loba(k):
+    """Máscara de madeira pintada de osso: focinho curto, orelhas e a tinta gasta deixando ver a madeira."""
+    b = _b(k)
+    b('osso', 0, 2.6, 0, 11.6, 8.4, 3); b('osso', 0, 6.8, -0.4, 8.4, 3, 2.8); b('osso', 0, -2.8, 0.4, 8.4, 5, 3)
+    b('white', 0, 4.6, 1.6, 2.4, 6.4, 1.2); b('osso', 0, -0.6, 3, 4.8, 5.4, 4.6, 8); b('white', 0, 1.6, 3.8, 2.8, 1.8, 3.6, 24)
+    b('dark', 0, 0.2, 5.6, 2.6, 1.8, 1); b('wood', 0, -3.6, 4.2, 4.4, 1.2, 2.8)
+    for s in (-1, 1):
+        b('dark', s * 3.4, 2.6, 1.5, 2.8, 1.7, 0.8, 0, 0, s * 18); b('glow', s * 3.3, 2.5, 1.8, 0.9, 0.7, 0.5, 0, 0, s * 18)
+        b('osso', s * 3.5, 4.5, 1.7, 4.4, 1.1, 1, 0, 0, s * 20)
+        b('osso', s * 5.6, -0.4, -0.2, 2, 5.6, 2.6, 0, 0, s * 10)
+        b('osso', s * 4.6, 9.4, -0.4, 3.6, 4.4, 2, 0, 0, s * -12); b('osso', s * 5, 12, -0.4, 2, 2.6, 1.6, 0, 0, s * -12); b('red', s * 4.6, 9.4, 0.6, 1.8, 3.8, 0.7, 0, 0, s * -12)
+        b('red', s * 4.6, -1, 1.7, 3.6, 0.7, 0.5, 0, 0, s * -14); b('red', s * 4.4, -2.6, 1.9, 3, 0.7, 0.5, 0, 0, s * -14)
+        b('white', s * 1.4, -4.4, 5, 0.8, 1.6, 0.8)
+        b('leather', s * 6.6, 2.4, -2.2, 0.9, 1.8, 4.4)
+        b('pena', s * 7.4, -2.4, -0.8, 1.8, 6, 0.6, 0, 0, s * 12)
+    b('wood', 2.6, 6.6, 1.1, 2.4, 1.4, 0.5, 0, 0, 20); b('wood', -4.2, 0.4, 1.45, 1.6, 2, 0.4)
+
+
+def manto_penas(k):
+    """Manto de Penas Brancas: camadas de penas claras sobre pano escuro, uma por inverno."""
+    b = _b(k)
+    b('burnt', 0, 0, -1, 13, 20, 4); b('burnt', 0, -9, -1, 15, 5, 4.4); b('dark', 0, 8.4, -0.4, 5, 2, 5)
+    for j, (y, n, w) in enumerate(((6.8, 6, 12.6), (3.6, 7, 14.2), (0.4, 7, 15), (-2.8, 8, 16), (-6, 8, 16.8), (-9.4, 9, 17.6))):
+        for i in range(n):
+            u = (i + 0.5) / n - 0.5
+            m = 'pena' if (i + j) % 3 else 'white'
+            b(m, u * w, y - 0.6 * ((i + j) % 2), 1.9 + 0.12 * (5 - j) - 5.2 * u * u + 0.05 * (i % 2), w / n * 1.12, 4.8, 0.7, 7, u * 50, u * -26)
+            if j > 3:
+                b('dark', u * w * 1.02, y - 2.8 - 0.6 * ((i + j) % 2), 2.2 + 0.12 * (5 - j) - 5.2 * u * u, w / n * 0.7, 1.1, 0.7, 7, u * 50, u * -26)
+    for s in (-1, 1):
+        for i in range(4):
+            b('pena' if i % 2 else 'white', s * (5 + 1.4 * i), 8.8 - 1.0 * i, 0.4, 3, 4.8, 5 - 0.5 * i, 0, 0, s * (62 - 12 * i))
+    b('leather', 0, 7.4, 3.2, 8, 1.2, 0.8); b('osso', 0, 7.4, 3.9, 1.1, 4.6, 1, 0, 0, 70); b('red', 0, 7.4, 4.2, 1.4, 1.4, 0.8)
+
+
+def gibao_matilha(k):
+    """Gibão da Matilha: couro marrom com 31 nós em fila, um para cada lobo do rei."""
+    b = _b(k)
+    _torso(b, 'leather', 'pele', 'pele')
+    b('pele', 0, 8.6, 0, 8.4, 2.4, 7.2)
+    for i in range(9):
+        b('cerda' if i % 2 else 'pele', -5.4 + 1.35 * i, 8.2 + 0.4 * (i % 2), 3.6, 1.5, 2.6, 1.2, 0, 0, 10 * (i - 4))
+    b('burnt', 0, -0.6, 3.3, 1.2, 16, 0.6)
+    # 31 nós: cinco filas de seis e o de Barão, sozinho no peito, amarrado em vermelho.
+    for j in range(5):
+        y = 4.2 - 2.5 * j
+        b('burnt', 0, y, 3.25, 10.8 - 0.2 * j, 0.5, 0.4)
+        for i in range(6):
+            x = (-4.6, -3, -1.4, 1.4, 3, 4.6)[i]
+            b('linen', x, y, 3.7, 1.1, 1.1, 0.8, 0, 0, 45)
+    b('red', 0, 6.2, 4, 1.9, 1.9, 0.9, 0, 0, 45)
+    b('dark', 0, -7.6, 0, 12, 1.8, 6.9); b('osso', 0, -7.6, 3.7, 3.4, 1.4, 0.9)
+    for s in (-1, 1):
+        for y in (7.4, 5.4):
+            b('cerda', s * 8.2, y, 0, 4.6, 1.6, 7.2, 0, 0, s * -20)
+
+
+def luvas_seiva(k):
+    """Luvas de Seiva: dedos escuros e resina âmbar escorrida, para a flecha não escorregar na chuva."""
+    def e(f, s):
+        f('green', 0, -3.4, 0, 6.9, 1, 5.7); f('folhac', s * 2, -5.4, 2.9, 2.4, 3.6, 0.6, s * 24); f('folha', s * -1, -6.4, 2.95, 2.2, 3.4, 0.6, s * -18)
+        for i, h in enumerate((1.6, 2.6, 2.0, 1.4)):
+            f('resina', -2.35 + 1.57 * i, 7.2 - h * 0.3 + (0.6 if i in (1, 2) else 0), 1.0, 1.5, h, 1.9)
+        f('ouro', 0.4, 1.2, 2.1, 2.2, 2.2, 0.8, 45); f('resina', -1.4, -0.4, 2.0, 1.2, 3, 0.6, 12)
+    _luvas(k, 'leather', 'moss', 'dark', e)
+
+
+def bracadeira_mordida(k):
+    """Braçadeira Mordida: couro grosso do treino dos filhotes, com as marcas dos dentes."""
+    f = loc(k, 0, 0, 0, -24)
+    f('leather', 0, 0, 0, 9.4, 17, 7.4); f('pele', 0, 8, 0, 10.4, 2.4, 8.4); f('pele', 0, -8, 0, 8.8, 2.4, 7.4)
+    f('dark', 0, 9.4, 0, 7.4, 0.8, 5.6)
+    f('burnt', 0, 0, 3.6, 6.4, 13, 1.2)
+    for y in (5.2, -5.2):
+        f('dark', 0, y, 0, 9.9, 1.7, 7.9); f('iron', 2.4, y, 4.4, 2.8, 2.6, 0.8); f('dark', 2.4, y, 4.8, 1.5, 1.3, 0.6)
+    # Duas arcadas de furos, uma de cada lado da mordida, e um dente que ficou.
+    for i in range(6):
+        a = math.radians(-60 + 24 * i)
+        for d in (-1, 1):
+            f('dark', math.sin(a) * 2.7, d * (1.1 + math.cos(a) * 1.5), 4.3, 0.9, 1.5, 0.5, -d * math.degrees(a) * 0.5)
+    f('white', 0.5, 2.8, 4.8, 1, 2, 1)
+    for i in range(4):
+        f('linen', -4.9, 3.4 - 2.2 * i, 0.4, 0.6, 0.6, 5.4, 18 if i % 2 else -18)
+    f('pele', -5.6, 0.6, 1.4, 1.8, 3, 1.4, 30); f('pele', 4.9, -1.6, 2.4, 1.6, 2.4, 1.2, -36)
+
+
+def apito_osso(k):
+    """Apito de osso fino num cordão. Só lobo ouve."""
+    b = _b(k)
+    _colar(b, 'leather', 0)
+    f = loc(k, 0, -6.2, 0.4, 62)
+    f('osso', 0, 0, 0, 2.8, 12.4, 2.8); f('osso', 0, -6.4, 0, 3.7, 2, 3.5); f('osso', 0, 6.4, 0, 3.3, 1.6, 3.1)
+    f('dark', 0, 7.3, 0, 1.6, 0.6, 1.6)
+    for y in (3.6, 1.2, -1.2):
+        f('dark', 0, y, 1.35, 1, 1, 0.5)
+    f('red', 0, -3.8, 0, 3.2, 1.1, 3.2); f('red', 0, -2.6, 0, 3.1, 0.6, 3.1)
+    b('leather', 0, -3, 0.2, 1.2, 4.4, 1.2); b('brass', 0, -1.6, 0.2, 1.8, 1.8, 1.8, 0, 0, 45)
+    b('pena', 4.4, -5.4, -0.6, 2, 7, 0.6, 0, 0, 18); b('pena', 6, -4.4, -0.8, 1.8, 5.6, 0.6, 0, 0, 34)
+
+
+def dente_barao(k):
+    """O dente de leite de Barão, pequeno, enrolado em fio vermelho."""
+    b = _b(k)
+    _colar(b, 'red', 0)
+    b('white', 0, -5, 0.4, 4.6, 3.4, 3.4); b('white', 0, -7.8, 0.5, 3.8, 3.4, 2.9, 0, 0, 6); b('white', 0.5, -10.4, 0.7, 2.7, 3, 2.2, 0, 0, 14); b('white', 1.3, -12.6, 0.9, 1.5, 2.6, 1.4, 0, 0, 24)
+    b('osso', -1.4, -4.4, 1.9, 1.2, 2.6, 0.8)
+    for i in range(3):
+        b('red', 0, -3 - 1.1 * i, 0.4, 5 - 0.1 * i, 0.7, 3.9, 0, 0, 8 - 8 * i)
+    b('red', 2.6, -5.4, 2, 0.6, 4.4, 0.6, 0, 0, 14); b('red', 1.8, -5.8, 2.2, 0.6, 5, 0.6, 0, 0, -8)
+    b('leather', 0, -1.6, 0.3, 2, 2.4, 2); b('cerda', -3, -4.4, -0.4, 2, 5.4, 1, 0, 0, -22); b('pele', -3.8, -3.4, -0.6, 1.8, 4.4, 1, 0, 0, -40)
+
+
 ITENS = [capuz, elmo_ferro, visor, chapeu_mago, colete, cota, gibao, peitoral_runa, luvas, manoplas, luvas_socorro, manoplas_pulso,
-         besta, cajado_gelo, marca_brasa, amuleto_osso, trevo, medalha_ouro, elmo_meia_legua, peitoral_sargento, manoplas_pancada]
+         besta, cajado_gelo, marca_brasa, amuleto_osso, trevo, medalha_ouro, elmo_meia_legua, peitoral_sargento, manoplas_pancada, capuz_orla, mascara_loba, manto_penas,
+         gibao_matilha, luvas_seiva, bracadeira_mordida, apito_osso, dente_barao]
 POR_NOME = {f.__name__: f for f in ITENS}
 
 

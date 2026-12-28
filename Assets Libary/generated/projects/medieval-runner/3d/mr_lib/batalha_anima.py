@@ -2,7 +2,8 @@
 
 Heróis: Hurt em todos. Guerreiro: Axe_Sweep_L, Axe_Sweep_R, Axe_Chop e as variações (Axe_Cross, Axe_Upper,
 Axe_Thrust, Shield_Bash, Axe_Spin, Axe_Quake), Roll_L, Roll_R e Roll_B (rolagem do dash para os lados e para trás), golpes de perto com o machado na mão esquerda. O jogo estica o tempo deles para casar com o acerto (scripts/hero_combat.gd): a lâmina entra em
-GOLPE_ENTRA e termina o arco em GOLPE_SAI.
+GOLPE_ENTRA e termina o arco em GOLPE_SAI. Patrulheira: tiros (Shoot_Bow, Shoot_Bow_B, Shoot_Fan, Shoot_Crossbow, Bow_Draw,
+Shoot_Full, Shoot_Up), adaga (Dagger_Slash, Dagger_Back, Dagger_Stab) e esquivas (Roll_L, Roll_R, Roll_B e Roll_F).
 Inimigos: Windup (arma e segura) e Strike (solta), Hit_L, Hit_R e Hit_F (reação para cada lado), Death_Fly,
 Death_Spin e Death_Slam. O deslocamento pelo chão fica com o jogo.
 """
@@ -206,10 +207,211 @@ def _dor(editor, g):
     suave(editor, g, 'Hurt', [(0, base), (.06, leva, 'out'), (.2, curva), (.36, base)])
 
 
+def _adaga(editor, g):
+    """Adaga da Patrulheira, na mão direita (o arco segue na esquerda, recolhido). Mesmos tempos do machado, mas
+    curta e rápida: o cotovelo trabalha mais que o ombro. O punho em 80 alinha a lâmina com o antebraço."""
+    base = {'Body': (8, 0, 0), 'Head': (-4, 0, 0), 'Shoulder_L': (-12, 0, 20), 'Elbow_L': (-70, 0, 0), 'Shoulder_R': (-12, 0, -12), 'Elbow_R': (-50, 0, 0), 'Wrist_R': (20, 0, 0)}
+    arco = {'Shoulder_L': (28, 0, 40), 'Elbow_L': (-70, 0, 0)}
+
+    def golpe(nome, arma, entra, sai, passa):
+        poses = [dict(arco, **p) for p in (arma, entra, sai, passa)]
+        suave(editor, g, nome, [(0, base), (.1, poses[0], 'out'), (GOLPE_ENTRA, poses[1], 'in'), (GOLPE_SAI, poses[2], 'lin'), (.33, poses[3], 'out'), (GOLPE_FIM, base)], 60)
+
+    # Talho: abre o braço direito e corta para a esquerda.
+    golpe('Dagger_Slash',
+          {'Body': (0, -46, 6), 'Head': (0, 32, 0), 'Shoulder_R': (-92, -70, 0), 'Elbow_R': (-70, 0, 0), 'Wrist_R': (30, 0, 0)},
+          {'Body': (12, -20, 2), 'Head': (-6, 12, 0), 'Shoulder_R': (-88, -40, 0), 'Elbow_R': (-14, 0, 0), 'Wrist_R': (76, 0, 0)},
+          {'Body': (18, 42, -6), 'Head': (-8, -28, 0), 'Shoulder_R': (-80, 52, 0), 'Elbow_R': (-10, 0, 0), 'Wrist_R': (84, 0, 0)},
+          {'Body': (14, 52, -8), 'Head': (-6, -34, 0), 'Shoulder_R': (-84, 74, 0), 'Elbow_R': (-44, 0, 0), 'Wrist_R': (70, 0, 0)})
+    # Volta: do ombro esquerdo para fora, subindo.
+    golpe('Dagger_Back',
+          {'Body': (14, 50, -6), 'Head': (-6, -34, 0), 'Shoulder_R': (-82, 76, 0), 'Elbow_R': (-84, 0, 0), 'Wrist_R': (40, 0, 0)},
+          {'Body': (10, 24, -2), 'Head': (-4, -14, 0), 'Shoulder_R': (-78, 40, 0), 'Elbow_R': (-18, 0, 0), 'Wrist_R': (78, 0, 0)},
+          {'Body': (2, -42, 8), 'Head': (-2, 28, 0), 'Shoulder_R': (-108, -58, 0), 'Elbow_R': (-6, 0, 0), 'Wrist_R': (86, 0, 0)},
+          {'Body': (-4, -50, 10), 'Head': (0, 34, 0), 'Shoulder_R': (-124, -76, 0), 'Elbow_R': (-26, 0, 0), 'Wrist_R': (70, 0, 0)})
+    # Furo: recolhe no quadril e estoca com o corpo atrás.
+    golpe('Dagger_Stab',
+          {'Body': (4, -50, 0), 'Head': (-2, 40, 0), 'Shoulder_R': (46, 0, -16), 'Elbow_R': (-112, 0, 0), 'Wrist_R': (10, 0, 0)},
+          {'Body': (16, -8, 0), 'Head': (-8, 6, 0), 'Shoulder_R': (-48, 0, -6), 'Elbow_R': (-56, 0, 0), 'Wrist_R': (60, 0, 0)},
+          {'Body': (26, 48, 0), 'Head': (-16, -38, 0), 'Shoulder_R': (-100, -36, 0), 'Elbow_R': (0, 0, 0), 'Wrist_R': (88, 0, 0)},
+          {'Body': (24, 44, 0), 'Head': (-14, -34, 0), 'Shoulder_R': (-96, -34, 0), 'Elbow_R': (-8, 0, 0), 'Wrist_R': (84, 0, 0)})
+
+
+def _arco(editor, g):
+    """Tiros da Patrulheira. O arco fica na mão esquerda e a direita puxa a corda até o rosto. Nos tiros rápidos a flecha
+    sai no começo do clipe, então a corda já está puxada em 0,03 s; o resto é a mão voltando para a aljava."""
+    base = {'Body': (8, 0, 0), 'Head': (-4, 0, 0), 'Shoulder_L': (-10, 0, 10), 'Elbow_L': (-40, 0, 0), 'Wrist_L': (0, 0, 0),
+            'Shoulder_R': (-10, 0, -10), 'Elbow_R': (-40, 0, 0), 'Wrist_R': (0, 0, 0)}
+    puxa = {'Body': (4, -30, 0), 'Head': (-2, 28, 0), 'Shoulder_L': (-90, 28, 0), 'Elbow_L': (-2, 0, 0), 'Wrist_L': (0, 0, 0),
+            'Shoulder_R': (-86, -46, 0), 'Elbow_R': (-142, 0, 0), 'Wrist_R': (0, 0, 0)}
+    solta = dict(puxa, Body=(2, -36, 0), Head=(-2, 33, 0), Shoulder_L=(-94, 34, 0), Shoulder_R=(-84, -78, 0), Elbow_R=(-88, 0, 0))
+    # A mão direita passa por cima do ombro e pega a próxima flecha nas costas.
+    aljava = dict(base, Body=(6, -14, -4), Head=(-2, 12, 0), Shoulder_L=(-58, 12, 4), Elbow_L=(-22, 0, 0),
+                  Shoulder_R=(-168, 0, -26), Elbow_R=(-122, 0, 0))
+    suave(editor, g, 'Shoot_Bow', [(0, dict(base, Shoulder_L=(-50, 12, 4), Shoulder_R=(-62, -10, -8), Elbow_R=(-96, 0, 0))), (.03, puxa, 'out'),
+                                   (.08, solta, 'out'), (.19, aljava), (.32, base)], 60)
+    # O mesmo tiro com o arco deitado e o corpo mais baixo, para a rajada não repetir a pose.
+    deita = {'Wrist_L': (0, -38, 0), 'Body': (15, -22, 7), 'Head': (-9, 20, -4)}
+    suave(editor, g, 'Shoot_Bow_B', [(0, dict(base, Shoulder_L=(-46, 10, 4), Shoulder_R=(-54, -10, -8), Elbow_R=(-96, 0, 0))), (.03, dict(puxa, Shoulder_L=(-80, 20, 0), Shoulder_R=(-72, -50, 0), **deita), 'out'),
+                                     (.08, dict(solta, Shoulder_L=(-84, 26, 0), Shoulder_R=(-68, -84, 0), **deita), 'out'), (.19, dict(aljava, Wrist_L=(0, -14, 0))), (.32, base)], 60)
+    # Leque: arco na horizontal, na altura do peito, com três flechas na corda.
+    leque = {'Wrist_L': (0, -84, 0), 'Body': (14, -26, 0), 'Head': (-8, 24, 0)}
+    suave(editor, g, 'Shoot_Fan', [(0, dict(base, Shoulder_L=(-44, 10, 4), Shoulder_R=(-50, -10, -8), Elbow_R=(-92, 0, 0), Wrist_L=(0, -50, 0))), (.03, dict(puxa, Shoulder_L=(-80, 24, 0), Shoulder_R=(-62, -54, 0), **leque), 'out'),
+                                   (.09, dict(solta, Shoulder_L=(-88, 30, 0), Shoulder_R=(-58, -92, 0), Elbow_R=(-46, 0, 0), **leque), 'out'), (.21, dict(aljava, Wrist_L=(0, -30, 0))), (.36, base)], 60)
+    # Besta: coronha no ombro, coice para trás e a mão direita rearma a corda.
+    mira = {'Body': (10, -20, 0), 'Head': (0, 18, 6), 'Shoulder_L': (-78, 22, 0), 'Elbow_L': (-24, 0, 0), 'Wrist_L': (12, 0, 0),
+            'Shoulder_R': (-58, 6, -6), 'Elbow_R': (-78, 0, 0), 'Wrist_R': (0, 0, 0)}
+    coice = dict(mira, Body=(-10, -27, 0), Head=(4, 25, 4), Shoulder_L=(-98, 20, 0), Elbow_L=(-42, 0, 0), Shoulder_R=(-66, 0, -14), Elbow_R=(-104, 0, 0))
+    encaixa = dict(mira, Body=(20, -6, 0), Head=(16, 6, 0), Shoulder_L=(-46, 8, 4), Elbow_L=(-50, 0, 0), Shoulder_R=(-56, 40, -4), Elbow_R=(-40, 0, 0))
+    arma = dict(encaixa, Body=(8, -14, 0), Shoulder_R=(-24, 34, -14), Elbow_R=(-112, 0, 0))
+    suave(editor, g, 'Shoot_Crossbow', [(0, mira), (.05, coice, 'out'), (.17, mira), (.3, encaixa), (.42, arma, 'in'), (.58, base)], 60)
+    # Tiro cheio: Bow_Draw é a força (o jogo para no quadro que corresponde à carga) e Shoot_Full é a soltura.
+    pega = dict(base, Body=(10, -8, 0), Head=(-4, 6, 0), Shoulder_L=(-48, 8, 6), Elbow_L=(-30, 0, 0), Shoulder_R=(-46, 34, -8), Elbow_R=(-46, 0, 0))
+    meio = dict(puxa, Body=(6, -24, 0), Head=(-3, 22, 0), Shoulder_L=(-84, 22, 0), Elbow_L=(-6, 0, 0), Shoulder_R=(-86, -8, 0), Elbow_R=(-84, 0, 0))
+    cheio = dict(puxa, Body=(-3, -44, -3), Head=(1, 41, 3), Shoulder_L=(-92, 42, 0), Shoulder_R=(-90, -50, 0), Elbow_R=(-150, 0, 0))
+    suave(editor, g, 'Bow_Draw', [(0, base), (.14, pega, 'out'), (.38, meio), (.7, cheio, 'out')], 40)
+    voa = dict(cheio, Body=(-9, -54, -5), Head=(4, 50, 4), Shoulder_L=(-102, 50, 0), Shoulder_R=(-88, -94, 0), Elbow_R=(-30, 0, 0))
+    assenta = dict(voa, Body=(12, -34, 0), Head=(-6, 31, 0), Shoulder_L=(-80, 30, 0), Elbow_L=(-12, 0, 0), Shoulder_R=(-50, -60, 0), Elbow_R=(-60, 0, 0))
+    suave(editor, g, 'Shoot_Full', [(0, cheio), (.05, voa, 'out'), (.17, dict(voa, Body=(-5, -50, -4)), 'lin'), (.3, assenta), (.46, base)], 60)
+    # Chuva de flechas: abaixa, abre o peito para o céu e solta.
+    baixo = dict(puxa, Body=(26, -16, 0), Head=(-10, 12, 0), Shoulder_L=(-60, 14, 0), Elbow_L=(-14, 0, 0), Shoulder_R=(-58, 0, -6), Elbow_R=(-80, 0, 0))
+    ceu = dict(puxa, Body=(-24, -26, 0), Head=(-26, 20, 0), Shoulder_L=(-140, 24, 0), Shoulder_R=(-128, -44, 0), Elbow_R=(-134, 0, 0))
+    suave(editor, g, 'Shoot_Up', [(0, base), (.1, baixo, 'out'), (.24, ceu, 'out'), (.32, dict(ceu, Body=(-27, -28, 0)), 'lin'),
+                                  (.38, dict(ceu, Body=(-30, -34, 0), Shoulder_L=(-148, 28, 0), Shoulder_R=(-120, -80, 0), Elbow_R=(-60, 0, 0)), 'out'),
+                                  (.52, dict(ceu, Body=(-12, -26, 0), Shoulder_L=(-112, 20, 0), Shoulder_R=(-66, -50, 0), Elbow_R=(-60, 0, 0))), (.7, base)], 60)
+
+
+class _Chao:
+    """Mede a malha numa pose, para pôr o ponto mais baixo no chão sem tabela escrita à mão."""
+
+    def __init__(self, editor):
+        from lib.kinematics import IDENTITY, Rig, rot_zyx, mv, add, scale
+        self.mv, self.add, self.scale, self.I = mv, add, scale, IDENTITY
+        dados = editor._data
+        self.rig = Rig.from_document(dados)
+        self.nomes = {n.name: u for u, n in self.rig.nodes.items()}
+        malhas = {e['uuid']: e for e in dados['elements'] if e.get('vertices')}
+        self.pontos = {}
+
+        def visita(no, pai):
+            if isinstance(no, str):
+                e = malhas.get(no)
+                if e and pai:
+                    r = rot_zyx(e.get('rotation') or (0, 0, 0))
+                    self.pontos.setdefault(pai, []).extend(add(tuple(e['origin']), mv(r, tuple(v))) for v in e['vertices'].values())
+                return
+            for f in no.get('children', []):
+                visita(f, no['uuid'])
+        for raiz in dados['outliner']:
+            visita(raiz, None)
+        # Pano dobra no chão: capa e barra não seguram o corpo no alto.
+        self.pano = {self.nomes.get('Cape'), self.nomes.get('Hem')}
+
+    def medir(self, pose):
+        """(altura do ponto mais baixo, centro x, centro z) com a bacia no lugar de repouso."""
+        frames = self.rig.fk({self.nomes[j]: {'rotation': r} for j, r in pose.items() if j in self.nomes})
+        baixo, somas, n = 1e9, [0.0, 0.0], 0
+        for uid, pts in self.pontos.items():
+            if uid in self.pano:
+                continue
+            q = frames[uid].compose(self.I, self.scale(self.rig.nodes[uid].origin, -1.0))
+            for v in pts:
+                w = self.add(q.origin, self.mv(q.linear, v))
+                baixo = min(baixo, w[1]); somas[0] += w[0]; somas[1] += w[2]; n += 1
+        return baixo, somas[0] / n, somas[1] / n
+
+
+def _esquivas(editor, g):
+    """Rolagens da Patrulheira, corpo inteiro. Para os lados ela mergulha esticada, rola no ombro e já sai de joelho com o
+    arco puxado; para trás é um mortal; para a frente ela desliza de joelho por baixo do golpe. Sair com a corda
+    puxada é o aviso de que o próximo tiro vai cheio."""
+    chao = _Chao(editor)
+    pe = {'Pelvis': (0, 0, 0), 'Body': (12, 0, 0), 'Head': (-8, 0, 0), 'Shoulder_L': (-10, 0, 10), 'Elbow_L': (-40, 0, 0), 'Wrist_L': (0, 0, 0),
+          'Shoulder_R': (-10, 0, -10), 'Elbow_R': (-40, 0, 0), 'Wrist_R': (0, 0, 0), 'Cape': (16, 0, 0), 'Hem': (8, 0, 0),
+          'Hip_L': (-34, 0, 0), 'Knee_L': (40, 0, 0), 'Ankle_L': (-10, 0, 0), 'Hip_R': (16, 0, 0), 'Knee_R': (30, 0, 0), 'Ankle_R': (-20, 0, 0)}
+    mira = {'Shoulder_L': (-90, 30, 0), 'Elbow_L': (-2, 0, 0), 'Shoulder_R': (-86, -46, 0), 'Elbow_R': (-142, 0, 0)}
+
+    def clipe(nome, poses, salto=()):
+        """salto: (começo, fim, altura) do arco no ar, somado ao apoio no chão."""
+        nomes = [j for j in pe if j in g]
+        fim = poses[-1][0]
+        n = round(fim / .02)
+        linhas = []
+        b0, x0, z0 = chao.medir({j: pe[j] for j in nomes})
+        for i in range(n + 1):
+            t = round(fim * i / n, 4)
+            k = next(k for k in range(1, len(poses)) if t <= poses[k][0] + 1e-6)
+            a, b = poses[k - 1], poses[k]
+            u = EASE[b[2]](min(1, (t - a[0]) / (b[0] - a[0])))
+            pose = {j: _mistura(a[1][j], b[1][j], u) for j in nomes}
+            baixo, x, z = chao.medir(pose)
+            ar = 0
+            for ini, sai, alto in salto:
+                if ini < t < sai:
+                    f = (t - ini) / (sai - ini)
+                    ar += alto * 4 * f * (1 - f)
+            linhas.append([t, pose, x0 - x, ar - baixo, z0 - z])
+        # Alisa o caminho da bacia, para o apoio trocar de pé para ombro sem tranco.
+        quadros = []
+        for i, (t, pose, *_r) in enumerate(linhas):
+            v = [linhas[max(0, min(n, i + d))][2:] for d in (-1, 0, 1)]
+            bacia = tuple(v[0][c] * .25 + v[1][c] * .5 + v[2][c] * .25 for c in range(3)) if 0 < i < n else tuple(v[1])
+            quadros.append((t, dict(pose, Pelvis=(pose['Pelvis'], bacia)), 'lin'))
+        suave(editor, g, nome, quadros, 50)
+
+    def lado(s):
+        """s = 1 rola para a esquerda dela, -1 para a direita. O arco fica na mão esquerda nos dois."""
+        def p(**k):
+            d = dict(pe, **k)
+            if s > 0:
+                return d
+            o = {}
+            for j, (x, y, z) in d.items():
+                if j[:-1].endswith('_') and j.split('_')[0] in ('Hip', 'Knee', 'Ankle'):
+                    j = j[:-1] + ('R' if j[-1] == 'L' else 'L')
+                    o[j] = (x, -y, -z)
+                elif j in ('Pelvis', 'Cape', 'Hem'):
+                    o[j] = (x, -y, -z)
+                else:
+                    o[j] = (x, y, z)
+            return o
+        mergulha = p(Pelvis=(62, 70, 0), Body=(2, 0, 0), Head=(-20, 0, 0), Shoulder_L=(-158, 0, 10), Elbow_L=(-12, 0, 0), Shoulder_R=(-150, 0, -12), Elbow_R=(-16, 0, 0),
+                     Hip_L=(-20, 0, 4), Knee_L=(26, 0, 0), Ankle_L=(30, 0, 0), Hip_R=(24, 0, -4), Knee_R=(14, 0, 0), Ankle_R=(34, 0, 0), Cape=(2, 0, 0), Hem=(0, 0, 0))
+        bola = p(Pelvis=(150, 82, 0), Body=(58, 0, 0), Head=(46, 0, 0), Shoulder_L=(-74, 0, 6), Elbow_L=(-84, 0, 0), Shoulder_R=(-58, 0, -6), Elbow_R=(-108, 0, 0),
+                 Hip_L=(-116, 0, 6), Knee_L=(126, 0, 0), Ankle_L=(24, 0, 0), Hip_R=(-100, 0, -6), Knee_R=(112, 0, 0), Ankle_R=(24, 0, 0), Cape=(0, 0, 0), Hem=(0, 0, 0))
+        joelho = p(Pelvis=(352, 14, 0), Body=(10, -30, 0), Head=(0, 26, 0), Hip_L=(-96, 0, 8), Knee_L=(98, 0, 0), Ankle_L=(-4, 0, 0),
+                   Hip_R=(-6, 0, -8), Knee_R=(104, 0, 0), Ankle_R=(18, 0, 0), Cape=(14, 0, 0), Hem=(16, 0, 0), **mira)
+        return [(0, pe), (.08, mergulha, 'out'), (.16, bola, 'in'), (.26, dict(bola, Pelvis=(292, 60 * s, 0)), 'lin'),
+                (.34, joelho, 'out'), (.4, joelho, 'lin'), (.48, dict(p(), Pelvis=(360, 0, 0)), 'io')]
+
+    clipe('Roll_L', lado(1), [(.03, .15, 5.0)])
+    clipe('Roll_R', lado(-1), [(.03, .15, 5.0)])
+    # Para trás: agacha, salta de costas encolhida e cai de joelho.
+    agacha = dict(pe, Pelvis=(6, 0, 0), Body=(34, 0, 0), Shoulder_L=(26, 0, 16), Elbow_L=(-20, 0, 0), Shoulder_R=(34, 0, -16), Elbow_R=(-20, 0, 0),
+                  Hip_L=(-72, 0, 4), Knee_L=(92, 0, 0), Ankle_L=(-26, 0, 0), Hip_R=(-64, 0, -4), Knee_R=(86, 0, 0), Ankle_R=(-26, 0, 0))
+    impulso = dict(pe, Pelvis=(-44, 0, 0), Body=(-16, 0, 0), Head=(-22, 0, 0), Shoulder_L=(-164, 0, 12), Elbow_L=(-14, 0, 0), Shoulder_R=(-164, 0, -12), Elbow_R=(-14, 0, 0),
+                   Hip_L=(-6, 0, 3), Knee_L=(10, 0, 0), Ankle_L=(36, 0, 0), Hip_R=(-2, 0, -3), Knee_R=(12, 0, 0), Ankle_R=(36, 0, 0), Cape=(30, 0, 0), Hem=(14, 0, 0))
+    encolhe = dict(pe, Pelvis=(-170, 0, 0), Body=(44, 0, 0), Head=(26, 0, 0), Shoulder_L=(-62, 0, 14), Elbow_L=(-76, 0, 0), Shoulder_R=(-62, 0, -10), Elbow_R=(-96, 0, 0),
+                   Hip_L=(-112, 0, 5), Knee_L=(118, 0, 0), Ankle_L=(20, 0, 0), Hip_R=(-108, 0, -5), Knee_R=(114, 0, 0), Ankle_R=(20, 0, 0), Cape=(44, 0, 0), Hem=(20, 0, 0))
+    pousa = dict(pe, Pelvis=(-352, 0, 0), Body=(12, -30, 0), Head=(-2, 28, 0), Hip_L=(-98, 0, 8), Knee_L=(98, 0, 0), Ankle_L=(-8, 0, 0),
+                 Hip_R=(-10, 0, -8), Knee_R=(102, 0, 0), Ankle_R=(10, 0, 0), Cape=(4, 0, 0), Hem=(18, 0, 0), **mira)
+    clipe('Roll_B', [(0, pe), (.05, agacha, 'out'), (.12, impulso, 'in'), (.21, encolhe, 'lin'), (.27, dict(encolhe, Pelvis=(-262, 0, 0)), 'lin'),
+                     (.35, pousa, 'out'), (.4, pousa, 'lin'), (.48, dict(pe, Pelvis=(-360, 0, 0)), 'io')], [(.08, .34, 13.0)])
+    # Para a frente: desliza com um joelho no chão, a outra perna esticada e o arco já apontado.
+    desce = dict(pe, Pelvis=(-10, -4, 0), Body=(24, 0, 0), Hip_L=(-70, 0, 4), Knee_L=(60, 0, 0), Ankle_L=(8, 0, 0), Hip_R=(-8, 0, -4), Knee_R=(84, 0, 0), Ankle_R=(10, 0, 0))
+    desliza = dict(pe, Pelvis=(-26, -6, 0), Body=(-4, -26, 0), Head=(12, 28, 0), Hip_L=(-62, 0, 6), Knee_L=(4, 0, 0), Ankle_L=(4, 0, 0),
+                   Hip_R=(-26, 0, -12), Knee_R=(136, 0, 0), Ankle_R=(40, 0, 0), Cape=(46, 0, 0), Hem=(24, 0, 0), **mira)
+    clipe('Roll_F', [(0, pe), (.07, desce, 'out'), (.15, desliza, 'out'), (.33, dict(desliza, Body=(-8, -30, 0)), 'lin'), (.48, pe, 'io')])
+
+
 def heroi(editor, grupos, classe):
     _dor(editor, grupos)
     if classe == 'guerreiro':
         _guerreiro(editor, grupos)
+    elif classe == 'patrulheira':
+        _arco(editor, grupos)
+        _adaga(editor, grupos)
+        _esquivas(editor, grupos)
 
 
 # ---------------------------------------------------------------- inimigos de pé

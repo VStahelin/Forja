@@ -91,6 +91,7 @@ def espelho(pose):
 
 
 def ataques(editor, grupos, classe):
+    # Os tiros da Patrulheira ficam em batalha_anima.py (_arco).
     R = REPOUSO
     if classe == 'guerreiro':
         # Arremesso de machado: arma para trás do ombro, gira o tronco e solta por cima, alternando as mãos.
@@ -115,16 +116,6 @@ def ataques(editor, grupos, classe):
         lanca = {'Body': (22, 0, 0), 'Head': (4, 0, 0), 'Shoulder_R': (-80, 0, -4), 'Elbow_R': (-6, 0, 0),
                  'Shoulder_L': (-75, 0, 6), 'Elbow_L': (-10, 0, 0)}
         golpe(editor, grupos, 'Cast_Big', [(0, R), (0.35, alto), (0.65, alto), (0.8, lanca), (1.2, R)])
-    elif classe == 'patrulheira':
-        # Arco na esquerda: braço esquerdo estica à frente, a direita puxa a corda até o queixo e solta.
-        estica = {'Body': (4, 28, 0), 'Head': (-2, -26, 0), 'Shoulder_L': (-88, 0, 0), 'Elbow_L': (-4, 0, 0),
-                  'Shoulder_R': (-88, 0, -20), 'Elbow_R': (-140, 0, 0), 'Wrist_R': (0, 0, 0)}
-        solta = dict(estica, Shoulder_R=(-80, 0, -40), Elbow_R=(-100, 0, 0))
-        golpe(editor, grupos, 'Shoot_Bow', [(0, R), (0.1, estica), (0.18, solta), (0.3, R)])
-        para_cima = {'Body': (-20, 20, 0), 'Head': (-30, -14, 0), 'Shoulder_L': (-150, 0, 0), 'Elbow_L': (-4, 0, 0),
-                     'Shoulder_R': (-150, 0, -16), 'Elbow_R': (-140, 0, 0)}
-        golpe(editor, grupos, 'Shoot_Up', [(0, R), (0.3, para_cima), (0.55, para_cima),
-                                          (0.62, dict(para_cima, Shoulder_R=(-130, 0, -40), Elbow_R=(-90, 0, 0))), (0.9, R)])
     elif classe == 'paladino':
         # Bênção do martelo: ergue o martelo à frente do rosto, pausa e baixa num golpe.
         ergue = {'Body': (-8, 0, 0), 'Head': (-12, 0, 0), 'Shoulder_R': (-140, 0, -4), 'Elbow_R': (-40, 0, 0),

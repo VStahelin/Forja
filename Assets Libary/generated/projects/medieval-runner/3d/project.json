@@ -5650,6 +5650,138 @@
         }
       },
       "default_variant": "default"
+    },
+    "prop_heroi_adaga_01": {
+      "name": "prop_heroi_adaga_01",
+      "model": "assets/prop_heroi_adaga_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_adaga_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_adaga_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_arco_vigilia_01": {
+      "name": "prop_heroi_arco_vigilia_01",
+      "model": "assets/prop_heroi_arco_vigilia_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_arco_vigilia_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_arco_vigilia_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_arco_galhada_01": {
+      "name": "prop_heroi_arco_galhada_01",
+      "model": "assets/prop_heroi_arco_galhada_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_arco_galhada_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_arco_galhada_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_heroi_besta_01": {
+      "name": "prop_heroi_besta_01",
+      "model": "assets/prop_heroi_besta_01/model.bbmodel",
+      "scripts": "scripts/prop_heroi_besta_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_heroi_besta_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_item_capuz_orla_01": {
+      "name": "prop_item_capuz_orla_01",
+      "model": "assets/prop_item_capuz_orla_01/model.bbmodel",
+      "scripts": "scripts/prop_item_capuz_orla_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_item_capuz_orla_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_item_mascara_loba_01": {
+      "name": "prop_item_mascara_loba_01",
+      "model": "assets/prop_item_mascara_loba_01/model.bbmodel",
+      "scripts": "scripts/prop_item_mascara_loba_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_item_mascara_loba_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_item_manto_penas_01": {
+      "name": "prop_item_manto_penas_01",
+      "model": "assets/prop_item_manto_penas_01/model.bbmodel",
+      "scripts": "scripts/prop_item_manto_penas_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_item_manto_penas_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_item_gibao_matilha_01": {
+      "name": "prop_item_gibao_matilha_01",
+      "model": "assets/prop_item_gibao_matilha_01/model.bbmodel",
+      "scripts": "scripts/prop_item_gibao_matilha_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_item_gibao_matilha_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_item_luvas_seiva_01": {
+      "name": "prop_item_luvas_seiva_01",
+      "model": "assets/prop_item_luvas_seiva_01/model.bbmodel",
+      "scripts": "scripts/prop_item_luvas_seiva_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_item_luvas_seiva_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_item_bracadeira_mordida_01": {
+      "name": "prop_item_bracadeira_mordida_01",
+      "model": "assets/prop_item_bracadeira_mordida_01/model.bbmodel",
+      "scripts": "scripts/prop_item_bracadeira_mordida_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_item_bracadeira_mordida_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_item_apito_osso_01": {
+      "name": "prop_item_apito_osso_01",
+      "model": "assets/prop_item_apito_osso_01/model.bbmodel",
+      "scripts": "scripts/prop_item_apito_osso_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_item_apito_osso_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_item_dente_barao_01": {
+      "name": "prop_item_dente_barao_01",
+      "model": "assets/prop_item_dente_barao_01/model.bbmodel",
+      "scripts": "scripts/prop_item_dente_barao_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_item_dente_barao_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }
