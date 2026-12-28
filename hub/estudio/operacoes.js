@@ -31,9 +31,8 @@ export function toolbar({page,edit,entry,btn}){
  let actions=''
  if(page==='library'){
   actions=btn('lab:import','upload','Importar')+
-   (entry&&!entry.project?btn('lab:move','file','Mover ou renomear'):'')+
+   (importRoot(entry)!==null&&entry?btn('lab:move','file','Mover ou renomear'):'')+
    btn('panel:fx','spark','FX')+btn('panel:animation','play','Rigs e animações')
-  if(entry?.preview==='tga'||entry?.columns||entry?.category==='Smokes')actions+=btn('panel:sheet','grid','Sequência')
  }
  if(engines[page])actions=btn('lab:job','gear','Comandos')+(page==='music'?btn('panel:audio','music','Mesa e partituras'):btn('panel:viewer','expand','Visualizador completo'))
  if(!actions)return ''
@@ -146,31 +145,38 @@ function jobDialog(ctx){
 }
 function importDialog(ctx){
  const owner=ctx.owner
- dialog(ctx,'Importar',`<label>Destino<select name="target"><option value="project">${ctx.html(owner)} · privado</option><option value="common">Acervo comum</option></select></label>
- <label>Categoria e pasta<input name="folder" required value="Textures"></label>
+ dialog(ctx,'Importar',`<label>Destino<select name="target"><option value="project">${ctx.html(ctx.displayName(owner))} · privado</option><option value="common">Acervo comum</option></select></label>
+ <label>Tipo<select name="category">${ctx.options(['Textures','Models','Animations','Masks','Smokes','Sounds','Voices','VFX','FX','Text','Other'].map(c=>[c,c]),'Textures')}</select></label><label>Pasta ou pacote<input name="folder" placeholder="pacote-medieval" maxlength="160"></label>
  <label>Arquivos<input type="file" multiple name="files"></label><label>Ou pasta<input type="file" multiple webkitdirectory name="directory"></label>
- <p>Importações são independentes. Em caso de erro, preserve os itens já recebidos e confira a lista.</p>`,'Importar',async(data,form)=>{
+ <p>Material privado fica só neste projeto. Nada é sobrescrito: nomes repetidos aparecem no fim. Traga também a licença do pacote.</p>`,'Importar',async(data,form)=>{
   const files=[...form.elements.files.files,...form.elements.directory.files]
   if(!files.length)throw Error('Escolha arquivos ou uma pasta.')
   let count=0
-  for(const file of files){
-    const params=new URLSearchParams({path:data.folder.replace(/\/+$/,'')+'/'+(file.webkitRelativePath||file.name)})
+  const skipped=[], group=data.folder.trim().replace(/^\/+|\/+$/g,''), alert=form.querySelector('[role=alert]')
+  for(const [i,file] of files.entries()){
+    if(alert.isConnected)alert.textContent='Importando '+(i+1)+' de '+files.length+'…'
+    const params=new URLSearchParams({path:[data.category,group,file.webkitRelativePath||file.name].filter(Boolean).join('/')})
     if(data.target==='project')params.set('project',owner)
-    try{await request('/api/import?'+params,{method:'PUT',body:file})}
-    catch(error){throw Error(count+' de '+files.length+' importados. '+error.message)}
-    count++
+    try{await request('/api/import?'+params,{method:'PUT',body:file});count++}
+    catch(error){skipped.push(file.name+' ('+error.message+')')}
   }
-  return {refresh:true,message:count+' arquivos importados'}
+  if(skipped.length){
+   if(count)ctx.record(count+' arquivos importados',owner)
+   throw Error(count+' de '+files.length+' importados. Ficaram de fora: '+skipped.slice(0,5).join(' · ')+(skipped.length>5?' e mais '+(skipped.length-5):''))
+  }
+  return {refresh:true,message:count+(count===1?' arquivo importado':' arquivos importados')}
  })
 }
+const importRoot=f=>f?.engine==='import'?'generated/projects/'+f.project+'/imports/':f&&!f.project?'':null
 function moveDialog(ctx){
- const f=ctx.entry
- if(!f||f.project)throw Error('Escolha um arquivo comum.')
- const folder=f.path.split('/').slice(0,-1).join('/')
- dialog(ctx,'Mover ou renomear · Comum',`<p>${ctx.html(f.path)}</p>${folder.includes('/')?'<label><input type="checkbox" name="folder"> Mover a pasta inteira</label>':''}<label>Destino completo<input name="to" required value="${ctx.html(f.path)}"></label>`,'Mover no comum',async data=>{
-  await write('/api/move',{from:data.folder?folder:f.path,to:data.to})
+ const f=ctx.entry, root=importRoot(f)
+ if(root===null)throw Error('Só arquivos importados mudam de lugar. O que os geradores criam segue a receita.')
+ const path=f.path.slice(root.length), folder=path.split('/').slice(0,-1).join('/')
+ dialog(ctx,'Mover ou renomear · '+(f.project?ctx.displayName(f.project):'Comum'),`<p>${ctx.html(path)}</p>${folder.includes('/')?'<label><input type="checkbox" name="folder"> Mover a pasta inteira</label>':''}<label>Destino completo<input name="to" required value="${ctx.html(path)}"></label><p>O destino precisa estar livre. Nada é sobrescrito.</p>`,'Mover',async(data,form)=>{
+  const whole=form.elements.folder?.checked
+  await write('/api/move',{from:whole?folder:path,to:data.to.trim(),...(f.project&&{project:f.project})})
   return {refresh:true,message:'Caminho atualizado'}
- })
+ }).elements.folder?.addEventListener('change',e=>{const to=e.target.form.elements.to;to.value=e.target.checked?folder:path})
 }
 function imageDialog(ctx){
  const owner=ctx.owner
@@ -227,6 +233,15 @@ function legacyRoot(target,board){
  shadow.innerHTML=`<link rel="stylesheet" href="/legacy/styles.css">${board?'<link rel="stylesheet" href="/legacy/kanban.css">':''}<style>${embeddedStyles}</style><div class="${board?'kb':'page'}"></div>`
  return shadow.querySelector('div')
 }
+// Quadros numerados de fumaça formam uma sequência.
+function sequenceOf(file,entries){
+ const stem=f=>f.category==='Smokes'?f.path.match(/^(.*?)(\d{2,3})\.png$/i)?.[1]:undefined
+ const mine=stem(file)
+ if(!mine)return []
+ const all=entries.filter(f=>stem(f)===mine).sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}))
+ return all.length<=100?all:[]
+}
+export const isEffect=(file,entries)=>Boolean(file.preview==='tga'||file.columns||sequenceOf(file,entries).length>1)
 export async function mount(target,key,ctx){
  const {signal,owner}=ctx
  if(!ctx.edit)throw Error('Escolha um projeto ativo.')
@@ -274,8 +289,7 @@ export async function mount(target,key,ctx){
  if(signal.aborted)return
  if(key==='fx')return tools.fxWorkbench(root,scoped,signal)
  if(key==='sheet'){
-  const file=ctx.entry,stem=file.path.match(/^(.*?)(\d{2,3})\.png$/i)?.[1]
-  const sequence=stem&&file.category==='Smokes'?scoped.filter(item=>item.path.match(/^(.*?)(\d{2,3})\.png$/i)?.[1]===stem).sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true})):[]
+  const file=ctx.entry,sequence=sequenceOf(file,ctx.entries)
   root.innerHTML='<div class="preview"></div>'
   await tools.attachEffectPreview(root.firstElementChild,file,sequence,signal)
  }

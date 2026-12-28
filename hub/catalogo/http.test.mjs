@@ -12,11 +12,10 @@ const antigos={
   [P+'2d/assets/icones/chave.png']:'png',[P+'2d/assets/ia/breu.png']:'png',[P+'2d/assets/ia/breu.json']:'{"licenca":"própria"}',
   [P+'3d/assets/caixa/model.bbmodel']:'{}',[P+'3d/assets/caixa/texture.png']:'png',[P+'3d/assets/caixa/caixa.glb']:'glb',
   [P+'audio/assets/tema/tema.ogg']:'ogg',[P+'audio/assets/tema/tema.json']:'{}',[P+'audio/assets/tema/tema.mid']:'mid',
-  'generated/projects/outro/2d/assets/porta.png':'png',
+  'generated/projects/outro/2d/assets/porta.png':'png',[P+'imports/Textures/ref.png']:'png',
 };
 const soNoIndice={
   [P+'2d/source/icones/chave.ts']:'ts',[P+'2d/source/_theme.ts']:'ts',[P+'3d/scripts/caixa/generate_model.py']:'py',[P+'audio/source/tema.py']:'py',
-  [P+'imports/ref.png']:'png',
   [P+'3d/project.json']:JSON.stringify({id:'jogo',assets:{caixa:{model:'assets/caixa/model.bbmodel',scripts:'scripts/caixa',variants:{a:{path:'assets/caixa/texture.png'}}}}}),
 };
 

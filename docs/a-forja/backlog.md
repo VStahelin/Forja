@@ -95,6 +95,7 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 4.4 Conectores | **Concluída** | [CON-01 a 05](testes/motores.md), com dublês no lugar do Godot e do Blender. Falta abrir os programas reais. |
 | 5.1 Identidade | **Concluída** | [UI-06](testes/interface.md): marca e textos próprios. Nomes técnicos e endereços antigos seguem válidos. |
 | 5.2 Navegação | **Concluída** | [UI-07](testes/interface.md): duas janelas, links antigos, rascunho e comando mantêm o projeto certo. |
+| 5.3 Biblioteca | **Concluída** | [UI-02](testes/interface.md): amostras do E0 achadas pelos filtros, importar, mover, baixar e prévias. |
 | Demais | Pendentes | Sem execução nesta campanha, além do piloto do front. |
 
 Os épicos E0 a E3 estão fechados. Nenhum dado real foi migrado.

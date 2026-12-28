@@ -158,6 +158,7 @@ function classify(f) {
   if (f.preview === 'audio') return 'music';
   if (f.preview === 'model' || f.format === 'bbmodel') return 'cube';
   if (f.preview === 'image') return f.path.includes('/2d/assets/ia/') ? 'image' : 'sprite';
+  if (f.preview === 'tga') return 'sprite';
   return 'file';
 }
 function toast(text) {
@@ -175,6 +176,7 @@ function addressOf() {
   put('origem', sources[state.source]);
   put('formato', state.format);
   put('categoria', state.category);
+  put('pasta', state.folder);
   put('favoritos', state.star && '1');
   put('auxiliares', state.aux && '1');
   put('arquivo', state.picked && state.id);
@@ -233,6 +235,7 @@ function openAddress(hash) {
     source: known(sources, q.get('origem')) || 'own',
     format: q.get('formato') || '',
     category: q.get('categoria') || '',
+    folder: q.get('pasta') || '',
     star: q.has('favoritos'),
     aux: q.has('auxiliares'),
     id: q.get('arquivo') || '',
@@ -311,7 +314,7 @@ async function load(preferred) {
   try {
     const data = demo
       ? samples()
-      : await fetch('/api/library').then((r) => {
+      : await fetch('/api/library?apoio=1').then((r) => {
           if (!r.ok) throw Error();
           return r.json();
         });
@@ -324,7 +327,7 @@ async function load(preferred) {
       } else {studio=null;registry=[];mode='Leitura'}
     }
     ids = studio?registry.filter(p=>p.state!=='archived').map(p=>p.projectId):data.ids
-    entries = data.entries.map((f, i) => ({ ...f, kind: f.kind || classify(f), index: i }));
+    entries = data.entries.map((f, i) => ({ ...f, kind: f.kind || (f.support ? 'file' : classify(f)), index: i }));
     // Endereço válido vem primeiro, depois o último lugar desta aba. Sem nenhum, a escolha é de quem abriu.
     if (address === null) {
       const last = sessionStorage.getItem(storage + 'ultimo') || '';
@@ -382,6 +385,7 @@ async function change(next, id = project, file) {
       q: '',
       kind: '',
       category: '',
+      folder: '',
       format: '',
       star: false,
       source: file.project ? 'own' : 'common',
@@ -431,6 +435,13 @@ function matches(str) {
     .split(/\s+/)
     .every((t) => value.includes(t));
 }
+// Pacote do comum, ou pasta da peça no projeto.
+let folders = [];
+function folderOf(f) {
+  const segments = f.path.split('/').slice(0, -1);
+  return segments.slice(0, f.project ? 6 : 2).join('/');
+}
+const folderName = (path) => path.split('/').slice(path.startsWith('generated/') ? 3 : 0).filter((s) => s !== 'assets').join(' / ');
 function filtered() {
   const scoped = entries.filter(
     (f) =>
@@ -443,7 +454,10 @@ function filtered() {
   );
   categories = [...new Set(scoped.map((f) => f.category).filter(Boolean))].sort();
   if (!categories.includes(state.category)) state.category = '';
-  const result = scoped.filter((f) => !state.category || f.category === state.category);
+  const typed = scoped.filter((f) => !state.category || f.category === state.category);
+  folders = [...new Set(typed.map(folderOf))].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
+  if (!folders.includes(state.folder)) state.folder = '';
+  const result = typed.filter((f) => !state.folder || folderOf(f) === state.folder);
   const formats = [...new Set(result.map((f) => f.format))].sort();
   if (!formats.includes(state.format)) state.format = '';
   items = result.filter((f) => !state.format || f.format === state.format);
@@ -536,7 +550,7 @@ function draw() {
    ],
    state.source,
  )}</select>
- ${btn('filters', 'filter', 'Filtros', 'Filtros e ordem', more || state.format || state.category || state.aux ? 'on' : '')}
+ ${btn('filters', 'filter', 'Filtros', 'Filtros e ordem', more || state.format || state.category || state.folder || state.aux ? 'on' : '')}
  ${btn('starOnly', 'star', '', 'Só favoritos', state.star ? 'on' : '')}
  <span class="spacer"></span><small class="counter" role="status">${num(items.length)} arquivos</small>
  ${lib ? btn('grid', 'library', '', 'Grade', !state.list ? 'on' : '') + btn('list', 'list', '', 'Lista', state.list ? 'on' : '') : ''}
@@ -546,6 +560,7 @@ function draw() {
    more
      ? `<div class="toolbar filters"><select id="format" aria-label="Formato">${options([['', 'Todos os formatos'], ...formats.map((x) => [x, x.toUpperCase()])], state.format)}</select>
  ${categories.length ? `<select id="category" aria-label="Categoria">${options([['', 'Todas as categorias'], ...categories.map((x) => [x, x])], state.category)}</select>` : ''}
+ ${folders.length > 1 ? `<select id="folder" aria-label="Pasta">${options([['', 'Todas as pastas'], ...folders.map((x) => [x, folderName(x)])], state.folder)}</select>` : ''}
  <select id="sort" aria-label="Ordenar">${options(
    [
      ['recent', 'Recentes'],
@@ -606,7 +621,9 @@ function tile(f) {
  <div class="thumb">${poster(f)}${starred.has(keyFor(f)) ? icon('star') : ''}</div>
  <div class="caption"><strong>${html(nameOf(f))}</strong><small>${!f.project ? 'Comum · ' : ''}${html(f.format.toUpperCase())} · ${size(f.size)}</small></div></button>`;
 }
+const effect = (f) => Boolean(studio?.isEffect(f, entries));
 function preview(f) {
+  if (effect(f)) return '<div id="effect"></div>';
   if (!demo && f.kind === 'cube')
     return '<div id="model"><span class="model-message">Carregando 3D…</span></div>';
   if (f.kind === 'music')
@@ -625,6 +642,7 @@ function inspector(f, lib) {
   return `<section class="inspect"><div class="toolbar"><b>Inspetor</b><span class="spacer"></span>${btn('favorite', 'star', '', 'Favoritar', starred.has(keyFor(f)) ? 'on' : '')}${btn('hide', 'close', '', 'Fechar inspetor')}</div>
  ${lib ? `<div class="big">${preview(f)}</div>` : ''}
  <div class="details"><h2>${html(nameOf(f))}</h2><div class="sub">${html(labels[f.kind])} · ${pretty(f.project)}</div>
+ ${f.preview === 'image' && !effect(f) ? `<div class="actions">${f.category === 'Masks' ? btn('backdrop', 'layers', 'Alternar fundo') : btn('repeat', 'grid', 'Repetir textura')}</div>` : ''}
  ${lib && f.kind !== 'file' ? btn('open', 'arrow', 'Abrir em ' + nav[f.kind], undefined, 'primary wide') : ''}
  <h3>Propriedades</h3><dl>${field('Formato', f.format.toUpperCase())}${field('Tamanho', size(f.size))}${field('Origem', pretty(f.project))}${field('Alterado em', new Date(f.mtime).toLocaleDateString('pt-BR'))}</dl>
  <div id="meta"></div><h3>Caminho</h3><code>${html(f.path)}</code>
@@ -635,6 +653,11 @@ function inspector(f, lib) {
 }
 async function attachPreview(f, signal) {
   if (demo) return;
+  const target = $('#effect');
+  if (target)
+    studio.mount(target, 'sheet', bindings()).catch(() => {
+      if (!signal.aborted) target.textContent = 'Prévia do efeito indisponível.';
+    });
   if (f.kind === 'music') drawWave(f, signal);
   const model = $('#model');
   const modelReady = model
@@ -681,11 +704,16 @@ async function attachPreview(f, signal) {
         Clipes: m.clips?.length,
         Hz: m.sampleRate,
         Canais: m.channels,
+        Bits: m.bitDepth,
+        Duração: m.duration === undefined ? null : m.duration.toFixed(1).replace('.', ',') + ' s',
+        Quadros: f.columns ? f.columns * f.rows + ' em ' + f.columns + ' × ' + f.rows : null,
+        Recurso: m.godotType,
       })
         .filter(([, v]) => v != null)
         .map(([k, v]) => `<dt>${k}</dt><dd>${html(v)}</dd>`)
         .join('') +
       '</dl>' +
+      (m.references?.length ? `<details><summary>Dependências</summary><ul>${m.references.map((path) => `<li>${html(path)}</li>`).join('')}</ul></details>` : '') +
       (m.text ? `<details><summary>Prévia do texto</summary><pre>${html(m.text)}</pre></details>` : '');
     if (model && f.format === 'bbmodel' && m.clips?.length) {
       const viewer = await modelReady;
@@ -916,6 +944,18 @@ document.addEventListener('click', async (e) => {
     }
     return;
   }
+  if (a === 'repeat' || a === 'backdrop') {
+    const box = $('.big') || $('.viewport'),
+      image = box?.querySelector('img');
+    if (!image) return;
+    if (a === 'repeat') {
+      const on = box.classList.toggle('repeat');
+      box.style.backgroundImage = on ? `url("${image.src}")` : '';
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-pressed', on);
+    } else box.dataset.back = (Number(box.dataset.back || 0) + 1) % 3;
+    return;
+  }
   if (a === 'expand') {
     document.body.classList.toggle('focus');
     return;
@@ -992,7 +1032,7 @@ document.addEventListener('input', (e) => {
 });
 document.addEventListener('change', (e) => {
   const id = e.target.id;
-  if (!['source', 'format', 'sort', 'category', 'aux'].includes(id)) return;
+  if (!['source', 'format', 'sort', 'category', 'folder', 'aux'].includes(id)) return;
   state[id] = id === 'aux' ? e.target.checked : e.target.value;
   if (id === 'aux' && !state.aux && state.kind === 'file') state.kind = '';
   state.start = 0;

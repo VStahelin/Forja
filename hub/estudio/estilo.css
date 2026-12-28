@@ -1147,3 +1147,9 @@ body.menuOpen #side button[data-do='compact'] {
 .choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .draftNote{display:flex;align-items:center;gap:8px;color:var(--muted)}
 .log pre{white-space:pre-wrap;color:#ff9393;font-size:12px;margin:4px 0 0}
+#effect{width:100%;min-height:160px}
+.big.repeat,.viewport.repeat{background-repeat:repeat;image-rendering:pixelated}
+.repeat>img{visibility:hidden}
+[data-back='1']{background:#e9ecf2!important}
+[data-back='2']{background:#000!important}
+.details ul{margin:4px 0;padding-left:16px;overflow-wrap:anywhere}

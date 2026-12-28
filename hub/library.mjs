@@ -42,13 +42,24 @@ function parts(path) {
 
 function generatedParts(segments) {
   return segments.length >= 6 && segments[0] === 'generated' && segments[1] === 'projects'
-    && idPattern.test(segments[2]) && ['2d', '3d', 'audio'].includes(segments[3]) && segments[4] === 'assets';
+    && idPattern.test(segments[2]) && (['2d', '3d', 'audio'].includes(segments[3]) && segments[4] === 'assets' || segments[3] === 'imports');
+}
+// Receitas, bibliotecas de código, perfis, referências e renders do projeto. Só leitura: importar e mover não chegam aqui.
+const supportRoots = ['2d', '3d', 'audio', 'perfil'];
+const supportParts = segments => segments.length >= 5 && segments[0] === 'generated' && segments[1] === 'projects' && idPattern.test(segments[2])
+  && supportRoots.includes(segments[3]) && !segments.includes('__pycache__') && !/\.lock$/i.test(segments.at(-1));
+// Material privado: o mesmo caminho por categoria, dentro do projeto.
+export function importPath(path, project) {
+  if (project === null || project === undefined) return path;
+  if (typeof project !== 'string' || !idPattern.test(project)) throw httpError(400, 'Projeto inválido.');
+  if (parts(path).length < 2) throw httpError(400, 'Informe a categoria e o arquivo.');
+  return `generated/projects/${project}/imports/${path}`;
 }
 
-async function resolveLibraryPath(path, { importedOnly = false, createParents = false } = {}) {
+async function resolveLibraryPath(path, { importedOnly = false, createParents = false, support = false } = {}) {
   const segments = parts(path);
   const rootName = segments[0];
-  if (segments.length < 2 || (!commonCategories.includes(rootName) && !(importedOnly === false && generatedParts(segments))
+  if (segments.length < 2 || (!commonCategories.includes(rootName) && !(importedOnly === false && (generatedParts(segments) || support && supportParts(segments)))
     && (rootName.toLowerCase() === 'generated' || !(await lstat(join(library, rootName)).catch(missing))?.isDirectory()))) {
     throw httpError(403, 'Caminho fora do acervo.');
   }
@@ -77,7 +88,7 @@ async function walk(dir, add) {
   }
 }
 
-export async function listLibrary() {
+export async function listLibrary({ support = false } = {}) {
   const entries = [];
   function entry(path, { size, mtimeMs }, category, project = null, engine = null) {
     const key = slash(relative(library, path));
@@ -110,6 +121,24 @@ export async function listLibrary() {
       });
     }
   }
+  for (const collection of await readdir(projects, { withFileTypes: true })) {
+    if (!collection.isDirectory() || !idPattern.test(collection.name)) continue;
+    const dir = join(projects, collection.name, 'imports');
+    if ((await lstat(dir).catch(missing))?.isDirectory()) await walk(dir, (file, info) => entry(file, info, slash(relative(dir, file)).split('/')[0], collection.name, 'import'));
+  }
+  if (support) for (const collection of await readdir(projects, { withFileTypes: true })) {
+    if (!collection.isDirectory() || !idPattern.test(collection.name)) continue;
+    for (const root of supportRoots) {
+      const dir = join(projects, collection.name, root);
+      if (!(await lstat(dir).catch(missing))?.isDirectory()) continue;
+      await walk(dir, (file, info) => {
+        const segments = slash(relative(library, file)).split('/');
+        if (!supportParts(segments) || generatedParts(segments)) return;
+        entry(file, info, 'Apoio', collection.name, root);
+        entries.at(-1).support = true;
+      });
+    }
+  }
   return entries.sort((a, b) => b.mtime - a.mtime || a.path.localeCompare(b.path));
 }
 
@@ -139,7 +168,7 @@ function waveInfo(header) {
 }
 
 export async function readMetadata(path) {
-  const file = await resolveLibraryPath(path);
+  const file = await resolveLibraryPath(path, { support: true });
   const info = await lstat(file).catch(missing);
   if (!info?.isFile()) throw httpError(404, 'Arquivo não encontrado.');
   const kind = format(file);
@@ -190,10 +219,11 @@ export async function readMetadata(path) {
   } finally { await handle.close(); }
 }
 
-export async function importFile(path, request) {
+export async function importFile(path, request, project) {
   const maxBytes = 2 * 1024 * 1024 * 1024;
   if (Number(request.headers['content-length']) > maxBytes) throw httpError(413, 'Limite de 2 GB por arquivo.');
-  const target = await resolveLibraryPath(path, { importedOnly: true, createParents: true });
+  path = importPath(path, project);
+  const target = await resolveLibraryPath(path, { importedOnly: !project, createParents: true });
   const temp = join(dirname(target), `.upload-${randomUUID()}`);
   let size = 0;
   try {
@@ -212,10 +242,11 @@ export async function importFile(path, request) {
 }
 
 let moves = Promise.resolve();
-export function moveImport(from, to) {
+export function moveImport(from, to, project) {
   const operation = moves.then(async () => {
-    const source = await resolveLibraryPath(from, { importedOnly: true });
-    const target = await resolveLibraryPath(to, { importedOnly: true, createParents: true });
+    [from, to] = [from, to].map(path => importPath(path, project));
+    const source = await resolveLibraryPath(from, { importedOnly: !project });
+    const target = await resolveLibraryPath(to, { importedOnly: !project, createParents: true });
     const sourceInfo = await lstat(source).catch(missing);
     if (!sourceInfo) throw httpError(404, 'Origem não encontrada.');
     if (await lstat(target).catch(missing)) throw httpError(409, 'Já existe um item nesse destino.');
@@ -234,7 +265,7 @@ export function moveImport(from, to) {
 }
 
 export async function serveMedia(path, request, response, download) {
-  const file = await resolveLibraryPath(path);
+  const file = await resolveLibraryPath(path, { support: true });
   const info = await lstat(file).catch(missing);
   if (!info?.isFile()) throw httpError(404, 'Arquivo não encontrado.');
   const mime = types[format(file)] || 'application/octet-stream';
