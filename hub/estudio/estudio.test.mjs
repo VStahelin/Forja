@@ -71,8 +71,8 @@ try {
   await click('checker');
   assert.equal(await el('zoom').innerText(), '200%');
   await click('nav:library');
-  await click('next');
-  await click('prev');
+  await page.evaluate(() => { const l = document.querySelector('.files'); l.scrollTop = l.scrollHeight; });
+  await page.waitForFunction(() => document.querySelector('.range').textContent.startsWith('Fim da lista'));
   await click('filters');
   await page.check('#aux');
   await page.uncheck('#aux');

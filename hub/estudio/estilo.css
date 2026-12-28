@@ -398,7 +398,7 @@ kbd {
 .thumb {
   aspect-ratio: 1.55;
 }
-.thumb > .ico {
+.thumb > .star {
   position: absolute;
   right: 5px;
   top: 5px;
@@ -1153,3 +1153,8 @@ body.menuOpen #side button[data-do='compact'] {
 [data-back='1']{background:#e9ecf2!important}
 [data-back='2']{background:#000!important}
 .details ul{margin:4px 0;padding-left:16px;overflow-wrap:anywhere}
+.gapfill{grid-column:1/-1}
+.gapfill[hidden]{display:none}
+.files:focus{outline:none}
+.thumb > .star{line-height:0;z-index:1}
+.thumb > .star .ico{fill:var(--accent);color:#3e2f25}

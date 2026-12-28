@@ -34,7 +34,7 @@ Uma folha de tokens compartilhada pelo hub e frames. Componentes comuns para sel
 | Área | Fluxo e estado específico a preservar |
 | --- | --- |
 | Projetos | Criar, abrir, configurar motores, vínculo e arquivados. Mostrar legado, só planejamento, indisponível e conflito de ID. |
-| Biblioteca | Categorias e Gerados, origem, pacote, auxiliares, prévia, download, importar, mover. Distinguir zero resultados de acervo vazio. Preservar rig, atlas, TGA, sons, vozes, FX e dependências. |
+| Biblioteca | Categorias e Gerados, origem, pacote, auxiliares, prévia, download, importar, mover. Rolagem contínua, sem páginas, com o total sempre à vista e só as linhas próximas da tela no DOM. Distinguir zero resultados de acervo vazio. Preservar rig, atlas, TGA, sons, vozes, FX e dependências. |
 | 2D | Receita, sandbox, grade, escala inteira, quadros, check e exportação. Erro aponta etapa e arquivo. |
 | 3D | Hierarquia, rig, variantes, animação, câmera e pipeline. Sinalizar edição manual e prévia incompatível. Exportar com formato e destino visíveis. |
 | Music | Busca e tags, player, partitura, MIDI, camadas sincronizadas, conferência e andamento. Identificar fonte alterada ou faixa sem receita. |

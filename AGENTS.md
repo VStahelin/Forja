@@ -39,6 +39,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | --- | --- | --- |
 | Abrir o [painel](README.md#abrir-o-painel) com o acervo e os visualizadores | `npm start` | http://127.0.0.1:8790 |
 | Abrir [A Forja em teste](docs/a-forja/estudio.md) ou validar a interface isolada | `node hub/estudio/server.mjs` ou `node hub/estudio/estudio.test.mjs` | http://127.0.0.1:8797 em leitura ou teste em porta aleatória |
+| Mostrar o front novo com acervo de exemplo | `node hub/estudio/vitrine.mjs` | http://127.0.0.1:8797/estudio/ sem dados reais |
 | Começar um projeto ou uma peça [2D](forja-2d/README.md) | `npm run forge -- 2d new-project <jogo>` e `2d new-asset <jogo> <pasta/nome> --engine pixel` | Receita `.ts` em `2d/source/` |
 | Conferir e exportar 2D | `npm run forge -- 2d check <jogo>` e `2d export <jogo> <pasta/nome>` | Erros da receita e PNG em `2d/assets/` |
 | Listar os projetos 2D, ou medir um PNG | `npm run forge -- 2d list` e `2d inspect <arquivo.png>` | Lista de peças, ou medidas do PNG |

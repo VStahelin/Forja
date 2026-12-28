@@ -34,7 +34,7 @@ O [CSS](../../hub/estudio/estilo.css) define tokens no :root. Barras, painéis e
 | --- | --- |
 | Estrutura | Janela inteira em 100dvh, sem contêiner central ou banner. Cabeçalho de 49 px, ferramentas em torno de 41 px e rodapé de 24 px no desktop. As regiões internas rolam de forma independente. |
 | Navegação | 186 px, 164 px em notebooks menores, 54 px recolhida. Projeto, Biblioteca, ferramentas e planejamento permanecem em ordem. Ícones com título e nome acessível. |
-| Arquivos | Grade de largura fluida com mínimo de 152 px ou 135 px em telas menores. Lista compacta nas bancadas. Até 48 por página. Miniaturas de malhas entram na fila ao aparecer. |
+| Arquivos | Grade de largura fluida com mínimo de 152 px ou 135 px em telas menores. Lista compacta nas bancadas. Rolagem contínua, sem páginas: só as linhas próximas da tela ficam no DOM. Miniaturas de malhas entram na fila perto da tela e saem quando a peça se afasta. |
 | Bancada | Lista lateral entre 205 e 340 px. Centro flexível. Expandir ocupa a janela até Esc. Inspetor entre 248 e 350 px no desktop, 235 px em notebook menor, sobreposto quando faltar espaço. |
 | Celular | Até 760 px, menu recolhido, busca na segunda linha, lista e detalhe alternados. Use a seta para retornar ou o X para fechar. Tabela de projetos e quadro têm rolagem interna. |
 | Teclado | Tab percorre comandos. Barra / leva à busca fora de campos. Setas percorrem arquivos. Enter na seleção da Biblioteca abre a bancada. Esc fecha o diálogo ou sai do foco ampliado. Atalho para conteúdo no primeiro Tab. |
@@ -69,7 +69,7 @@ O servidor entregou 13.656 entradas neste worktree durante o teste. O filtro ini
 Em perfil de teste limpo, abrir a porta do worktree. As referências abaixo correspondem aos dados encontrados nesta cópia. Se o acervo mudar, usar peças equivalentes e registrar a diferença.
 
 1. Em Projetos, abrir Medieval Runner pela contagem 2D. Conferir o ID no rodapé. Passar sobre a imagem, alternar transparência, ampliar, recentrar pelo percentual e testar foco expandido com Esc.
-2. Ir à Biblioteca. Alternar lista e grade, avançar e voltar página. Ativar auxiliares e comparar quantidade. Em Origem escolher Só comuns e conferir o dono. Retornar a Projeto, buscar `uma_vila_medieval`, selecionar, favoritar e filtrar por estrela.
+2. Ir à Biblioteca. Alternar lista e grade, rolar até o fim e voltar. Ativar auxiliares e comparar quantidade. Em Origem escolher Só comuns e conferir o dono. Retornar a Projeto, buscar `uma_vila_medieval`, selecionar, favoritar e filtrar por estrela.
 3. Abrir em Imagens. Simular um pedido sem custo. Trocar imediatamente para Penumbra. Em Operações o evento final deve continuar identificado como Medieval Runner. Nenhum arquivo é adicionado.
 4. Voltar a Medieval Runner. Em 3D buscar `char_inimigo_breu_01 model.bbmodel`, girar, recentrar e selecionar Idle. Recolher barra e inspetor, confirmar que o centro cresce e reabrir os dois.
 5. Em Music abrir uma faixa local, conferir a onda, avançar e alternar entre arquivos da pasta. Mudar de tela deve encerrar a reprodução. Nenhuma trilha nova é criada.

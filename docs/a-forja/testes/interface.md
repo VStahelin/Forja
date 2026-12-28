@@ -12,6 +12,7 @@
 | UI-06 | `node --test hub/estudio/replica.test.mjs` | Identidade própria, todo botão com nome e nenhum texto do acervo ou da fase de testes. |
 | UI-07 | Mesmo comando de UI-06 | Endereço, voltar e avançar, duas janelas, links antigos, rascunho e comando em segundo plano. |
 | UI-08 | `node --test hub/estudio/brilho.test.mjs` | Cor de BBModel e GLB, claro, médio e escuro, na miniatura e na prévia, dentro da faixa da textura e sem estourar. |
+| UI-09 | `node --test hub/estudio/rolagem.test.mjs` | 1.250 modelos rolados até o fim e de volta, sem repetir nem pular, com memória estável, foco, teclado, posição ao voltar e nova tentativa de prévia. |
 
 Desde 28/12/2026, UI-02 a UI-07 usam o painel de verdade (`hub/server.mjs`) em sessão isolada, no lugar das respostas em memória previstas antes. Assim o teste cobre também o servidor.
 
@@ -56,6 +57,18 @@ Correção: a luz e a saída de cor ficam em `ForgeRender`, no `scene_setup.js` 
 O teste reprova o código anterior, com 100% da face clara estourada, e passa no novo. Captura com cinco modelos do Vitor, copiados só para a pasta temporária:
 
 ![Antes, depois e visualizador atual](brilho-comparacao.png)
+
+### UI-09 · rolagem contínua · passou
+
+28/12/2026. Pedido do Vitor: sem páginas. O catálogo já chega inteiro numa resposta, então a lista é virtual em vez de buscar lotes. A barra tem o tamanho de todos os itens e só as linhas próximas da tela existem na página. Vale para a Biblioteca, em grade e lista, e para as colunas do 2D, 3D, Music e Imagens.
+
+Medido com 1.250 modelos: no máximo 55 peças na página, 5,2 MB de memória antes e 5,5 MB depois de três idas e voltas, dois contextos WebGL (miniaturas e prévia aberta). Não há lote para falhar. A falha possível é a da leitura do catálogo, com “Tentar novamente”, ou a de uma miniatura, com “Tentar prévias de novo”.
+
+Falha encontrada: ordenar por nome não separava os modelos, porque todos os arquivos se chamam `model.bbmodel`. A ordem passou a usar o nome mostrado na tela.
+
+### Demonstração
+
+`node hub/estudio/vitrine.mjs` abre o painel com acervo e quadro de exemplo em `http://127.0.0.1:8797/estudio/`, sem biblioteca real e sem rede. Aceita uma pasta de modelos para juntar ao exemplo.
 
 ## Retomada
 

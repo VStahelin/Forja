@@ -207,6 +207,8 @@ export async function showModel(container, url, signal, { external = false, onTi
   return controller;
 }
 
+// Miniatura já pronta, para a lista não piscar ao voltar.
+export const readyThumbnail = url => thumbnailCache.get(url);
 let thumbRenderer;
 let thumbQueue = Promise.resolve();
 const thumbnailCache = new Map();
@@ -240,7 +242,7 @@ export function modelThumbnail(url, signal) {
       window.ForgeRender.setOutput(thumbRenderer, kindOf(url));
       thumbRenderer.render(scene, camera);
       const image = thumbRenderer.domElement.toDataURL('image/png');
-      if (thumbnailCache.size >= 120) thumbnailCache.delete(thumbnailCache.keys().next().value);
+      if (thumbnailCache.size >= 300) thumbnailCache.delete(thumbnailCache.keys().next().value);
       thumbnailCache.set(url, image);
       return image;
     } finally {

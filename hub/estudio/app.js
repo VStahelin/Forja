@@ -102,7 +102,6 @@ function context() {
       format: '',
       sort: 'recent',
       list: page === 'music',
-      start: 0,
       id: '',
       zoom: 1,
       grid: false,
@@ -247,7 +246,8 @@ function openAddress(hash) {
   return true;
 }
 function remember() {
-  if (state) state.scroll = $('.files')?.scrollTop || $('.scroll')?.scrollTop || 0;
+  // A lista de arquivos guarda a própria posição enquanto rola.
+  if (state && $('.scroll')) state.scroll = $('.scroll').scrollTop;
 }
 // Rascunhos ficam nesta aba até serem enviados ou descartados.
 const draftKey = (key) => storage + 'rascunho.' + key;
@@ -327,6 +327,7 @@ async function load(preferred) {
       } else {studio=null;registry=[];mode='Leitura'}
     }
     ids = studio?registry.filter(p=>p.state!=='archived').map(p=>p.projectId):data.ids
+    reading++;
     entries = data.entries.map((f, i) => ({ ...f, kind: f.kind || (f.support ? 'file' : classify(f)), index: i }));
     // Endereço válido vem primeiro, depois o último lugar desta aba. Sem nenhum, a escolha é de quem abriu.
     if (address === null) {
@@ -391,7 +392,6 @@ async function change(next, id = project, file) {
       source: file.project ? 'own' : 'common',
       id: file.path,
       picked: true,
-      start: 0,
       aux: file.kind === 'file',
     });
     opening = true;
@@ -461,7 +461,7 @@ function filtered() {
   const formats = [...new Set(result.map((f) => f.format))].sort();
   if (!formats.includes(state.format)) state.format = '';
   items = result.filter((f) => !state.format || f.format === state.format);
-  if (state.sort === 'name') items.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { numeric: true }));
+  if (state.sort === 'name') items.sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'pt-BR', { numeric: true }));
   if (state.sort === 'size') items.sort((a, b) => b.size - a.size);
   if (state.sort === 'visual') {
     const groups = new Map(),
@@ -489,14 +489,194 @@ function filtered() {
   }
   return formats;
 }
-const perPage = 48;
+// Lista virtual: a barra de rolagem tem o tamanho de todos os itens, mas só as linhas perto da tela existem na página.
+const spare = 3; // linhas prontas acima e abaixo
+let list = null,
+  reading = 0,
+  modelTools;
+const models = () => import('/model.js').then((m) => (modelTools = m));
+const placeKey = () =>
+  JSON.stringify([project, page, state.q, state.kind, state.source, state.format, state.category, state.folder, state.star, state.aux, state.sort, state.list]);
+function mountList() {
+  const slot = $('.files'),
+    place = placeKey(),
+    key = JSON.stringify([place, reading, items.length]);
+  if (list?.key === key) {
+    slot.replaceWith(list.el);
+    for (const [index, tile] of list.tiles) {
+      tile.setAttribute('aria-pressed', items[index] === chosen);
+      const thumb = tile.querySelector('.thumb'),
+        star = thumb.querySelector('.star'),
+        on = starred.has(keyFor(items[index]));
+      if (on && !star) thumb.insertAdjacentHTML('beforeend', starMark);
+      if (!on) star?.remove();
+    }
+  } else {
+    dropList();
+    const el = slot,
+      stop = new AbortController(),
+      before = document.createElement('div'),
+      after = document.createElement('div');
+    before.className = after.className = 'gapfill';
+    el.tabIndex = -1;
+    el.append(before, after);
+    list = { key, el, stop, before, after, tiles: new Map(), failed: new Set(), unit: 0 };
+    el.addEventListener('scroll', () => {
+      if (!el.clientHeight || !el.isConnected) return;
+      state.scroll = el.scrollTop;
+      fill();
+    }, { signal: stop.signal, passive: true });
+    const watch = new ResizeObserver(() => {
+      if (!el.clientHeight || !el.isConnected) return;
+      const size = el.clientWidth + 'x' + el.clientHeight;
+      if (size === list.size) return;
+      // Mudou a largura: a mesma peça continua no alto da tela.
+      const first = list.unit ? Math.floor(state.scroll / list.unit) * list.cols : 0,
+        inside = list.unit ? state.scroll % list.unit : 0,
+        known = list.size;
+      measure();
+      if (known) state.scroll = Math.floor(first / list.cols) * list.unit + inside;
+      fill(state.scroll);
+      el.scrollTop = state.scroll;
+      fill();
+    });
+    watch.observe(el);
+    stop.signal.addEventListener('abort', () => watch.disconnect());
+  }
+  if (!list.el.clientHeight) return;
+  if (!list.unit) measure();
+  if (state.place !== place) {
+    // Filtro, busca ou ordem nova volta ao topo. Um endereço com arquivo abre nele.
+    const index = state.picked ? items.indexOf(chosen) : 0;
+    state.scroll = index > 0 ? Math.max(0, Math.floor(index / list.cols) * list.unit - list.el.clientHeight / 3) : 0;
+  }
+  state.place = place;
+  fill(state.scroll);
+  list.el.scrollTop = state.scroll;
+  fill();
+}
+function dropList() {
+  if (!list) return;
+  list.stop.abort();
+  for (const tile of list.tiles.values()) tile.stop.abort();
+  list = null;
+}
+function measure() {
+  const { el, tiles } = list;
+  const sample = tiles.values().next().value || el.insertBefore(makeTile(0, false), list.after);
+  const grid = el.classList.contains('tiles'),
+    css = getComputedStyle(el);
+  const gap = grid ? parseFloat(css.rowGap) || 0 : 0;
+  list.cols = grid ? css.gridTemplateColumns.split(' ').length : 1;
+  list.gap = gap;
+  list.unit = sample.getBoundingClientRect().height + gap;
+  list.size = el.clientWidth + 'x' + el.clientHeight;
+  if (![...tiles.values()].includes(sample)) sample.remove();
+}
+function makeTile(index, live = true) {
+  const box = document.createElement('template'),
+    f = items[index];
+  box.innerHTML = tile(f).trim();
+  const node = box.content.firstElementChild;
+  node.stop = new AbortController();
+  if (live) loadThumb(node, f);
+  return node;
+}
+function loadThumb(node, f) {
+  const signal = node.stop.signal,
+    fail = () => {
+      if (signal.aborted) return;
+      node.dataset.failed = '';
+      const symbol = node.querySelector('.symbol small');
+      if (symbol) symbol.textContent = 'Prévia falhou';
+      list?.failed.add(f.path);
+      showRange();
+    };
+  const image = node.querySelector('.thumb img');
+  if (image) return image.addEventListener('error', fail, { signal, once: true });
+  if (demo || f.kind !== 'cube') return;
+  // Quem passa rolando rápido não entra na fila.
+  const wait = setTimeout(async () => {
+    try {
+      const src = await (await models()).modelThumbnail(f.url, signal);
+      if (signal.aborted) return;
+      if (!src) return fail();
+      const img = new Image();
+      img.alt = '';
+      img.src = src;
+      node.querySelector('.symbol')?.replaceWith(img);
+    } catch {
+      fail();
+    }
+  }, 90);
+  signal.addEventListener('abort', () => clearTimeout(wait), { once: true });
+}
+function fill(top = list.el.scrollTop) {
+  const { el, tiles, before, after, unit, cols, gap } = list;
+  if (!el.clientHeight || !unit) return;
+  const rows = Math.ceil(items.length / cols);
+  const last = Math.min(rows, Math.ceil((top + el.clientHeight) / unit) + spare);
+  const first = Math.max(0, Math.min(Math.floor(top / unit) - spare, last - 1));
+  const from = first * cols,
+    to = Math.min(items.length, last * cols);
+  for (const [index, node] of tiles)
+    if (index < from || index >= to) {
+      // O foco espera na lista e volta para a peça quando ela reaparece.
+      if (node === document.activeElement) {
+        list.waiting = index;
+        el.focus({ preventScroll: true });
+      }
+      node.stop.abort();
+      node.remove();
+      tiles.delete(index);
+    }
+  const space = (node, count) => {
+    node.style.height = Math.max(0, count * unit - gap) + 'px';
+    node.hidden = !count;
+  };
+  space(before, first);
+  space(after, rows - last);
+  let next = before.nextSibling;
+  for (let index = from; index < to; index++) {
+    let node = tiles.get(index);
+    if (node && node === next) {
+      next = next.nextSibling;
+      continue;
+    }
+    if (!node) tiles.set(index, (node = makeTile(index)));
+    el.insertBefore(node, next);
+  }
+  if (document.activeElement === el && tiles.has(list.waiting)) tiles.get(list.waiting).focus({ preventScroll: true });
+  showRange();
+}
+function showRange() {
+  const label = $('.range');
+  if (!label || !list?.unit) return;
+  const { el, unit, cols } = list,
+    first = Math.floor((el.scrollTop + unit / 2) / unit) * cols + 1,
+    last = Math.min(items.length, Math.floor((el.scrollTop + el.clientHeight) / unit) * cols),
+    end = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+  label.textContent = end && items.length > last - first + 1
+    ? `Fim da lista · ${num(items.length)} arquivos`
+    : `${num(first)}–${num(end ? items.length : Math.max(first, last))} de ${num(items.length)}`;
+  const again = $('[data-do=thumbs]');
+  if (again) again.hidden = !list.failed.size;
+}
+function reveal(index) {
+  if (!list?.unit) return;
+  const { el, unit, cols } = list,
+    top = Math.floor(index / cols) * unit;
+  if (top < el.scrollTop) el.scrollTop = top;
+  else if (top + unit + 14 > el.scrollTop + el.clientHeight) el.scrollTop = top + unit + 14 - el.clientHeight;
+  state.scroll = el.scrollTop;
+  fill();
+}
 function redraw(push) {
   dirty = null;
   onTrack = null;
   draw();
   syncAddress(push);
-  const list = $('.files') || $('.scroll');
-  if (list && state.scroll) list.scrollTop = state.scroll;
+  if ($('.scroll') && state.scroll) $('.scroll').scrollTop = state.scroll;
 }
 function draw() {
   controller?.abort();
@@ -520,7 +700,6 @@ function draw() {
     $('#search').placeholder='Busca no painel aberto'
     main.innerHTML=`<div class="toolbar">${page==='board'?'<b>Quadro do projeto</b>':btn('panel:','back','Voltar aos arquivos')} <span class="spacer"></span><small>${html(project)}</small></div><div id="mounted"></div>`+footer()
     const target=$('#mounted')
-    state.scroll=0
     const params=bindings()
     studio.mount(target,panel||'board',params).catch(error=>{
       if(!params.signal.aborted)target.innerHTML=empty('Não foi possível abrir a área',error.message,btn('retry','reset','Tentar novamente'))
@@ -534,9 +713,7 @@ function draw() {
   const formats = filtered(),
     lib = page === 'library';
   const ix = items.findIndex((f) => f.path === state.id);
-  if (ix >= 0) state.start = Math.floor(ix / perPage) * perPage;
-  if (state.start >= items.length) state.start = 0;
-  chosen = items[ix >= 0 ? ix : state.start];
+  chosen = items[Math.max(0, ix)];
   state.id = chosen?.path || '';
   const group = lib
     ? `<div class="kinds">${[['', 'Todos'], ...Object.entries(labels).filter(([k]) => k !== 'file' || state.aux)].map(([k, v]) => btn('kind:' + k, '', v, v, state.kind === k ? 'on' : '')).join('')}</div>`
@@ -578,11 +755,8 @@ function draw() {
     (studio ? studio.toolbar(bindings()):'')+
     (chosen
       ? `<div class="panes ${lib ? 'lib' : 'editor'} ${hidden ? 'noins' : ''} ${opening ? 'opening' : ''}">
- <section class="collection" aria-label="Arquivos"><div class="files ${lib && !state.list ? 'tiles' : 'rows'}">${items
-   .slice(state.start, state.start + perPage)
-   .map(tile)
-   .join('')}</div>
- <div class="pager">${btn('prev', 'back', '', 'Página anterior')}<span>${state.start + 1}–${Math.min(state.start + perPage, items.length)} de ${num(items.length)}</span>${btn('next', 'arrow', '', 'Próxima página')}</div></section>
+ <section class="collection" aria-label="Arquivos"><div class="files ${lib && !state.list ? 'tiles' : 'rows'}"></div>
+ <div class="pager"><span class="range">${num(items.length)} arquivos</span>${btn('thumbs', 'reset', 'Tentar prévias de novo')}</div></section>
  ${lib ? '' : stage(chosen)}${!hidden ? inspector(chosen, lib) : ''}</div>`
       : empty(
           'Nenhum arquivo encontrado',
@@ -590,9 +764,9 @@ function draw() {
           btn('clear', 'reset', 'Limpar filtros') + btn('common', 'layers', 'Ver comuns'),
         )) +
     footer();
-  if (!chosen) return;
-  $('[data-do=prev]').disabled = state.start === 0;
-  $('[data-do=next]').disabled = state.start + perPage >= items.length;
+  if (!chosen) return dropList();
+  $('[data-do=thumbs]').hidden = true;
+  mountList();
   attachPreview(chosen, controller.signal);
 }
 function empty(title, copy, actions = '') {
@@ -609,16 +783,19 @@ function nameOf(f) {
 }
 function poster(f) {
   if (f.art) return art(f.art);
-  if (f.preview === 'image') return `<img loading="lazy" decoding="async" src="${html(f.url)}" alt="">`;
+  if (f.preview === 'image') return `<img decoding="async" src="${html(f.url)}" alt="">`;
+  const ready = f.kind === 'cube' && modelTools?.readyThumbnail(f.url);
+  if (ready) return `<img src="${ready}" alt="">`;
   if (f.kind === 'music') return `<div class="symbol musicIcon">${icon('music')}</div>`;
   return `<div class="symbol">${icon(f.kind)}<small>${html(f.format.toUpperCase())}</small></div>`;
 }
 function wave(seed) {
   return `<div class="wave" aria-hidden="true">${series(70, (i) => `<i style="height:${9 + 80 * jitter(i + seed) * Math.abs(Math.sin(i / 10))}%"></i>`)}</div>`;
 }
+const starMark = `<span class="star">${icon('star')}</span>`;
 function tile(f) {
   return `<button data-do="pick:${f.index}" title="${html(f.path)}" aria-pressed="${f === chosen}" class="tile">
- <div class="thumb">${poster(f)}${starred.has(keyFor(f)) ? icon('star') : ''}</div>
+ <div class="thumb">${poster(f)}${starred.has(keyFor(f)) ? starMark : ''}</div>
  <div class="caption"><strong>${html(nameOf(f))}</strong><small>${!f.project ? 'Comum · ' : ''}${html(f.format.toUpperCase())} · ${size(f.size)}</small></div></button>`;
 }
 const effect = (f) => Boolean(studio?.isEffect(f, entries));
@@ -661,33 +838,12 @@ async function attachPreview(f, signal) {
   if (f.kind === 'music') drawWave(f, signal);
   const model = $('#model');
   const modelReady = model
-    ? import('/model.js')
+    ? models()
         .then((m) => m.showModel(model, f.url, signal))
         .catch(() => {
           if (!signal.aborted) model.textContent = 'Prévia indisponível. Confira o WebGL.';
         })
     : null;
-  const observer = new IntersectionObserver((changes) =>
-    changes.forEach(({ target, isIntersecting }) => {
-      if (!isIntersecting) return;
-      observer.unobserve(target);
-      const entry = entries[target.closest('button').dataset.do.split(':')[1]];
-      if (entry.kind === 'cube')
-        import('/model.js')
-          .then((m) => m.modelThumbnail(entry.url, signal))
-          .then((src) => {
-            if (!signal.aborted && src) {
-              const img = new Image();
-              img.alt = '';
-              img.src = src;
-              target.replaceWith(img);
-            }
-          })
-          .catch(() => {});
-    }),
-  );
-  document.querySelectorAll('.tile .symbol').forEach((el) => observer.observe(el));
-  signal.addEventListener('abort', () => observer.disconnect(), { once: true });
   const meta = $('#meta') || document.createElement('div');
   if (!model && !meta.isConnected) return;
   try {
@@ -858,7 +1014,7 @@ function pick(f) {
   remember();
   redraw();
   const destination =
-    innerWidth <= 760 ? $('.lib .inspect button,.stage .mobile') : $('button[aria-pressed=true]');
+    innerWidth <= 760 ? $('.lib .inspect button,.stage .mobile') : $('.tile[aria-pressed=true]');
   destination?.focus({ preventScroll: true });
 }
 document.addEventListener('click', async (e) => {
@@ -866,6 +1022,18 @@ document.addEventListener('click', async (e) => {
   if (!el) return;
   const [a, v, w] = el.dataset.do.split(':');
   if (a === 'leave') return leave.done?.(v);
+  if (a === 'thumbs') {
+    const failed = list.failed;
+    list.failed = new Set();
+    for (const [index, node] of list.tiles)
+      if (failed.has(items[index].path)) {
+        const fresh = makeTile(index);
+        node.stop.abort();
+        node.replaceWith(fresh);
+        list.tiles.set(index, fresh);
+      }
+    return showRange();
+  }
   if (a === 'close') return $('#modal').close();
   if (a === 'refresh') {
     if ($('#modal').open) $('#modal').close();
@@ -1006,26 +1174,22 @@ document.addEventListener('click', async (e) => {
     state.format = '';
     state.category = '';
     state.id = '';
-    state.start = 0;
+    state.picked = false;
     opening = false;
   }
   if (a === 'starOnly') {
     state.star = !state.star;
-    state.start = 0;
+    state.picked = false;
     state.id = '';
   }
   if (a === 'grid' || a === 'list') state.list = a === 'list';
-  if (a === 'prev' || a === 'next') {
-    state.start += a === 'prev' ? -perPage : perPage;
-    state.id = '';
-  }
   redraw();
   document.querySelector('[data-do="' + CSS.escape(el.dataset.do) + '"]')?.focus({ preventScroll: true });
 });
 document.addEventListener('input', (e) => {
   if (e.target.id !== 'search' || busy) return;
   state.q = e.target.value;
-  state.start = 0;
+  state.picked = false;
   state.id = '';
   opening = false;
   redraw();
@@ -1035,7 +1199,7 @@ document.addEventListener('change', (e) => {
   if (!['source', 'format', 'sort', 'category', 'folder', 'aux'].includes(id)) return;
   state[id] = id === 'aux' ? e.target.checked : e.target.value;
   if (id === 'aux' && !state.aux && state.kind === 'file') state.kind = '';
-  state.start = 0;
+  state.picked = false;
   state.id = '';
   redraw();
   $('#' + id)?.focus();
@@ -1060,17 +1224,16 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     $('#search')?.focus();
   }
-  if (e.target.matches('.tile') && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+  if (e.target.matches('.tile,.files') && list?.unit && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
     e.preventDefault();
-    const grid = $('.files'),
-      cols = grid.classList.contains('tiles')
-        ? getComputedStyle(grid).gridTemplateColumns.split(' ').length
-        : 1;
-    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
-    const index = items.indexOf(entries[e.target.dataset.do.split(':')[1]]) + step;
+    const { cols } = list,
+      step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
+    const here = e.target.matches('.tile') ? items.indexOf(entries[e.target.dataset.do.split(':')[1]]) : (list.waiting ?? items.indexOf(chosen));
+    const index = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : here + step;
     if (index >= 0 && index < items.length) {
       pick(items[index]);
-      $('button[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
+      reveal(index);
+      if (innerWidth > 760) list.tiles.get(index)?.focus({ preventScroll: true });
     }
   }
   if (
