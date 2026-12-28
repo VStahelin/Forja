@@ -1,9 +1,9 @@
-// Loaded only by a server that explicitly declares an editable, non-billing lab.
+// Carregado só quando o servidor declara que aceita escrita.
 const $=selector=>document.querySelector(selector)
 const request=async(path,options={})=>{
  const result=await fetch(path,options)
  const body=await result.json()
- if(!result.ok)throw Error(body.error?.message||body.error||body.message||'Falha no servidor da réplica.')
+ if(!result.ok)throw Error(body.error?.message||body.error||body.message||'O servidor não respondeu.')
  return body
 }
 const write=(path,body,method='POST')=>request(path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -13,13 +13,13 @@ export async function projects(){
  if(!Array.isArray(items)||!items.every(p=>/^[a-z0-9][a-z0-9_-]{0,79}$/.test(p.projectId)))throw Error('Registro inválido')
  return items
 }
-export function projectTable({btn,matches,html,owner,entries,empty,pretty},registry){
+export function projectTable({btn,matches,html,owner,entries,empty,displayName},registry){
  const rows=registry.filter(p=>matches([p.projectId,p.name,p.state].join(' ')))
- return `<div class="toolbar"><b>Projetos da réplica</b><small>${rows.length} registros</small><span class="spacer"></span>${btn('lab:project','plus','Novo projeto',undefined,'primary')}</div>`+
+ return `<div class="toolbar"><b>Projetos</b><small>${rows.length} registros</small><span class="spacer"></span>${btn('lab:project','plus','Novo projeto',undefined,'primary')}</div>`+
  (rows.length?`<section class="scroll"><table><thead><tr><th>Projeto</th><th>Estado</th><th>2D</th><th>3D</th><th>Music</th><th>Imagens</th><th>Arquivos</th><th>Gestão</th></tr></thead><tbody>
  ${rows.map(p=>{
   const id=p.projectId, files=entries.filter(e=>e.project===id), archived=p.state==='archived'
-  return `<tr class="${owner===id?'here':''}"><td><strong>${html(p.name||pretty(id))}</strong><small>${id}</small></td>
+  return `<tr class="${owner===id?'here':''}"><td><strong>${html(displayName(id))}</strong><small>${id}</small></td>
   <td>${archived?'Arquivado':p.state==='active'?'Ativo':'Legado'}<small>rev. ${html(p.revision)}</small></td>
   ${['sprite','cube','music','image'].map(k=>`<td>${archived?'—':btn('area:'+id+':'+k,k,String(files.filter(f=>f.kind===k).length),id+' · '+({sprite:'2D',cube:'3D',music:'Music',image:'Imagens'})[k])}</td>`).join('')}
   <td>${files.length}</td><td>${!archived?btn('project:'+id,'arrow',id===owner?'Continuar':'Abrir'):''}${btn('lab:project:'+id,'filter','Configurar','Configurar '+id)}</td></tr>`
@@ -37,11 +37,26 @@ export function toolbar({page,edit,entry,btn}){
  }
  if(engines[page])actions=btn('lab:job','gear','Comandos')+(page==='music'?btn('panel:audio','music','Mesa e partituras'):btn('panel:viewer','expand','Visualizador completo'))
  if(!actions)return ''
- return `<div class="toolbar labrow"><small>Réplica</small>${actions}</div>`
+ return `<div class="toolbar labrow">${actions}</div>`
 }
 function dialog(ctx,title,fields,label,submit){
  ctx.openDialog(title,`<form id="labForm">${fields}<p role="alert"></p><button class="primary" type="submit">${ctx.html(label)}</button></form>`)
  const form=$('#labForm'), modal=$('#modal'), alert=form.querySelector('[role=alert]'), submitter=form.querySelector('button[type=submit]')
+ const draft='janela.'+(ctx.draftOwner??ctx.owner)+'.'+title
+ // Senha, arquivo e campo oculto nunca entram no rascunho.
+ const fieldsOf=()=>[...form.elements].filter(el=>el.name&&!el.readOnly&&!['file','password','hidden'].includes(el.type))
+ const restore=()=>{
+  const saved=ctx.drafts.read(draft)
+  if(!saved)return
+  for(const el of fieldsOf())if(el.name in saved){if(el.type==='checkbox')el.checked=saved[el.name];else el.value=saved[el.name]}
+ }
+ if(ctx.drafts.read(draft)){
+  const note=document.createElement('p');note.className='draftNote'
+  note.innerHTML='<span>Rascunho recuperado.</span> <button type="button">Descartar</button>'
+  note.querySelector('button').onclick=()=>{ctx.drafts.clear(draft);form.reset();form.dispatchEvent(new Event('restaurar'));note.remove()}
+  form.prepend(note)
+ }
+ form.addEventListener('input',()=>ctx.drafts.write(draft,Object.fromEntries(fieldsOf().map(el=>[el.name,el.type==='checkbox'?el.checked:el.value]))))
  let busy=false
  form.onsubmit=async e=>{
    e.preventDefault()
@@ -49,7 +64,10 @@ function dialog(ctx,title,fields,label,submit){
    busy=true;submitter.disabled=true;alert.textContent='Em andamento…'
    try{
     const data=Object.fromEntries(new FormData(form))
-    const result=await submit(data,form)
+    const working=submit(data,form)
+    setTimeout(ctx.watchOperations,300)
+    const result=await working
+    ctx.drafts.clear(draft)
     if(!result)return
     if(form.isConnected&&modal.open)modal.close()
     ctx.record(result.message,ctx.owner)
@@ -61,19 +79,22 @@ function dialog(ctx,title,fields,label,submit){
     else ctx.toast(error.message)
    }finally{
     busy=false;submitter.disabled=false
+    ctx.watchOperations()
    }
  }
- return form
+ restore()
+ return Object.assign(form,{restore})
 }
 function projectDialog(ctx,id){
  const p=ctx.registry.find(item=>item.projectId===id), esc=ctx.html
  const operation=operationId()
  if(id&&!p)throw Error('Projeto ausente.')
- dialog(ctx,p?'Configurar · '+id:'Novo projeto',`<label>ID do projeto<input name="projectId" value="${id||''}" pattern="[a-z0-9][a-z0-9_\x2d]{0,79}" required ${p?'readonly':''}></label>
+ // O cadastro não pertence ao projeto aberto.
+ dialog({...ctx,draftOwner:''},p?'Configurar · '+id:'Novo projeto',`<label>ID do projeto<input name="projectId" value="${id||''}" pattern="[a-z0-9][a-z0-9_\x2d]{0,79}" required ${p?'readonly':''}></label>
  <label>Nome<input name="name" required maxlength="100" value="${esc(p?.name||'')}"></label>
  ${p?`<label>Estado<select name="state">${ctx.options([['active','Ativo'],['archived','Arquivado']],p.state)}</select></label>
- <p>Motores · ${esc(p.engines?.join(', ')||'Nenhum registrado')}<br>Arquivar mantém os arquivos e bloqueia novas operações.</p>`:'<p>O projeto será criado na réplica, sem ativar motores.</p>'}`,
- p?'Salvar alterações':'Criar na réplica',async data=>{
+ <p>Motores · ${esc(p.engines?.join(', ')||'Nenhum registrado')}<br>Arquivar mantém os arquivos e bloqueia novas operações.</p>`:'<p>O projeto nasce sem motores. Ative cada um na área dele.</p>'}`,
+ p?'Salvar alterações':'Criar projeto',async data=>{
    const name=data.name.trim()
    if(!name)throw Error('Digite um nome.')
    const key=p?id:data.projectId
@@ -92,7 +113,7 @@ function jobDialog(ctx){
  if(!engine)return
  const f=ctx.entry?.project===owner?ctx.entry:null
  const guess=f&&(engine==='3d'&&f.format==='bbmodel'?f.path.split('/').at(-2):engine==='2d'&&f.engine==='2d'?f.path.split('/assets/').at(-1).replace(/\.[^.]+$/,''):engine==='audio'?f.name.split(/[._]{2}|\./)[0]:'')||''
- const form=dialog(ctx,'Comandos · '+owner,`<label>Operação<select name="action">${ctx.options(jobNames[engine],guess?(engine==='3d'?'status':engine==='2d'?'check':'novo'):'')}</select></label><div id="jobOptions"></div><pre id="jobOutput"></pre>`,'Executar na réplica',
+ const form=dialog(ctx,'Comandos · '+owner,`<label>Operação<select name="action">${ctx.options(jobNames[engine],guess?(engine==='3d'?'status':engine==='2d'?'check':'novo'):'')}</select></label><div id="jobOptions"></div><pre id="jobOutput"></pre>`,'Executar',
  async(data,form)=>{
   const out=form.querySelector('pre')
   out.textContent=''
@@ -120,11 +141,12 @@ function jobDialog(ctx){
   if(a==='export')fields+=engine==='3d'?'<label>Formato<select name="format"><option>glb</option><option>bbmodel</option><option>png</option></select></label>':'<label>Formato<select name="format"><option>png</option><option>jpeg</option></select></label><label>Folha<select name="sheet"><option value="">Padrão</option><option value="grid">Grade</option><option value="compact">Compacta</option></select></label><label><input type="checkbox" name="mockup"> Simular apresentação</label>'
   area.innerHTML=fields
  }
- select.onchange=update;update()
+ select.onchange=update;update();form.restore();update();form.restore()
+ form.addEventListener('restaurar',update)
 }
 function importDialog(ctx){
  const owner=ctx.owner
- dialog(ctx,'Importar na réplica',`<label>Destino<select name="target"><option value="project">${ctx.html(owner)} · privado</option><option value="common">Acervo comum</option></select></label>
+ dialog(ctx,'Importar',`<label>Destino<select name="target"><option value="project">${ctx.html(owner)} · privado</option><option value="common">Acervo comum</option></select></label>
  <label>Categoria e pasta<input name="folder" required value="Textures"></label>
  <label>Arquivos<input type="file" multiple name="files"></label><label>Ou pasta<input type="file" multiple webkitdirectory name="directory"></label>
  <p>Importações são independentes. Em caso de erro, preserve os itens já recebidos e confira a lista.</p>`,'Importar',async(data,form)=>{
@@ -231,9 +253,6 @@ export async function mount(target,key,ctx){
  if(key==='audio'){
   const {audioForge}=await import('/legacy/audio.js')
   if(signal.aborted)return
-  const previous=location.hash
-  history.replaceState(null,'','#audio')
-  signal.addEventListener('abort',()=>{if(location.hash.startsWith('#audio'))history.replaceState(null,'',location.pathname+location.search+previous)},{once:true})
   const api=async()=>{
    const result=await request('/api/audio?project='+encodeURIComponent(owner),{signal})
    return {...result,projetos:ctx.source==='common'?[]:result.projetos.filter(p=>p.id===owner),historico:result.historico.filter(run=>run.jogo===owner)}
@@ -243,7 +262,7 @@ export async function mount(target,key,ctx){
    if(path!=='/api/job'||input.project!==owner||input.engine!=='audio'||input.action!=='tocar')throw Error('Comando incompatível com o projeto.')
    return write(path,input)
   }
-  await audioForge(root,{api,post,entries:scoped,esc:ctx.html,svg,announce:ctx.toast},signal)
+  await audioForge(root,{api,post,entries:scoped,esc:ctx.html,svg,announce:ctx.toast,route:ctx.address},signal)
   return
  }
  if(key==='animation'){

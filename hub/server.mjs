@@ -10,6 +10,7 @@ import { portas } from './ambiente.mjs';
 import { rotaDeProjetos } from './projetos/http.mjs';
 import { registro } from './projetos/servico.mjs';
 import { createEngines } from './engines.mjs';
+import { createOperations } from './operacoes.mjs';
 import { rotaDoCatalogo } from './catalogo/http.mjs';
 import { createCatalog } from './catalogo/store.mjs';
 import { execute as kanban } from './kanban.mjs';
@@ -18,8 +19,13 @@ import { estadoDoPainel, gerarNoPainel, liberarOperacao, listarImagens } from '.
 import { getCategories, httpError, importFile, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
 import { forge3d, idPattern, launch, library, projects, raizUnica } from './workspace.mjs';
 
-const ui = fileURLToPath(new URL('./ui/', import.meta.url));
+const ui = fileURLToPath(new URL('./ui/', import.meta.url)), estudio = fileURLToPath(new URL('./estudio/', import.meta.url));
 const files = {
+  '/estudio/': [join(estudio, 'index.html'), 'text/html'],
+  '/estudio/app.js': [join(estudio, 'app.js'), 'text/javascript'],
+  '/estudio/arte.js': [join(estudio, 'arte.js'), 'text/javascript'],
+  '/estudio/operacoes.js': [join(estudio, 'operacoes.js'), 'text/javascript'],
+  '/estudio/estilo.css': [join(estudio, 'estilo.css'), 'text/css'],
   '/kanban.js': [join(ui, 'kanban.js'), 'text/javascript'],
   '/kanban.css': [join(ui, 'kanban.css'), 'text/css'],
   '/vendor/markdown-it.min.js': [join(ui, '../../node_modules/markdown-it/dist/markdown-it.min.js'), 'text/javascript'],
@@ -40,6 +46,9 @@ const files = {
   '/vendor/asset_loader.js': [join(forge3d, 'Tools/viewer/js/asset_loader.js'), 'text/javascript'],
 };
 const started = Date.now();
+const operations = createOperations();
+// Módulos do painel anterior que o front novo ainda monta.
+for (const name of ['kanban.js', 'kanban.css', 'styles.css', 'images.css', 'images.js', 'audio.js', 'animations.js', 'media-tools.js', 'model.js']) files['/legacy/' + name] = files['/' + name];
 const running = new Set();
 const children = new Set();
 const engines = createEngines();
@@ -114,6 +123,10 @@ const server = createServer(async (request, response) => {
     }
     if (method === 'GET' && url.pathname === '/api/metadata') return json(response, await readMetadata(url.searchParams.get('path')));
     if (method === 'GET' && url.pathname === '/api/workbench') return json(response, await workbench(url.searchParams.get('engine')));
+    if (method === 'GET' && url.pathname === '/estudio') { response.writeHead(302, { Location: '/estudio/' + url.search }); return response.end(); }
+    // paid diz se há chave para gerar imagem de verdade. A confirmação continua por pedido.
+    if (method === 'GET' && url.pathname === '/api/capabilities') return json(response, { editable: true, paid: estadoDoPainel().pronta });
+    if (method === 'GET' && url.pathname === '/api/v1/operations') return json(response, { items: operations.list() });
     if (method === 'GET' && url.pathname === '/api/v1/engines') return json(response, await engines.estado());
     if (method === 'GET' && url.pathname === '/api/v1/shell') return json(response, { projects: await activeProjects(), engines: await engines.estado() });
     if (method === 'POST' && url.pathname === '/api/kanban') {
@@ -129,9 +142,15 @@ const server = createServer(async (request, response) => {
       const project = url.searchParams.get('project');
       return json(response, { ...estadoDoPainel(), gerando: running.has('image'), imagens: project ? listarImagens(project) : [] });
     }
-    if (method === 'POST' && url.pathname === '/api/images') return json(response, await generateImage(await body(request, 60 * 1024 * 1024)), 201);
+    if (method === 'POST' && url.pathname === '/api/images') {
+      const input = await body(request, 60 * 1024 * 1024);
+      return json(response, await operations.track({ project: input.jogo, engine: 'imagens', action: 'gerar', asset: input.nome }, () => generateImage(input)), 201);
+    }
     if (method === 'POST' && url.pathname === '/api/images/release') return json(response, liberarOperacao((await body(request)).operationId));
-    if (method === 'POST' && url.pathname === '/api/job') return json(response, await job(await body(request)));
+    if (method === 'POST' && url.pathname === '/api/job') {
+      const input = await body(request);
+      return json(response, await operations.track(input, () => job(input)));
+    }
     if (method === 'PUT' && url.pathname === '/api/import') {
       raizUnica();
       const path = url.searchParams.get('path');

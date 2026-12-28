@@ -61,8 +61,9 @@ try {
     await click('switchTo:' + id);
   };
   await page.goto(origin);
-  await page.waitForSelector('.tiles .tile');
-  await click('nav:projects');
+  // Sem endereço nem visita anterior, a escolha do projeto é de quem abriu.
+  await page.waitForSelector('[data-do="project:medieval-runner"]');
+  assert.equal(await page.innerText('h1'), 'Projetos');
   await click('area:medieval-runner:sprite');
   await page.hover('.viewport img');
   await page.waitForFunction(() => document.querySelector('.stagefoot').textContent.includes('#'));

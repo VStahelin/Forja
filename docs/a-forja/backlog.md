@@ -93,6 +93,8 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 4.2 Motores | **Concluída** | [EXE-01 a 04](testes/motores.md): mesmos formatos e lugares, e uso simultâneo sem sobrescrever. |
 | 4.3 Imagens | **Concluída** | [IMG-01 a 03](testes/motores.md): um envio por operação, sem reenvio incerto e sem cobrança real. |
 | 4.4 Conectores | **Concluída** | [CON-01 a 05](testes/motores.md), com dublês no lugar do Godot e do Blender. Falta abrir os programas reais. |
+| 5.1 Identidade | **Concluída** | [UI-06](testes/interface.md): marca e textos próprios. Nomes técnicos e endereços antigos seguem válidos. |
+| 5.2 Navegação | **Concluída** | [UI-07](testes/interface.md): duas janelas, links antigos, rascunho e comando mantêm o projeto certo. |
 | Demais | Pendentes | Sem execução nesta campanha, além do piloto do front. |
 
 Os épicos E0 a E3 estão fechados. Nenhum dado real foi migrado.

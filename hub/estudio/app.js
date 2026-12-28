@@ -6,10 +6,12 @@ const $ = (q) => document.querySelector(q),
       (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[x],
     );
 const demo = location.protocol === 'file:' || location.search === '?demo';
+const base = new URL('.', document.currentScript.src).href;
 let studio, registry=[], mode='Leitura', panel=''
 const activeProject = () => registry.find(item => item.projectId === project)
 const canEdit = () => Boolean(studio && project && activeProject()?.state!=='archived')
-const displayName = id=>registry.find(item=>item.projectId===id)?.name||pretty(id)
+// Projeto sem cadastro tem o ID como nome.
+const displayName = id=>{const name=registry.find(item=>item.projectId===id)?.name;return name&&name!==id?name:pretty(id)}
 const nav = {
   projects: 'Projetos',
   library: 'Biblioteca',
@@ -19,6 +21,13 @@ const nav = {
   image: 'Imagens',
   board: 'Kanban',
 };
+// Endereço de cada área. Os do painel anterior continuam abrindo a mesma função.
+const slugs = { projects: 'projetos', library: 'biblioteca', sprite: '2d', cube: '3d', music: 'music', image: 'imagens', board: 'kanban' };
+const pageOf = Object.fromEntries(Object.entries(slugs).map(([k, v]) => [v, k]));
+const oldLinks = { '2d': 'sprite', '3d': 'cube', audio: 'music', music: 'music', imagens: 'image', projetos: 'board', kanban: 'board' };
+const kindSlugs = { sprite: '2d', cube: '3d', music: 'audio', image: 'imagem', file: 'outros' };
+const sources = { both: 'com-comuns', common: 'comuns' };
+const known = (map, value) => Object.keys(map).find((k) => map[k] === value) || '';
 const labels = { sprite: '2D', cube: '3D', music: 'Áudio', image: 'Imagens', file: 'Outros' };
 const btn = (action, glyph, label = '', title = label, cls = '') =>
   `<button type="button" data-do="${html(action)}" class="${cls}" title="${html(title)}" aria-label="${html(title)}">${glyph ? icon(glyph) : ''}${label ? `<span>${html(label)}</span>` : ''}</button>`;
@@ -43,7 +52,7 @@ const fold = (s) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 const num = (n) => n.toLocaleString('pt-BR');
-const storage = 'a-forja.estudio.1.' + (demo ? 'demo.' : 'worktree.');
+const storage = 'a-forja.estudio.1.' + (demo ? 'demo.' : '');
 function get(key, otherwise) {
   try {
     return JSON.parse(localStorage.getItem(storage + key)) ?? otherwise;
@@ -78,7 +87,10 @@ let state,
   compact = false,
   hidden = false,
   more = false,
-  opening = false;
+  opening = false,
+  address = null,
+  pending = '',
+  running = [];
 const columns = ['A fazer', 'Fazendo', 'Em revisão', 'Feito'];
 const ctx = () => project + ':' + page;
 function context() {
@@ -96,6 +108,9 @@ function context() {
       grid: false,
       star: false,
       aux: false,
+      picked: false,
+      track: '',
+      scroll: 0,
     });
   state = states.get(ctx());
   if (['library', 'sprite', 'image'].includes(page) && !demo && !state.initialized) {
@@ -150,6 +165,138 @@ function toast(text) {
   $('#notice').textContent = text;
   noteTimer = setTimeout(() => ($('#notice').textContent = ''), 3900);
 }
+// O endereço guarda projeto, área, filtros e arquivo aberto. Cada janela tem o seu.
+function addressOf() {
+  if (!project || (page === 'projects' && !pending)) return '#/projetos' + (state?.q && page === 'projects' ? '?q=' + encodeURIComponent(state.q) : '');
+  const q = new URLSearchParams();
+  const put = (k, v) => v && q.set(k, v);
+  put('q', state.q);
+  put('tipo', kindSlugs[state.kind]);
+  put('origem', sources[state.source]);
+  put('formato', state.format);
+  put('categoria', state.category);
+  put('favoritos', state.star && '1');
+  put('auxiliares', state.aux && '1');
+  put('arquivo', state.picked && state.id);
+  put('painel', panel);
+  put('musica', panel === 'audio' && state.track);
+  return `#/p/${project}/${slugs[page]}` + (q.size ? '?' + q : '');
+}
+function syncAddress(push) {
+  const next = addressOf();
+  if (next === address) return;
+  try {
+    history[push ? 'pushState' : 'replaceState'](null, '', next);
+  } catch {
+    return;
+  }
+  address = next;
+  if (project && page !== 'projects') sessionStorage.setItem(storage + 'ultimo', next);
+}
+// Devolve falso quando o endereço não diz onde abrir.
+function openAddress(hash) {
+  const old = /^#(2d|3d|audio|music|imagens|projetos|kanban)(?:\/(.*))?$/.exec(hash);
+  const current = /^#\/p\/([a-z0-9][a-z0-9_-]{0,79})\/([a-z0-9]+)(?:\?(.*))?$/.exec(hash);
+  panel = '';
+  pending = '';
+  if (current && !ids.includes(current[1])) {
+    page = 'projects';
+    project = '';
+    toast('O projeto ' + current[1] + ' não está disponível. Escolha outro.');
+    return true;
+  }
+  if (old) {
+    // O link antigo não diz o projeto. Sem um já escolhido nesta janela, a escolha é de quem abriu.
+    pending = oldLinks[old[1]];
+    if (!project) page = 'projects';
+    else {
+      page = pending;
+      pending = '';
+    }
+    context();
+    return true;
+  }
+  if (/^#\/projetos/.test(hash)) {
+    page = 'projects';
+    context();
+    state.q = new URLSearchParams(hash.split('?')[1]).get('q') || '';
+    return true;
+  }
+  if (!current || !pageOf[current[2]]) return false;
+  project = current[1];
+  page = pageOf[current[2]];
+  context();
+  const q = new URLSearchParams(current[3]);
+  Object.assign(state, {
+    q: q.get('q') || '',
+    kind: known(kindSlugs, q.get('tipo')),
+    source: known(sources, q.get('origem')) || 'own',
+    format: q.get('formato') || '',
+    category: q.get('categoria') || '',
+    star: q.has('favoritos'),
+    aux: q.has('auxiliares'),
+    id: q.get('arquivo') || '',
+    picked: q.has('arquivo'),
+    track: q.get('musica') || '',
+  });
+  if (state.id) opening = true;
+  panel = studio ? q.get('painel') || '' : '';
+  return true;
+}
+function remember() {
+  if (state) state.scroll = $('.files')?.scrollTop || $('.scroll')?.scrollTop || 0;
+}
+// Rascunhos ficam nesta aba até serem enviados ou descartados.
+const draftKey = (key) => storage + 'rascunho.' + key;
+const drafts = {
+  read: (key) => {
+    try {
+      return JSON.parse(sessionStorage.getItem(draftKey(key)));
+    } catch {
+      return null;
+    }
+  },
+  write: (key, value) => {
+    try {
+      sessionStorage.setItem(draftKey(key), JSON.stringify(value));
+    } catch {}
+  },
+  clear: (key) => sessionStorage.removeItem(draftKey(key)),
+};
+let dirty = null; // { key, label } da área aberta fora de janela
+function leave() {
+  if (!dirty || !drafts.read(dirty.key)) return Promise.resolve(true);
+  const { key, label } = dirty;
+  openDialog(
+    'Rascunho em ' + label,
+    `<p>Há um texto que ainda não foi enviado em ${html(displayName(project))}.</p><div class="choices">${btn('leave:keep', 'check', 'Guardar e sair', undefined, 'primary')}${btn('leave:drop', 'close', 'Descartar')}${btn('leave:stay', 'back', 'Continuar aqui')}</div>`,
+  );
+  return new Promise((done) => {
+    leave.done = (choice) => {
+      leave.done = null;
+      if (choice === 'drop') drafts.clear(key);
+      if ($('#modal').open) $('#modal').close();
+      done(choice === 'keep' || choice === 'drop');
+    };
+  });
+}
+// O servidor guarda o que está em curso, com o dono. Trocar de projeto ou recarregar não perde o resultado.
+async function watchOperations() {
+  if (!studio) return;
+  clearTimeout(watchOperations.timer);
+  try {
+    const { items } = await fetch('/api/v1/operations').then((r) => r.json());
+    for (const o of items)
+      if (o.state !== 'running' && running.some((r) => r.id === o.id && r.state === 'running'))
+        toast((o.state === 'done' ? 'Concluído' : 'Falhou') + ' · ' + operationName(o));
+    running = items;
+  } catch {}
+  const count = running.filter((o) => o.state === 'running').length;
+  const label = $('.ops span');
+  if (label) label.textContent = 'Operações' + (count ? ' ' + count : '');
+  if (count) watchOperations.timer = setTimeout(watchOperations, 2000);
+}
+const operationName = (o) => [displayName(o.project), { '2d': '2D', '3d': '3D', audio: 'Music', imagens: 'Imagens' }[o.engine] || o.engine, o.action, o.asset].filter(Boolean).join(' · ');
 function record(text, owner = project) {
   op.unshift({ text, owner, time: new Date().toLocaleTimeString('pt-BR') });
   op = op.slice(0, 40);
@@ -170,19 +317,26 @@ async function load(preferred) {
         });
     if(!demo){
       const caps=await fetch('/api/capabilities').then(r=>r.ok?r.json():{}).catch(()=>({}))
-      if(caps.editable===true&&caps.paid===false){
-        studio=await import('/operacoes.js')
+      if(caps.editable===true){
+        studio=await import(base+'operacoes.js')
         registry=await studio.projects()
-        mode='Réplica isolada'
+        mode='Biblioteca local'
       } else {studio=null;registry=[];mode='Leitura'}
     }
     ids = studio?registry.filter(p=>p.state!=='archived').map(p=>p.projectId):data.ids
-    if (!ids.length&&!studio) throw Error();
-    if(!ids.length)page='projects'
     entries = data.entries.map((f, i) => ({ ...f, kind: f.kind || classify(f), index: i }));
-    const prefer = preferred || project || get('project', 'medieval-runner');
-    project = ids.includes(prefer) ? prefer : (ids[0]||'');
-    panel=''
+    // Endereço válido vem primeiro, depois o último lugar desta aba. Sem nenhum, a escolha é de quem abriu.
+    if (address === null) {
+      const last = sessionStorage.getItem(storage + 'ultimo') || '';
+      if (demo) project = ids[0];
+      else if (/^#(?!\/)/.test(location.hash)) project = ids.find((id) => last.startsWith('#/p/' + id + '/')) || '';
+      if (!openAddress(location.hash) && !demo && !(last && openAddress(last))) page = 'projects';
+    }
+    if (preferred) project = preferred;
+    if (!ids.includes(project)) {
+      project = '';
+      page = 'projects';
+    }
     record('Catálogo atualizado · ' + num(entries.length) + ' arquivos');
   } catch {
     failed = true;
@@ -194,11 +348,13 @@ async function load(preferred) {
 // Adapters get a snapshot of the owner. Late responses may never redirect writes.
 function bindings() {
  const owner=project
- return {owner,page,signal:controller.signal,entry:chosen,registry,entries,source:state.source,edit:canEdit(),
+ return {owner,page,drafts,leaveKey:(key,label)=>{dirty={key,label}},watchOperations,address:{
+   read:()=>state.track,go:key=>{state.track=key||'';syncAddress(true)},active:()=>panel==='audio',changed:update=>{onTrack=update}},signal:controller.signal,entry:chosen,registry,entries,source:state.source,edit:canEdit(),
    toast,record,load,btn,html,icon,options,pretty,openDialog,empty,matches,displayName,
    reload:async(id)=>{if(owner===project)await load(id||owner)}
  }
 }
+let onTrack;
 function openDialog(title, body) {
   const el = $('#modal');
   el.innerHTML = `<div class="line"><h2 id="modalTitle">${html(title)}</h2>${btn('close', 'close', '', 'Fechar')}</div><div class="dialogBody">${body}</div>`;
@@ -208,15 +364,18 @@ function openDialog(title, body) {
 function viewOf(f) {
   return f.kind === 'file' ? 'library' : f.kind;
 }
-function change(next, id = project, file) {
-  if(!id && next!=='projects'){toast('Cadastre ou restaure um projeto antes de continuar.');return}
+async function change(next, id = project, file) {
+  if (!(await leave())) return;
+  remember();
+  if(!id && next!=='projects'){toast('Escolha um projeto antes de continuar.');return}
   panel=''
   opening = false;
   more = false;
   document.body.classList.remove('focus', 'mobileInspect');
   project = id;
   page = next;
-  save('project', project);
+  if (pending && next === 'library') page = pending;
+  pending = '';
   context();
   if (file) {
     Object.assign(state, {
@@ -227,22 +386,23 @@ function change(next, id = project, file) {
       star: false,
       source: file.project ? 'own' : 'common',
       id: file.path,
+      picked: true,
       start: 0,
       aux: file.kind === 'file',
     });
     opening = true;
     hidden = false;
   }
-  render();
+  render(true);
   $('#main').focus({ preventScroll: true });
 }
-function render() {
+function render(push) {
   controller?.abort();
   controller = new AbortController();
   $('audio')?.pause();
   context();
   document.body.classList.toggle('collapsed', compact);
-  document.title = nav[page] + ' · ' + pretty(project) + ' · A Forja';
+  document.title = nav[page] + ' · ' + (project && page !== 'projects' ? displayName(project) + ' · ' : '') + 'A Forja';
   $('#side').innerHTML =
     `<button class="brand" data-do="logo" title="Identidade visual" aria-label="A Forja · Identidade visual">${mark(logo)}<b>A Forja</b></button>
  <button class="switch" data-do="switch" title="Trocar projeto" aria-label="Trocar projeto"><i class="stamp">${html(project.slice(0, 2).toUpperCase()||'+')}</i><span><small>Projeto ativo</small><strong>${html(project?displayName(project):'Escolher projeto')}</strong></span>${icon('down')}</button>
@@ -257,11 +417,12 @@ function render() {
  ${btn('help', 'info', 'Guia e atalhos')}${btn('compact', 'menu', 'Recolher barra', compact ? 'Expandir barra' : 'Recolher barra')}`;
   $('#side .active')?.setAttribute('aria-current', 'page');
   $('#bar').innerHTML =
-    `${btn('menu', 'menu', '', 'Navegação', 'mobile')}<button data-do="switch" class="crumb">${pretty(project) || 'Projeto'}</button>${icon('next')}<h1>${nav[page]}</h1>
+    `${btn('menu', 'menu', '', 'Navegação', 'mobile')}<button data-do="switch" class="crumb">${html(project ? displayName(project) : 'Escolher projeto')}</button>${icon('next')}<h1>${nav[page]}</h1>
  <label class="search">${icon('search')}<input type="search" id="search" aria-label="Buscar nesta área" value="${html(state.q)}" placeholder="Buscar em ${nav[page]}"><kbd>/</kbd></label>
- <div class="spacer"></div><span class="mode">${demo ? 'Demonstração' : studio ? mode : 'Worktree · Leitura'}</span>
+ <div class="spacer"></div><span class="mode">${demo ? 'Demonstração' : studio ? mode : 'Consulta'}</span>
  ${btn('refresh', 'reset', '', 'Atualizar catálogo')}${btn('ops', 'clock', 'Operações', 'Operações da sessão', 'ops')}`;
-  redraw();
+  redraw(push);
+  watchOperations();
 }
 function matches(str) {
   const value = fold(str);
@@ -315,7 +476,15 @@ function filtered() {
   return formats;
 }
 const perPage = 48;
-function redraw() {
+function redraw(push) {
+  dirty = null;
+  onTrack = null;
+  draw();
+  syncAddress(push);
+  const list = $('.files') || $('.scroll');
+  if (list && state.scroll) list.scrollTop = state.scroll;
+}
+function draw() {
   controller?.abort();
   controller = new AbortController();
   $('audio')?.pause();
@@ -335,8 +504,9 @@ function redraw() {
   if(studio && (page==='board'||panel)){
     $('#search').disabled=true
     $('#search').placeholder='Busca no painel aberto'
-    main.innerHTML=`<div class="toolbar">${page==='board'?'<b>Quadro da réplica</b>':btn('panel:','back','Voltar aos arquivos')} <span class="spacer"></span><small>${html(project)}</small></div><div id="mounted"></div>`+footer()
+    main.innerHTML=`<div class="toolbar">${page==='board'?'<b>Quadro do projeto</b>':btn('panel:','back','Voltar aos arquivos')} <span class="spacer"></span><small>${html(project)}</small></div><div id="mounted"></div>`+footer()
     const target=$('#mounted')
+    state.scroll=0
     const params=bindings()
     studio.mount(target,panel||'board',params).catch(error=>{
       if(!params.signal.aborted)target.innerHTML=empty('Não foi possível abrir a área',error.message,btn('retry','reset','Tentar novamente'))
@@ -414,7 +584,7 @@ function empty(title, copy, actions = '') {
   return `<div class="empty">${icon('search')}<h2>${html(title)}</h2><p>${html(copy)}</p><div>${actions}</div></div>`;
 }
 function footer() {
-  if(studio)return `<footer><i></i>Réplica · ${html(project||'Projetos')}<span class="spacer"></span>Dados isolados · Sem cobrança</footer>`
+  if(studio)return `<footer><i></i>Destino · ${html(project&&page!=='projects'?displayName(project):'escolha um projeto')}<span class="spacer"></span>${html(mode)}</footer>`
   return `<footer><i></i>${demo ? 'Exemplos fictícios' : 'Acervo local'}<span> / </span>${html(project)}<span class="spacer"></span>${page === 'board' ? 'Rascunho neste navegador' : 'Consulta'} · ${demo ? 'Sem serviços' : 'Sem escrita no acervo'}</footer>`;
 }
 function nameOf(f) {
@@ -653,12 +823,12 @@ function logoDialog() {
 }
 function pick(f) {
   state.id = f.path;
+  state.picked = true;
   opening = true;
   document.body.classList.remove('mobileInspect');
   if (page === 'library') hidden = false;
-  const offset = $('.files')?.scrollTop || 0;
+  remember();
   redraw();
-  if ($('.files')) $('.files').scrollTop = offset;
   const destination =
     innerWidth <= 760 ? $('.lib .inspect button,.stage .mobile') : $('button[aria-pressed=true]');
   destination?.focus({ preventScroll: true });
@@ -667,6 +837,7 @@ document.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-do]');
   if (!el) return;
   const [a, v, w] = el.dataset.do.split(':');
+  if (a === 'leave') return leave.done?.(v);
   if (a === 'close') return $('#modal').close();
   if (a === 'refresh') {
     if ($('#modal').open) $('#modal').close();
@@ -676,7 +847,7 @@ document.addEventListener('click', async (e) => {
   if (a === 'menu') return document.body.classList.toggle('menuOpen');
   document.body.classList.remove('menuOpen');
   if(studio){
-    if(a==='panel'){panel=v;return render()}
+    if(a==='panel'){if(!(await leave()))return;remember();panel=v;return render(true)}
     if(a==='retry')return render()
     if(a==='lab'||a==='estimate'){
       try{await studio.action(a==='estimate'?'image':v,w,bindings())}catch(error){toast(error.message)}
@@ -693,7 +864,7 @@ document.addEventListener('click', async (e) => {
     );
   if (a === 'switchTo' || a === 'project' || a === 'area') {
     $('#modal').close();
-    return change(a === 'area' ? w : a === 'project' ? 'library' : page, v);
+    return change(a === 'area' ? w : a === 'project' || page === 'projects' ? 'library' : page, v);
   }
   if (a === 'compact') {
     compact = !compact;
@@ -711,14 +882,14 @@ document.addEventListener('click', async (e) => {
   if (a === 'help')
     return openDialog(
       'Guia e atalhos',
-      `<p>Use / para buscar, Tab para navegar, Enter para abrir e Esc para sair. Clique no símbolo para experimentar outras marcas.</p><p>${demo ? 'Exemplos fictícios, sem áudio ou modelos reais.' : studio ? 'Réplica isolada. Projetos, arquivos, comandos e quadros só mudam nesta réplica.' : 'O acervo deste worktree permite consulta e download. Favoritos e cards ficam neste navegador.'} Não há chamadas pagas.</p>${location.protocol !== 'file:' ? `<a class="btn" href="${demo ? '/' : '/?demo'}">${demo ? 'Voltar ao servidor' : 'Abrir demonstração'}</a>` : ''}`,
+      `<p>Use / para buscar, Tab para navegar, Enter para abrir e Esc para sair. Clique no símbolo para experimentar outras marcas.</p><p>${demo ? 'Exemplos fictícios, sem áudio ou modelos reais.' : studio ? 'Projetos, arquivos, comandos e quadros mudam na biblioteca desta pasta.' : 'Esta entrada permite consulta e download. Favoritos e cards ficam neste navegador.'}${studio ? ' Gerar imagem é pago e sempre pede confirmação.' : ' Não há chamadas pagas.'}</p>${location.protocol !== 'file:' ? `<a class="btn" href="${demo ? location.pathname : '?demo'}">${demo ? 'Voltar ao servidor' : 'Abrir demonstração'}</a>` : ''}`,
     );
   if (a === 'ops')
     return openDialog(
       'Operações da sessão',
-      op
+      (running.length ? `<h3>Comandos</h3>${running.map((o) => `<div class="log" data-state="${o.state}"><small>${new Date(o.started).toLocaleTimeString('pt-BR')} · ${{ running: 'Em andamento', done: 'Concluído', failed: 'Falhou' }[o.state]}</small>${html(operationName(o))}${o.state === 'failed' && o.message ? `<pre>${html(o.message)}</pre>` : ''}</div>`).join('')}<h3>Nesta janela</h3>` : '') + op
         .map((o) => `<div class="log"><small>${o.time} · ${pretty(o.owner)}</small>${html(o.text)}</div>`)
-        .join('') + btn('error', 'info', 'Simular erro de leitura'),
+        .join('') + (studio ? '' : btn('error', 'info', 'Simular erro de leitura')),
     );
   if (a === 'error') {
     $('#modal').close();
@@ -872,6 +1043,28 @@ document.addEventListener('keydown', (e) => {
     change(viewOf(chosen), project, chosen);
   }
 });
+window.addEventListener('popstate', async () => {
+  const wanted = location.hash,
+    from = address;
+  if (wanted === from) return;
+  if (busy) return;
+  // Só mudou a música aberta: o painel de áudio troca sem recarregar.
+  const strip = (h) => h?.replace(/&?musica=[^&]*/, '');
+  if (onTrack && strip(wanted) === strip(from)) {
+    state.track = new URLSearchParams(wanted.split('?')[1]).get('musica') || '';
+    address = wanted;
+    return onTrack();
+  }
+  if (!(await leave())) return history.pushState(null, '', from);
+  if ($('#modal').open) $('#modal').close();
+  remember();
+  document.body.classList.remove('focus', 'mobileInspect', 'menuOpen');
+  opening = false;
+  address = wanted;
+  if (!openAddress(wanted)) page = project ? page : 'projects';
+  render();
+});
+$('#modal').addEventListener('close', () => leave.done?.('stay'));
 window.addEventListener('storage', (e) => {
   if (page === 'board' && e.key === storage + 'board.' + project && !$('#modal').open) redraw();
 });

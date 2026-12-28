@@ -1143,3 +1143,7 @@ body.menuOpen #side button[data-do='compact'] {
     padding: 6px 10px;
   }
 }
+
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.draftNote{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.log pre{white-space:pre-wrap;color:#ff9393;font-size:12px;margin:4px 0 0}

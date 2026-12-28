@@ -9,6 +9,10 @@
 | UI-03 | Mesmo comando de UI-02 | Operações de motores, áudio e imagem simulada com falhas e troca de escopo. Nenhuma chamada a provedor. |
 | UI-04 | Mesmo comando de UI-02 | Hierarquia, conflito e persistência no quadro exclusivamente da réplica. |
 | UI-05 | Mesmo comando de UI-02 | Navegação por teclado e leitura sem transbordamento nas larguras de desktop, notebook e celular. |
+| UI-06 | `node --test hub/estudio/replica.test.mjs` | Identidade própria, todo botão com nome e nenhum texto do acervo ou da fase de testes. |
+| UI-07 | Mesmo comando de UI-06 | Endereço, voltar e avançar, duas janelas, links antigos, rascunho e comando em segundo plano. |
+
+Desde 28/12/2026, UI-02 a UI-07 usam o painel de verdade (`hub/server.mjs`) em sessão isolada, no lugar das respostas em memória previstas antes. Assim o teste cobre também o servidor.
 
 ## Execuções
 
@@ -21,6 +25,16 @@ Registro aberto antes do primeiro teste. As entradas a seguir preservam falhas e
 ### UI-01 · execução 2 · passou
 
 `node hub/runtime/suite.mjs estudio` em 28/12/2026. O servidor do estúdio passou a respeitar `ASSET_LIBRARY_ROOT`, e `hub/estudio/acervo.mjs` gera 65 arquivos sintéticos com os casos que o teste usa: os projetos `medieval-runner` e `penumbra`, mais de uma página na Biblioteca, imagem de IA, áudio, modelo com o clipe `Idle` e itens comuns. Nenhuma verificação saiu. Entrou uma: a listagem tem exatamente os arquivos gerados. Obtido: sete áreas, seis larguras e modo offline em 4 s. UI-02 a UI-05 continuam sem teste.
+
+### UI-01 · execução 3 · passou
+
+28/12/2026. O piloto em leitura agora abre em Projetos quando não há endereço nem visita anterior. O teste acompanha essa regra.
+
+### UI-06 e UI-07 · passaram na quarta execução
+
+`node --test --test-concurrency=1 hub/estudio/replica.test.mjs` em 28/12/2026. O front novo abre em `/estudio/` no painel, ao lado do atual.
+
+Falhas corrigidas antes de passar: projeto sem cadastro mostrava o ID no lugar do nome, e o rascunho de projeto novo ficava preso ao projeto aberto na hora, sem voltar depois de recarregar.
 
 ## Retomada
 
