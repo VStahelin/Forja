@@ -8,7 +8,7 @@ import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { portas } from './ambiente.mjs';
 import { rotaDeProjetos } from './projetos/http.mjs';
-import { registro } from './projetos/servico.mjs';
+import { liberar, registro } from './projetos/servico.mjs';
 import { createEngines } from './engines.mjs';
 import { createOperations } from './operacoes.mjs';
 import { rotaDoCatalogo } from './catalogo/http.mjs';
@@ -16,7 +16,7 @@ import { createCatalog } from './catalogo/store.mjs';
 import { execute as kanban } from './kanban.mjs';
 import { audioState } from './audio.mjs';
 import { estadoDoPainel, gerarNoPainel, liberarOperacao, listarImagens } from './imagem.mjs';
-import { getCategories, httpError, importFile, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
+import { getCategories, httpError, importFile, importPath, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
 import { forge3d, idPattern, launch, library, projects, raizUnica } from './workspace.mjs';
 
 const ui = fileURLToPath(new URL('./ui/', import.meta.url)), estudio = fileURLToPath(new URL('./estudio/', import.meta.url));
@@ -41,6 +41,7 @@ const files = {
   '/vendor/three.min.js': [join(forge3d, 'Tools/viewer/vendor/three.min.js'), 'text/javascript'],
   '/vendor/GLTFLoader.js': [join(forge3d, 'Tools/viewer/vendor/GLTFLoader.js'), 'text/javascript'],
   '/vendor/OrbitControls.js': [join(forge3d, 'Tools/viewer/vendor/OrbitControls.js'), 'text/javascript'],
+  '/vendor/scene_setup.js': [join(forge3d, 'Tools/viewer/js/scene_setup.js'), 'text/javascript'],
   '/vendor/bbmodel_parser.js': [join(forge3d, 'Tools/viewer/js/bbmodel_parser.js'), 'text/javascript'],
   '/vendor/animation_player.js': [join(forge3d, 'Tools/viewer/js/animation_player.js'), 'text/javascript'],
   '/vendor/asset_loader.js': [join(forge3d, 'Tools/viewer/js/asset_loader.js'), 'text/javascript'],
@@ -118,7 +119,7 @@ const server = createServer(async (request, response) => {
       return json(response, { version: [started, ...stamps].join(':') });
     }
     if (method === 'GET' && url.pathname === '/api/library') {
-      const [categories, entries] = await Promise.all([getCategories(), listLibrary()]);
+      const [categories, entries] = await Promise.all([getCategories(), listLibrary({ support: url.searchParams.get('apoio') === '1' })]);
       return json(response, { categories, entries });
     }
     if (method === 'GET' && url.pathname === '/api/metadata') return json(response, await readMetadata(url.searchParams.get('path')));
@@ -153,13 +154,15 @@ const server = createServer(async (request, response) => {
     }
     if (method === 'PUT' && url.pathname === '/api/import') {
       raizUnica();
-      const path = url.searchParams.get('path');
-      return json(response, await announced({ to: path }, () => importFile(path, request)), 201);
+      const path = url.searchParams.get('path'), project = url.searchParams.get('project');
+      if (project !== null) await liberar(project);
+      return json(response, await announced({ to: importPath(path, project) }, () => importFile(path, request, project)), 201);
     }
     if (method === 'POST' && url.pathname === '/api/move') {
       raizUnica();
-      const { from, to } = await body(request);
-      return json(response, await announced({ from, to }, () => moveImport(from, to)));
+      const { from, to, project } = await body(request);
+      if (project !== undefined) await liberar(project);
+      return json(response, await announced({ from: importPath(from, project), to: importPath(to, project) }, () => moveImport(from, to, project)));
     }
     if (['GET', 'HEAD'].includes(method) && url.pathname.startsWith('/media/')) {
       if (request.headers.origin === engines.atual('3d')) {

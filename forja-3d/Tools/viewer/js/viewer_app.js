@@ -91,7 +91,7 @@ async function installLoaded(loaded, modelData, textureData, ticket) {
     parser = loaded.parser; currentModelData = modelData; currentTextureInput = textureData;
     animationPlayer = loaded.clips;
     sceneSetup.modelGroup.add(loaded.object); currentBbox = loaded.bbox;
-    sceneSetup.renderer.outputEncoding = loaded.kind === 'glb' ? THREE.sRGBEncoding : THREE.LinearEncoding;
+    ForgeRender.setOutput(sceneSetup.renderer, loaded.kind);
     mountedKey = currentMountKey();
     const rigIdentity = JSON.stringify([viewerWorkspace || location.pathname, mountedKey, params.get('model')]);
     rigEditor.setTarget(loaded, rigIdentity, textureData);

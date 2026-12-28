@@ -29,7 +29,7 @@ async function openGltf(THREE, url, signal) {
 
 function loadDependencies() {
   dependencies ??= loadScript('/vendor/three.min.js')
-    .then(() => Promise.all([loadScript('/vendor/OrbitControls.js'), loadScript('/vendor/GLTFLoader.js')]));
+    .then(() => Promise.all([loadScript('/vendor/OrbitControls.js'), loadScript('/vendor/GLTFLoader.js'), loadScript('/vendor/scene_setup.js')]));
   return dependencies;
 }
 
@@ -73,12 +73,8 @@ function discard(model) {
   });
 }
 
-function lightScene(THREE, scene) {
-  scene.add(new THREE.HemisphereLight(0xe6f0ff, 0x6e6e73, 1.5));
-  const key = new THREE.DirectionalLight(0xffefd8, 1.7);
-  key.position.set(3, 7, 5);
-  scene.add(key);
-}
+// Mesma luz e mesma saída de cor do visualizador 3D.
+const kindOf = url => new URL(url, location.origin).pathname.toLowerCase().endsWith('.bbmodel') ? 'bbmodel' : 'glb';
 
 export async function showModel(container, url, signal, { external = false, onTick, onFinish } = {}) {
   await loadDependencies();
@@ -91,7 +87,8 @@ export async function showModel(container, url, signal, { external = false, onTi
   const camera = new THREE.PerspectiveCamera(43, 1, 0.01, 1000);
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
-  lightScene(THREE, scene);
+  window.ForgeRender.addLights(scene);
+  window.ForgeRender.setOutput(renderer, kindOf(url));
   const status = container.querySelector('.model-message');
   let mixer, active, frame, action, legacy;
   const resize = new ResizeObserver(() => {
@@ -108,6 +105,7 @@ export async function showModel(container, url, signal, { external = false, onTi
     legacy?.dispose();
     if (active && !legacy) discard(active);
     renderer.dispose();
+    renderer.forceContextLoss();
   }, { once: true });
   const gltf = await openModel(THREE, url, signal, () => {
     if (legacy?.clips.clip) onTick?.(legacy.clips.time, legacy.clips.length, legacy.clips.playing);
@@ -229,16 +227,17 @@ export function modelThumbnail(url, signal) {
       const center = bounds.getCenter(new THREE.Vector3());
       model.position.sub(center);
       const scene = new THREE.Scene();
-      lightScene(THREE, scene);
+      window.ForgeRender.addLights(scene);
       scene.add(model);
       const camera = new THREE.PerspectiveCamera(36, 4 / 3, size / 1000, size * 25);
-      camera.position.set(size * 0.82, size * 0.47, size * 1.03);
+      camera.position.set(size * 0.98, size * 0.56, size * 1.23);
       camera.lookAt(0, 0, 0);
       if (!thumbRenderer) {
         thumbRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
         thumbRenderer.setSize(192, 144);
         thumbRenderer.setClearAlpha(0);
       }
+      window.ForgeRender.setOutput(thumbRenderer, kindOf(url));
       thumbRenderer.render(scene, camera);
       const image = thumbRenderer.domElement.toDataURL('image/png');
       if (thumbnailCache.size >= 120) thumbnailCache.delete(thumbnailCache.keys().next().value);

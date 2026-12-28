@@ -11,6 +11,7 @@
 | UI-05 | Mesmo comando de UI-02 | Navegação por teclado e leitura sem transbordamento nas larguras de desktop, notebook e celular. |
 | UI-06 | `node --test hub/estudio/replica.test.mjs` | Identidade própria, todo botão com nome e nenhum texto do acervo ou da fase de testes. |
 | UI-07 | Mesmo comando de UI-06 | Endereço, voltar e avançar, duas janelas, links antigos, rascunho e comando em segundo plano. |
+| UI-08 | `node --test hub/estudio/brilho.test.mjs` | Cor de BBModel e GLB, claro, médio e escuro, na miniatura e na prévia, dentro da faixa da textura e sem estourar. |
 
 Desde 28/12/2026, UI-02 a UI-07 usam o painel de verdade (`hub/server.mjs`) em sessão isolada, no lugar das respostas em memória previstas antes. Assim o teste cobre também o servidor.
 
@@ -35,6 +36,26 @@ Registro aberto antes do primeiro teste. As entradas a seguir preservam falhas e
 `node --test --test-concurrency=1 hub/estudio/replica.test.mjs` em 28/12/2026. O front novo abre em `/estudio/` no painel, ao lado do atual.
 
 Falhas corrigidas antes de passar: projeto sem cadastro mostrava o ID no lugar do nome, e o rascunho de projeto novo ficava preso ao projeto aberto na hora, sem voltar depois de recarregar.
+
+### UI-02 · Biblioteca · passou
+
+28/12/2026. As 109 amostras do E0 foram recriadas com os mesmos caminhos e conteúdo sintético. 105 são achadas pela busca com auxiliares ligados. As outras quatro são três travas e um `.editorconfig`, que o critério 5 da [equivalência](../equivalencia.md) deixa de fora. O teste também cobre filtro por pasta, categoria e formato, prévia de TGA, fumaça em sequência, máscara, dependências, importação privada sem sobrescrever, mover, baixar e recusa de caminho fora do projeto.
+
+Falhas e correções:
+
+- 42 amostras não apareciam, porque a leitura antiga só lista `assets/`. Receitas, perfis, referências, renders e bibliotecas de código entram agora com `GET /api/library?apoio=1`, só para leitura e só em auxiliares. A resposta sem o parâmetro não inclui esses arquivos.
+- A importação falhou porque o `project.json` da amostra não era JSON. Erro do teste, corrigido nele.
+- CAT-07 esperava o importado do projeto só no índice novo. Ele agora aparece também na Biblioteca, e o teste acompanha.
+
+### UI-08 · brilho dos modelos · passou
+
+28/12/2026. Vitor viu modelos com o branco lavado. Causa: `hub/ui/model.js` tinha luz própria, com hemisfério 1,5 e direcional 1,7. O visualizador usa ambiente 0,7, principal 0,6 e preenchimento 0,3. Além disso, a saída de cor nunca mudava para sRGB no GLB, então o GLB ficava escuro e saturado enquanto o BBModel estourava. Os materiais já eram os mesmos.
+
+Correção: a luz e a saída de cor ficam em `ForgeRender`, no `scene_setup.js` do visualizador, e miniatura, prévia e bancada usam essas funções. As miniaturas do catálogo do visualizador tinham uma luz um pouco mais forte (0,8 e 0,75) e passaram a usar a mesma. A miniatura também ganhou margem, porque cortava a base do modelo.
+
+O teste reprova o código anterior, com 100% da face clara estourada, e passa no novo. Captura com cinco modelos do Vitor, copiados só para a pasta temporária:
+
+![Antes, depois e visualizador atual](brilho-comparacao.png)
 
 ## Retomada
 

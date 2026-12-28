@@ -79,10 +79,7 @@ class AssetThumbnails {
             this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
             this.renderer.setSize(256, 256, false);
             this.scene = new THREE.Scene();
-            this.scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-            const keyLight = new THREE.DirectionalLight(0xffffff, 0.75);
-            keyLight.position.set(3, 5, 4);
-            this.scene.add(keyLight);
+            ForgeRender.addLights(this.scene);
             this.camera = new THREE.OrthographicCamera();
         }
 
@@ -106,7 +103,7 @@ class AssetThumbnails {
 
         this.scene.add(loaded.object);
         try {
-            this.renderer.outputEncoding = loaded.kind === 'glb' ? THREE.sRGBEncoding : THREE.LinearEncoding;
+            ForgeRender.setOutput(this.renderer, loaded.kind);
             this.renderer.render(this.scene, camera);
             return this.renderer.domElement.toDataURL('image/png');
         } finally {

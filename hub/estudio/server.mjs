@@ -24,13 +24,14 @@ for (const name of [
   'bbmodel_parser.js',
   'animation_player.js',
   'asset_loader.js',
+  'scene_setup.js',
 ]) {
   files.set(
     '/vendor/' + name,
     join(
       root,
       'forja-3d/Tools/viewer',
-      name.endsWith('_parser.js') || name.endsWith('_loader.js') || name.endsWith('_player.js')
+      name.endsWith('_setup.js') || name.endsWith('_parser.js') || name.endsWith('_loader.js') || name.endsWith('_player.js')
         ? 'js'
         : 'vendor',
       name,
