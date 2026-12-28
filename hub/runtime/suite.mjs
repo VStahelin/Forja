@@ -4,7 +4,7 @@ import {once} from 'node:events'
 import {join} from 'node:path'
 import {readFile} from 'node:fs/promises'
 // O front inteiro numa vez, ou em três partes que podem rodar ao mesmo tempo.
-const telas=[['brilho','rolagem','ordem','replica'],['bancadas','dois','tres','musica'],['tipos','midia','quadro','paridade']]
+const telas=[['brilho','rolagem','ordem','replica'],['bancadas','dois','tres','rig','musica'],['tipos','midia','quadro','paridade']]
 const front=partes=>['--test','--test-concurrency=1',...partes.flat().map(n=>'hub/estudio/'+n+'.test.mjs')]
 const suites={
  front:front(telas),'front-1':front([telas[0]]),'front-2':front([telas[1]]),'front-3':front([telas[2]]),
