@@ -10,6 +10,7 @@ export async function mount(target, { api, post, esc, svg, announce, signal, pro
   let chosen = '';
   let references = []; // { nome, mime, data, url }
   let busy = info.gerando;
+  let operation = null; // Mesmo pedido, mesmo ID: repetir depois de uma falha de conexão não cobra de novo.
 
   target.innerHTML = `
     <div class="page-head"><div><h1>Imagens <span class="im-paid">Pago por uso</span></h1><p class="sub">Descreva a imagem, escolha o projeto e gere. O arquivo já fica salvo nele.</p></div></div>
@@ -119,26 +120,41 @@ export async function mount(target, { api, post, esc, svg, announce, signal, pro
     busy = true;
     drawForm(); drawResults();
     const destination = project;
-    let failure = '';
+    const request = { jogo: destination, prompt: field.prompt.value, nome: field.name.value, tamanho: field.size.value,
+      proporcao: field.ratio.value, transparente: field.transparent.checked, imagens: references.map(({ nome, mime, data }) => ({ nome, mime, data })) };
+    const key = JSON.stringify(request);
+    if (operation?.key !== key) operation = { key, id: crypto.randomUUID() };
+    let failure = null;
     try {
-      const done = await post('/api/images', { jogo: destination, prompt: field.prompt.value, nome: field.name.value, tamanho: field.size.value,
-        proporcao: field.ratio.value, transparente: field.transparent.checked, imagens: references.map(({ nome, mime, data }) => ({ nome, mime, data })) });
+      const done = await post('/api/images', { ...request, operationId: operation.id, maximo_usd: Number(estimate(info.extras.raciocinioMaximo).toFixed(4)) });
+      operation = null;
       announce(`${done.nome} salva em ${destination}.${done.custo_usd == null ? '' : ` Custou cerca de ${money(done.custo_usd)}.`}`);
       saved();
       busy = false;
       if (project === destination && !signal.aborted) await load(done.nome);
-    } catch (error) { failure = error.message; }
+    } catch (error) {
+      failure = error;
+      // Só um pedido encerrado de verdade ganha ID novo na próxima tentativa.
+      if (error.status && !['UNCERTAIN', 'BUSY'].includes(error.code)) operation = null;
+    }
     busy = false;
     if (signal.aborted) return;
     drawForm(); drawResults();
-    if (failure) stage.innerHTML = `<p class="im-warning" role="alert">${esc(failure)}</p>`;
+    if (failure) stage.innerHTML = `<p class="im-warning" role="alert">${esc(failure.message)}</p>${failure.code === 'UNCERTAIN' ? `<button type="button" class="btn" data-release="${esc(failure.operationId)}">Já conferi a conta, liberar</button>` : ''}`;
   });
 
   target.addEventListener('click', async event => {
     const button = event.target.closest('button');
     if (!button) return;
     const image = images.find(item => item.nome === chosen);
-    if (button.dataset.image) { chosen = button.dataset.image; drawResults(); }
+    if (button.dataset.release) {
+      try {
+        await post('/api/images/release', { operationId: button.dataset.release });
+        operation = null;
+        announce('Pedido liberado. Gerar de novo cobra outra imagem.');
+        drawResults();
+      } catch (error) { announce(error.message); }
+    } else if (button.dataset.image) { chosen = button.dataset.image; drawResults(); }
     else if (button.dataset.drop) { references.splice(Number(button.dataset.drop), 1); drawForm(); }
     else if ('use' in button.dataset) {
       try { await addReferences([{ blob: await (await fetch(image.url)).blob(), nome: `${image.nome.split('/').at(-1)}.png` }]); }

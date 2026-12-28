@@ -34,3 +34,19 @@ EXE-01, execução 1, falhou: o teste esperava que o terminal trocasse um GLB pr
 Correções no código: o áudio apagava os OGG antes de gravar os novos, e o 2D gravava direto no destino. Os dois agora gravam ao lado e trocam no fim. Reteste de `audio`, `gerador-2d` e `hub`: passaram.
 
 Limite: matar só o terminal à força pode deixar o gerador em Python terminar sozinho. Como a troca é por arquivo inteiro, nada fica pela metade.
+
+## IMG · imagens pagas (4.3)
+
+`node --test hub/imagem-operacoes.test.mjs`, com um Google falso em `127.0.0.1` e chave fictícia. Nenhuma chamada real.
+
+| Teste | Esperado | Obtido em 28/12/2026 |
+| --- | --- | --- |
+| IMG-01 | Clique duplo no painel e o mesmo ID pelo MCP fazem um envio só. Valor acima do confirmado, referência inválida e projeto arquivado param antes do envio | Passou |
+| IMG-02 | Sem resposta, queda da conexão, erro 500 e desvio de endereço ficam pendentes. Nada é reenviado, por nenhuma entrada, até alguém liberar | Passou na segunda execução |
+| IMG-03 | Recusa 429 e resposta sem imagem encerram o pedido. Painel derrubado com o pedido no ar deixa a pendência visível para o próximo. Chave e prompt não ficam no diário | Passou na segunda execução |
+
+A execução 1 falhou por dois erros do teste, sem mudança no código: um ID com menos de 8 caracteres e a porta 1, que o `fetch` do Node recusa antes de conectar. O teste passou a usar um ID válido e uma porta livre fechada.
+
+Reteste de `imagem`, `imagem-ui` e `quadro`: passaram.
+
+Limite: pedidos sem `operationId`, como os do terminal, ganham um ID novo a cada comando. Dois comandos iguais são dois pedidos, exceto quando o anterior ficou sem resposta.

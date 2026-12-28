@@ -91,6 +91,7 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 3.4 HTTP | **Concluída** | [CAT-07](testes/catalogo.md): paginação estável, arquivos, donos e auxiliares conferidos com a leitura antiga, que segue ativa. |
 | 4.1 Supervisão | **Concluída** | [MOT-01 a 04](testes/motores.md): abre sem Python ou Vite, e fechar ou derrubar o painel não deixa filhos nem afeta outro. |
 | 4.2 Motores | **Concluída** | [EXE-01 a 04](testes/motores.md): mesmos formatos e lugares, e uso simultâneo sem sobrescrever. |
+| 4.3 Imagens | **Concluída** | [IMG-01 a 03](testes/motores.md): um envio por operação, sem reenvio incerto e sem cobrança real. |
 | Demais | Pendentes | Sem execução nesta campanha, além do piloto do front. |
 
 Os épicos E0 a E3 estão fechados. Nenhum dado real foi migrado.

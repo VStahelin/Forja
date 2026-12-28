@@ -14,7 +14,7 @@ import { rotaDoCatalogo } from './catalogo/http.mjs';
 import { createCatalog } from './catalogo/store.mjs';
 import { execute as kanban } from './kanban.mjs';
 import { audioState } from './audio.mjs';
-import { estadoDoPainel, gerarNoPainel, listarImagens } from './imagem.mjs';
+import { estadoDoPainel, gerarNoPainel, liberarOperacao, listarImagens } from './imagem.mjs';
 import { getCategories, httpError, importFile, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
 import { forge3d, idPattern, launch, library, projects, raizUnica } from './workspace.mjs';
 
@@ -130,6 +130,7 @@ const server = createServer(async (request, response) => {
       return json(response, { ...estadoDoPainel(), gerando: running.has('image'), imagens: project ? listarImagens(project) : [] });
     }
     if (method === 'POST' && url.pathname === '/api/images') return json(response, await generateImage(await body(request, 60 * 1024 * 1024)), 201);
+    if (method === 'POST' && url.pathname === '/api/images/release') return json(response, liberarOperacao((await body(request)).operationId));
     if (method === 'POST' && url.pathname === '/api/job') return json(response, await job(await body(request)));
     if (method === 'PUT' && url.pathname === '/api/import') {
       raizUnica();
@@ -160,7 +161,7 @@ const server = createServer(async (request, response) => {
     }
     throw httpError(404, 'Página não encontrada.');
   } catch (error) {
-    if (!response.headersSent && !response.destroyed) json(response, { error: error.message, ...(error.code && { code: error.code }) }, error.status || 500);
+    if (!response.headersSent && !response.destroyed) json(response, { error: error.message, ...(error.code && { code: error.code }), ...(error.operationId && { operationId: error.operationId }) }, error.status || 500);
     else response.destroy();
   }
 });
