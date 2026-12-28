@@ -3,7 +3,7 @@ const $=selector=>document.querySelector(selector)
 const request=async(path,options={})=>{
  const result=await fetch(path,options)
  const body=await result.json()
- if(!result.ok)throw Error(body.error?.message||body.error||body.message||'O servidor não respondeu.')
+ if(!result.ok)throw Object.assign(Error(body.error?.message||body.error||body.message||'O servidor não respondeu.'),{status:result.status,code:body.code??body.error?.code,operationId:body.operationId})
  return body
 }
 const write=(path,body,method='POST')=>request(path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -35,6 +35,7 @@ export function toolbar({page,edit,entry,btn}){
    btn('panel:fx','spark','FX')+btn('panel:animation','play','Rigs e animações')
  }
  if(engines[page])actions=btn('lab:job','gear','Comandos')+(page==='music'?btn('panel:audio','music','Mesa e partituras'):btn('panel:viewer','expand','Visualizador completo'))
+ if(page==='image')actions=btn('panel:imagens','spark','Gerar imagem')
  if(!actions)return ''
  return `<div class="toolbar labrow">${actions}</div>`
 }
@@ -178,24 +179,10 @@ function moveDialog(ctx){
   return {refresh:true,message:'Caminho atualizado'}
  }).elements.folder?.addEventListener('change',e=>{const to=e.target.form.elements.to;to.value=e.target.checked?folder:path})
 }
-function imageDialog(ctx){
- const owner=ctx.owner
- const form=dialog(ctx,'Simulação local · '+owner,`<label>Descrição<textarea name="prompt" maxlength="4000" required></textarea></label><label>Nome<input name="nome" value="simulacao" required></label>
- <label>Tamanho<select name="tamanho"><option>1K</option><option>2K</option><option>4K</option><option>8K</option></select></label>
- <p>1 imagem simulada · custo real US$ 0,00. Nenhum pedido externo será feito.</p><output></output>`,'Simular uma imagem',async data=>{
-   const result=await write('/api/images',{...data,jogo:owner,operationId:operationId()})
-   if(result.simulated!==true||result.paid!==false)throw Error('A réplica não confirmou a simulação.')
-   const detail=Array.isArray(result.estimated)?' · estimativa de produção US$ '+result.estimated.join(' a '):''
-   ctx.record('Pedido simulado · US$ 0,00',owner)
-   form.querySelector('output').textContent='Simulação concluída sem cobrança'+detail
-   form.querySelector('[role=alert]').textContent=''
- })
- form.oninput=()=>form.querySelector('output').textContent=''
-}
 export function action(key,id,ctx){
  if(key==='project')return projectDialog(ctx,id)
  if(!ctx.edit)throw Error('Escolha um projeto ativo.')
- return ({import:importDialog,move:moveDialog,job:jobDialog,image:imageDialog})[key]?.(ctx)
+ return ({import:importDialog,move:moveDialog,job:jobDialog})[key]?.(ctx)
 }
 
 const embeddedStyles=`
@@ -216,6 +203,8 @@ const embeddedStyles=`
 .af-page .af-explorer{width:205px;height:calc(100dvh - 130px)}
 .af-page .af-bar{bottom:22px;left:var(--studio-side);margin:0}
 .page.af-page h1{font-size:17px}
+.im-page>.page-head,.im-page .im-form>label:first-child{display:none}
+.im-page .im-title{font-size:14px}
 @media(max-width:760px){.kb .kb-side{display:flex}.af-page .af-explorer{width:100%;height:auto}}
 `
 let markdown
@@ -228,9 +217,10 @@ function loadMarkdown(){
    document.head.append(script)
  })
 }
-function legacyRoot(target,board){
+function legacyRoot(target,key){
+ const board=key==='board'
  const shadow=target.attachShadow({mode:'open'})
- shadow.innerHTML=`<link rel="stylesheet" href="/legacy/styles.css">${board?'<link rel="stylesheet" href="/legacy/kanban.css">':''}<style>${embeddedStyles}</style><div class="${board?'kb':'page'}"></div>`
+ shadow.innerHTML=`<link rel="stylesheet" href="/legacy/styles.css">${board?'<link rel="stylesheet" href="/legacy/kanban.css">':key==='imagens'?'<link rel="stylesheet" href="/legacy/images.css">':''}<style>${embeddedStyles}</style><div class="${board?'kb':key==='imagens'?'page im-page':'page'}"></div>`
  return shadow.querySelector('div')
 }
 // Quadros numerados de fumaça formam uma sequência.
@@ -246,7 +236,7 @@ export async function mount(target,key,ctx){
  const {signal,owner}=ctx
  if(!ctx.edit)throw Error('Escolha um projeto ativo.')
  if(key==='viewer')return mountViewer(target,ctx)
- const root=legacyRoot(target,key==='board')
+ const root=legacyRoot(target,key)
  root.textContent='Carregando…'
  const svg=k=>ctx.icon(({sound:'music',grid:'library',previous:'back',refresh:'reset',repeat:'reset',comment:'file',folder:'projects'})[k]||k).replace('class="ico"','class="icon"')
  const scoped=ctx.entries.filter(e=>e.project===owner?ctx.source!=='common':!e.project&&ctx.source!=='own')
@@ -265,6 +255,18 @@ export async function mount(target,key,ctx){
   await mount(root,{post,svg,esc:ctx.html,announce:ctx.toast,signal})
   return
  }
+ if(key==='imagens'){
+  const {mount}=await import('/legacy/images.js')
+  if(signal.aborted)return
+  const post=(path,input)=>{
+   signal.throwIfAborted()
+   if(path==='/api/images'&&input.jogo!==owner)throw Error('Pedido fora deste projeto.')
+   return write(path,input)
+  }
+  await mount(root,{api:request,post,esc:ctx.html,svg,announce:ctx.toast,signal,projects:[owner],owner,confirm:true,saved:ctx.saved,
+   draft:{read:()=>ctx.drafts.read('imagem.'+owner),write:value=>ctx.drafts.write('imagem.'+owner,value)}})
+  return
+ }
  if(key==='audio'){
   const {audioForge}=await import('/legacy/audio.js')
   if(signal.aborted)return
@@ -275,7 +277,7 @@ export async function mount(target,key,ctx){
   const post=async(path,input)=>{
    signal.throwIfAborted()
    if(path!=='/api/job'||input.project!==owner||input.engine!=='audio'||input.action!=='tocar')throw Error('Comando incompatível com o projeto.')
-   return write(path,input)
+   return write(path,input).finally(ctx.saved)
   }
   await audioForge(root,{api,post,entries:scoped,esc:ctx.html,svg,announce:ctx.toast,route:ctx.address},signal)
   return

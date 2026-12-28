@@ -30,3 +30,6 @@
 .im-stage .im-warning { margin: 14px; }
 .im-title { margin: 22px 0 11px; }
 @media (max-width: 760px) { .im-layout { grid-template-columns: minmax(0, 1fr); } }
+.im-confirm { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding: 12px; border: 1px solid #a8863a; border-radius: 7px; background: #2a2314; }
+.im-confirm[hidden], .im-form [type=submit][hidden] { display: none; }
+.im-confirm p { grid-column: 1 / -1; }

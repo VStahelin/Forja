@@ -2,10 +2,11 @@
 const ratios = { '1:1': 'Quadrada', '16:9': 'Paisagem', '9:16': 'Retrato', '21:9': 'Panorâmica' };
 const money = value => `US$ ${value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 3 })}`;
 
-export async function mount(target, { api, post, esc, svg, announce, signal, projects, saved }) {
+// O front novo passa `owner` (projeto fixo), `draft` (rascunho por projeto) e `confirm` (segundo clique antes de cobrar).
+export async function mount(target, { api, post, esc, svg, announce, signal, projects, saved, owner, draft, confirm }) {
   const info = await api('/api/images', { signal });
   const remembered = localStorage.getItem('forge-image-project');
-  let project = projects.includes(remembered) ? remembered : '';
+  let project = owner ?? (projects.includes(remembered) ? remembered : '');
   let images = [];
   let chosen = '';
   let references = []; // { nome, mime, data, url }
@@ -31,6 +32,7 @@ export async function mount(target, { api, post, esc, svg, announce, signal, pro
         <label>Imagens de referência <input type="file" name="files" accept="image/png,image/jpeg,image/webp" multiple></label>
         <ul class="im-refs" aria-label="Referências escolhidas"></ul>
         <div class="im-cost" role="status"></div>
+        <div class="im-confirm" role="alertdialog" aria-label="Confirmar cobrança" hidden></div>
         <button class="btn primary" type="submit"></button>
       </form>
       <div class="im-results">
@@ -42,10 +44,22 @@ export async function mount(target, { api, post, esc, svg, announce, signal, pro
   const form = target.querySelector('form');
   const field = form.elements;
   const stage = target.querySelector('.im-stage');
+  const question = form.querySelector('.im-confirm');
+  const written = ['prompt', 'name', 'ratio', 'size', 'transparent'];
+  // O ID do pedido fica no rascunho: sair e voltar não transforma uma repetição em outra cobrança.
+  const keep = () => draft?.write({ ...Object.fromEntries(written.map(name => [name, field[name].type === 'checkbox' ? field[name].checked : field[name].value])), operation });
+  const kept = draft?.read();
+  if (kept) {
+    for (const name of written) if (name in kept) { if (field[name].type === 'checkbox') field[name].checked = kept[name]; else field[name].value = kept[name]; }
+    operation = kept.operation ?? null;
+  }
+  function unask() { question.hidden = true; form.querySelector('[type=submit]').hidden = false; }
+  form.addEventListener('input', () => { unask(); keep(); });
 
   const estimate = reasoning => info.precos[field.size.value] + reasoning + references.length * info.extras.referencia;
 
   function drawForm() {
+    unask();
     const submit = form.querySelector('[type=submit]');
     submit.disabled = busy || !info.pronta;
     submit.innerHTML = busy ? 'Gerando…' : `${svg('spark')} Gerar imagem · até ${money(estimate(info.extras.raciocinioMaximo))}`;
@@ -114,8 +128,18 @@ export async function mount(target, { api, post, esc, svg, announce, signal, pro
     } catch (error) { if (!signal.aborted) announce(error.message); }
   });
 
-  form.addEventListener('submit', async event => {
+  form.addEventListener('submit', event => {
     event.preventDefault();
+    if (busy) return;
+    if (!confirm) return generate();
+    question.innerHTML = `<p>Gerar 1 imagem em <strong>${esc(project)}</strong> cobra até <strong>${money(estimate(info.extras.raciocinioMaximo))}</strong> na sua conta do Google.</p>
+      <button type="button" class="btn" data-cancel>Cancelar</button><button type="button" class="btn primary" data-confirm>Confirmar e gerar</button>`;
+    question.hidden = false;
+    form.querySelector('[type=submit]').hidden = true;
+    question.querySelector('[data-cancel]').focus();
+  });
+  const release = id => `<button type="button" class="btn" data-release="${esc(id)}">Já conferi a conta, liberar</button>`;
+  async function generate() {
     if (busy) return;
     busy = true;
     drawForm(); drawResults();
@@ -124,6 +148,7 @@ export async function mount(target, { api, post, esc, svg, announce, signal, pro
       proporcao: field.ratio.value, transparente: field.transparent.checked, imagens: references.map(({ nome, mime, data }) => ({ nome, mime, data })) };
     const key = JSON.stringify(request);
     if (operation?.key !== key) operation = { key, id: crypto.randomUUID() };
+    keep();
     let failure = null;
     try {
       const done = await post('/api/images', { ...request, operationId: operation.id, maximo_usd: Number(estimate(info.extras.raciocinioMaximo).toFixed(4)) });
@@ -136,21 +161,26 @@ export async function mount(target, { api, post, esc, svg, announce, signal, pro
       failure = error;
       // Só um pedido encerrado de verdade ganha ID novo na próxima tentativa.
       if (error.status && !['UNCERTAIN', 'BUSY'].includes(error.code)) operation = null;
+      if (error.code === 'UNCERTAIN') operation = { ...operation, uncertain: failure.operationId };
     }
     busy = false;
+    keep();
     if (signal.aborted) return;
     drawForm(); drawResults();
-    if (failure) stage.innerHTML = `<p class="im-warning" role="alert">${esc(failure.message)}</p>${failure.code === 'UNCERTAIN' ? `<button type="button" class="btn" data-release="${esc(failure.operationId)}">Já conferi a conta, liberar</button>` : ''}`;
-  });
+    if (failure) stage.innerHTML = `<p class="im-warning" role="alert">${esc(failure.message)}</p>${failure.code === 'UNCERTAIN' ? release(failure.operationId) : ''}`;
+  }
 
   target.addEventListener('click', async event => {
     const button = event.target.closest('button');
     if (!button) return;
     const image = images.find(item => item.nome === chosen);
-    if (button.dataset.release) {
+    if ('confirm' in button.dataset) generate();
+    else if ('cancel' in button.dataset) { unask(); form.querySelector('[type=submit]').focus(); }
+    else if (button.dataset.release) {
       try {
         await post('/api/images/release', { operationId: button.dataset.release });
         operation = null;
+        keep();
         announce('Pedido liberado. Gerar de novo cobra outra imagem.');
         drawResults();
       } catch (error) { announce(error.message); }
@@ -173,6 +203,7 @@ export async function mount(target, { api, post, esc, svg, announce, signal, pro
   drawForm();
   drawResults();
   await load();
+  if (operation?.uncertain) stage.innerHTML = `<p class="im-warning" role="alert">Um pedido anterior ficou sem resposta e pode ter sido cobrado. Confira a conta antes de repetir.</p>${release(operation.uncertain)}`;
   // Uma geração pedida antes de sair da aba continua no servidor: espera e mostra.
   while (busy && !signal.aborted) {
     await new Promise(resolve => setTimeout(resolve, 2500));

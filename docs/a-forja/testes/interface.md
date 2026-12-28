@@ -7,7 +7,7 @@
 | UI-01 | `node hub/estudio/estudio.test.mjs` | Piloto em leitura, sem acesso externo ou gravação, sete áreas e HTML offline. |
 | UI-02 | `node hub/estudio/replica.test.mjs` | Navegador com respostas de réplica sintética em memória. Criar projeto, configurar, importar, abrir prévias e verificar payloads por dono. |
 | UI-03 | `node --test hub/estudio/bancadas.test.mjs` | Visualizadores presos ao projeto e à peça aberta, frame não confirmado escondido, queda de motor isolada e comandos 2D pela tela. |
-| UI-04 | Mesmo comando de UI-02 | Hierarquia, conflito e persistência no quadro exclusivamente da réplica. |
+| UI-04 | `node --test hub/estudio/midia.test.mjs` | Imagens com valor confirmado, dono do pedido, rascunho e envio incerto, com Google falso. Music com geração, camadas e parada ao trocar de projeto. |
 | UI-05 | Mesmo comando de UI-02 | Navegação por teclado e leitura sem transbordamento nas larguras de desktop, notebook e celular. |
 | UI-06 | `node --test hub/estudio/replica.test.mjs` | Identidade própria, todo botão com nome e nenhum texto do acervo ou da fase de testes. |
 | UI-07 | Mesmo comando de UI-06 | Endereço, voltar e avançar, duas janelas, links antigos, rascunho e comando em segundo plano. |
@@ -82,6 +82,17 @@ Falha encontrada: ordenar por nome não separava os modelos, porque todos os arq
 Falhas encontradas e corrigidas: ao confirmar, a página movia o frame e o recarregava sem fim; o painel do frame não ocupava a altura; um erro ao abrir o Kanban ficava escondido atrás de “Carregando…”.
 
 Na primeira rodada, com seis suítes ao mesmo tempo, dois testes estouraram o tempo (um de UI-03 e `test_viewer_session.py`). Repetidos sozinhos, passaram: 3 de 3 e 84 de 84 arquivos. Não testado aqui: exportação para Godot e Blender reais.
+
+### UI-04 · Music e Imagens · passou
+
+28/12/2026. A aba Imagens usa a mesma tela do painel anterior (`hub/ui/images.js`), presa ao projeto ativo. Gerar passou a pedir um segundo clique, com o projeto e o valor máximo. Clique duplo só abre a pergunta, e mudar tamanho, texto, referência ou projeto desfaz a pergunta. Nenhuma chamada real foi feita.
+
+- O rascunho fica por projeto e guarda o ID do pedido. Sair, recarregar e repetir um envio sem resposta não gera segunda cobrança: só depois de “Já conferi a conta, liberar”. As imagens de referência não entram no rascunho.
+- Pedido demorado com troca de projeto: o arquivo e o aviso ficam com o projeto que pediu.
+- A lista de arquivos é relida em segundo plano ao fechar um painel que salvou algo, sem travar a tela.
+- Música: gerar pela partitura, desligar camada tocando e parar ao trocar de projeto, no painel e na prévia simples.
+
+Falha encontrada: a primeira versão da releitura bloqueava cliques por um instante. Passou a ser silenciosa.
 
 ## Retomada
 

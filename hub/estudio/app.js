@@ -304,6 +304,25 @@ function record(text, owner = project) {
   op.unshift({ text, owner, time: new Date().toLocaleTimeString('pt-BR') });
   op = op.slice(0, 40);
 }
+function receive(data) {
+  reading++;
+  entries = data.entries.map((f, i) => ({ ...f, kind: f.kind || (f.support ? 'file' : classify(f)), index: i }));
+}
+// Relê sem bloquear a tela. Um painel ou uma janela aberta não é redesenhado por baixo de quem usa.
+async function refreshQuietly() {
+  try {
+    const answer = await fetch('/api/library?apoio=1');
+    if (!answer.ok) throw Error();
+    receive(await answer.json());
+    if ($('#modal').open) stale = true;
+    else if (!panel && !busy && page !== 'board') {
+      if ($('.scroll')) state.scroll = $('.scroll').scrollTop;
+      redraw();
+    }
+  } catch {
+    toast('A lista não foi atualizada. Use Atualizar catálogo.');
+  }
+}
 async function load(preferred) {
   if (busy) return;
   controller?.abort();
@@ -327,8 +346,7 @@ async function load(preferred) {
       } else {studio=null;registry=[];mode='Leitura'}
     }
     ids = studio?registry.filter(p=>p.state!=='archived').map(p=>p.projectId):data.ids
-    reading++;
-    entries = data.entries.map((f, i) => ({ ...f, kind: f.kind || (f.support ? 'file' : classify(f)), index: i }));
+    receive(data);
     // Endereço válido vem primeiro, depois o último lugar desta aba. Sem nenhum, a escolha é de quem abriu.
     if (address === null) {
       const last = sessionStorage.getItem(storage + 'ultimo') || '';
@@ -352,13 +370,15 @@ async function load(preferred) {
 // Adapters get a snapshot of the owner. Late responses may never redirect writes.
 function bindings() {
  const owner=project
- return {owner,page,drafts,leaveKey:(key,label)=>{dirty={key,label}},watchOperations,address:{
+ return {owner,page,drafts,saved:()=>{stale=true},leaveKey:(key,label)=>{dirty={key,label}},watchOperations,address:{
    read:()=>state.track,go:key=>{state.track=key||'';syncAddress(true)},active:()=>panel==='audio',changed:update=>{onTrack=update}},signal:controller.signal,entry:chosen,registry,entries,source:state.source,edit:canEdit(),
    toast,record,load,btn,html,icon,options,pretty,openDialog,empty,matches,displayName,
    reload:async(id)=>{if(owner===project)await load(id||owner)}
  }
 }
 let onTrack;
+// Algo novo foi salvo por um painel: o catálogo é relido ao voltar para os arquivos.
+let stale = false;
 function openDialog(title, body) {
   const el = $('#modal');
   el.innerHTML = `<div class="line"><h2 id="modalTitle">${html(title)}</h2>${btn('close', 'close', '', 'Fechar')}</div><div class="dialogBody">${body}</div>`;
@@ -682,6 +702,10 @@ function draw() {
   controller?.abort();
   controller = new AbortController();
   $('audio')?.pause();
+  if (stale && !panel && !busy && page !== 'board') {
+    stale = false;
+    refreshQuietly();
+  }
   const main = $('#main');
   if (failed) {
     main.innerHTML = empty(
@@ -734,7 +758,7 @@ function draw() {
  ${btn('starOnly', 'star', '', 'Só favoritos', state.star ? 'on' : '')}
  <span class="spacer"></span><small class="counter" role="status">${num(items.length)} arquivos</small>
  ${lib ? btn('grid', 'library', '', 'Grade', !state.list ? 'on' : '') + btn('list', 'list', '', 'Lista', state.list ? 'on' : '') : ''}
- ${page === 'image' ? btn('estimate', 'spark', 'Simular', 'Simular pedido sem cobrança', 'primary') : ''}
+ ${page === 'image' && !studio ? btn('estimate', 'spark', 'Simular', 'Simular pedido sem cobrança', 'primary') : ''}
  ${btn('inspect', 'layers', '', 'Alternar inspetor', hidden ? '' : 'on')}</div>
  ${
    more
@@ -815,7 +839,7 @@ function stage(f) {
  ${['sprite', 'image'].includes(page) ? btn('minus', 'minus', '', 'Reduzir') + btn('zoom', '', Math.round(state.zoom * 100) + '%', 'Ajustar à janela') + btn('plus', 'plus', '', 'Ampliar') + btn('checker', 'sprite', '', 'Grade de transparência', state.grid ? 'on' : '') : ''}
  ${btn('expand', 'expand', '', 'Alternar foco')}</div>
  <div class="viewport ${state.grid ? 'checker' : ''}" style="--zoom:${state.zoom}">${preview(f)}</div>
- <div class="stagefoot">${demo ? 'Ilustração de exemplo' : { cube: 'Arraste para orbitar · Roda para aproximar', music: 'Reprodução local · Selecione uma posição na onda', sprite: 'Passe o ponteiro para medir o pixel', image: 'Galeria local · Sem geração' }[page]}</div></section>`;
+ <div class="stagefoot">${demo ? 'Ilustração de exemplo' : { cube: 'Arraste para orbitar · Roda para aproximar', music: 'Reprodução local · Selecione uma posição na onda', sprite: 'Passe o ponteiro para medir o pixel', image: 'Galeria local' }[page]}</div></section>`;
 }
 function inspector(f, lib) {
   const field = (k, v) => `<dt>${k}</dt><dd>${html(v)}</dd>`;
@@ -1048,8 +1072,8 @@ document.addEventListener('click', async (e) => {
   if(studio){
     if(a==='panel'){if(!(await leave()))return;remember();panel=v;return render(true)}
     if(a==='retry')return render()
-    if(a==='lab'||a==='estimate'){
-      try{await studio.action(a==='estimate'?'image':v,w,bindings())}catch(error){toast(error.message)}
+    if(a==='lab'){
+      try{await studio.action(v,w,bindings())}catch(error){toast(error.message)}
       return
     }
   }
