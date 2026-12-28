@@ -131,3 +131,18 @@ O teste não mede contraste sobre imagem ou gradiente, nem dentro dos quadros 2D
 ## Retomada
 
 Implementação em curso no front de `hub/estudio`. Não iniciar a instalação original nem usar o quadro pessoal. Confirmar as capacidades da réplica antes de ensaiar escritas.
+
+## UI-16 Barra sem rolagem lateral e leitura mais rápida
+
+Execução em 28/12/2026, no branch `front-unico`.
+
+| Comando | Esperado | Obtido |
+| --- | --- | --- |
+| `node --test --test-name-pattern=UI-16 hub/estudio/tres.test.mjs` | Em 1024, 1256, 1440 e 1920 px, nas áreas de peças e no Kanban, nenhuma barra rola para o lado. Ordem, inversão, grade, lista e inspetor ficam à vista e clicáveis com o inspetor aberto e fechado e com os filtros abertos | Passou |
+| Suítes front-1, front-2, front-3, estudio, catalogo e hub | Sem regressão | Passaram, com UI-14 e UI-15 repetidos depois de corrigir o teste |
+
+A barra não quebrava de linha e escondia o botão de lista em 1256 px. Agora quebra, e contagem, grade, lista e inspetor andam juntos à direita.
+
+Cada área esperava 2,5 s pela leitura do acervo, que consultava os arquivos um por um. A leitura agora consulta os itens de cada pasta ao mesmo tempo. Os 6 s medidos antes vinham de abrir seis áreas de uma vez.
+
+UI-14 parava no meio porque a atualização automática trocava a lista durante a varredura. O teste passou a seguir a lista atual. UI-15 comparava a câmera sem folga para 0,01 de arredondamento.

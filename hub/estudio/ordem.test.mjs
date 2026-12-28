@@ -47,9 +47,11 @@ test('UI-14 ordenar por tudo, filtrar, rolar até o fim e manter a peça aberta'
   const page=await abrir('#/p/ordem/biblioteca?tipo=2d');await page.waitForSelector('.tile');
   const acervo=(await http('GET','/api/library')).body.entries.filter(e=>e.project==='ordem'&&e.format==='png');assert.equal(acervo.length,total);
   const varrer=()=>page.evaluate(async()=>{
-    const el=document.querySelector('.files'),vistos=[];let dobrados=0;el.scrollTop=0;
+    const vistos=[];let dobrados=0,el=document.querySelector('.files');el.scrollTop=0;
     for(;;){
       await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      // A atualização automática pode trocar a lista no meio. A nova guarda a posição.
+      el=document.querySelector('.files');
       const nomes=[...el.querySelectorAll('.tile')].map(n=>n.title);if(new Set(nomes).size!==nomes.length)dobrados++;
       for(const n of nomes)if(!vistos.includes(n))vistos.push(n);
       const antes=el.scrollTop;el.scrollTop+=el.clientHeight*.8;if(el.scrollTop===antes)return {vistos,dobrados};

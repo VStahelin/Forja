@@ -140,6 +140,34 @@ test('UI-10 grade e lista em cada área, com largura e escolha guardadas',{timeo
   assert.deepEqual(problemas,[]);
 });
 
+test('UI-16 barras quebram de linha e mantêm ordem e grade à vista',{timeout:120000},async t=>{
+  const {abrir,run,problemas}=await cenario(t,pecas);await file(run.library,'generated/projects/medieval-runner/2d/assets/ia/teste.png',png(8,[9,99,9]));
+  const page=await abrir('#/p/medieval-runner/2d'),faltas=[];await page.titulo('Forja 2D');
+  const medir=()=>page.evaluate(()=>{
+    const ruim=[...document.querySelectorAll('.toolbar')].filter(b=>b.offsetParent&&b.scrollWidth>b.clientWidth+1).map(b=>'rola: '+b.className+' '+b.scrollWidth+'>'+b.clientWidth);
+    if(document.documentElement.scrollWidth>innerWidth)ruim.push('página rola');
+    if(!document.querySelector('.tile'))return ruim;
+    for(const s of ['#sort','[data-do=invert]','[data-do=grid]','[data-do=list]','[data-do=inspect]']){
+      const e=document.querySelector(s),r=e?.getBoundingClientRect(),no=r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+      if(!r||r.left<0||r.right>innerWidth||!(e===no||e.contains(no)))ruim.push('escondido: '+s);
+    }
+    return ruim;
+  });
+  for(const width of [1024,1256,1440,1920]){
+    await page.setViewportSize({width,height:860});
+    for(const [nav,nome] of [['library','Biblioteca'],['cube','Forja 3D'],['sprite','Forja 2D'],['music','Music'],['image','Imagens'],['board','Kanban']]){
+      await page.faz('nav:'+nav);await page.titulo(nome);if(nav!=='board')await page.locator('.tile').first().waitFor();
+      for(const vez of nav==='board'?['']:['inspetor como estava','inspetor alternado','filtros abertos']){
+        if(vez==='inspetor alternado')await page.faz('inspect');if(vez==='filtros abertos')await page.faz('filters');
+        for(const f of await medir())faltas.push([width,nome,vez,f].join(' · '));
+      }
+      if(nav!=='board'){await page.faz('filters');await page.faz('inspect');}
+      if(process.env.UI_CAPTURAS&&width===1256)await page.screenshot({path:join(process.env.UI_CAPTURAS,'barra-'+nav+'.png')});
+    }
+  }
+  assert.deepEqual(faltas,[]);assert.deepEqual(problemas,[]);
+});
+
 test('UI-09 pastas, cenas montadas, peça sem modelo e avisos',{timeout:120000},async t=>{
   const {abrir,run,contexto,problemas}=await cenario(t,async run=>{
     await pecas(run);await file(run.library,M+'project.json',registro3d('medieval-runner',[PECA,'casa_futura']));

@@ -77,15 +77,16 @@ async function resolveLibraryPath(path, { importedOnly = false, createParents = 
 }
 
 async function walk(dir, add) {
-  for (const entry of await readdir(dir, { withFileTypes: true }).catch(missing) || []) {
-    if (entry.name.startsWith('.') || entry.isSymbolicLink()) continue;
+  // Uma pasta por vez deixava a lista inteira esperando cada arquivo do disco.
+  await Promise.all((await readdir(dir, { withFileTypes: true }).catch(missing) || []).map(async entry => {
+    if (entry.name.startsWith('.') || entry.isSymbolicLink()) return;
     const path = join(dir, entry.name);
     if (entry.isDirectory()) await walk(path, add);
     else if (entry.isFile()) {
       const info = await lstat(path).catch(missing);
       if (info?.isFile()) add(path, info);
     }
-  }
+  }));
 }
 
 // Tudo o que as telas sabem de um arquivo sem abri-lo.

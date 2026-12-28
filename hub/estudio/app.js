@@ -1059,10 +1059,10 @@ function draw() {
  ${orderBar()}
  ${hasTree() ? btn('folders', 'projects', '', 'Pastas', get('pastas.' + page, false) ? 'on' : '') : ''}
  ${btn('starOnly', 'star', '', 'Só favoritos', state.star ? 'on' : '')}
- <span class="spacer"></span><small class="counter" role="status">${num(items.length)} arquivos</small>
+ <span class="spacer"></span><span class="visao"><small class="counter" role="status">${num(items.length)} arquivos</small>
  ${btn('grid', 'library', '', 'Grade', !state.list ? 'on' : '') + btn('list', 'list', '', 'Lista', state.list ? 'on' : '')}
  ${page === 'image' && !studio ? btn('estimate', 'spark', 'Simular', 'Simular pedido sem cobrança', 'primary') : ''}
- ${btn('inspect', 'layers', '', 'Alternar inspetor', hidden ? '' : 'on')}</div>
+ ${btn('inspect', 'layers', '', 'Alternar inspetor', hidden ? '' : 'on')}</span></div>
  ${
    more
      ? `<div class="toolbar filters"><select id="format" aria-label="Formato">${options([['', 'Todos os formatos'], ...formats.map((x) => [x, x.toUpperCase()])], state.format)}</select>

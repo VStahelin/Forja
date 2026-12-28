@@ -69,7 +69,7 @@ test('UI-15 GLB só para ver, versões da peça, câmera mantida, apoio e hierar
   let antes;for(let i=0;i<30;i++){const agora=await olhar();if(String(agora)===String(antes))break;antes=agora;await page.waitForTimeout(400);}
   const novo=JSON.parse(bbmodel(png(8,[200,30,30])));novo.elements[0].to[1]=20;await writeFile(join(run.library,BB),JSON.stringify(novo));
   await page.waitForFunction(()=>import('/estudio/cena3d.js').then(m=>m.abrirCena(document.querySelector('#model'))).then(c=>c.modelo?.bbox&&c.modelo.modelData?.elements[0].to[1]===20),null,{timeout:30000});
-  assert.deepEqual(await olhar(),antes);assert.equal(Number(await page.locator('.tempo input[type=range]').inputValue()),.5);
+  const depois=await olhar();assert.ok(depois.every((n,i)=>Math.abs(n-antes[i])<.05),[antes,depois].join(' | '));assert.equal(Number(await page.locator('.tempo input[type=range]').inputValue()),.5);
   // Esqueleto e pivôs desenham no palco.
   await page.aba('hierarquia');
   for(const x of ['Esqueleto','Pivôs']){await page.locator('.painel').getByText(x,{exact:true}).click();assert.equal(await page.getByRole('switch',{name:x}).isChecked(),true);}
