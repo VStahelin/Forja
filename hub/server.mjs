@@ -19,6 +19,15 @@ import { estadoDoPainel, gerarNoPainel, liberarOperacao, listarImagens } from '.
 import { describePaths, getCategories, httpError, importFile, importPath, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
 import { forge3d, idPattern, launch, library, projects, raizUnica } from './workspace.mjs';
 
+const port = Number(process.env.FORGE_PORT ?? portas.painel);
+// Um servidor só: se a Forja já está aberta nesta porta, este processo indica o endereço e sai antes de tocar nos dados.
+if (port) {
+  const aberta = await fetch(`http://127.0.0.1:${port}/api/health`, { signal: AbortSignal.timeout(3000) }).then(r => r.json()).catch(() => null);
+  if (aberta?.app === 'asset-forge-workspace') {
+    console.log(`A Forja já está aberta em http://127.0.0.1:${port}/`);
+    process.exit(0);
+  }
+}
 const ui = fileURLToPath(new URL('./ui/', import.meta.url)), estudio = fileURLToPath(new URL('./estudio/', import.meta.url));
 const files = {
   '/estudio/': [join(estudio, 'index.html'), 'text/html'],
@@ -215,7 +224,6 @@ const server = createServer(async (request, response) => {
 
 await mkdir(library, { recursive: true });
 const watcher = catalog.watch({ onError: warn, onEvent: name => changes.add(name) });
-const port = Number(process.env.FORGE_PORT ?? portas.painel);
 server.on('error', async error => {
   console.error(error.message);
   await engines.close();

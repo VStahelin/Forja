@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {setTimeout as delay} from 'node:timers/promises';
 import {join} from 'node:path';
 import {createEngines} from './engines.mjs';
-import {painel,sessao} from './runtime/apoio.mjs';
+import {painel,sessao,terminal} from './runtime/apoio.mjs';
 import {file} from './catalogo/apoio.mjs';
 
 const vivo=pid=>{try{process.kill(pid,0);return true;}catch(e){if(e.code==='ESRCH')return false;throw e;}};
@@ -74,4 +74,10 @@ test('MOT-04 limite de falhas, fechamento durante a subida e motor inválido',as
   solta();await Promise.all([pedido,fim]);
   assert.equal(fechou,1);
   await assert.rejects(lento.origem('2d'),{code:'CLOSING'});
+});
+test('MOT-05 abrir de novo na mesma porta reaproveita o painel aberto',{timeout:60000},async t=>{
+  const run=await sessao(t,'MOT'),http=await painel(run),porta=new URL(http.origin).port;
+  const r=await terminal({...run.env,FORGE_PORT:porta},'hub/server.mjs');
+  assert.equal(r.code,0,r.err);assert.match(r.out,new RegExp('já está aberta em http://127\\.0\\.0\\.1:'+porta));
+  assert.equal((await http('GET','/api/health')).status,200);
 });
