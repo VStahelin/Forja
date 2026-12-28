@@ -4,6 +4,8 @@
 
 ## Fonte de referência e limite da observação
 
+Os números desta página são da primeira observação. A medição repetível mais recente está em [LEV](testes/levantamento.md).
+
 Usar como referência funcional a instalação `C:\Users\Dicks\projects\forja de assets`. A porta padrão 8780 não apareceu em escuta no ambiente consultado. Não foi possível atestar a sessão visual, porta alternativa, preferências do navegador ou ambiente de um servidor já aberto. Não se iniciou nem reiniciou serviço. As contagens abaixo reproduzem em memória o código original de listagem e filtros, sem simular geração nem chamar endpoints de escrita. Leituras sucessivas em 28/12/2026, sem instantâneo atômico, com outros agentes trabalhando.
 
 1. Na instalação original, [package.json](../../package.json) resolve `npm start` em `node hub/server.mjs`. [Servidor](../../hub/server.mjs) chama [startEngines](../../hub/engines.mjs), usa `FORGE_PORT ?? 8780` em 127.0.0.1 e serve `/` de [hub/ui/index.html](../../hub/ui/index.html), que carrega `/app.js`. Os links apontam aos equivalentes no repositório. O caminho do módulo [workspace](../../hub/workspace.mjs), não o nome da janela, determina a raiz padrão. Nesta leitura não havia override ASSET_LIBRARY_ROOT nem pasta Assets Library no original.

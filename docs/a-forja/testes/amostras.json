@@ -1,0 +1,551 @@
+{
+ "instante": "2026-12-28T18:45:58.028Z",
+ "regra": "primeiro caminho em ordem alfabética por dono, tipo e formato, e um por motivo de ausência na galeria",
+ "amostras": {
+  "(comum) · só em auxiliares · common": {
+   "path": "Animations/Universal Animation Library 2[Standard]/Female Mannequin/Mannequin_F.blend",
+   "sha256": "980c6eee3a2fb2ee1028d8bdd5bb95f7df983bc9de45e974ee77646b1eafbc70",
+   "bytes": 4130952
+  },
+  "(comum) · Animations · glb": {
+   "path": "Animations/Universal Animation Library 2[Standard]/Female Mannequin/Unreal-Godot/Mannequin_F.glb",
+   "sha256": "2ee6cc3fe888d9b144afa8cc4b2ab7bfc5d13a0d5b7548df777f61f64ad65fa6",
+   "bytes": 1442824
+  },
+  "(comum) · FX · tscn": {
+   "path": "FX/BinbunVFX_Vol2/ElectricFX/effects/ball/vfx_ball_lightning_01.tscn",
+   "sha256": "639363037c3c974574563ccfcb8c0148c973ad751bb0f746c5596f34b6929527",
+   "bytes": 13168
+  },
+  "(comum) · só em auxiliares · license": {
+   "path": "FX/BinbunVFX_Vol2/ElectricFX/license.txt",
+   "sha256": "11bf23860663ed9a4e289e48aab1b6ea1637820a2dfc0279eb2344b9dc70ac12",
+   "bytes": 298
+  },
+  "(comum) · FX · gdshader": {
+   "path": "FX/BinbunVFX_Vol2/ElectricFX/shader/electric_particle.gdshader",
+   "sha256": "43fb7226c4c081ac238f22446a59932d67e9f4889fed129122f9a931e43ad251",
+   "bytes": 1462
+  },
+  "(comum) · FX · tres": {
+   "path": "FX/BinbunVFX_Vol2/StatusFX/effects/overlay/shatter_overlay.tres",
+   "sha256": "4d5bbc31ded006e8d45d82b36e5cf28b919a74e9132ba0a057eeea15ac761b05",
+   "bytes": 940
+  },
+  "(comum) · FX · gdshaderinc": {
+   "path": "FX/BinbunVFX_Vol2/StylizedHitFX/shader/util/blend_util.gdshaderinc",
+   "sha256": "8dc83b45eac3711a993508ed0566eb9ceb3f1078fc540d20ea3904af8c5c819f",
+   "bytes": 156
+  },
+  "(comum) · FX · anim": {
+   "path": "FX/BinbunVFX_Vol2/shared/guy/animation/idle.anim",
+   "sha256": "aa50993bee9404d16c33dda700a26aeec068124f2d351d16f0c85a0636a4caf7",
+   "bytes": 153426
+  },
+  "(comum) · FX · glb": {
+   "path": "FX/BinbunVFX_Vol2/shared/guy/guy.glb",
+   "sha256": "de81d4a26a7a3275e7f8d410dc5bf51c9f60269606aacc07f1eca675825dc060",
+   "bytes": 598844
+  },
+  "(comum) · FX · png": {
+   "path": "FX/BinbunVFX_Vol2/shared/texture/flash_front/flash_front_01.png",
+   "sha256": "5b41b6ce87eb3424beeec7e89b106a84b9e54992745d2a01de3a5ae2f418e78c",
+   "bytes": 144553
+  },
+  "(comum) · Masks · png": {
+   "path": "Masks/kenney_light-masks-1.0/Default/circle_a.png",
+   "sha256": "57afeb410f3bf31bcc1a8389714853a775eb5a65f969d045ef29f35d1401bea1",
+   "bytes": 38943
+  },
+  "(comum) · Models · blend": {
+   "path": "Models/Base low poly Humanoid Mesh/Humanoid.blend",
+   "sha256": "f33139806d3eee7005b1876d9545d9d0e63e66fa524401d4c4508283c5e78fd8",
+   "bytes": 887980
+  },
+  "(comum) · Models · fbx": {
+   "path": "Models/Base low poly Humanoid Mesh/Humanoid.fbx",
+   "sha256": "3cf5f5750909859fea1ca07adb858ade2f4f42a2f701eb2d926c1b63c2cddd1b",
+   "bytes": 46764
+  },
+  "(comum) · Models · glb": {
+   "path": "Models/Penumbra/Brutamontes.glb",
+   "sha256": "ea194a12337e9fb02ebef85d42acd1c9fca032fda53dd3bfb2b3187532324549",
+   "bytes": 5474036
+  },
+  "(comum) · Models · obj": {
+   "path": "Models/kenney_modular-dungeon-kit_1.0/Models/OBJ format/corridor-corner.obj",
+   "sha256": "326c37a9f4d7af5db34b76b69dce165d51cd163cb999bf5c20e6bf555eb01b4b",
+   "bytes": 71556
+  },
+  "(comum) · não listado · common": {
+   "path": "Outros/cheap_ground_fog_or_not/.editorconfig",
+   "sha256": "3b2c749c8a940905a08f727d8be9017c9568a12421c0aee7e37e9543b3751b1b",
+   "bytes": 33
+  },
+  "(comum) · Outros · svg": {
+   "path": "Outros/cheap_ground_fog_or_not/assets/materials/grid.svg",
+   "sha256": "b654c9337472808c47880300a6a9e7b2c3c96be0cfb822a7fe9ecfc1ba620bfb",
+   "bytes": 2035
+  },
+  "(comum) · Outros · import": {
+   "path": "Outros/cheap_ground_fog_or_not/assets/materials/grid.svg.import",
+   "sha256": "81255dd538cb72528f4b9afb9fb31c3ab3334c82bac20db72c40bd013806fe91",
+   "bytes": 1134
+  },
+  "(comum) · Outros · tres": {
+   "path": "Outros/cheap_ground_fog_or_not/assets/materials/grid_mat.tres",
+   "sha256": "293c3fedbe2ed608c88cec6f061d22d056d2ffa2ee47e11bfce22dc617fa4544",
+   "bytes": 393
+  },
+  "(comum) · Outros · ogg": {
+   "path": "Outros/cheap_ground_fog_or_not/assets/sounds/footstep_concrete_000.ogg",
+   "sha256": "d7267e183067757c92c169de2a379abea592cfca6b39bb2e8feea15221ad79fe",
+   "bytes": 5808
+  },
+  "(comum) · Outros · res": {
+   "path": "Outros/cheap_ground_fog_or_not/components/godot_plush/custom_animations/blink.res",
+   "sha256": "ffd4c91e684bf8894d331d854442a38af301432cbf6b9002deb89d58b48ace90",
+   "bytes": 586
+  },
+  "(comum) · Outros · glb": {
+   "path": "Outros/cheap_ground_fog_or_not/components/godot_plush/godot_plush_model.glb",
+   "sha256": "265f0e525430b62a9530d306319626a4a570f1f40dec05f944b47695ce6228a9",
+   "bytes": 296476
+  },
+  "(comum) · Outros · gd": {
+   "path": "Outros/cheap_ground_fog_or_not/components/godot_plush/godot_plush_skin.gd",
+   "sha256": "4df301b60c92efdaa1266930d8f05e27f859f8314d72854efb118f3a1d721c9b",
+   "bytes": 2221
+  },
+  "(comum) · Outros · uid": {
+   "path": "Outros/cheap_ground_fog_or_not/components/godot_plush/godot_plush_skin.gd.uid",
+   "sha256": "9c5679a1e9b9684c45133fb802fe87280f455f033957b55c54bee9b678341fe1",
+   "bytes": 20
+  },
+  "(comum) · Outros · tscn": {
+   "path": "Outros/cheap_ground_fog_or_not/components/godot_plush/godot_plush_skin.tscn",
+   "sha256": "cc15f6e3c3eeb4840e805b3cc30874cb67c8c0104832d4d4cedb96d027d07aea",
+   "bytes": 285385
+  },
+  "(comum) · Outros · md": {
+   "path": "Outros/cheap_ground_fog_or_not/components/godot_plush/license.md",
+   "sha256": "5d7ca73d3ecd9d528ff388eee0d75f9ff486349248a2df695a4dbf2773b15a06",
+   "bytes": 1056
+  },
+  "(comum) · Outros · gdshader": {
+   "path": "Outros/cheap_ground_fog_or_not/components/godot_plush/material/godot_plush.gdshader",
+   "sha256": "6f23cb246177a2684a29d417e1b0f5eedfadc2a4d94ff4881a6da72bdf155271",
+   "bytes": 629
+  },
+  "(comum) · Outros · png": {
+   "path": "Outros/cheap_ground_fog_or_not/components/godot_plush/material/godot_plush_albedo.png",
+   "sha256": "bbf5774da662d458f97cfafd9fe99ab6529bfc29f27175c1b1dbb06419db718a",
+   "bytes": 18175
+  },
+  "(comum) · Outros · cfg": {
+   "path": "Outros/cheap_ground_fog_or_not/export_presets.cfg",
+   "sha256": "9af53898bda0c0e83d5f3c05ba2716731279ac7c74b4a8439803fb4a8c76c8b9",
+   "bytes": 598
+  },
+  "(comum) · Outros · godot": {
+   "path": "Outros/cheap_ground_fog_or_not/project.godot",
+   "sha256": "620a1de0c2883b87e46d2cf071491a582c03185756b7bc68599801fb9b15e76b",
+   "bytes": 5962
+  },
+  "(comum) · Outros · mp4": {
+   "path": "Outros/quadro-medieval-runner/hamsters-animacoes-20261228.mp4",
+   "sha256": "876fe7a59a70b1f1eba1af82c877269502e6c987b4b8046f328e957f413db381",
+   "bytes": 14345921
+  },
+  "(comum) · Smokes · png": {
+   "path": "Smokes/kenney_smoke-particles/PNG/Black smoke/blackSmoke00.png",
+   "sha256": "5d9f2b522beaa41511ef0ad1ccf2457d90b9aba8f5cac7154e3a86f8be7cc05b",
+   "bytes": 52454
+  },
+  "(comum) · Sounds · wav": {
+   "path": "Sounds/Card and Board/card_draw_1.wav",
+   "sha256": "081285164b6b602a4b11140cea5c461990814f6b10ddcc449b8e119cc3847cf6",
+   "bytes": 61484
+  },
+  "(comum) · Sounds · flac": {
+   "path": "Sounds/forja_viela_de_roda/viela_bordao/sustenta_36_1.flac",
+   "sha256": "408f26b0967ad4f71eed9841494c807d4ea544844aa549b6e4be495142be97bd",
+   "bytes": 405383
+  },
+  "(comum) · Sounds · ogg": {
+   "path": "Sounds/kenney_impact-sounds/footstep_carpet_000.ogg",
+   "sha256": "b9524658b52a99a20590f8feefc103088637fd13ea8ec35811aee785e1f2f330",
+   "bytes": 6353
+  },
+  "(comum) · Textures · png": {
+   "path": "Textures/InputPromptsPack/Keyboard_Mouse/Alt/T_0_Key_Alt.png",
+   "sha256": "9ced28a8f6ef5649e61e6469949aee253f3e065a7e434d2cf86ae66209bc3412",
+   "bytes": 2290
+  },
+  "(comum) · VFX · tga": {
+   "path": "VFX/brackeys/flipbooks/cloud_01_8x8.tga",
+   "sha256": "29081e19dc2d50ae69c019259f8dba3fb2795292a970b95ba49b03b79f125edd",
+   "bytes": 4194322
+  },
+  "(comum) · VFX · png": {
+   "path": "VFX/brackeys/particles/alpha/circle_01_a.png",
+   "sha256": "c14813534d65ec48b9815eca7a50215b960f65a5b82541139db7b97edf18317c",
+   "bytes": 43706
+  },
+  "(comum) · Voices · wav": {
+   "path": "Voices/1 - Completion/Female/Karen Cenon/completion_10_karen.wav",
+   "sha256": "6344e542d480d09cc50501b83f0f4d536a9ca9d336eb43be7cfebe3b28f95245",
+   "bytes": 301670
+  },
+  "cleaners · fora de assets: 2d · support": {
+   "path": "generated/projects/cleaners/2d/AGENTS.md",
+   "sha256": "5a13ee5669592caae86f8b71cf5edd149613864e904a93dcbc0cca946bb1c7aa",
+   "bytes": 760
+  },
+  "cleaners · 2d · png": {
+   "path": "generated/projects/cleaners/2d/assets/detail/detail_corner_cobweb_01.png",
+   "sha256": "b09f8abcf51bd399ca8faae6d6c211d108d0ea0a0b79065a722942a0baf7381a",
+   "bytes": 2349
+  },
+  "cleaners · só em auxiliares · product": {
+   "path": "generated/projects/cleaners/2d/assets/trap/vfx_glyph_pulse_01.json",
+   "sha256": "e60e87945b4f58f4184a14ee973eb8963c95a31871ab2faf611c735d970ae431",
+   "bytes": 6530
+  },
+  "cleaners · 2d · fnt": {
+   "path": "generated/projects/cleaners/2d/assets/ui/ui_cleaners_display_01.fnt",
+   "sha256": "ca36a3cd9a36ce76dc88b5921ae08e88865ae5ae06743ef5acc55475a32e2233",
+   "bytes": 10438
+  },
+  "cleaners · fora de assets: 2d/data · support": {
+   "path": "generated/projects/cleaners/2d/data/env_floor_stone_slab_01.layout.json",
+   "sha256": "f895f2a5a05bb6ccb47f84dd9b6512751a3f1a2fb5e360bec3c607fa6ea35d2a",
+   "bytes": 65903
+  },
+  "cleaners · fora de assets: 2d/preview-assets · support": {
+   "path": "generated/projects/cleaners/2d/preview-assets/mockups/env_floor_wall_preview.png",
+   "sha256": "9d18c4bb2827a7fa25bd4ee06ea1cc070e1cb82095bdabdb4fcd4f0461417ffa",
+   "bytes": 637050
+  },
+  "cleaners · fora de assets: 2d/source · source": {
+   "path": "generated/projects/cleaners/2d/source/_dungeon_weathering.ts",
+   "sha256": "2f4fc7bd5ecfeed2bebf685c3915f5ac2c3d0a0e35db608c575944790c1f3dd5",
+   "bytes": 1015
+  },
+  "cleaners · fora de assets: 2d/tools · support": {
+   "path": "generated/projects/cleaners/2d/tools/export-cleaners-display-font.ts",
+   "sha256": "a14bc2f09bde73d5382e357a80bca2fe80ed34e563415b984ad1397995b09967",
+   "bytes": 1425
+  },
+  "cleaners · fora de assets: 3d · support": {
+   "path": "generated/projects/cleaners/3d/AGENTS.md",
+   "sha256": "1daf2110f23b6ec53fc394db84beb4af38df7489263d135dc80100110ed4259b",
+   "bytes": 822
+  },
+  "cleaners · 3d · bbmodel": {
+   "path": "generated/projects/cleaners/3d/assets/char_adventurer_paladin_01/model.bbmodel",
+   "sha256": "d9b49346b354fc43d49dcb2ee9972a92a63b768a72c894866a744c84f0699c92",
+   "bytes": 1741661
+  },
+  "cleaners · 3d · png": {
+   "path": "generated/projects/cleaners/3d/assets/char_adventurer_paladin_01/texture.png",
+   "sha256": "153923a8e4802ec38f0911842ed8b770347f84ad0911fb739ee61f23bf22576e",
+   "bytes": 81480
+  },
+  "cleaners · 3d · glb": {
+   "path": "generated/projects/cleaners/3d/assets/engine/SK_Char_Adventurer_Paladin_01.glb",
+   "sha256": "82f833bd1f2a951defff61e69814563e5d2b6d53be6ee917cbef6bacd48e04ba",
+   "bytes": 600004
+  },
+  "cleaners · fora de assets: 3d/cleaners_lib · support": {
+   "path": "generated/projects/cleaners/3d/cleaners_lib/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "cleaners · fora de assets: 3d · manifest": {
+   "path": "generated/projects/cleaners/3d/project.json",
+   "sha256": "b34de2cc5cbc126ca760d0d99c9648269f6355803baf8cc9e6e89f02cfef735c",
+   "bytes": 46193
+  },
+  "cleaners · fora de assets: 3d/references · support": {
+   "path": "generated/projects/cleaners/3d/references/env_floor_stone_slab_01.layout.json",
+   "sha256": "f895f2a5a05bb6ccb47f84dd9b6512751a3f1a2fb5e360bec3c607fa6ea35d2a",
+   "bytes": 65903
+  },
+  "cleaners · fora de assets: 3d/renders · support": {
+   "path": "generated/projects/cleaners/3d/renders/inspection_back.png",
+   "sha256": "16a131ca31f7d6d7d0a491e40d871b01f5f9f5619511076b6054978c824f4c75",
+   "bytes": 53113
+  },
+  "cleaners · fora de assets: 3d/scripts · source": {
+   "path": "generated/projects/cleaners/3d/scripts/char_adventurer_paladin_01/exports.json",
+   "sha256": "89344442327287fa275a2719b98807b819bc64896c2c28f21c86b9f6635ff0ac",
+   "bytes": 208
+  },
+  "dark-fantasy · fora de assets: 2d · support": {
+   "path": "generated/projects/dark-fantasy/2d/STYLE.md",
+   "sha256": "d4efa315f16f0d314dec99b779ef7414db56066e233af7cd88e6e72a68631897",
+   "bytes": 960
+  },
+  "dark-fantasy · 2d · png": {
+   "path": "generated/projects/dark-fantasy/2d/assets/weapons/sword-of-omens.png",
+   "sha256": "bbacc28202da071c53efff96f9332b246e3b48b63df02b7de5bc3100c9666b25",
+   "bytes": 104698
+  },
+  "dark-fantasy · fora de assets: 2d/source · source": {
+   "path": "generated/projects/dark-fantasy/2d/source/_theme.ts",
+   "sha256": "af8fea1da38f80b37b972ebbaa12ee38e9213130c8cbed3ca43ade245def7ac9",
+   "bytes": 4674
+  },
+  "dark-fantasy · 3d · glb": {
+   "path": "generated/projects/dark-fantasy/3d/assets/engine/sword_of_omens.glb",
+   "sha256": "f7a70c6834bbf8637f49df2162ab293a616018b616bd01d022bf86902fb9b549",
+   "bytes": 363136
+  },
+  "dark-fantasy · 3d · bbmodel": {
+   "path": "generated/projects/dark-fantasy/3d/assets/sword_of_omens/model.bbmodel",
+   "sha256": "2c5547609ff10bec4559a016a86a9d9489a56bc92c63645e3d17fa6f313f0703",
+   "bytes": 695882
+  },
+  "dark-fantasy · 3d · png": {
+   "path": "generated/projects/dark-fantasy/3d/assets/sword_of_omens/texture.png",
+   "sha256": "6c3c4575b4d5415b05ff95fe18212eb77489dc7c4397248b2b61051b6004885f",
+   "bytes": 239287
+  },
+  "dark-fantasy · fora de assets: 3d · manifest": {
+   "path": "generated/projects/dark-fantasy/3d/project.json",
+   "sha256": "d3f69df3b33c926ad18e7ca050454f0f4b4388080a651cac848ecc8428364f74",
+   "bytes": 448
+  },
+  "dark-fantasy · fora de assets: 3d · support": {
+   "path": "generated/projects/dark-fantasy/3d/reference.png",
+   "sha256": "bbacc28202da071c53efff96f9332b246e3b48b63df02b7de5bc3100c9666b25",
+   "bytes": 104698
+  },
+  "dark-fantasy · fora de assets: 3d/renders · support": {
+   "path": "generated/projects/dark-fantasy/3d/renders/inspection_front.png",
+   "sha256": "4e76d122b62d7e1dea66292c795df89dcefeee3119f004890a01ea70ae3b98f9",
+   "bytes": 167461
+  },
+  "dark-fantasy · fora de assets: 3d/scripts · source": {
+   "path": "generated/projects/dark-fantasy/3d/scripts/sword_of_omens/exports.json",
+   "sha256": "d6f163a6481cb60dfecfca419a29afaebc75f5544eaa1eeed026a43c4111331c",
+   "bytes": 184
+  },
+  "forge-assets · fora de assets: 2d · support": {
+   "path": "generated/projects/forge-assets/2d/STYLE.md",
+   "sha256": "07dc37e1ece42da4299cf1e5f13ce63eada83e2f373425362777e6f2e0c1f105",
+   "bytes": 350
+  },
+  "forge-assets · 2d · png": {
+   "path": "generated/projects/forge-assets/2d/assets/branding/forge-mark.png",
+   "sha256": "33ccc7421fd4290f8b5f23f1fd9c6f99e731c72099821557101cb2194e1fc863",
+   "bytes": 1922
+  },
+  "forge-assets · fora de assets: 2d/source · source": {
+   "path": "generated/projects/forge-assets/2d/source/_theme.ts",
+   "sha256": "f54f9bb62eb32f45c167967c61af17f73dfc43d08033cc80452709dfb8b741c9",
+   "bytes": 2029
+  },
+  "forge-assets · fora de assets: 3d · backup": {
+   "path": "generated/projects/forge-assets/3d/.forge-project.lock",
+   "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "bytes": 1
+  },
+  "forge-assets · 3d · glb": {
+   "path": "generated/projects/forge-assets/3d/assets/forge-mark/exports/forge-mark.glb",
+   "sha256": "531214400beeec96d77e195eb3ec5ea9bf8b45bf6edf4bea6e0499a7e84c5c0b",
+   "bytes": 13116
+  },
+  "forge-assets · 3d · bbmodel": {
+   "path": "generated/projects/forge-assets/3d/assets/forge-mark/model.bbmodel",
+   "sha256": "ea795f845452e506c2e99fed4808f7c555b20fe723b9476bae08dd09ed1a5e6a",
+   "bytes": 60095
+  },
+  "forge-assets · só em auxiliares · backup": {
+   "path": "generated/projects/forge-assets/3d/assets/forge-mark/model.bbmodel.bak",
+   "sha256": "23eb59fbb9603d95754f0a6b6c85c6475ad8dd54e20c7567b574b774fc0ce457",
+   "bytes": 59791
+  },
+  "forge-assets · 3d · png": {
+   "path": "generated/projects/forge-assets/3d/assets/forge-mark/texture.png",
+   "sha256": "61af01e5642a59ced22e82086efa603b411d783346675364f8ede173753ed586",
+   "bytes": 811
+  },
+  "forge-assets · fora de assets: 3d · manifest": {
+   "path": "generated/projects/forge-assets/3d/project.json",
+   "sha256": "4988428a47e705cfb45003e990ca2843720eafcba9cb5b74c5dd461042622f25",
+   "bytes": 393
+  },
+  "forge-assets · fora de assets: 3d/scripts · source": {
+   "path": "generated/projects/forge-assets/3d/scripts/forge-mark/exports.json",
+   "sha256": "3aae036f3cf801b74ff2ff7eee097abbf9a32540dcf09a3931126e4120e45ba5",
+   "bytes": 176
+  },
+  "medieval-runner · fora de assets: 2d · support": {
+   "path": "generated/projects/medieval-runner/2d/STYLE.md",
+   "sha256": "3aef601689acb334e04a1395770ed3a7b655c93eff11b78101abfe70f546b683",
+   "bytes": 1863
+  },
+  "medieval-runner · 2d · png": {
+   "path": "generated/projects/medieval-runner/2d/assets/ICO_Icon_Sword_01.png",
+   "sha256": "a8edafacfb1e94b5bbccb939d83249c34062afbac942773480ec79b003210e8f",
+   "bytes": 383
+  },
+  "medieval-runner · só em auxiliares · product": {
+   "path": "generated/projects/medieval-runner/2d/assets/ia/logo/dawnbound_blocos.json",
+   "sha256": "8a5c68ea7907346c80337c267185707bcda77fcc69fdff484efb63c5cbcc0023",
+   "bytes": 1766
+  },
+  "medieval-runner · fora de assets: 2d/source · source": {
+   "path": "generated/projects/medieval-runner/2d/source/_theme.ts",
+   "sha256": "3b3842c0bc49bc3ec375e25cf4f3170b1cafba00e74fa46391c5119b46bf03ab",
+   "bytes": 2907
+  },
+  "medieval-runner · fora de assets: 2d/tools · support": {
+   "path": "generated/projects/medieval-runner/2d/tools/cortar_veneno.py",
+   "sha256": "cbf5c5ce165e4eb1afed3506c2fba26166a53e07aeee8f6d3becbad1808700d2",
+   "bytes": 1784
+  },
+  "medieval-runner · fora de assets: 3d · backup": {
+   "path": "generated/projects/medieval-runner/3d/.forge-project.lock",
+   "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "bytes": 1
+  },
+  "medieval-runner · 3d · bbmodel": {
+   "path": "generated/projects/medieval-runner/3d/assets/boss_toll_ogre/model.bbmodel",
+   "sha256": "4128968fb4c7be13593945cdf88b25391639789372171f6cde51cdf5fc181d7d",
+   "bytes": 2172712
+  },
+  "medieval-runner · 3d · png": {
+   "path": "generated/projects/medieval-runner/3d/assets/boss_toll_ogre/texture.png",
+   "sha256": "79fb8403f680e0fedccc8513778291e9ab5cbbe64ae74e3fead1327d653dc81f",
+   "bytes": 167725
+  },
+  "medieval-runner · só em auxiliares · backup": {
+   "path": "generated/projects/medieval-runner/3d/assets/boss_toll_ogre_02/model.bbmodel.bak",
+   "sha256": "e8bdcc56015345a6829df3b841590a0dd392a321e301a55ab1ed82132021af40",
+   "bytes": 2809343
+  },
+  "medieval-runner · 3d · glb": {
+   "path": "generated/projects/medieval-runner/3d/assets/engine/SK_Char_Aldeao_Anao_01.glb",
+   "sha256": "5138267730ffcea81c64ee934b2ed2fc88b76dc301b673ded6327416821c10a9",
+   "bytes": 741932
+  },
+  "medieval-runner · fora de assets: 3d/mr_lib · support": {
+   "path": "generated/projects/medieval-runner/3d/mr_lib/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "medieval-runner · fora de assets: 3d · manifest": {
+   "path": "generated/projects/medieval-runner/3d/project.json",
+   "sha256": "9698f077965a73ce83ca147f8a03e14daf7e497eab223395feb074cbcd7ca51b",
+   "bytes": 202915
+  },
+  "medieval-runner · fora de assets: 3d/renders · support": {
+   "path": "generated/projects/medieval-runner/3d/renders/comparacao_casa_guerreiro/render_front.png",
+   "sha256": "85e687e43a7978834d502c9014aa39d25560781558641a6646d1df0eaeffc21f",
+   "bytes": 81960
+  },
+  "medieval-runner · fora de assets: 3d/scripts · source": {
+   "path": "generated/projects/medieval-runner/3d/scripts/boss_toll_ogre/exports.json",
+   "sha256": "989dce7bb174bf875f8c43e1552d72c0221fa6d0a6c3af232be9643258c083f5",
+   "bytes": 118
+  },
+  "medieval-runner · audio · mid": {
+   "path": "generated/projects/medieval-runner/audio/assets/abertura_1_assinatura/abertura_1_assinatura.mid",
+   "sha256": "8e60b9cb744d2f415515b1786d1959347755f613128f383e5daf2c338399701e",
+   "bytes": 355
+  },
+  "medieval-runner · audio · ogg": {
+   "path": "generated/projects/medieval-runner/audio/assets/abertura_1_assinatura/abertura_1_assinatura.ogg",
+   "sha256": "bb3cf6856e73c326487dfaf736cbae12137fbb1080c694ee17af42faaae3f774",
+   "bytes": 478847
+  },
+  "medieval-runner · audio · py": {
+   "path": "generated/projects/medieval-runner/audio/assets/misty_mountains_nevoa/editar_nevoa.py",
+   "sha256": "de7ec09c3cc75ac0655a97601c9b2a4bd023bd49848f0b40bbd7a8d9213eec04",
+   "bytes": 3702
+  },
+  "medieval-runner · fora de assets: audio/source · source": {
+   "path": "generated/projects/medieval-runner/audio/source/abertura_1_assinatura.py",
+   "sha256": "712d39de449951f4135b3eaff28a48b34daed5723bb1fd8fad90ba6c91195d1d",
+   "bytes": 1087
+  },
+  "medieval-runner · fora de assets: perfil · profile": {
+   "path": "generated/projects/medieval-runner/perfil/conjunto-ouro.md",
+   "sha256": "34f089ddbb0f7152ef71b6ca97db670e9e7e47c98dfa2985c44e9222c1acdbc0",
+   "bytes": 221
+  },
+  "medieval-runner · fora de assets: perfil/lotes · profile": {
+   "path": "generated/projects/medieval-runner/perfil/lotes/2026-12-19-cartas-de-escolha.md",
+   "sha256": "838d071c983f435c826571260aba7790130ee2c4f75792e937d35d8044a0b374",
+   "bytes": 597
+  },
+  "penumbra · fora de assets: 3d · backup": {
+   "path": "generated/projects/penumbra/3d/.forge-project.lock",
+   "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+   "bytes": 1
+  },
+  "penumbra · 3d · glb": {
+   "path": "generated/projects/penumbra/3d/assets/animations/SK_Char_Brute_01.glb",
+   "sha256": "adf2b4c353a8e9d7c1e9b158eac34816ada6b0cf6cc2799f276193eb4cfa8560",
+   "bytes": 843052
+  },
+  "penumbra · 3d · png": {
+   "path": "generated/projects/penumbra/3d/assets/brutamontes/Brutamontes-albedo.png",
+   "sha256": "c923632a2527a6bd37083c17881ca91bf4d1eae99be4c7bc7d8d013e0ba85e0e",
+   "bytes": 1854358
+  },
+  "penumbra · 3d · bbmodel": {
+   "path": "generated/projects/penumbra/3d/assets/char_brute_01/model.bbmodel",
+   "sha256": "0d6670d29dbe13b5e54457d285d87991f6faf8a3fdcacbf574a1ae969cdc875e",
+   "bytes": 1384793
+  },
+  "penumbra · só em auxiliares · backup": {
+   "path": "generated/projects/penumbra/3d/assets/char_brute_01/model.bbmodel.bak",
+   "sha256": "44c7f268e5fda448a858a82fbdfaa1a71418a31c7e4d7b733b41a7ede1373e01",
+   "bytes": 1389783
+  },
+  "penumbra · fora de assets: 3d/penumbra_lib · support": {
+   "path": "generated/projects/penumbra/3d/penumbra_lib/__init__.py",
+   "sha256": "a4121b2312819af210f03aac801442c3f8d3bf3a368f6cf518ffd256d578c2f9",
+   "bytes": 63
+  },
+  "penumbra · fora de assets: 3d · manifest": {
+   "path": "generated/projects/penumbra/3d/project.json",
+   "sha256": "3a75de07a705e29ebf9c342b96651e2556b7f836fc6a350dcddfb7e80915d47d",
+   "bytes": 6095
+  },
+  "penumbra · fora de assets: 3d/references · support": {
+   "path": "generated/projects/penumbra/3d/references/brutamontes-frente.png",
+   "sha256": "8498521225cd7dee2ef90a89c0a7785acfccc8a9a91f7384bc9dcb7f05328fcd",
+   "bytes": 161929
+  },
+  "penumbra · fora de assets: 3d/scripts · source": {
+   "path": "generated/projects/penumbra/3d/scripts/char_brute_01/exports.json",
+   "sha256": "5911adec6b193042d56b07d81024290ef5bad2abbe0ff12a6a304c73f811de9b",
+   "bytes": 162
+  },
+  "penumbra · fora de assets: perfil · profile": {
+   "path": "generated/projects/penumbra/perfil/conjunto-ouro.md",
+   "sha256": "0151032d1b7a580d6940d30118c2bd35e4a4df6fc8dd9ae4183f3506bfba1f2a",
+   "bytes": 1167
+  },
+  "penumbra · fora de assets: perfil/v1 · profile": {
+   "path": "generated/projects/penumbra/perfil/v1/conjunto-ouro.md",
+   "sha256": "b767ab6cc5bf094db449d53edf91f9347eda4c5e0257c5b0f97fef21e1477a1a",
+   "bytes": 376
+  },
+  "wallbox · 2d · png": {
+   "path": "generated/projects/wallbox/2d/assets/branding/adaptive-background.png",
+   "sha256": "d5c1716fbeebf00cfbd50699d44b9dbc02ea1f65a753dc7bcfb226def23605bb",
+   "bytes": 250746
+  },
+  "wallbox · fora de assets: 2d/source · source": {
+   "path": "generated/projects/wallbox/2d/source/_theme.ts",
+   "sha256": "b38d189ce55935e709dfad52aea8be97a7c06f1f6685f6b7eb2101aed8fb2075",
+   "bytes": 1199
+  }
+ }
+}

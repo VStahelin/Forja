@@ -5,6 +5,7 @@ Esta campanha começa após o piloto descrito em [Estúdio](../estudio.md). Cada
 | Registro | Fronteira | Responsável |
 | --- | --- | --- |
 | [ISO](isolamento.md) | Execuções, temporários, suítes existentes | Integração |
+| [LEV](levantamento.md) | Levantamento da original, só leitura | Integração |
 | [CAT](catalogo.md) | Índice e MCP | Catálogo |
 | [PRO](projetos.md) | Registro, conciliação, migração e volta | Projetos |
 | [UI](interface.md) | Sete áreas e regressão visual | Interface |

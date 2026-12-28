@@ -60,6 +60,7 @@ Manter um núcleo modular local, importável pelos três processos, sem exigir u
 | --- | --- |
 | [Levantamento](levantamento.md) | Que contratos e dados precisam sobreviver? |
 | [Painel original, cópias e conciliação](conciliacao.md) | Como explicar os números e trabalhar sem interromper a instalação em uso? |
+| [Equivalência](equivalencia.md) | O que a nova precisa ter para valer como a original? |
 | [Projetos e migração](projetos.md) | Quem é dono da peça e onde se pode gravar? |
 | [Catálogo e MCP](catalogo.md) | Como encontrar uma peça com pouco contexto? |
 | [Interface](interface.md) | Como saber onde uma ação terá efeito? |

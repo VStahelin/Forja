@@ -69,6 +69,8 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | Trazer projetos antigos para a biblioteca | `npm run adopt` | Cópias em `generated/projects/` |
 | Atualizar o índice que os agentes consultam, ou ver se ele está em dia | `npm run catalogo -- sincronizar`, `conferir` ou `estado`. No MCP `a-forja`: `projeto_listar`, `asset_listar`, `asset_buscar` e `asset_detalhar` | Revisão, contagens e pendências. As consultas não abrem o acervo |
 | Testar os geradores e o painel | `npm test` | Passou ou falhou |
+| Testar em pasta temporária e [sem rede](docs/a-forja/testes/isolamento.md) | `node hub/runtime/suite.mjs <suíte>`, com `hub`, `quadro`, `quadro-ui`, `imagem`, `imagem-ui`, `audio`, `estudio`, `rede`, `isolamento`, `gerador-2d` ou `gerador-3d` | Passou ou falhou. Tentativa de sair para a rede reprova |
+| [Levantar o acervo da Forja original](docs/a-forja/testes/levantamento.md), só leitura | `node hub/levantamento/levantar.mjs "<Forja original>"` | Contagens, hashes e diferenças em `.dados/levantamento/` |
 
 ### Acervo pronto
 
