@@ -696,6 +696,10 @@ def anima_cocheiro(editor):
     laco('Ride_Idle', 1.0, lambda p: dict(Pelvis=((0, 0, 3 * sin(p)), (0, -hy * 0.62 + 0.5 * abs(sin(p)), 0)), Body=(10 + 4 * sin(2 * p), 6 * sin(p), 0), Head=(-8, 10 * sin(p), 0),
                                          Hip_L=(-84, 0, 12), Knee_L=(82, 0, 0), Hip_R=(-84, 0, -12), Knee_R=(82, 0, 0), Shoulder_L=(-52 + 6 * sin(2 * p), 0, 4), Elbow_L=(-30, 0, 0),
                                          Shoulder_R=(-150 + 16 * sin(p), 0, -20 + 16 * cos(p)), Elbow_R=(-24 + 12 * cos(p), 0, 0), **fio(24 + 16 * sin(p - .5), 16 + 10 * sin(p - 1), 12 * cos(p - .8))))
+    # A pé: passo pesado e apressado, barriga jogando de lado, o chicote enrolado balançando na mão.
+    laco('Walk', 0.8, lambda p: dict(base, Pelvis=((0, 6 * sin(p), 3 * sin(p)), (0.5 * sin(p), 0.7 * abs(cos(p)) - 0.6, 0)), Body=(12, -8 * sin(p), -2 * sin(p)), Head=(-8, 5 * sin(p), 0),
+                                    Hip_L=(-32 * sin(p), 0, 5), Knee_L=(14 + 30 * max(0, cos(p)), 0, 0), Hip_R=(32 * sin(p), 0, -5), Knee_R=(14 + 30 * max(0, -cos(p)), 0, 0),
+                                    Shoulder_L=(28 * sin(p), 0, 16), Elbow_L=(-46, 0, 0), Shoulder_R=(-14 - 18 * sin(p), 0, -16), **fio(62 + 8 * sin(p + .6), 46 + 4 * sin(p + 1))))
     # Sem fôlego: mãos nos joelhos, barriga arfando, chicote largado.
     laco('Stunned', 1.1, lambda p: dict(Pelvis=((0, 0, 0), (0, -2.0 - 0.5 * sin(p), -0.6)), Body=(40 + 6 * sin(p), 0, 3 * sin(p)), Head=(-8 + 8 * sin(p + .6), 6 * sin(p), 0),
                                        Shoulder_L=(-54, 0, 16), Elbow_L=(-14, 0, 0), Shoulder_R=(-54, 0, -16), Elbow_R=(-14, 0, 0),

@@ -685,4 +685,6 @@ def build(asset: str):
 
 
 def ciclos(editor, asset):
+    from mr_lib.arma_na_mao import assenta
     anima_breu(editor)
+    assenta(editor)     # a cabeça da marreta para no chão, em vez de sumir embaixo dele

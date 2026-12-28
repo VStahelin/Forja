@@ -78,7 +78,8 @@ def quadrupedes(editor, grupos, tipo):
         clip.group('Leg_FL').key(0.15 * f, rotation=(-a, 0, 0))
         clip.group('Head').key(0.15 * f, rotation=((14 if pesado else 0) + a * 0.3, 0, 0))
     clip = editor.animation('Death', duration=0.6, loop=False)
-    for t, r, y in ((0, 0, 0), (0.3, 60, -0.5), (0.6, 90, -1.5)):
+    # O javali é largo: deitado de lado, precisa descer mais para o flanco encostar no chão.
+    for t, r, y in ((0, 0, 0), (0.3, 60, -2.2 if pesado else -0.5), (0.6, 90, -4.1 if pesado else -1.5)):
         clip.group('Body').key(t, rotation=(0, 0, r))
         clip.group('Body').key(t, position=(0, y, 0))
     clip = editor.animation('Hit', duration=0.25, loop=False)

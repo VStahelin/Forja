@@ -1,6 +1,6 @@
 """Clipes de batalha (23/12/2026), somados aos modelos originais sem mexer nos clipes que já existiam.
 
-Heróis: Hurt em todos. Guerreiro: Axe_Sweep_L, Axe_Sweep_R, Axe_Chop e as variações (Axe_Cross, Axe_Upper,
+Heróis: Hurt e Fall_Hole (queda no buraco da Ponte) em todos. Guerreiro: Axe_Sweep_L, Axe_Sweep_R, Axe_Chop e as variações (Axe_Cross, Axe_Upper,
 Axe_Thrust, Shield_Bash, Axe_Spin, Axe_Quake), Roll_L, Roll_R e Roll_B (rolagem do dash para os lados e para trás), golpes de perto com o machado na mão esquerda. O jogo estica o tempo deles para casar com o acerto (scripts/hero_combat.gd): a lâmina entra em
 GOLPE_ENTRA e termina o arco em GOLPE_SAI. Patrulheira: tiros (Shoot_Bow, Shoot_Bow_B, Shoot_Fan, Shoot_Crossbow, Bow_Draw,
 Shoot_Full, Shoot_Up), adaga (Dagger_Slash, Dagger_Back, Dagger_Stab) e esquivas (Roll_L, Roll_R, Roll_B e Roll_F).
@@ -404,8 +404,41 @@ def _esquivas(editor, g):
     clipe('Roll_F', [(0, pe), (.07, desce, 'out'), (.15, desliza, 'out'), (.33, dict(desliza, Body=(-8, -30, 0)), 'lin'), (.48, pe, 'io')])
 
 
+def _queda(editor, g):
+    """Fall_Hole, queda no buraco da Ponte, em todos os heróis: o pé não acha chão, os braços rodam, ele se agarra na
+    beirada do outro lado, a mão direita escapa, depois a outra, e ele despenca de costas girando. O caminho do corpo
+    é do jogo (scripts/run/queda_heroi.gd), com os mesmos tempos: AGARRA .5 e SOLTA 1.0."""
+    corre = {'Pelvis': (0, 0, 0), 'Body': (12, 0, 0), 'Head': (-8, 0, 0), 'Shoulder_L': (-12, 0, 12), 'Elbow_L': (-40, 0, 0), 'Shoulder_R': (-12, 0, -14), 'Elbow_R': (-45, 0, 0),
+             'Wrist_L': (72, 0, 0), 'Wrist_R': (0, 0, 0), 'Hip_L': (-34, 0, 0), 'Knee_L': (40, 0, 0), 'Ankle_L': (-10, 0, 0), 'Hip_R': (16, 0, 0), 'Knee_R': (30, 0, 0), 'Ankle_R': (-20, 0, 0),
+             'Cape': (16, 0, 0), 'Hem': (8, 0, 0)}
+    falta = dict(corre, Pelvis=(7, 0, -5), Body=(20, -8, -6), Head=(16, 0, 4), Shoulder_L=(-34, 0, 62), Elbow_L=(-24, 0, 0), Shoulder_R=(10, 0, -66), Elbow_R=(-24, 0, 0),
+                 Hip_L=(-26, 0, 4), Knee_L=(4, 0, 0), Ankle_L=(34, 0, 0), Hip_R=(24, 0, -4), Knee_R=(66, 0, 0), Ankle_R=(10, 0, 0), Cape=(10, 0, 0))
+    roda = dict(corre, Pelvis=(-8, 0, 6), Body=(-14, 10, 8), Head=(-6, 0, -6), Shoulder_L=(-172, 0, 40), Elbow_L=(-20, 0, 0), Shoulder_R=(-120, 0, -70), Elbow_R=(-24, 0, 0),
+                Hip_L=(-72, 0, 8), Knee_L=(78, 0, 0), Ankle_L=(20, 0, 0), Hip_R=(10, 0, -10), Knee_R=(38, 0, 0), Ankle_R=(24, 0, 0), Cape=(44, 0, 0), Hem=(22, 0, 0))
+    estica = dict(corre, Pelvis=(16, 0, 0), Body=(20, 0, 0), Head=(-34, 0, 0), Shoulder_L=(-166, 0, 8), Elbow_L=(-8, 0, 0), Shoulder_R=(-166, 0, -8), Elbow_R=(-8, 0, 0),
+                  Hip_L=(16, 0, 5), Knee_L=(30, 0, 0), Ankle_L=(30, 0, 0), Hip_R=(-12, 0, -5), Knee_R=(50, 0, 0), Ankle_R=(30, 0, 0), Cape=(58, 0, 0), Hem=(26, 0, 0))
+    agarra = dict(corre, Pelvis=(-10, 0, 0), Body=(10, 0, 0), Head=(-20, 0, 0), Shoulder_L=(-88, 0, 12), Elbow_L=(-6, 0, 0), Shoulder_R=(-88, 0, -12), Elbow_R=(-6, 0, 0),
+                  Hip_L=(-12, 0, 4), Knee_L=(46, 0, 0), Ankle_L=(30, 0, 0), Hip_R=(-2, 0, -4), Knee_R=(34, 0, 0), Ankle_R=(30, 0, 0), Cape=(6, 0, 0), Hem=(4, 0, 0))
+    balanca = dict(agarra, Pelvis=(4, 0, 0), Body=(4, 0, 0), Head=(-30, 0, 0), Shoulder_L=(-98, 0, 12), Elbow_L=(-6, 0, 0), Shoulder_R=(-98, 0, -12), Elbow_R=(-6, 0, 0),
+                   Hip_L=(16, 0, 4), Knee_L=(30, 0, 0), Hip_R=(-26, 0, -4), Knee_R=(84, 0, 0), Cape=(12, 0, 0))
+    escapa = dict(balanca, Pelvis=(0, -16, 9), Body=(2, -26, 10), Head=(-34, 22, 0), Shoulder_L=(-114, 0, 10), Elbow_L=(-2, 0, 0), Shoulder_R=(-70, 0, -58), Elbow_R=(-30, 0, 0),
+                  Hip_L=(-12, 0, 6), Knee_L=(50, 0, 0), Hip_R=(18, 0, -14), Knee_R=(30, 0, 0), Cape=(10, 0, 8))
+    solta = dict(escapa, Pelvis=(-12, -20, 6), Body=(-10, -20, 4), Head=(-6, 10, 0), Shoulder_L=(-124, 0, 20), Elbow_L=(-8, 0, 0), Shoulder_R=(-96, 0, -62), Elbow_R=(-20, 0, 0),
+                 Hip_L=(-12, 0, 10), Knee_L=(60, 0, 0), Hip_R=(8, 0, -12), Knee_R=(44, 0, 0), Cape=(30, 0, 0), Hem=(20, 0, 0))
+    ar1 = dict(solta, Pelvis=(-96, -46, 10), Body=(-16, 12, 0), Head=(18, -12, 0), Shoulder_L=(-84, 0, 74), Elbow_L=(-30, 0, 0), Shoulder_R=(-150, 0, -50), Elbow_R=(-16, 0, 0),
+               Hip_L=(-70, 0, 14), Knee_L=(64, 0, 0), Hip_R=(-26, 0, -16), Knee_R=(20, 0, 0), Cape=(70, 0, 0), Hem=(34, 0, 0))
+    ar2 = dict(ar1, Pelvis=(-250, -78, 14), Body=(10, -14, 0), Head=(10, 10, 0), Shoulder_L=(-160, 0, 48), Elbow_L=(-14, 0, 0), Shoulder_R=(-70, 0, -80), Elbow_R=(-34, 0, 0),
+               Hip_L=(-16, 0, 16), Knee_L=(30, 0, 0), Hip_R=(-74, 0, -14), Knee_R=(70, 0, 0), Cape=(60, 0, 0))
+    ar3 = dict(ar1, Pelvis=(-440, -104, 10), Shoulder_L=(-100, 0, 80), Shoulder_R=(-150, 0, -60))
+    quadros = [(0, corre), (.1, falta, 'out'), (.25, roda), (.42, estica), (.5, agarra, 'in'), (.68, balanca), (.8, dict(balanca, Shoulder_L=(-104, 0, 12), Shoulder_R=(-106, 0, -12), Head=(-20, -14, 0), Hip_L=(-26, 0, 4), Knee_L=(84, 0, 0), Hip_R=(14, 0, -4), Knee_R=(30, 0, 0)), 'lin'),
+               (.9, escapa, 'out'), (1.0, solta, 'in'), (1.26, ar1, 'in'), (1.56, ar2, 'lin'), (1.9, ar3, 'lin')]
+    # A bacia também mexe de lugar: o Godot joga fora a posição parada e a poria no zero ao sair da corrida.
+    suave(editor, g, 'Fall_Hole', [(q[0], dict(q[1], Pelvis=(q[1]['Pelvis'], (0, -.4 if .4 < q[0] < .9 else 0, 0))), *q[2:]) for q in quadros])
+
+
 def heroi(editor, grupos, classe):
     _dor(editor, grupos)
+    _queda(editor, grupos)
     if classe == 'guerreiro':
         _guerreiro(editor, grupos)
     elif classe == 'patrulheira':
@@ -471,7 +504,7 @@ def _mortes(editor, g, tipo):
         (.3, {'Pelvis': ((26, 250, -8), (0, -.3 * q, 0)), 'Body': (14, 10, 0), 'Head': (14, 0, 0), 'Shoulder_L': (-70, 0, 70), 'Shoulder_R': (-30, 0, -60), 'Hip_L': (-40, 0, 8), 'Knee_L': (80, 0, 0), 'Hip_R': (-20, 0, -8), 'Knee_R': (86, 0, 0)}, 'lin'),
         (.45, bruco, 'in'), (.52, dict(bruco, Pelvis=((84, 304, 0), (0, -.9 * q, 0))), 'out'), (.6, bruco, 'in'), (.8, bruco)])
     # Esmagado pela machadada: os joelhos cedem e a cara vai ao chão.
-    esmagado = {'Pelvis': ((90, 0, 0), (0, -q, 0)), 'Head': (0, 30, 0), 'Shoulder_L': (-120, 0, 70), 'Elbow_L': (-20, 0, 0), 'Shoulder_R': (-120, 0, -70), 'Elbow_R': (-20, 0, 0), 'Hip_L': (0, 0, 20), 'Knee_L': (30, 0, 0), 'Hip_R': (0, 0, -20), 'Knee_R': (16, 0, 0)}
+    esmagado = {'Pelvis': ((90, 0, 0), (0, -q, 0)), 'Head': (0, 30, 0), 'Shoulder_L': (-186, 0, 44), 'Elbow_L': (-6, 0, 0), 'Shoulder_R': (-186, 0, -44), 'Elbow_R': (-6, 0, 0), 'Hip_L': (0, 0, 20), 'Knee_L': (30, 0, 0), 'Hip_R': (0, 0, -20), 'Knee_R': (16, 0, 0)}
     suave(editor, g, 'Death_Slam', [
         (0, {'Body': (10, 0, 0)}),
         (.07, {'Pelvis': ((14, 0, 0), (0, -.4 * q, 0)), 'Body': (46, 0, 0), 'Head': (40, 0, 0), 'Shoulder_L': (20, 0, 40), 'Shoulder_R': (20, 0, -40), 'Hip_L': (-80, 0, 12), 'Knee_L': (110, 0, 0), 'Hip_R': (-80, 0, -12), 'Knee_R': (110, 0, 0)}, 'out'),
@@ -482,7 +515,7 @@ def _mortes(editor, g, tipo):
 # ---------------------------------------------------------------- rato e javali
 def _bicho(editor, g, tipo):
     m = 1.0 if tipo == 'rato' else 2.4
-    encolhe = {'Body': ((-14, 0, 0), (0, -1.0 * m, -1.4 * m)), 'Head': (-16, 0, 0), 'Tail': (-30, 0, 0), 'Leg_FL': (-30, 0, 0), 'Leg_FR': (-30, 0, 0), 'Leg_BL': (-44, 0, 0), 'Leg_BR': (-44, 0, 0), 'Knee_BL': (40, 0, 0), 'Knee_BR': (40, 0, 0)}
+    encolhe = {'Body': ((-14, 0, 0), (0, -1.0 * m, -1.4 * m)), 'Head': (-16, 0, 0), 'Tail': (16 if tipo == 'rato' else -30, 0, 0), 'Leg_FL': (-30, 0, 0), 'Leg_FR': (-30, 0, 0), 'Leg_BL': (-44, 0, 0), 'Leg_BR': (-44, 0, 0), 'Knee_BL': (40, 0, 0), 'Knee_BR': (40, 0, 0)}
     bote = {'Body': ((-26, 0, 0), (0, 2.4 * m, 3.0 * m)), 'Head': (26, 0, 0), 'Tail': (24, 0, 0), 'Leg_FL': (-74, 0, 6), 'Leg_FR': (-74, 0, -6), 'Leg_BL': (54, 0, 0), 'Leg_BR': (54, 0, 0)}
     suave(editor, g, 'Windup', [(0, {}), (.18, encolhe, 'out'), (.6, dict(encolhe, Head=(-24, 0, 0)), 'lin')])
     suave(editor, g, 'Strike', [(0, encolhe), (.08, bote, 'out'), (.2, {'Body': ((10, 0, 0), (0, .2, 1.4 * m)), 'Head': (30, 14, 0), 'Leg_FL': (-20, 0, 0), 'Leg_FR': (-20, 0, 0)}, 'in'), (.4, {})], 60)
@@ -502,10 +535,29 @@ def _bicho(editor, g, tipo):
     suave(editor, g, 'Death_Slam', [(0, {}), (.07, esmaga, 'in'), (.15, dict(esmaga, Body=((-4, 0, 6), (0, -1.4 * m, 0))), 'out'), (.24, esmaga, 'in'), (.7, esmaga)], 60)
 
 
+PANCADA, PRESO = .95, 1.5   # tempos de elite_mecanica.gd: a marreta pega e fica presa
+
+
+def _pancada(editor, g):
+    """Slam_Stuck, do Brutamonte de elite: ergue com as duas mãos, crava a marreta no chão e faz força até soltar."""
+    base = {'Body': (10, 0, 0), 'Shoulder_L': (-10, 0, 10), 'Elbow_L': (-40, 0, 0), 'Shoulder_R': (-10, 0, -10), 'Elbow_R': (-40, 0, 0)}
+    alto = {'Pelvis': ((-8, 0, 0), (0, -.6, -1.2)), 'Body': (-22, -8, 0), 'Head': (18, 6, 0), 'Shoulder_R': (-160, 0, -8), 'Elbow_R': (-40, 0, 0), 'Shoulder_L': (-156, 0, 8), 'Elbow_L': (-46, 0, 0),
+            'Hip_L': (-26, 0, 6), 'Knee_L': (34, 0, 0), 'Ankle_L': (-8, 0, 0), 'Hip_R': (20, 0, -6), 'Knee_R': (18, 0, 0), 'Ankle_R': (-32, 0, 0)}
+    chao = {'Pelvis': ((10, 0, 0), (0, -3.4, 2.4)), 'Body': (50, 4, 0), 'Head': (-36, -4, 0), 'Shoulder_R': (-54, 0, 8), 'Elbow_R': (-6, 0, 0), 'Shoulder_L': (-54, 0, -10), 'Elbow_L': (-12, 0, 0),
+            'Hip_L': (-62, 0, 8), 'Knee_L': (66, 0, 0), 'Ankle_L': (-14, 0, 0), 'Hip_R': (4, 0, -8), 'Knee_R': (54, 0, 0), 'Ankle_R': (-20, 0, 0)}
+    puxa = dict(chao, Pelvis=((6, 0, 0), (0, -3.0, 1.0)), Body=(44, 4, 0), Head=(-20, -4, 0), Shoulder_R=(-46, 0, 8), Shoulder_L=(-46, 0, -10))
+    fim = PANCADA + PRESO
+    quadros = [(0, base), (.4, alto, 'out'), (PANCADA - .1, dict(alto, Body=(-28, -8, 0)), 'lin'), (PANCADA, chao, 'in'), (PANCADA + .25, chao)]
+    quadros += [(PANCADA + .45, puxa), (PANCADA + .6, chao), (PANCADA + .82, puxa), (PANCADA + .97, chao), (fim - .28, puxa), (fim, base)]
+    suave(editor, g, 'Slam_Stuck', quadros)
+
+
 def inimigo(editor, grupos, tipo):
     if 'Leg_FL' in grupos:
         _bicho(editor, grupos, tipo)
         return
     _golpes(editor, grupos, tipo)
+    if tipo == 'brutamonte':
+        _pancada(editor, grupos)
     _reacoes(editor, grupos)
     _mortes(editor, grupos, tipo)

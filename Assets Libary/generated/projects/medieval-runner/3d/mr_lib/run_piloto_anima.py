@@ -96,7 +96,7 @@ def _javali(editor, g):
 
 def _rato(editor, g):
     f = editor.animation('Brake', duration=0.4, loop=False)
-    trava = {'Body': ((-12, 0, 0), (0, -0.8, 0)), 'Head': (-12, 0, 0), 'Tail': (-26, 14, 0), 'Leg_FL': (-46, 0, 0), 'Leg_FR': (-38, 0, 0), 'Leg_BL': (-28, 0, 0), 'Leg_BR': (-36, 0, 0)}
+    trava = {'Body': ((-12, 0, 0), (0, -0.8, 0)), 'Head': (-12, 0, 0), 'Tail': (12, 14, 0), 'Leg_FL': (-46, 0, 0), 'Leg_FR': (-38, 0, 0), 'Leg_BL': (-28, 0, 0), 'Leg_BR': (-36, 0, 0)}
     _chaves(f, [(0, {'Body': (6, 0, 0)}), (0.09, trava), (0.24, dict(trava, Tail=(10, -20, 0), Head=(-20, 0, 0))), (0.4, {})], g)
 
 

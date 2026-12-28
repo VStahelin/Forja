@@ -136,8 +136,11 @@ def ataques(editor, grupos, classe):
             t = 0.9 * i / 8
             d = 1 if i % 2 else -1
             toca.append((t, {'Body': (6, 8 + 2 * d, 0), 'Head': (-2 + 3 * (i % 4 == 1), -10, 4 * d),
-                             'Shoulder_L': (-55, 30, 30), 'Elbow_L': (-80, 0, 0), 'Wrist_L': (-20, 0, 0),
-                             'Shoulder_R': (-20, -10, -12), 'Elbow_R': (-95, 0, 0), 'Wrist_R': (16 * d, 0, 0)}))
+                             # Ângulos resolvidos para o alaúde preso em heroi_armas.gd: a palma esquerda fecha no braço do
+                             # instrumento e a direita passa pelas cordas em cima da boca, indo e voltando 8 cm.
+                             'Shoulder_L': (-20.6, -28.5, 31.6), 'Elbow_L': (-125, 0, 0), 'Wrist_L': (-35.7, -7, -16.7),
+                             'Shoulder_R': (-50 - 7.3 * d, 49.5 + 5.7 * d, -60.2 + 2.1 * d), 'Elbow_R': (-92.6 + 12.4 * d, 0, 0),
+                             'Wrist_R': (-7.9 + 3 * d, 4.2, 30)}))
         golpe(editor, grupos, 'Play_Lute', toca, loop=True)
         # Balada da Taverna: ergue o alaúde acima da cabeça e gira o tronco.
         alto = {'Body': (-10, 0, 0), 'Head': (-20, 0, 0), 'Shoulder_L': (-165, 0, 14), 'Elbow_L': (-20, 0, 0),

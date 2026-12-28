@@ -29,4 +29,6 @@ if __name__ == '__main__':
     run_piloto(editor, set(editor.group_names), paths.model.parent.name)  # Brake, Ride_* e o javali tonto
     from mr_lib.batalha_anima import inimigo
     inimigo(editor, set(editor.group_names), paths.model.parent.name.replace('char_inimigo_', '')[:-3])  # Windup, Strike, Hit_* e Death_*
+    from mr_lib.arma_na_mao import firma
+    firma(editor, paths.model.parent.name.replace('char_inimigo_', '')[:-3])  # a peça comprida aponta para onde o golpe pede
     editor.save()
