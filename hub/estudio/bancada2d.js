@@ -298,10 +298,12 @@ export function executor({ ctx, opcoes, peca, signal, botoes, estado, saida }) {
     saida.hidden = !saida.textContent;
   };
   contar();
+  // A aba pode ser remontada no meio do comando: o resultado aparece na que estiver aberta.
+  opcoes.contar = contar;
   return async (nome, pedido, { so_leitura = false } = {}) => {
     for (const b of botoes) b.disabled = true;
-    estado.textContent = nome + ' em andamento…';
-    saida.hidden = true;
+    opcoes.resultado = { peca, estado: nome + ' em andamento…', saida: '' };
+    contar();
     let texto = '', ok = true;
     try {
       const r = await ctx.comando({ project: ctx.owner, ...pedido });
@@ -310,8 +312,8 @@ export function executor({ ctx, opcoes, peca, signal, botoes, estado, saida }) {
     } catch (erro) { ok = false; texto = erro.message; }
     opcoes.resultado = { peca, estado: nome + (ok ? ' concluído.' : ' não terminou. Veja o motivo abaixo.'), saida: texto.trim().slice(-4000) };
     ctx.record(`${ctx.owner} · ${nome} · ${peca} ${ok ? 'concluído' : 'falhou'}`, ctx.owner);
+    opcoes.contar();
     if (signal.aborted) return void ctx.toast(nome + (ok ? ' concluído' : ' falhou') + ' · ' + peca);
-    contar();
     for (const b of botoes) b.disabled = 'sem' in b.dataset;
     if (ok && !so_leitura) ctx.reler();
   };

@@ -13,7 +13,7 @@
 | UI-06 | `node --test hub/estudio/replica.test.mjs` | Identidade própria, todo botão com nome e nenhum texto do acervo ou da fase de testes. |
 | UI-07 | Mesmo comando de UI-06 | Endereço, voltar e avançar, duas janelas, links antigos, rascunho e comando em segundo plano. |
 | UI-08 | `node --test hub/estudio/brilho.test.mjs` | Cor de BBModel e GLB, claro, médio e escuro, na miniatura e na prévia, dentro da faixa da textura e sem estourar. |
-| UI-11 | `node --test hub/estudio/ordem.test.mjs` | Ordenar 1.500 imagens por nome, data, tamanho e dimensões, nos dois sentidos, em grade e lista, sem repetir nem pular. Filtros por período e tamanho, escolha por área e peça aberta mantida. |
+| UI-14 | `node --test hub/estudio/ordem.test.mjs` | Ordenar 1.500 imagens por nome, data, tamanho e dimensões, nos dois sentidos, em grade e lista, sem repetir nem pular. Filtros por período e tamanho, escolha por área e peça aberta mantida. |
 | UI-09 | `node --test hub/estudio/rolagem.test.mjs` | 1.250 modelos rolados até o fim e de volta, sem repetir nem pular, com memória estável, foco, teclado, posição ao voltar e nova tentativa de prévia. |
 
 Desde 28/12/2026, UI-02 a UI-07 usam o painel de verdade (`hub/server.mjs`) em sessão isolada, no lugar das respostas em memória previstas antes. Assim o teste cobre também o servidor.
@@ -68,7 +68,7 @@ Medido com 1.250 modelos: no máximo 55 peças na página, 5,2 MB de memória an
 
 Falha encontrada: ordenar por nome não separava os modelos, porque todos os arquivos se chamam `model.bbmodel`. A ordem passou a usar o nome mostrado na tela.
 
-### UI-11 · ordem e filtros · escrito, a executar na rodada única
+### UI-14 · ordem e filtros · escrito, a executar na rodada única
 
 28/12/2026. Pedido do Vitor: ordenar por nome, data, tamanho e mais, em cima da lista. O controle fica na barra de cima da Biblioteca, 2D, 3D, Music e Imagens, com um botão para inverter. A ordem vale para a lista inteira, com desempate por nome e caminho. Quem não tem o dado fica no fim nos dois sentidos. Cada área lembra a própria escolha.
 

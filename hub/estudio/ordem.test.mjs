@@ -1,4 +1,4 @@
-// UI-11: ordenar e filtrar a lista inteira, com 1.500 imagens e modelos sintéticos.
+// UI-14: ordenar e filtrar a lista inteira, com 1.500 imagens e modelos sintéticos.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,utimes} from 'node:fs/promises';
@@ -29,7 +29,7 @@ test('período e tamanho não deixam buraco nem contam duas vezes',()=>{
 });
 
 const total=1500,P='generated/projects/ordem/',dia=864e5;
-test('UI-11 ordenar por tudo, filtrar, rolar até o fim e manter a peça aberta',{timeout:240000},async t=>{
+test('UI-14 ordenar por tudo, filtrar, rolar até o fim e manter a peça aberta',{timeout:240000},async t=>{
   const {run,http,abrir,problemas}=await cenario(t,async run=>{
     const agora=Date.now();
     for(let i=0;i<total;i++){
@@ -66,8 +66,8 @@ test('UI-11 ordenar por tudo, filtrar, rolar até o fim e manter a peça aberta'
   // A lista usa a mesma ordem da grade.
   await page.faz('list');await conferir((a,b)=>a.size-b.size,'lista');await page.faz('grid');
   // Dimensões e duração vêm do índice.
-  let medidas;for(let i=0;i<100;i++){medidas=(await http('GET','/api/v1/medidas')).body;if(Object.keys(medidas.itens||{}).length>=total+3)break;await page.waitForTimeout(300);}
-  assert.equal(Object.keys(medidas.itens).length,total+3);
+  let medidas;const minhas=()=>Object.keys(medidas.itens||{}).filter(p=>p.startsWith(P));for(let i=0;i<100;i++){medidas=(await http('GET','/api/v1/medidas')).body;if(minhas().length>=total+3)break;await page.waitForTimeout(300);}
+  assert.equal(minhas().length,total+3);
   await ordenarPor('dimensions');await page.locator('.tile small',{hasText:'63 × 63'}).first().waitFor();
   await conferir((a,b)=>medidas.itens[b.path][1]-medidas.itens[a.path][1],'dimensões');
   // A peça aberta continua aberta ao reordenar.

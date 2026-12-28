@@ -103,8 +103,10 @@ try {
   await switchTo('medieval-runner');
   assert.equal(await page.locator('.ticket').count(), 1);
   await click('nav:music');
-  await page.waitForFunction(() => document.querySelector('audio')?.duration > 0);
+  // O tocador novo não usa a tag audio: a onda prova a leitura, e tocar prova o som.
   await page.waitForSelector('.signal.loaded');
+  await page.locator('#music .tocarFaixa').first().click();
+  await page.waitForSelector('#tocador[data-tocando]');
   await click('nav:cube');
   await search('char_inimigo_breu_01 model.bbmodel');
   await page.waitForSelector('#model canvas');

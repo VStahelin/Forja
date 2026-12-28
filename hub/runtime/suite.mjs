@@ -3,7 +3,11 @@ import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {join} from 'node:path'
 import {readFile} from 'node:fs/promises'
+// O front inteiro numa vez, ou em três partes que podem rodar ao mesmo tempo.
+const telas=[['brilho','rolagem','ordem','replica'],['bancadas','dois','tres','musica'],['tipos','midia','quadro','paridade']]
+const front=partes=>['--test','--test-concurrency=1',...partes.flat().map(n=>'hub/estudio/'+n+'.test.mjs')]
 const suites={
+ front:front(telas),'front-1':front([telas[0]]),'front-2':front([telas[1]]),'front-3':front([telas[2]]),
  hub:['hub/test.mjs'],
  quadro:['--test','hub/kanban.test.mjs'],
  'quadro-ui':['hub/kanban-ui.test.mjs'],
@@ -11,7 +15,6 @@ const suites={
  'imagem-ui':['hub/imagem-ui.test.mjs'],
  audio:['hub/cli.mjs','audio','testar'],
  estudio:['hub/estudio/estudio.test.mjs'],
- front:['--test','--test-concurrency=1','hub/estudio/brilho.test.mjs','hub/estudio/rolagem.test.mjs','hub/estudio/ordem.test.mjs','hub/estudio/replica.test.mjs','hub/estudio/bancadas.test.mjs','hub/estudio/dois.test.mjs','hub/estudio/tres.test.mjs','hub/estudio/musica.test.mjs','hub/estudio/tipos.test.mjs','hub/estudio/midia.test.mjs','hub/estudio/quadro.test.mjs','hub/estudio/paridade.test.mjs'],
  'gerador-2d':['hub/runtime/geradores.mjs','2d'],
  'gerador-3d':['hub/runtime/geradores.mjs','3d'],
  projetos:['--test','--test-concurrency=1','hub/ambiente.test.mjs','hub/projetos/projetos.test.mjs','hub/projetos/entradas.test.mjs'],

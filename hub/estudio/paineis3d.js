@@ -499,8 +499,8 @@ function painelDeGeracao({ corpo, ctx, entry, entries, peca, signal, opcoes }) {
   const rodar = async (acao, nome, extra) => {
     if (acao === 'model' && !(await ctx.confirmar('Gerar o modelo de novo', manual ? 'Esta peça tem a geometria marcada como editada à mão. Gerar de novo apaga essas edições.' : 'A receita vai recriar a geometria e substituir o model.bbmodel desta peça. Mudanças feitas à mão no arquivo se perdem.', 'Gerar mesmo assim'))) return;
     for (const b of botoes) b.disabled = true;
-    estado.textContent = nome + ' em andamento…';
-    saida.hidden = true;
+    opcoes.resultado = { peca: peca.id, estado: nome + ' em andamento…', saida: '' };
+    contar();
     let texto = '', ok = true;
     try {
       const r = await ctx.comando({ engine: '3d', project: ctx.owner, action: acao, asset: peca.id, ...extra });
@@ -510,8 +510,8 @@ function painelDeGeracao({ corpo, ctx, entry, entries, peca, signal, opcoes }) {
     // A lista é relida depois de gerar e a aba é remontada: o resultado fica guardado para reaparecer.
     opcoes.resultado = { peca: peca.id, estado: acao === 'status' ? 'Estado consultado.' : nome + (ok ? ' concluído.' : ' não terminou. Veja o motivo abaixo.'), saida: texto.trim().slice(-4000) };
     ctx.record(`${ctx.owner} · ${nome} de ${peca.id} ${ok ? 'concluído' : 'falhou'}`, ctx.owner);
+    opcoes.contar();
     if (signal.aborted) return void ctx.toast(nome + (ok ? ' concluído' : ' falhou') + ' · ' + peca.id);
-    contar();
     for (const b of botoes) b.disabled = 'sem' in b.dataset;
     if (ok && acao !== 'status') ctx.reler();
   };
@@ -522,6 +522,8 @@ function painelDeGeracao({ corpo, ctx, entry, entries, peca, signal, opcoes }) {
     saida.hidden = !saida.textContent;
   };
   contar();
+  // A aba pode ser remontada no meio do comando: o resultado aparece na que estiver aberta.
+  opcoes.contar = contar;
   const acao = (a, nome, extra, atributos) => { const b = botao(nome, () => rodar(a, nome, extra?.()), atributos); botoes.push(b); return b; };
   const formato = escolha('Formato', [['glb', 'GLB, para o jogo'], ['bbmodel', 'BBModel, editável'], ['png', 'PNG, a textura']], 'glb', () => destino()), caminho = h('code');
   const destino = () => { caminho.textContent = `${peca.raiz}assets/${peca.id}/exports/${peca.id}.${formato.querySelector('select').value}`; };
