@@ -86,6 +86,9 @@ export async function session(suite){
   HOME:home,USERPROFILE:home,APPDATA:join(home,'roaming'),LOCALAPPDATA:join(home,'local'),TEMP:tmp,TMP:tmp,TMPDIR:tmp,XDG_CACHE_HOME:cache,NUMBA_CACHE_DIR:join(cache,'numba'),
   PYTHONDONTWRITEBYTECODE:'1',PYTHONUTF8:'1',FORGE_PORT:'0',ESTUDIO_PORT:'0',FORJA_RUNTIME:join(dir,'cache'),npm_config_cache:join(cache,'npm'),FORJA_TEST_GAME:join(dir,'game')
  })
+ // O npm que acompanha o Node, para suítes que passam pelo terminal. O caminho herdado sai com o resto do ambiente.
+ const npm=[process.env.npm_execpath,join(dirname(process.execPath),'node_modules/npm/bin/npm-cli.js'),join(dirname(process.execPath),'../lib/node_modules/npm/bin/npm-cli.js')].find(p=>p&&existsSync(p))
+ if(npm)env.npm_execpath=npm
  let finished=false
  return {dir,id,library,home,env,
   async finish({retain=false}={}){
