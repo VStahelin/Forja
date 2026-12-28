@@ -24,3 +24,22 @@ Falhas do código achadas ao preparar o ensaio e corrigidas:
 - A identidade da biblioteca e o índice guardavam o caminho completo e quebrariam ao renomear. Agora usam o caminho relativo.
 
 Não coberto: troca de nome com o painel aberto e registro real do MCP.
+
+## TRO-02 · troca real na pasta original · passou
+
+28/12/2026, das 18:04 às 18:15, com autorização do Vitor. Nenhum arquivo do acervo ou quadro tinha mudado na meia hora anterior. Havia janelas antigas abertas, paradas, e o painel antigo seguia na porta 8780.
+
+| Conferência | Resultado |
+| --- | --- |
+| Colisões antes do pull | 0 fora do Git, 0 nos dois lados, 154 arquivos de código entrando |
+| Pull local | Commit `29c1832e`, sem conflito e sem push. Volta pela tag `antes-da-reestruturacao` |
+| Arquivos por hash, antes e depois | 22.564 iguais, 0 sumiram, 0 mudaram: 17.512 do acervo, 5.047 ignorados, 5 de quadros e backup |
+| Quadros | 4 arquivos copiados e conferidos. Medieval Runner na revisão 628 com 241 cards, forge-assets na 4 com 1 card, iguais aos de `~/.forja` |
+| Penumbra 2D | 57 arquivos copiados e iguais por hash, receitas sem erro de tipo. A origem ficou |
+| Catálogo | 6 projetos, 12.272 peças, 17.975 arquivos |
+| Painel na 8790 | Biblioteca, bancada 3D e Kanban abrem com o acervo real, sem erro na página. `/antigo/` responde |
+| MCP | Lista os 6 projetos, acha peças do Medieval Runner e do Penumbra e lê os quadros |
+
+O catálogo deixou de fora 11 itens com nome reservado ou oculto. Eles continuam no disco, e a lista deles não foi levantada.
+
+Pendente: gerar imagem com a chave real, Godot e Blender reais, troca de nome da pasta.

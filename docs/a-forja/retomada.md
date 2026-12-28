@@ -31,8 +31,10 @@ A base está fechada. Os critérios de [equivalência](equivalencia.md) foram ap
 
 Próximo passo:
 
-1. Seguir o [roteiro da troca](troca.md) na pasta original, quando a autorização do Vitor estiver confirmada.
-2. Penumbra 2D para o acervo, por cópia conferida.
+A [troca](testes/troca.md) foi feita em 28/12/2026. Esta pasta é a oficial, e a de teste pode ser apagada quando o Vitor confirmar.
+
+1. Repetir `node hub/transicao/quadros.mjs "$HOME/.forja/kanban" --gravar` depois que as janelas antigas do Claude e do Codex fecharem.
+2. Ajudar na troca de nome da pasta. Vários scripts do Medieval Runner citam `forja de assets`.
 
 Pendente, sem travar a troca: abrir o kit Godot e o complemento do Blender nos programas reais. Os testes usam dublês, porque o bloqueio de rede recusa os dois.
 
