@@ -1,0 +1,162 @@
+# Testes da paridade do front
+
+## PAR-01 · Levantamento da Forja antiga · concluído
+
+28/12/2026. Etiqueta `antes-da-reestruturacao` na porta 8801 e front atual na 8802, cada um em sessão isolada (`hub/runtime/session.mjs`), com cópia de modelos, imagens, sons e efeitos reais. Nada foi escrito no acervo nem nos quadros reais.
+
+Esperado: cada controle antigo exercitado e classificado em [paridade](../paridade-front.md). Obtido: 170 funções. Quadro e Imagens foram conferidos com `node hub/runtime/suite.mjs quadro-ui` e `imagem-ui`, que passaram.
+
+Ajustes do próprio teste: dois seletores errados na primeira passada (olho da hierarquia e campo de rotação da junta). O olho passou na repetição. Na junta, o campo aceitou o valor e Restaurar respondeu, mas a comparação de volta ao valor inicial não bateu, porque a junta já vinha com a pose do quadro tocado. O teste da função nova deve partir da pose zerada.
+
+Conferido só por leitura: a linha Voz das vozes, o aviso de texto cortado, o recarregamento por versão e a atualização automática do 3D. Os demais itens perdidos foram reproduzidos.
+
+Capturas em [paridade](paridade/).
+
+### Visualizador 3D antigo
+
+| Função | Resultado | Obtido |
+| --- | --- | --- |
+| reproduzir e pausar | ok | {"de": 0, "ate": 0.5665999999999999} |
+| clicar no ▶ do clipe já toca | ok | ["Walk", true] |
+| buscar animação | ok | [38, 2] |
+| velocidade | ok | 2 |
+| repetição uma vez/loop/do arquivo | ok | ["original", "loop", "once"] |
+| linha do tempo arrastável | ok | 0.30 s / 0.90 s |
+| passo de 0,05 s por botão, campo e setas | ok | [0.3, 0.35, 0.39999999999999997, 0.1] |
+| voltar ao início e pose base | ok | Pose base |
+| espaço reproduz | ok | true |
+| árvore, busca e expandir | ok | [2, 5] |
+| selecionar na árvore mostra nome e posição | ok | root (group) Pos: [0.0, 0.0, 0.0] / Rot: [0.0°, 0.0°, 0.0°] |
+| teclas da árvore (seta abre/fecha, Enter seleciona) | ok | [2, 1] |
+| olho esconde a parte | não passou | ERRO locator.click: Timeout 8000ms exceeded. |
+| esqueleto e pivôs | ok | [537, 538, 555] |
+| rig abre com contagem de juntas | ok | 15 juntas |
+| escolher junta mostra campos | ok | Head · campos 12 |
+| girar junta em Pose e desfazer | não passou | false |
+| setas no campo somam 0,1 e 1 com Shift | ok | ["0", "1", "2"] |
+| salvar, aplicar, zerar e remover pose | ok | [1, "2", "Pose “teste” aplicada."] |
+| usar quadro da animação | ok | Pose copiada do quadro da animação. |
+| modo Repouso com pivô, comprimento e encaixe | ok | Pivô local X Y Z Rotação de repouso (°) X Y Z |
+| baixar BBModel do rig | ok | char_inimigo_breu_01-rig.bbmodel |
+| rascunho do rig fica ao recarregar | ok |  |
+| clicar na junta na tela seleciona | ok | Ankle_R · 15 juntas |
+| perspectiva/ortográfica | ok | ["PerspectiveCamera", "OrthographicCamera"] |
+| sete vistas prontas | ok | 7 |
+| iluminação, texturas, filtro suave, malha e grade | ok | shading:true→false texture:true→false smooth:false→true wireframe:false→true grid:true→false |
+| detalhes e medidas | ok | Geometria Vértices 1.984 Arestas 2.976 Polígonos 1.488 Triângulos renderizados 2.976 As arestas seguem o contorno dos polígonos de cada malha. Topologia Faces triangulare |
+| variante de textura e BBModel | ok | BBMODEL · 24.4 × 43.1 × 41.9 http://127.0.0.1:57159/?project=medieval-runner&asset=char_inimigo_breu_01&variant=default |
+| capturar imagem | ok | char_inimigo_breu_01_render.png |
+| foco, biblioteca e inspector escondem | ok | ["global-mode focus-mode", "global-mode properties-hidden"] |
+| voltar à pasta e galeria com miniaturas | ok | char_inimigo_breu_01 1 modelo miniaturas 1 |
+| buscar modelo | ok | ▾ medieval-runner ▾ assets ▾ char_hamster_branco_01 model.bbmodel |
+| atualizar catálogo e estado | ok | Atualizado |
+| endereço: vista, malha, câmera, filtro | ok | true,false,OrthographicCamera,linear |
+| endereço: órbita e captura | ok | medieval-runner · Forja 3D global-mode |
+| endereço: imagem de referência | ok | painel aberto |
+| erro: peça que não existe | ok | ◇ Asset removido O asset selecionado não está mais disponível neste projeto./ |
+
+### Visualizador 3D antigo, repetição
+
+| Função | Resultado | Obtido |
+| --- | --- | --- |
+| olho esconde a parte | ok | true |
+| girar junta e desfazer | não passou | FALHOU Deslocamento local X=0 Deslocamento local Y=0 Deslocamento local Z=0 Rotação (°) X=-5.4382766 Rotação (°) Y=0 Rotação (°) Z=0 Escala X=1 Escala Y=1 Escala Z=1/Desl |
+| poses ficam ao recarregar | ok | ["x"] |
+
+### Visualizador 2D antigo
+
+| Função | Resultado | Obtido |
+| --- | --- | --- |
+| grade por pasta e três tamanhos de miniatura | ok | [157, 273, 368] |
+| contagem da pasta | ok | 131 assets |
+| expandir e recolher todas as pastas | ok | [1, 1, 141] |
+| busca por nome ou caminho, Esc limpa | ok | 2 |
+| abas Arquivos, Visual e Detalhes | ok | ["Arquivos medieval-runner / icon icon_sword_01.png icon_throwing_axe_01.png", "Visual FILTRO: Auto Nítido Blur Ajustar 100% ⌖ Centro Fit (100%) 25% 50% 100% 200% 400% 80 |
+| quatro fundos | ok | ["rgb(15, 23, 42)", "rgb(15, 23, 42)", "rgb(255, 255, 255)", "rgb(0, 0, 0)"] |
+| filtro Auto, Nítido e Blur, e tecla B | ok | ["pixelated/none", "auto/blur(1.2px)", "auto/none", "Nítido "] |
+| zoom: botões, régua, atalhos + - 0 F, lista até 800% | ok | ["Fit (100%)", "150%", "300%", "100%", "150%", "100%", "Fit (100%)", "800%"] |
+| roda dá zoom, arrastar move, R centraliza | ok | ["115%", "translate(60px, 30px)", "translate(0px, 0px)"] |
+| duplo clique alterna 100% e ajustar | ok | ["Fit (100%)", "100%"] |
+| copiar caminho completo do disco | ok | ry\generated\projects\medieval-runner\2d\assets\icon\icon_sword_01.png |
+| comando de exportar pronto | ok | npm run forge -- 2d export medieval-runner icon/icon_sword_01 |
+| sessão guarda seleção, zoom e pastas | ok | icon_sword_01.png |
+| foco esconde painéis | ok | focus-mode |
+| atualiza sozinho | ok | Atualizado |
+
+### Biblioteca, FX e rigs antigos
+
+| Função | Resultado | Obtido |
+| --- | --- | --- |
+| busca por vários termos, também no caminho | ok | [60, 60] |
+| origem e pasta | ok | [14, 1] |
+| grade e lista | ok | true |
+| arquivos auxiliares | ok | 30 |
+| rolagem carrega mais | ok | [60, 120] |
+| ficha com medidas e caminho | ok | Metadados ICO_Icon_Sword_01.png Repetir textura Tipo Texturas Formato PNG Tamanho 383 B Origem medieval-runner · 2D Dimensões 32 × 32 px Profundidade 8 bits Modificado 28 |
+| repetir textura | ok | true |
+| fundo da máscara | ok | 1 |
+| copiar caminho | ok | Masks/kenney_light-masks-1.0/Default/circle_c_streaks_noise.png |
+| sequência numerada com FPS | ok | ["", ""] |
+| atlas TGA quadro a quadro | ok | Metadados explosion_01_8x8.tga Reproduzir FPS Tipo VFX Formato TGA Tamanho 4.0 MB Origem Acervo compartilhado Atlas 8 × 8 · 64 quadros Dimensões 1024 × 1024 px Profundida |
+| modelo: detalhe com clipes por duplo clique | ok | Biblioteca de assets Acervo compartilhado e arquivos gerados por projeto. Importar Todos Texturas Modelos 3D Rigs e animações Máscaras Fumaça Sons Vozes VFX Textos Outros |
+| importar arquivo | ok | 1 importados. |
+| mover ou renomear | ok | Destino atualizado. 0 |
+| mover pasta inteira | ok | 1 |
+| ouvir som e fechar o player | ok | switch15.ogg fechado true |
+| categoria lembrada | ok | Sons |
+| clipes: contar, buscar, escolher | ok | [43, 2, "Sword Attack"] |
+| clipe: anterior, próximo, tocar, posição, avanço automático | ok | ["Sword Idle", "Sword Attack", "0:00.05 / 0:01.53"] |
+| clipe: ficha e baixar pacote | ok | Arquivo UAL1_Standard.glb Clipe Sword_Attack Duração 0:01.53 Modelo Rig original do pacote Movimento de raiz Sem variante RM Animations/Universal Animation Library[Standa |
+| FX: buscar e escolher cena | ok | [49, 1, "vfx_zap_lightning_01"] |
+| FX: gravação, órbita 3D, pausa, recomeço, repetir, velocidade | ok | ["capture:", "orbit:Arraste para orbitar · scroll para aproximar", "Reproduzir"] |
+| FX: ficha e baixar cena | ok | FX/BinbunVFX_Vol2/ElectricFX/effects/zap/vfx_zap_lightning_01.tscn Baixar cena A órbita usa uma representação simplificada dos materiais. Emissores 6 Malhas 0 Shaders 5 C |
+| versão nova recarrega sozinha | ok | ["version"] |
+
+### Music antigo
+
+| Função | Resultado | Obtido |
+| --- | --- | --- |
+| projeto, árvore por pasta e contagem | ok | [43, 3] |
+| tipos, busca e etiquetas | ok | [":43", "musica:3", "voz:0", "efeito:40", "busca:1", "etiqueta:3"] |
+| mostrar mais | ok | [43, 54] |
+| capa, selos e etiquetas nos cartões | ok | Abertura 1: A Assinatura medieval-runner · 0:24 abertura cutscene sombria tensa íntima Por código em camadas loop pode vender |
+| abrir música: partitura, camadas, ficha, etapas | ok | Voltar à biblioteca Abertura 1: A Assinatura medieval-runner · 0:24 abertura cutscene sombria tensa íntima Por código em camadas loop pode vender Baixar MIDI Gerar de nov |
+| endereço da música aberta | ok | http://127.0.0.1:8801/#audio/medieval-runner%2Fabertura_1_assinatura |
+| silenciar camada tocando | ok | [2, "0:00"] |
+| player: anterior, próxima, repetir, posição, volume lembrado | ok | ["Abertura 2: A Estrada abertura, cutscene, sombria", "true", "0.4"] |
+| partitura-fonte, MIDI e downloads | ok | [["Baixar", "MIDI"], 1] |
+| gerar de novo | ok | ["Voltar à biblioteca", "", "Gerar de novo", "base", "dragao"] |
+| andamento e bench | ok | Andamento e bench Andamento Nada rodou neste computador ainda. Bench medieval batalha -16 LUFS · afinação até 0 cents fora · 0:13 canto -18 LUFS · afinação até 5 cents fo |
+
+### Front atual, controles nativos
+
+| Função | Resultado | Obtido |
+| --- | --- | --- |
+| N música player e faixas da pasta | ok | Inspetor abertura_1_assinatura.ogg Áudio · Medieval Runner PROPRIEDADES Formato OGG Tamanho 468 KB Origem Medieval Runner Alterado em 28/12/2026 CAMINHO generated/project |
+| N atlas toca | ok | Inspetor explosion_01_8x8.tga 2D · Comum Abrir em Forja 2D PROPRIEDADES Formato TGA Tamanho 4.0 MB Origem Comum Alterado em 28/12/2026 Largura 1024 Altura 1024 Bits 32 Qu |
+| N máscara muda fundo | ok | 1 |
+| N rigs só no painel antigo | ok | [true, 43] |
+| N busca termos e caminho | ok | ["886 arquivos", "456 arquivos"] |
+| N FX só no painel antigo | ok | [true, 0] |
+| N 2D zoom, grade e pixel | ok | ["200%", "viewport checker", "X 11 Y 8 · #00000000 · 32 × 32 px"] |
+| N grade/lista | ok | ["files rows", "files tiles"] |
+| N filtros pasta/categoria/formato/ordem/auxiliares | ok | ["format", "category", "folder", "sort", "aux"] |
+| N mesa só no painel antigo | ok | [true, 3] |
+| N 3D clipe e tocar | ok | ["Recentrar\nEscolher animação\nIdle\nWalk\nStunned\nWindup\nStrike\nSweep_Windup\nSweep\nThrow\nShoot\nFall\nDeath\nCut_R\nCut_L\nSmash\nShove\nGuard\nGuard_Hit\nGuard_B |
+| N 3D ficha | ok | Inspetor char_inimigo_breu_01 · model.bbmodel 3D · Medieval Runner PROPRIEDADES Formato BBMODEL Tamanho 6.1 MB Origem Medieval Runner Alterado em 28/12/2026 Malhas 248 Ma |
+
+### Front atual, funções suspeitas
+
+| Função | Resultado | Obtido |
+| --- | --- | --- |
+| MIDI na lista | ok | 3 arquivos |
+| copiar caminho | ok | generated/projects/medieval-runner/2d/assets/icon/icon_sword_01.png |
+| som continua ao trocar de peça ou área | ok | 0 tocando |
+| endereço antigo #3d/#audio/#projetos | ok | ["A Forja · Estúdio", "Projetos · A Forja", "Projetos · A Forja"] |
+| FX pelo botão, com a origem padrão | ok | 0 cenas |
+| Rigs pelo botão, com a origem padrão | ok | 0 clipes · Clipes da biblioteca 0 clipes Nenhum clipe encontrado. Rigs e animações Rig original Selecione um clipe para abrir o r |
+| visualizador 2D embutido abre no projeto | ok | true |
+| peça nova em disco aparece sozinha | ok | ["122 arquivos", "122 arquivos"] |
+| visualizador 3D embutido abre no projeto | ok | true |
+
+Próximo passo: construir o 3D nativo.

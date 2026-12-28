@@ -29,6 +29,10 @@ Todas as suítes passam. Situação de cada tarefa em [backlog](backlog.md#situa
 
 A base está fechada. Os critérios de [equivalência](equivalencia.md) foram aprovados pelo Vitor em 28/12/2026.
 
+### Front único, em andamento
+
+Trabalho no branch `front-unico`, na pasta `forja-front`, enquanto o Vitor usa a oficial. A tela antiga embutida foi recusada. Seguir a [tabela de paridade](paridade-front.md) até não sobrar linha A fazer: 3D, 2D, Music, FX e rigs, Imagens, Kanban, remoção do antigo e integração no `main` local. Antes de apagar `forja-front`, desfazer as junções `node_modules` e `forja-2d/node_modules`.
+
 Próximo passo:
 
 A [troca](testes/troca.md) foi feita em 28/12/2026. Esta pasta é a oficial, e a de teste pode ser apagada quando o Vitor confirmar.

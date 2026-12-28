@@ -95,9 +95,10 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 4.4 Conectores | **Concluída** | [CON-01 a 05](testes/motores.md), com dublês no lugar do Godot e do Blender. Falta abrir os programas reais. |
 | 5.1 Identidade | **Concluída** | [UI-06](testes/interface.md): marca e textos próprios. Nomes técnicos e endereços antigos seguem válidos. |
 | 5.2 Navegação | **Concluída** | [UI-07](testes/interface.md): duas janelas, links antigos, rascunho e comando mantêm o projeto certo. |
-| 5.3 Biblioteca | **Concluída** | [UI-02](testes/interface.md): amostras do E0 achadas pelos filtros, importar, mover, baixar e prévias. |
-| 5.4 a 5.6 | **Concluídas** | [UI-03, UI-04 e UI-05](testes/interface.md). |
-| 5.7 Paridade | **Concluída** | [UI-10](testes/interface.md): todas as áreas e painéis em 1280, 768 e 360, zoom de 200%, foco e falhas. O front novo é a tela inicial. |
+| 5.3 a 5.7 | **Reabertas** | O Vitor recusou a tela antiga embutida em 28/12. O aceite passa a exigir cada função nativa no front novo, conforme a [tabela de paridade](paridade-front.md). As linhas abaixo registram a entrega anterior, com telas embutidas. |
+| 5.3 Biblioteca | Reaberta | [UI-02](testes/interface.md): amostras do E0 achadas pelos filtros, importar, mover, baixar e prévias. |
+| 5.4 a 5.6 | Reabertas | [UI-03, UI-04 e UI-05](testes/interface.md). |
+| 5.7 Paridade | Reaberta | [UI-10](testes/interface.md): todas as áreas e painéis em 1280, 768 e 360, zoom de 200%, foco e falhas. O front novo é a tela inicial. |
 | 6.1 e 6.2 | **Concluídas** | [TRO-01 e TRO-02](testes/troca.md): 22.564 arquivos conferidos por hash, sem perda. |
 | 6.3 Troca | Feita na pasta original | [TRO-02](testes/troca.md). Faltam as janelas antigas do Kanban fecharem e a pasta mudar de nome. |
 
