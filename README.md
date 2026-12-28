@@ -13,7 +13,7 @@ Na raiz do workspace, execute:
 npm start
 ```
 
-Abra [a Forja de Assets](http://127.0.0.1:8790/). O serviço sobe os dois visualizadores em loopback e usa as dependências dos geradores. Em outra máquina, prepare primeiro o [2D](forja-2d/README.md) com Node.js 20+ e Chromium e o [3D](forja-3d/README.md) com Python 3.12. Para a aba **Forja Music**, siga o [README da Forja Music](forja-music/README.md), que também explica como conectar o Suno e o ElevenLabs. O painel lê as mudanças da biblioteca e permite atualizar o catálogo. A geração de assets usa os comandos da raiz, descritos abaixo.
+Abra [A Forja](http://127.0.0.1:8790/). O painel anterior continua em [/antigo/](http://127.0.0.1:8790/antigo/). O serviço sobe os dois visualizadores em loopback e usa as dependências dos geradores. Em outra máquina, prepare primeiro o [2D](forja-2d/README.md) com Node.js 20+ e Chromium e o [3D](forja-3d/README.md) com Python 3.12. Para a aba **Forja Music**, siga o [README da Forja Music](forja-music/README.md), que também explica como conectar o Suno e o ElevenLabs. O painel lê as mudanças da biblioteca e permite atualizar o catálogo. A geração de assets usa os comandos da raiz, descritos abaixo.
 
 ## Onde ficam os arquivos
 

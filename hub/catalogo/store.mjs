@@ -6,7 +6,7 @@ import {lstat,mkdir,open,readFile,readdir,realpath,rename,rm} from 'node:fs/prom
 import {join,resolve} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import lockfile from 'proper-lockfile';
-import {catalogoHome,proprio} from '../ambiente.mjs';
+import {catalogoHome,lugar,proprio} from '../ambiente.mjs';
 import {error,parse,prepare,querySnapshot} from './contract.mjs';
 import {hash,safePath,scan} from './scan.mjs';
 
@@ -25,7 +25,7 @@ async function save(path,text){
 const load=async path=>{const text=await readFile(path,'utf8').catch(none);return text===null?null:JSON.parse(text);};
 
 export function createCatalog({library,home=catalogoHome(),maxAge=15*minute,stale=20000}){
-  const root=resolve(library),dir=join(proprio(home),hash(process.platform==='win32'?root.toLowerCase():root).slice(0,24)),events=join(dir,'eventos');
+  const root=resolve(library),place=lugar(library,proprio(home)),dir=join(home,hash(process.platform==='win32'?place.toLowerCase():place).slice(0,24)),events=join(dir,'eventos');
   const at=name=>join(dir,name);
   let cached=null;
 
@@ -98,7 +98,7 @@ export function createCatalog({library,home=catalogoHome(),maxAge=15*minute,stal
       const match=renames.find(r=>r.owner===e.owner&&r.from===e.from&&r.to===e.to);
       if(match){aliases.set(key(e.owner,e.to),match.id);renames=renames.filter(r=>r!==match);}
     }
-    const base={...(prior??{assets:[]}),namespace:identity.namespace??prior?.namespace,libraryId:identity.libraryId??prior?.libraryId,aliases:[...aliases]};
+    const base={...(prior??{assets:[]}),namespace:identity.namespace??prior?.namespace,libraryId:identity.libraryId??prior?.libraryId,aliases:[...aliases],place};
     let result;
     try{
       const real=await realpath(root).catch(none);

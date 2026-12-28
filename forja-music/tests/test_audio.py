@@ -192,7 +192,7 @@ class Registro(unittest.TestCase):
 
 
 class Limites(unittest.TestCase):
-    """Caminho da instalação original escrito dentro de lote, cena ou receita é recusado antes de gravar."""
+    """Caminho de outra instalação escrito dentro de lote, cena ou receita é recusado antes de gravar."""
     def setUp(self):
         self.pasta = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
         self.original, self.saida = self.pasta / "original", self.pasta / "saida"
@@ -214,9 +214,9 @@ class Limites(unittest.TestCase):
     def test_cena(self):
         for som in ("original/som.wav", str(self.original / "som.wav"), "original/../ORIGINAL/som.wav" if os.name == "nt" else "x/../original/som.wav"):
             for faixa in ({"arquivo": som}, {"arquivo": "meu.wav", "edicao": {"misturar": [[som, 0, 0]]}}):
-                with self.subTest(faixa=faixa), self.assertRaisesRegex(ValueError, "instalação original"):
+                with self.subTest(faixa=faixa), self.assertRaisesRegex(ValueError, "outra instalação"):
                     misturar(self.json({"segundos": 1, "faixas": [faixa]}), self.saida / "s.wav")
-        with self.assertRaisesRegex(ValueError, "instalação original"):
+        with self.assertRaisesRegex(ValueError, "outra instalação"):
             misturar(self.json({"segundos": 1, "faixas": [{"arquivo": "meu.wav"}]}), self.original / "s.wav")
 
     def test_lote(self):
@@ -231,11 +231,11 @@ class Limites(unittest.TestCase):
             ler_lote(self.json({**lote, "vozes": {"../v": lote["vozes"]["v"]}, "falas": []}))
         with self.assertRaisesRegex(ValueError, "semente"):
             ler_lote(self.json({**lote, "falas": [{**fala, "sementes": ["/../../original/x"]}]}))
-        with self.assertRaisesRegex(ValueError, "instalação original"):
+        with self.assertRaisesRegex(ValueError, "outra instalação"):
             ler_lote(self.json({**lote, "vozes": {"v": {"texto": "Hi", "audio": "original/som.wav"}}}))
 
     def test_receita_de_edicao(self):
-        with self.assertRaisesRegex(ValueError, "instalação original"):
+        with self.assertRaisesRegex(ValueError, "outra instalação"):
             editar(self.pasta / "meu.wav", self.pasta / "novo.wav", {"misturar": [[str(self.original / "som.wav"), 0, 0]]})
         self.assertFalse((self.pasta / "novo.wav").exists())
 

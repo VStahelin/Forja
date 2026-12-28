@@ -16,7 +16,7 @@ export async function projects(){
 export function projectTable({btn,matches,html,owner,entries,empty,displayName},registry){
  const rows=registry.filter(p=>matches([p.projectId,p.name,p.state].join(' ')))
  return `<div class="toolbar"><b>Projetos</b><small>${rows.length} registros</small><span class="spacer"></span>${btn('lab:project','plus','Novo projeto',undefined,'primary')}</div>`+
- (rows.length?`<section class="scroll"><table><thead><tr><th>Projeto</th><th>Estado</th><th>2D</th><th>3D</th><th>Music</th><th>Imagens</th><th>Arquivos</th><th>Gestão</th></tr></thead><tbody>
+ (rows.length?`<section class="scroll"><table class="registry"><thead><tr><th>Projeto</th><th>Estado</th><th>2D</th><th>3D</th><th>Music</th><th>Imagens</th><th>Arquivos</th><th>Gestão</th></tr></thead><tbody>
  ${rows.map(p=>{
   const id=p.projectId, files=entries.filter(e=>e.project===id), archived=p.state==='archived'
   return `<tr class="${owner===id?'here':''}"><td><strong>${html(displayName(id))}</strong><small>${id}</small></td>
@@ -205,6 +205,11 @@ const embeddedStyles=`
 .page.af-page h1{font-size:17px}
 .im-page>.page-head,.im-page .im-form>label:first-child{display:none}
 .im-page .im-title{font-size:14px}
+@media(pointer:coarse){
+button,.btn,select,summary,input:not([type=checkbox],[type=radio],[type=range],[type=file]),.kb .kb-side button,.kb button,.kb .btn,#af-tree button,.kb select,.kb input,.af-page button,.im-page button{min-height:44px;min-width:44px}
+summary{display:flex;align-items:center}
+.kb .kb-card .kb-open{display:flex;align-items:center}
+}
 @media(max-width:760px){.kb .kb-side{display:flex}.af-page .af-explorer{width:100%;height:auto}}
 `
 let markdown

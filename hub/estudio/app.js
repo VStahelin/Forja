@@ -185,7 +185,8 @@ function addressOf() {
 }
 function syncAddress(push) {
   const next = addressOf();
-  if (next === address) return;
+  // Falhou antes da primeira leitura: o endereço pedido fica para a nova tentativa.
+  if (next === address || (failed && address === null)) return;
   try {
     history[push ? 'pushState' : 'replaceState'](null, '', next);
   } catch {

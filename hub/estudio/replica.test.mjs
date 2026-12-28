@@ -6,6 +6,7 @@ import {file} from '../catalogo/apoio.mjs';
 import {readFile} from 'node:fs/promises';
 import {png} from './acervo.mjs';
 import {cenario} from './cenario.mjs';
+import {repo} from '../runtime/session.mjs';
 
 test('UI-06 identidade própria, sem depender do acervo',{timeout:60000},async t=>{
   const {abrir,http,problemas}=await cenario(t),page=await abrir();

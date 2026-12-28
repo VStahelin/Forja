@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import lockfile from 'proper-lockfile';
 import { z } from 'zod';
-import { daOriginal, kanbanHome } from './ambiente.mjs';
+import { deOutra, kanbanHome } from './ambiente.mjs';
 import { projects, root, idPattern } from './workspace.mjs';
 
 const home = kanbanHome();
@@ -89,7 +89,7 @@ export async function gameRoot(path) {
         (await lstat(dir)).isDirectory()) return dir;
     fail('O vínculo de teste deve permanecer dentro da sessão isolada.');
   }
-  if (dir === forge || dir.startsWith(forge + sep) || daOriginal(dir) || !(await lstat(dir)).isDirectory())
+  if (dir === forge || dir.startsWith(forge + sep) || deOutra(dir) || !(await lstat(dir)).isDirectory())
     fail('Escolha a pasta do jogo fora da Forja.');
   return dir;
 }
@@ -158,7 +158,7 @@ export async function execute(action, args) {
       const old = await read(target);
       if (old !== undefined) {
         validate(old,name);
-        // O arquivo no jogo pode ser o backup da Forja original. Só substitui o que esta instalação gravou ou restaurou.
+        // O arquivo no jogo pode ser o backup de outra Forja. Só substitui o que esta instalação gravou ou restaurou.
         if ((await read(mark(name)))?.digest !== digest(old)) fail('O backup no jogo veio de outra instalação. Restaure-o antes de salvar por cima.',409);
         if (!b.cards.length && old.cards.length) fail('O quadro está vazio. Restaure o backup primeiro.');
         await atomic(join(home,name+'.previous-backup.json'),old);

@@ -2,7 +2,7 @@ import {randomUUID} from 'node:crypto';
 import {readFile, readdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {posix} from 'node:path';
-import {proprio} from '../ambiente.mjs';
+import {lugar,proprio} from '../ambiente.mjs';
 import {relations} from './inventario.mjs';
 import {hash, fail, segment, checkPath, disjoint, info, rootAt, safe, json, write, put, locked, validateId} from './files.mjs';
 
@@ -57,8 +57,9 @@ export function createRegistry({library,home,boards:boardDir=join(home,'kanban')
     if(data.schema!==1||typeof data.libraryId!=='string'||!/^[a-z0-9_-]{1,100}$/i.test(data.libraryId))conflict('Identidade da biblioteca inválida.');
     const binding='bibliotecas/'+data.libraryId+'.json';
     const owner=await json(home,binding);
-    if(owner&&owner.root!==library)conflict('Esta identidade já pertence a outra biblioteca.');
-    if(!owner&&create)await put(home,binding,{root:library});
+    const place=lugar(library,home);
+    if(owner&&![place,library].includes(owner.root))conflict('Esta identidade já pertence a outra biblioteca.');
+    if(!owner&&create)await put(home,binding,{root:place});
     return data.libraryId;
   }
 

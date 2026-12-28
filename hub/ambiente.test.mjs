@@ -1,4 +1,4 @@
-// Separação entre esta instalação e a original. A "original" dos testes é sintética, e os caminhos reais só são comparados.
+// Separação entre esta Forja e qualquer outra. A outra dos testes é sintética, e os caminhos reais só são comparados.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
@@ -12,29 +12,33 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { inventory } from './projetos/inventario.mjs';
 import { session } from './runtime/session.mjs';
-import { conferirArgumentos, daOriginal, dados, kanbanHome, catalogoHome, chaveGoogle, portas, proprio, root } from './ambiente.mjs';
+import { conferirArgumentos, dados, deOutra, lugar, kanbanHome, catalogoHome, chaveGoogle, portas, proprio, root } from './ambiente.mjs';
 
-test('AMB-01 padrões sem nenhuma variável ficam nesta pasta e recusam a original real', () => {
+test('AMB-01 padrões sem nenhuma variável ficam nesta pasta e recusam outra Forja', async t => {
+  const run = await session('AMB'); t.after(() => run.finish());
   const guardadas = Object.keys(process.env).filter(k => /^(FORJA_|FORGE_|ASSET_|ESTUDIO_)/.test(k)).map(k => [k, process.env[k]]);
   for (const [k] of guardadas) delete process.env[k];
   try {
     for (const path of [kanbanHome(), catalogoHome(), chaveGoogle()]) assert.ok(path.startsWith(join(root, '.dados')), path);
     assert.equal(dados, join(root, '.dados'));
   } finally { for (const [k, v] of guardadas) process.env[k] = v; }
-  const casa = userInfo().homedir, original = resolve(root, '..', 'forja de assets');
+  const casa = userInfo().homedir, original = join(run.dir, 'tmp/outra forja');
+  for (const pasta of ['hub', 'forja-2d', 'forja-3d', 'Assets Libary']) await mkdir(join(original, pasta), { recursive: true });
+  await writeFile(join(original, 'hub/workspace.mjs'), '');
   for (const path of [join(casa, '.forja/kanban'), join(casa, '.forja/novo/x.json'), join(casa, '.codex/worktrees/1328/x'), join(original, 'Assets Libary'), join(original, 'nada/../Assets Libary/x')]) {
-    assert.ok(daOriginal(path), path);
-    assert.throws(() => proprio(path), { code: 'DADOS_DA_ORIGINAL' });
+    assert.ok(deOutra(path), path);
+    assert.throws(() => proprio(path), { code: 'DADOS_DE_OUTRA' });
   }
-  if (process.platform === 'win32') assert.ok(daOriginal(join(casa, '.FORJA/Kanban').toUpperCase()));
-  for (const path of [casa, resolve(root, '..')]) assert.throws(() => proprio(path), { code: 'DADOS_DA_ORIGINAL' });
-  for (const path of [join(casa, '.forja-outra'), original + '-copia']) assert.ok(!daOriginal(path));
-  for (const arg of [join(original, 'x.wav'), '--out-dir=' + join(original, 'x'), '../forja de assets/x.wav']) assert.throws(() => conferirArgumentos([arg], root), { code: 'DADOS_DA_ORIGINAL' });
+  if (process.platform === 'win32') assert.ok(deOutra(join(casa, '.FORJA/Kanban').toUpperCase()));
+  for (const path of [casa, resolve(root, '..'), root]) assert.throws(() => proprio(path), { code: 'DADOS_DE_OUTRA' });
+  for (const path of [join(casa, '.forja-outra'), original + '-copia', join(root, 'Assets Libary')]) assert.ok(!deOutra(path));
+  assert.equal(lugar(join(root, 'Assets Libary'), dados), './Assets Libary');
+  for (const arg of [join(original, 'x.wav'), '--out-dir=' + join(original, 'x')]) assert.throws(() => conferirArgumentos([arg], root), { code: 'DADOS_DE_OUTRA' });
   conferirArgumentos(['export', 'icones/chave', '--gap=8', 'https://exemplo.test/a', '| d4 a4 / f4 |'], root);
   for (const porta of [8780, 5174, 5173, 5199, 8080, 8765, 8796]) assert.ok(!Object.values(portas).includes(porta));
 });
 
-test('AMB-02 painel, CLI e MCP recusam o quadro e o acervo da original', { timeout: 60000 }, async t => {
+test('AMB-02 painel, CLI e MCP recusam o quadro e o acervo de outra Forja', { timeout: 60000 }, async t => {
   const run = await session('AMB'), falsa = join(run.dir, 'original'), acervo = join(falsa, 'Assets Libary'), quadros = join(falsa, '.forja/kanban');
   const atalho = join(run.dir, 'tmp/atalho');
   t.after(async () => { await unlink(atalho).catch(() => {}); await run.finish(); });
@@ -51,7 +55,7 @@ test('AMB-02 painel, CLI e MCP recusam o quadro e o acervo da original', { timeo
     let texto = ''; for (const canal of [child.stdout, child.stderr]) canal.on('data', c => { texto += c; });
     const [code] = await once(child, 'close');
     assert.notEqual(code, 0, args.join(' '));
-    assert.match(texto, /não usa os dados da instalação original/, args.join(' ') + JSON.stringify(extra));
+    assert.match(texto, /não usa os dados de outra instalação/, args.join(' ') + JSON.stringify(extra));
   })));
   // Com raízes próprias, um destino da original no argumento também é recusado.
   for (const args of [['3d', 'raw', 'project', 'init', join(acervo, 'x')], ['2d', 'export', 'jogo', '--out-dir=' + acervo], ['audio', 'editar', 'a.wav', join(atalho, 'b.wav')]]) {

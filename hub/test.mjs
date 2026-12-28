@@ -132,7 +132,7 @@ draw_pass_1 = SubResource("mesh")
   page.setDefaultTimeout(10000);
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
-  await page.goto(origin);
+  await page.goto(origin + '/antigo/');
   await page.getByRole('heading', { name: 'Biblioteca de assets' }).waitFor();
   await page.getByRole('searchbox', { name: 'Buscar assets' }).fill('importada');
   await page.getByRole('button', { name: /importada\.png/ }).click();

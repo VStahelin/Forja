@@ -251,7 +251,7 @@ export async function scan(root,prior,events,verify){
  for(const e of entries)owners.get(e.owner)?.set(e.path,e);
  const libraryId=owners.get(null).get('.forja/library.json')?.data?.libraryId||null;
  if(prior?.libraryId&&prior.libraryId!==libraryId)throw error('LIBRARY_CONFLICT');
- const namespace=prior?.namespace||libraryId||hash(root);
+ const namespace=prior?.namespace||libraryId||hash(prior?.place??root);
  const projects=ids.map(projectId=>{
    const entry=owners.get(projectId).get('projeto.json'),data=entry?.data;
    if(entry&&data?.projectId!==projectId)throw error('LIBRARY_CONFLICT');

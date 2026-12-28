@@ -55,7 +55,7 @@ try {
   page.on('pageerror', (e) => erros.push(e.message));
   page.setDefaultTimeout(8000);
   const foto = async (nome) => { if (process.env.IM_SHOTS) await page.screenshot({ path: join(process.env.IM_SHOTS, nome + '.png') }); };
-  await page.goto(url + '/#imagens');
+  await page.goto(url + '/antigo/#imagens');
   await page.locator('[name=project]').selectOption('jogo-b');
   await page.getByLabel('O que gerar').fill('Espada curta, pixel art');
   await page.getByLabel('Pasta e nome').fill('Ícones/Espada Curta');

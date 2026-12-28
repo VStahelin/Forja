@@ -29,7 +29,8 @@ const files = {
   '/kanban.js': [join(ui, 'kanban.js'), 'text/javascript'],
   '/kanban.css': [join(ui, 'kanban.css'), 'text/css'],
   '/vendor/markdown-it.min.js': [join(ui, '../../node_modules/markdown-it/dist/markdown-it.min.js'), 'text/javascript'],
-  '/': [join(ui, 'index.html'), 'text/html'],
+  // Painel anterior, mantido enquanto o novo se firma.
+  '/antigo/': [join(ui, 'index.html'), 'text/html'],
   '/app.js': [join(ui, 'app.js'), 'text/javascript'],
   '/styles.css': [join(ui, 'styles.css'), 'text/css'],
   '/model.js': [join(ui, 'model.js'), 'text/javascript'],
@@ -124,7 +125,8 @@ const server = createServer(async (request, response) => {
     }
     if (method === 'GET' && url.pathname === '/api/metadata') return json(response, await readMetadata(url.searchParams.get('path')));
     if (method === 'GET' && url.pathname === '/api/workbench') return json(response, await workbench(url.searchParams.get('engine')));
-    if (method === 'GET' && url.pathname === '/estudio') { response.writeHead(302, { Location: '/estudio/' + url.search }); return response.end(); }
+    // O # do endereço segue junto no redirecionamento, então links antigos como /#3d continuam valendo.
+    if (method === 'GET' && ['/', '/estudio'].includes(url.pathname)) { response.writeHead(302, { Location: '/estudio/' + url.search }); return response.end(); }
     // paid diz se há chave para gerar imagem de verdade. A confirmação continua por pedido.
     if (method === 'GET' && url.pathname === '/api/capabilities') return json(response, { editable: true, paid: estadoDoPainel().pronta });
     if (method === 'GET' && url.pathname === '/api/v1/operations') return json(response, { items: operations.list() });

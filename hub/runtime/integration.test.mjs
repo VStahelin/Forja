@@ -72,10 +72,17 @@ test('INT-03 percurso no navegador e links da documentação',{timeout:120000},a
   const page=await browser.newPage({viewport:{width:1440,height:900}}),erros=[];page.setDefaultTimeout(15000);
   page.on('pageerror',e=>erros.push(e.message));
   page.on('response',r=>{if(r.status()>=500)erros.push(r.status()+' '+r.url());});
-  await page.goto(http.origin);
-  await page.getByText('chave',{exact:false}).first().waitFor();
+  // Endereço curto e links antigos, no front novo.
+  await page.goto(http.origin);await page.locator('.registry',{hasText:'jogo'}).waitFor();
+  await page.locator('[data-do="project:jogo"]').click();await page.getByText('chave',{exact:false}).first().waitFor();
+  for(const [antigo,novo] of [['audio','music'],['imagens','imagens'],['projetos','kanban'],['2d','2d'],['3d','3d']]){
+    await page.goto(http.origin+'/#'+antigo);await page.reload();
+    await page.waitForURL(u=>u.hash.startsWith('#/p/jogo/'+novo));await page.locator('#main .toolbar').first().waitFor();
+  }
+  // O painel anterior segue à mão.
+  await page.goto(http.origin+'/antigo/');await page.getByText('chave',{exact:false}).first().waitFor();
   for(const tela of ['music','imagens','kanban','2d','3d']){
-    await page.goto(http.origin+'/#'+tela);await page.reload();
+    await page.goto(http.origin+'/antigo/#'+tela);await page.reload();
     await page.locator('#main h1, #main iframe').first().waitFor();
   }
   assert.deepEqual(erros,[]);
