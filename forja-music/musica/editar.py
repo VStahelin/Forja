@@ -11,10 +11,11 @@ from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
 
 from .instrumentos import TAXA
 from .render import SALAS, TETO, curva_limite, db, lufs, pico_real, reverbero
+from .limites import permitido
 
 
 def ler(caminho: Path) -> np.ndarray:
-    x, taxa = sf.read(caminho, dtype="float64", always_2d=True)
+    x, taxa = sf.read(permitido(caminho), dtype="float64", always_2d=True)
     if taxa != TAXA:
         from math import gcd
         g = gcd(taxa, TAXA)
@@ -168,6 +169,7 @@ OPCOES = ["cortar", "aparar", "inverter", "tom", "tom_fixo", "velocidade", "grav
 
 
 def gravar(caminho: Path, x: np.ndarray) -> None:
+    permitido(caminho)
     ext = Path(caminho).suffix.lower()
     if ext not in (".ogg", ".wav", ".flac"):
         raise ValueError("a saída precisa ser .ogg, .wav ou .flac")
@@ -202,7 +204,7 @@ def editar(entrada: Path, saida: Path, receita: dict, variacoes: int = 0, forcar
     ocupados = [str(p) for s, _ in trabalhos for p in (s, s.with_suffix(".edicao.json")) if p.exists()]
     if ocupados and not forcar:
         raise ValueError(f"já existe {', '.join(ocupados)}. Use --forcar para gravar por cima")
-    saida.parent.mkdir(parents=True, exist_ok=True)
+    permitido(saida).parent.mkdir(parents=True, exist_ok=True)
     for destino, r in trabalhos:
         y = aplicar(x, r)
         gravar(destino, y)

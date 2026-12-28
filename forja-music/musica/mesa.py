@@ -10,6 +10,7 @@ from scipy.signal import butter, sosfilt
 from .editar import aplicar, gravar, ler
 from .instrumentos import TAXA
 from .render import TETO, curva_limite, db, lufs, pico_real
+from .limites import permitido
 
 BLOCO = 64
 CAMPOS_CENA = {"titulo", "segundos", "lufs", "barramentos", "faixas"}
@@ -89,12 +90,12 @@ def montar(cena: dict, base: Path) -> tuple[dict[str, np.ndarray], list[dict]]:
     for f in cena["faixas"]:
         nome = f.get("nome") or Path(f.get("arquivo", "?")).stem
         _so_conhecidos(f, CAMPOS_FAIXA, nome)
-        arquivo = base / f["arquivo"]
+        arquivo = permitido(base / f["arquivo"])
         if not arquivo.exists():
             raise ValueError(f"{nome}: não achei {arquivo}")
         edicao = dict(f.get("edicao", {}))
         if "misturar" in edicao:
-            edicao["misturar"] = [[base / a, v, t] for a, v, t in edicao["misturar"]]
+            edicao["misturar"] = [[permitido(base / a), v, t] for a, v, t in edicao["misturar"]]
         x = aplicar(ler(arquivo), edicao)
         x = np.repeat(x, 2, axis=1) if x.shape[1] == 1 else x
         em = float(f.get("em", 0))
@@ -137,7 +138,8 @@ def montar(cena: dict, base: Path) -> tuple[dict[str, np.ndarray], list[dict]]:
 def misturar(receita: Path, saida: Path, forcar: bool = False) -> list[Path]:
     """Grava a mistura, a cama sem voz e um arquivo por barramento, com a ficha ao lado."""
     receita, saida = Path(receita), Path(saida)
-    cena = json.loads(receita.read_text(encoding="utf-8"))
+    permitido(saida)
+    cena = json.loads(permitido(receita).read_text(encoding="utf-8"))
     secas, relatorio = montar(cena, receita.parent)
     regras, pistas = cena.get("barramentos", {}), dict(secas)
     for bus, r in regras.items():

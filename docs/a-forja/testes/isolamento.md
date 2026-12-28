@@ -114,3 +114,13 @@ Reteste com o bloqueio ligado: hub, quadro, quadro-ui, imagem, imagem-ui, audio,
 | --- | --- | --- |
 | 1 | 2D 5 de 6, 3D 79 de 84 | Três testes 3D precisam de `tests/` no caminho: passou a usar `unittest discover`. Um lê a saída do `cmd` na codificação do Windows: a suíte 3D não força `PYTHONUTF8`. A referência gerada `docs/api/cli.md` já estava desatualizada antes desta rodada (faltava `--project-id`) e foi gerada de novo. `cli.test.ts` testa o modo avulso, com `projects/` na pasta do gerador: daí a cópia |
 | 2 | 2D 6 de 6, 3D 84 de 84 | Nenhum teste foi alterado. Repositório sem mudança depois da execução, nenhuma tentativa de rede. Quatro casos de `test_asset_exports` são pulados pelo próprio teste quando falta o validador de GLB do 3D |
+
+## AMB-05 · caminhos dentro de lote, cena e receita do áudio
+
+Fecha a brecha registrada na rodada anterior: `hub/ambiente.mjs` só confere o que foi digitado no comando. Agora `forja-music/musica/limites.py` aplica a mesma regra a cada arquivo lido ou gravado pela Forja Music, antes de gravar, inclusive com o motor chamado direto pelo Python.
+
+| Execução | Esperado | Obtido em 28/12/2026 |
+| --- | --- | --- |
+| `node hub/runtime/suite.mjs audio` | Cena, mistura e voz de referência que apontam para a original são recusadas, por caminho absoluto, relativo ou com outra grafia. Id de fala, nome de voz e semente não saem da pasta de saída. Nada é gravado | Passou, com a classe nova `Limites` e as anteriores |
+
+Limite: uma partitura `.py` é código e pode abrir qualquer arquivo. Só rode partitura de origem conhecida.

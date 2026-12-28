@@ -13,9 +13,12 @@ from pathlib import Path
 
 import soundfile as sf
 
+from .limites import permitido
+
 RAIZ = Path(__file__).resolve().parents[2]
 BIBLIOTECA = Path(os.environ.get("ASSET_LIBRARY_ROOT") or next((p for p in (RAIZ / "Assets Library", RAIZ / "Assets Libary") if p.exists()), RAIZ / "Assets Libary"))
-PROJETOS = Path(os.environ.get("FORGE_PROJECTS_ROOT") or BIBLIOTECA / "generated" / "projects")
+PROJETOS = permitido(os.environ.get("FORGE_PROJECTS_ROOT") or BIBLIOTECA / "generated" / "projects")
+permitido(BIBLIOTECA)
 INSTRUMENTOS = Path(os.environ.get("FORGE_INSTRUMENTOS") or RAIZ / BIBLIOTECA.name / "Sounds" / "versilian_instrumentos")
 PROPRIOS = INSTRUMENTOS.parent / "forja_viela_de_roda"  # instrumentos feitos por código
 HISTORICO = BIBLIOTECA / ".forja-audio.jsonl"
@@ -252,7 +255,7 @@ def _executar(a, andamento) -> int:
         elif a.acao == "editar":
             from .editar import OPCOES, editar
             nomes_cli = {"entrada": "entrada_s", "saida": "saida_s"}
-            r = json.loads(a.receita.read_text(encoding="utf-8")) if a.receita else {}
+            r = json.loads(permitido(a.receita).read_text(encoding="utf-8")) if a.receita else {}
             r = r.get("mudancas", r)
             for o in OPCOES:
                 v = getattr(a, nomes_cli.get(o, o))
@@ -292,7 +295,7 @@ def _executar(a, andamento) -> int:
         elif a.acao == "falar":
             from .editar import gravar
             from .voz import falar_ia
-            if a.saida.exists() and not a.forcar:
+            if permitido(a.saida).exists() and not a.forcar:
                 raise ValueError(f"já existe {a.saida}. Use --forcar para gravar por cima")
             y, r = falar_ia(a.texto, a.personagem, a.voz, a.idioma, a.velocidade)
             a.saida.parent.mkdir(parents=True, exist_ok=True)
@@ -304,7 +307,7 @@ def _executar(a, andamento) -> int:
             ficha = ler_ficha(a.texto)
             print("DIREÇÃO", em_palavras(ficha), "", "ELEVENLABS v4", para_elevenlabs(ficha), sep="\n")
             if a.salvar:
-                if a.salvar.exists():
+                if permitido(a.salvar).exists():
                     raise ValueError(f"já existe {a.salvar}")
                 a.salvar.write_text(json.dumps(ficha, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         elif a.acao == "vozes":

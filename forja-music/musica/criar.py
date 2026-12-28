@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 
 from .editar import gravar, ler
 from .instrumentos import TAXA
+from .limites import permitido
 
 PASTA = Path(__file__).resolve().parents[1] / "externos" / "earshot"
 COMMIT = "613c86743cc912c1dbbbf7a8c54ac472184b5b05"
@@ -35,6 +36,7 @@ def procurar(termo: str) -> None:
 def criar(pedido: str, saida: Path, variacoes=1, semente=0, forcar=False) -> list[Path]:
     if saida.suffix.lower() not in (".wav", ".ogg", ".flac"):
         raise ValueError("a saída precisa ser .wav, .ogg ou .flac")
+    permitido(saida)
     motor, versao = _motor()
     # A frase também pode pedir várias tomadas. Confira todas antes de publicar a primeira.
     with TemporaryDirectory() as pasta:
