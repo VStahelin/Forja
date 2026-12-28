@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { ensureForgeServer } from './forge-server';
-const path = process.argv[2] || '/viewer/';
+const path = process.argv[2] || '/';
 if (!path.startsWith('/') || path.startsWith('//')) throw new Error('Expected a local viewer path');
 const server = await ensureForgeServer();
 const url = server.origin + path;

@@ -13,14 +13,6 @@ export default defineConfig({
       '@core': resolve(__dirname, 'core/index.ts'),
     },
   },
-  build: {
-    rollupOptions: {
-      input: {
-        main: resolve(__dirname, 'index.html'),
-        viewer: resolve(__dirname, 'viewer/index.html'),
-      },
-    },
-  },
   // Fixed port: if 5183 is taken, fail with a clear error instead of silently serving elsewhere.
   server: {
     port: 5183,

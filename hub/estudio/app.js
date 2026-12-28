@@ -328,23 +328,6 @@ const drafts = {
   },
   clear: (key) => sessionStorage.removeItem(draftKey(key)),
 };
-let dirty = null; // { key, label } da área aberta fora de janela
-function leave() {
-  if (!dirty || !drafts.read(dirty.key)) return Promise.resolve(true);
-  const { key, label } = dirty;
-  openDialog(
-    'Rascunho em ' + label,
-    `<p>Há um texto que ainda não foi enviado em ${html(displayName(project))}.</p><div class="choices">${btn('leave:keep', 'check', 'Guardar e sair', undefined, 'primary')}${btn('leave:drop', 'close', 'Descartar')}${btn('leave:stay', 'back', 'Continuar aqui')}</div>`,
-  );
-  return new Promise((done) => {
-    leave.done = (choice) => {
-      leave.done = null;
-      if (choice === 'drop') drafts.clear(key);
-      if ($('#modal').open) $('#modal').close();
-      done(choice === 'keep' || choice === 'drop');
-    };
-  });
-}
 // O servidor guarda o que está em curso, com o dono. Trocar de projeto ou recarregar não perde o resultado.
 async function watchOperations() {
   if (!studio) return;
@@ -526,7 +509,7 @@ async function load(preferred) {
 // Adapters get a snapshot of the owner. Late responses may never redirect writes.
 function bindings() {
  const owner=project
- return {owner,page,drafts,saved:()=>{stale=true},leaveKey:(key,label)=>{dirty={key,label}},watchOperations,signal:controller.signal,entry:chosen,registry,entries,source:state.source,edit:canEdit()&&!foreign(chosen),
+ return {owner,page,drafts,saved:()=>{stale=true},watchOperations,signal:controller.signal,entry:chosen,registry,entries,source:state.source,edit:canEdit()&&!foreign(chosen),
    toast,record,load,btn,html,icon,options,pretty,openDialog,empty,matches,displayName,
    reload:async(id)=>{if(owner===project)await load(id||owner)}
  }
@@ -543,7 +526,6 @@ function viewOf(f) {
   return ['file', 'fx'].includes(f.kind) ? 'library' : f.kind;
 }
 async function change(next, id = project, file) {
-  if (!(await leave())) return;
   remember();
   if(!id && next!=='projects'){toast('Escolha um projeto antes de continuar.');return}
   opening = false;
@@ -825,7 +807,7 @@ const spare = 3; // linhas prontas acima e abaixo
 let list = null,
   reading = 0,
   modelTools;
-const models = () => import('/model.js').then((m) => (modelTools = m));
+const models = () => import('./model.js').then((m) => (modelTools = m));
 const placeKey = () =>
   JSON.stringify([project, page, state.q, state.kind, state.source, state.format, state.category, state.folder, state.star, state.aux, state.period, state.bytes, state.sort, state.side]);
 function mountList() {
@@ -1014,7 +996,6 @@ function reveal(index) {
   fill();
 }
 function redraw(push) {
-  dirty = null;
   draw();
   syncAddress(push);
   if ($('.scroll') && state.scroll) $('.scroll').scrollTop = state.scroll;
@@ -1637,7 +1618,6 @@ document.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-do]');
   if (!el) return;
   const [a, v, w] = el.dataset.do.split(':');
-  if (a === 'leave') return leave.done?.(v);
   if (a === 'confirm') return confirmar.done?.(true);
   if (a === 'frame3d') return viewer3d?.enquadrar();
   if (a === 'shot3d') return viewer3d?.capturar();
@@ -1945,7 +1925,6 @@ window.addEventListener('popstate', async () => {
     from = address;
   if (wanted === from) return;
   if (busy) return;
-  if (!(await leave())) return history.pushState(null, '', from);
   if ($('#modal').open) $('#modal').close();
   remember();
   document.body.classList.remove('focus', 'mobileInspect', 'menuOpen');
@@ -1957,7 +1936,6 @@ window.addEventListener('popstate', async () => {
   render();
 });
 $('#modal').addEventListener('close', () => {
-  leave.done?.('stay');
   confirmar.done?.(false);
 });
 window.addEventListener('storage', (e) => {

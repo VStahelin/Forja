@@ -12,6 +12,7 @@ import base64
 import http.server
 import json
 import os
+import re
 import socketserver
 import sys
 import threading
@@ -42,7 +43,7 @@ def export_standalone_html(
     shading: bool = True,
 ) -> Path:
     """
-    Bundles the Three.js viewer, .bbmodel JSON and textures into a single,
+    Bundles a one-model Three.js page, .bbmodel JSON and textures into a single,
     100% self-contained HTML file with embedded base64 assets.
     """
     if not bbmodel_path.exists():
@@ -83,19 +84,6 @@ def export_standalone_html(
         mime = "image/png" if reference_path.suffix.lower() == ".png" else "image/jpeg"
         ref_base64 = f"data:{mime};base64,{base64.b64encode(ref_bytes).decode('ascii')}"
 
-    # Read JS scripts
-    three_js = (VIEWER_DIR / "vendor" / "three.min.js").read_text(encoding="utf-8")
-    orbit_controls = (VIEWER_DIR / "vendor" / "OrbitControls.js").read_text(encoding="utf-8")
-    gltf_loader_js = (VIEWER_DIR / "vendor" / "GLTFLoader.js").read_text(encoding="utf-8")
-    bbmodel_parser_js = (VIEWER_DIR / "js" / "bbmodel_parser.js").read_text(encoding="utf-8")
-    animation_player_js = (VIEWER_DIR / "js" / "animation_player.js").read_text(encoding="utf-8")
-    asset_loader_js = (VIEWER_DIR / "js" / "asset_loader.js").read_text(encoding="utf-8")
-    viewer_app_js = (VIEWER_DIR / "js" / "viewer_app.js").read_text(encoding="utf-8")
-    scene_setup_js = (VIEWER_DIR / "js" / "scene_setup.js").read_text(encoding="utf-8")
-    reference_plane_js = (VIEWER_DIR / "js" / "reference_plane.js").read_text(encoding="utf-8")
-    inspector_js = (VIEWER_DIR / "js" / "inspector.js").read_text(encoding="utf-8")
-    template_html = (VIEWER_DIR / "index.html").read_text(encoding="utf-8")
-
     # Injections
     embedded_script = f"""
     <script>
@@ -110,7 +98,7 @@ def export_standalone_html(
         # A literal </script inside inlined code would end the element early.
         return js.replace("</script", "<\\/script")
 
-    bundled = template_html
+    bundled = (VIEWER_DIR / "render.html").read_text(encoding="utf-8")
 
     def swap(marker, replacement):
         nonlocal bundled
@@ -119,19 +107,8 @@ def export_standalone_html(
             raise ValueError(f"Standalone viewer template is missing marker: {marker}")
         bundled = updated
 
-    session_js = (VIEWER_DIR / "js/forge_session.js").read_text(encoding="utf-8")
-    swap('<script src="js/forge_session.js"></script>', f"<script>{inline(session_js)}</script>")
-    for script in ("asset_thumbnails.js", "asset_library.js", "rig_document.js", "rig_overlay.js", "rig_editor.js", "model_details.js"):
-        code = (VIEWER_DIR / "js" / script).read_text(encoding="utf-8")
-        swap(f'<script src="js/{script}"></script>', f"<script>{inline(code)}</script>")
-    for href, path in (("/lib/forge-theme.css", "forge-theme.css"), ("/css/workspace.css", "css/workspace.css")):
-        swap(f'<link rel="stylesheet" href="{href}">', '<style>' + (VIEWER_DIR / path).read_text(encoding="utf-8").replace("</style", "<\\/style") + '</style>')
-    for name, code in (("vendor/three.min.js", three_js), ("vendor/OrbitControls.js", orbit_controls),
-                       ("vendor/GLTFLoader.js", gltf_loader_js), ("js/bbmodel_parser.js", bbmodel_parser_js),
-                       ("js/animation_player.js", animation_player_js), ("js/asset_loader.js", asset_loader_js),
-                       ("js/viewer_app.js", viewer_app_js), ("js/scene_setup.js", scene_setup_js),
-                       ("js/reference_plane.js", reference_plane_js), ("js/inspector.js", inspector_js)):
-        swap(f'<script src="{name}"></script>', f"<script>{inline(code)}</script>")
+    for name in re.findall(r'<script src="([^"]+)"></script>', bundled):
+        swap(f'<script src="{name}"></script>', f"<script>{inline((VIEWER_DIR / name).read_text(encoding='utf-8'))}</script>")
 
     # Insert embedded data before closing body
     swap("<!-- Scripts -->", embedded_script)
@@ -185,7 +162,7 @@ def global_target_url(host, port, sandbox, projects_root, project_hint) -> str:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        description="Forja 3D Model Viewer: view .bbmodel in browser or export to standalone HTML"
+        description="Forja 3D Model Viewer: serve models, captures and sandboxes, or export one model to standalone HTML"
     )
     parser.add_argument("bbmodel", type=str, nargs="?", default=None, help="Project directory, project#asset or exact .bbmodel")
     parser.add_argument("--all", action="store_true", help="Launch global viewer across all projects in projects/")
@@ -293,15 +270,19 @@ def main(argv=None) -> int:
         return 0
 
     # Default action or explicit --serve in scoped mode:
+    if args.variant:
+        if context is None:
+            context = resolve_asset(args.bbmodel)
+            model_path = context.model
+        variant = (context.record or {}).get("variants", {}).get(args.variant)
+        if not variant:
+            raise ValueError(f"Unknown texture variant: {args.variant}")
+        texture_path = (context.project / variant["path"]).resolve()
     server = ModelViewerServer(port=args.port if args.port is not None else 8090, project=project_root, model=model_path,
                                allowed_files=(texture_path, reference_path))
     query_params = [f"view={args.view}"]
-    if context and context.record:
-        query_params.append("asset="+urllib.parse.quote(context.asset_id))
-    elif context:
-        query_params.append("model="+urllib.parse.quote(to_server_url(context.model)))
-    if args.variant:
-        query_params.append("variant="+urllib.parse.quote(args.variant))
+    if model_path:
+        query_params.append("model="+urllib.parse.quote(to_server_url(model_path)))
     if texture_path and texture_path.exists():
         query_params.append(f"texture={urllib.parse.quote(to_server_url(texture_path))}")
     if reference_path and reference_path.exists():
@@ -310,15 +291,18 @@ def main(argv=None) -> int:
         query_params.append("wireframe=1")
     if args.unlit:
         query_params.append("shading=0")
-    if args.filter:
-        query_params.append(f"filter={args.filter}")
+    texture_filter = args.filter or (context.texture_filter if context else None)
+    if texture_filter:
+        query_params.append(f"filter={texture_filter}")
 
     if args.sandbox:
         sb_info = resolve_sandbox_target(args.sandbox, projects_root=project_root.parent, project_hint=project_root.name)
         sb_name = sb_info.get("name") or args.sandbox
         url = f"http://{server.host}:{server.port}/sandbox/{urllib.parse.quote(project_root.name, safe='')}/{urllib.parse.quote(sb_name, safe='')}/"
+    elif model_path:
+        url = f"http://{server.host}:{server.port}/render?{'&'.join(query_params)}"
     else:
-        url = f"http://{server.host}:{server.port}/?{'&'.join(query_params)}"
+        url = f"http://{server.host}:{server.port}/"
 
     print(f"Project: {project_root.name}")
     print(f"Direct link: {url}", flush=True)

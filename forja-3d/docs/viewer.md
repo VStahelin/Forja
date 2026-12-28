@@ -4,8 +4,6 @@ O viewer, o sandbox e a captura usam o runtime de sessão 2.0, com polling coord
 
 ## Uso e atualização
 
-- O viewer mantém seleção e estado de inspeção ao atualizar assets. Erros deixam a versão anterior disponível.
-- O shell usa superfícies cinza escuras, navegação por projeto, modo Foco e painéis adaptáveis.
 - `/api/health` identifica protocolo, versão do runtime, instância, workspace e escopo. Um servidor de outro workspace não é adotado.
 - `/api/catalog` fornece snapshot com `schemaVersion`, revisão opaca, projetos e assets. O parâmetro `project` seleciona o catálogo do projeto. O escopo autorizado pelo servidor continua prevalecendo.
 - Sandboxes estão em `projects/<projeto>/sandboxes/<nome>/`. O conteúdo é código livre integrado ao SDK gerenciado.
@@ -20,11 +18,11 @@ Após modificar a fonte, executar no 2D: `npm run sync:viewer-runtime -- <caminh
 
 ## Validação
 
-Os testes cobrem seleção, atualização incremental, isolamento entre abas, remoção, cancelamento de requisições, coalescência, distribuição do runtime, câmera/playback, revisões de GLB e atualização de instâncias do sandbox. Os assets de teste são temporários; a suíte não regenera projetos do usuário.
+Os testes cobrem seleção, atualização incremental, isolamento entre abas, remoção, cancelamento de requisições, coalescência, distribuição do runtime, página de render, captura e atualização de instâncias do sandbox. Os assets de teste são temporários; a suíte não regenera projetos do usuário.
 
 ## 3D
 
-`viewer.bat` abre o catálogo global; `py -3.12 -m Tools.forge view <projeto> --open` mantém o modo escopado. O modo global prefere a porta 8775; se estiver ocupada por outro processo, usa a primeira livre entre as 20 seguintes (a URL impressa e a abertura no navegador usam a porta escolhida). `--port` explícito é estrito. Um viewer do mesmo workspace já ativo em qualquer dessas portas é reutilizado; outro workspace/modo/protocolo nunca é adotado. As capturas usam servidores próprios e escopados.
+`viewer.bat` abre o painel da Forja. `py -3.12 -m Tools.forge view <projeto> --asset <id> --open` abre um modelo na página de render. `view --all` atende o painel e os sandboxes. O modo global prefere a porta 8775; se estiver ocupada por outro processo, usa a primeira livre entre as 20 seguintes (a URL impressa e a abertura no navegador usam a porta escolhida). `--port` explícito é estrito. Um viewer do mesmo workspace já ativo em qualquer dessas portas é reutilizado; outro workspace/modo/protocolo nunca é adotado. As capturas usam servidores próprios e escopados.
 
 Segurança: o servidor escuta apenas em localhost e rejeita (403) requisições cujo cabeçalho `Host` não seja `127.0.0.1`, `localhost` ou `::1` na porta do servidor (proteção contra DNS rebinding). O código de um sandbox é confiável e roda na mesma origem do viewer. Dados corrompidos no disco (JSON, base64) respondem 500, não 403; erros inesperados também respondem 500 em JSON.
 
@@ -34,31 +32,9 @@ Criar: `py -3.12 -m Tools.forge sandbox <projeto> <nome>`. Capturar: `py -3.12 -
 
 Sandbox no navegador: `/sandbox/<projeto>/<nome>/`. A identificação dos dois componentes é obrigatória. URLs só com projeto, só com nome e aliases que escolhiam o primeiro sandbox foram removidos.
 
-## Animação e inspeção
+## Animação, inspeção e rig
 
-O explorador à esquerda mostra os projetos e as pastas de modelos. Clique na seta para expandir ou recolher um ramo. Clique no nome de uma pasta para ver os BBModels e os GLBs dela e das subpastas. A biblioteca global abre na grade do projeto, com miniaturas geradas à medida que os cartões aparecem na tela.
-
-Abra um cartão ou um arquivo na árvore para inspecionar o modelo. O botão **Voltar à pasta** reabre a grade. O inspector à direita tem abas **Animações**, **Hierarquia**, **Rig**, **Visual** e **Detalhes**.
-
-A aba Animações oferece busca, nomes e durações, seleção de clip e um botão de reprodução por linha. O transporte fica fixo abaixo do viewport: Play/Pause, início, timeline e velocidade. O menu `•••` contém repetição, pose base, tempo numérico e passo de 0,05 s. Trocar de clip mantém a reprodução quando ela já estava ativa. Durante scrub, a reprodução pausa e retoma apenas quando estava ativa. Pausa preserva a pose; Uma vez preserva a pose final. GLB sem metadados de repetição usa repetição como comportamento Original documentado.
-
-Atualizar o mesmo asset mantém câmera completa, clip, tempo, velocidade e play/pause. A navegação explícita tem prioridade sobre o polling, inclusive quando uma atualização do índice já está em andamento. O catálogo de um asset não percorre outros projetos; manifestos validados e metadados de textura são reaproveitados até sua revisão mudar. Payloads JSON maiores usam gzip quando o cliente aceita.
-
-A hierarquia abre subárvores sob demanda e mostra os dados do elemento selecionado em uma área própria, sem renomear o asset. A aba Visual reúne aparência, câmera e referência. Em telas pequenas, os botões Biblioteca/Inspector abrem os painéis. O launcher verifica também a revisão do backend e recusa reutilizar silenciosamente um processo antigo depois de atualização do código.
-
-### Detalhes do modelo
-
-A aba **Detalhes** mostra vértices de superfície, arestas únicas por malha, polígonos e triângulos renderizados. Em BBModel, os polígonos e as arestas seguem o contorno das faces carregadas pelo visualizador. Em GLB, as faces da superfície já são trianguladas. A contagem de vértices no buffer inclui as separações de atributos, como UVs e normais.
-
-O painel também mostra dimensões e limites, estrutura do rig, materiais, texturas, animações e informações do arquivo disponíveis no catálogo. **Metadados do arquivo (JSON)** expõe os dados de origem e substitui o conteúdo binário incorporado por um marcador.
-
-### Rig e poses
-
-Na aba **Rig**, clique em uma junta no viewport ou escolha um controle na hierarquia. O esqueleto acompanha o modelo durante a edição de BBModels e durante a reprodução de GLBs com ossos.
-
-- **Repouso** edita o pivô e a rotação de base. Em armaduras nativas, também permite ajustar o comprimento e encaixar um osso na ponta do pai. A malha em repouso mantém os pesos existentes.
-- **Pose** edita deslocamento, rotação e escala locais. Para partir de uma animação, escolha o quadro em **Animações** e clique em **Usar quadro**. Dê um nome e use **Salvar pose** para guardar, reaplicar ou remover esse quadro.
-- **Baixar BBModel** baixa uma cópia com os ajustes em repouso e cada pose salva como um clip estático `pose.*`. O rascunho fica na sessão da aba do navegador. A atualização automática do BBModel aguarda a saída do editor de rig.
+O painel da Forja abre as peças: rode `npm start` na raiz e escolha **Forja 3D**. O inspetor à direita tem animações, hierarquia, rig e poses, aparência, medidas e metadados. O endereço deste serviço mostra só um aviso. A página `/render` desenha um modelo sem controles e atende a captura e o HTML avulso.
 
 O SDK `ForgeSandbox` mantém um grupo estável por instância. Atualizações substituem só seu conteúdo e conservam transforms e handle retornado por `add()`. Usar `options.captureState` e `options.restoreState` para estado adicional em reconstruções da composição. Referências diretas a meshes internos devem ser resolvidas novamente quando o conteúdo mudar.
 

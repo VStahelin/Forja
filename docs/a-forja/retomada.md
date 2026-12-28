@@ -31,7 +31,7 @@ A base está fechada. Os critérios de [equivalência](equivalencia.md) foram ap
 
 ### Front único, em andamento
 
-Trabalho no branch `front-unico`, na pasta `forja-front`, enquanto o Vitor usa a oficial. A tela antiga embutida foi recusada. Seguir a [tabela de paridade](paridade-front.md) até não sobrar linha A fazer: 3D, 2D, Music, FX e rigs, Imagens, Kanban, remoção do antigo e integração no `main` local. 3D, 2D, Music, Biblioteca, FX, rigs, Imagens, Kanban e os três extras pedidos por Vitor estão prontos ([PAR-07](testes/paridade-front.md)). A ordem e os filtros da lista também ([UI-14](testes/interface.md)). Por pedido do Vitor, os testes rodam de uma vez só no fim. Próximo passo: bateria completa e conferência da tabela, trocando “Feita, a testar” por “Testada”. Só depois sai o front antigo, com testes equivalentes, e vem a integração. Antes de apagar `forja-front`, desfazer as junções `node_modules` e `forja-2d/node_modules`.
+O front novo é a única tela da Forja. As 170 funções da antiga foram conferidas na [tabela de paridade](paridade-front.md) e testadas em [PAR-08](testes/paridade-front.md#par-08-rodada-única), e o código antigo saiu. Há um servidor só, em http://127.0.0.1:8790/, na pasta oficial. Cada correção entra na pasta `forja-front`, no branch `front-unico`, e vai para o `main` local por avanço direto. Reiniciar o servidor só é preciso quando muda código dele. Antes de apagar `forja-front`, desfazer as junções `node_modules` e `forja-2d/node_modules`.
 
 Próximo passo:
 
@@ -55,7 +55,8 @@ O Vitor pediu para ser chamado só no que for muito importante. As escolhas abai
 | Os motores 2D e 3D ligam só quando alguém abre a bancada | O painel abre mais rápido e sem depender do Python |
 | Pedido de imagem sem resposta trava os iguais até alguém liberar | Um reenvio poderia cobrar duas vezes |
 | O complemento do Blender desta pasta não abre porta nem procura atualização sozinho | Nada inicia sem um clique. O que está instalado no Blender não mudou |
-| O front novo abre em `/`, e o anterior em `/antigo/` | Nada se perde se faltar algo no novo |
+| O front anterior foi apagado. As portas dos motores mostram só um aviso | O Vitor pediu uma tela só. O código antigo segue no Git, na tag `antes-do-servidor-unico` |
+| `npm start` com a porta ocupada pela Forja mostra o endereço aberto e sai | Duas instâncias confundiam o Vitor |
 | Visualizadores e geração de imagem só trabalham no projeto aberto | Evita gravar no jogo errado |
 | Imagem paga pede um segundo clique com o valor máximo | Nenhuma cobrança por engano |
 | Texto não salvo do Kanban fica na aba do navegador | Fechar ou recarregar não perde o que foi escrito |

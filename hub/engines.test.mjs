@@ -53,12 +53,12 @@ test('MOT-03 fechar ou derrubar um painel não deixa filhos nem afeta o outro',{
   assert.equal(new Set([pa,pb,pc]).size,3);
   a.child.disconnect();await a.fim;
   assert.ok(await some(pa),'fechado');
-  await assert.rejects(fetch(oa['2d']+'/viewer/'));
+  await assert.rejects(fetch(oa['2d']+'/api/health'));
   // Queda brusca: o painel não tem chance de encerrar nada.
   c.child.kill('SIGKILL');await c.fim;
   assert.ok(await some(pc),'derrubado');
   assert.ok(vivo(pb));
-  assert.equal((await fetch(ob['2d']+'/viewer/')).status,200);
+  assert.equal((await fetch(ob['2d']+'/api/health')).status,200);
   assert.equal((await b('GET','/api/v1/engines')).body['3d'].healthy,true);
 });
 

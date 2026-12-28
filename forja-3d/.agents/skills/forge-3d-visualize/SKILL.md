@@ -1,26 +1,25 @@
 ---
 name: forge-3d-visualize
-description: Show existing Forge3D BBModels in the official project viewer, headless multi-angle captures, turnarounds, reference comparisons or standalone HTML previews.
+description: Show existing Forge3D BBModels through the Forja panel, headless multi-angle captures, turnarounds, reference comparisons or standalone HTML previews.
 ---
 
 # Forge 3D Visualize
 
-Read existing BBModel and GLB data without building or changing it. The official implementation is shared; viewers support both single-project scoped viewing and repository-wide global exploration with double-click `viewer.bat`.
+Read existing BBModel and GLB data without building or changing it. The official implementation is shared; interactive inspection (clips, hierarchy, rig, poses, measures) happens in the Forja panel, opened with `npm start` at the repository root or by double-clicking `viewer.bat`.
 
 ```bash
-# Global viewer across all repository projects
+# Forja panel with every project
 viewer.bat
-py -3.12 -m Tools.forge view --all --open
 
-# Scoped project viewer & single asset captures
-py -3.12 -m Tools.forge view PROJECT --open
+# One model on a plain page, and captures
+py -3.12 -m Tools.forge view PROJECT --asset ID --open
 py -3.12 -m Tools.forge preview PROJECT --asset ID
 py -3.12 -m Tools.forge capture PROJECT --asset ID --turnaround
 py -3.12 -m Tools.forge capture PROJECT --asset ID --view front --clip idle --time 0,0.25,0.5
 py -3.12 -m Tools.forge view PROJECT --asset ID --export-html PROJECT/renders/preview.html
 ```
 
-Choose viewer for interaction, preview for one inspection image, capture for multiple angles/poses, standalone HTML for a portable preview. Empty assets show an empty state; missing geometry never authorizes regeneration. The project viewer converts the current BBModel directly, including manual edits, native textures and clips.
+Choose the panel for interaction, preview for one inspection image, capture for multiple angles/poses, standalone HTML for a portable preview. Missing geometry never authorizes regeneration. The render page converts the current BBModel directly, including manual edits, native textures and clips.
 
 ## Multi-Asset Sandboxes
 
@@ -52,4 +51,4 @@ Sandboxes auto-hot-reload on asset changes while preserving OrbitControls camera
 
 Read [project viewer](../../../docs/viewer.md) for discovery, file refresh and project boundaries. Read [CLI options](references/viewer-api.md) for reference overlays, orbit cameras and capture settings (complete options: [generated CLI reference](../../../docs/api/cli.md)). `Tools.forge inspect PROJECT --asset ID` provides numeric bounds/hierarchy when needed. Artistic critique uses `forge-3d-visual-conformance`.
 
-Preserve source files. Rendering outputs are distinct from final products; GLB/PNG delivery uses `forge-3d-export`. Starting a project viewer requires no per-project HTML, JS or server boilerplate.
+Preserve source files. Rendering outputs are distinct from final products; GLB/PNG delivery uses `forge-3d-export`. Viewing requires no per-project HTML, JS or server boilerplate.

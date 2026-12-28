@@ -29,7 +29,7 @@ class ModelViewerTests(unittest.TestCase):
         )
 
     def test_viewer_assets_exist(self):
-        self.assertTrue((VIEWER_DIR / "index.html").exists())
+        self.assertTrue((VIEWER_DIR / "render.html").exists())
         self.assertTrue((VIEWER_DIR / "vendor" / "three.min.js").exists())
         self.assertTrue((VIEWER_DIR / "vendor" / "OrbitControls.js").exists())
         self.assertTrue((VIEWER_DIR / "vendor" / "GLTFLoader.js").exists())
@@ -38,7 +38,7 @@ class ModelViewerTests(unittest.TestCase):
         self.assertTrue((VIEWER_DIR / "js" / "animation_player.js").exists())
         self.assertTrue((VIEWER_DIR / "js" / "asset_loader.js").exists())
         self.assertTrue((VIEWER_DIR / "js" / "reference_plane.js").exists())
-        self.assertTrue((VIEWER_DIR / "js" / "inspector.js").exists())
+        self.assertTrue((VIEWER_DIR / "js" / "render.js").exists())
         self.assertTrue((VIEWER_DIR / "js" / "forge_sandbox.js").exists())
         self.assertTrue((VIEWER_DIR / "sandbox_template" / "index.html").exists())
         self.assertTrue((VIEWER_DIR / "sandbox_template" / "open.bat").exists())
@@ -70,16 +70,11 @@ class ModelViewerTests(unittest.TestCase):
         self.assertIn("AnimationPlayer", content)
         self.assertIn("GLTFLoader", content)
         self.assertIn("loadAssetObject", content)
-        self.assertIn("ModelInspector", content)
+        self.assertNotIn('<script src=', content)
         self.assertGreater(len(content), 500_000)
 
     def test_animation_pose_and_weighted_mesh(self):
         check = Path(__file__).with_name("asset_loader_check.js")
-        result = subprocess.run(["node", str(check)], capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
-
-    def test_inspector_outliner_and_overlays(self):
-        check = Path(__file__).with_name("inspector_check.js")
         result = subprocess.run(["node", str(check)], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 

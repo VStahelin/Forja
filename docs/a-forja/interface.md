@@ -2,7 +2,7 @@
 
 **Direção consolidada** · IDE de ponta a ponta, com divisórias finas, abas compactas e área de trabalho elástica. O [piloto e roteiro de validação](estudio.md) detalham a versão disponível. O restante desta página registra o alvo de paridade, inclusive ações ainda exclusivas do painel antigo.
 
-[Escopo de dados](projetos.md) · Proposta para todas as telas, incluindo os dois visualizadores. A [barra atual](../../hub/ui/app.js) procura a marca dentro do catálogo de forge-assets. Na nova versão servir marca estática própria da aplicação, com texto de reserva, sem depender de um projeto aberto.
+[Escopo de dados](projetos.md) · Proposta para todas as telas, incluindo os dois visualizadores. A barra atual (`hub/ui/app.js`, retirado) procura a marca dentro do catálogo de forge-assets. Na nova versão servir marca estática própria da aplicação, com texto de reserva, sem depender de um projeto aberto.
 
 ## Estrutura persistente
 

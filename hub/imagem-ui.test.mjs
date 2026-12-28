@@ -55,28 +55,29 @@ try {
   page.on('pageerror', (e) => erros.push(e.message));
   page.setDefaultTimeout(8000);
   const foto = async (nome) => { if (process.env.IM_SHOTS) await page.screenshot({ path: join(process.env.IM_SHOTS, nome + '.png') }); };
-  await page.goto(url + '/antigo/#imagens');
-  await page.locator('[name=project]').selectOption('jogo-b');
+  await page.goto(url + '/#/p/jogo-b/imagens');
   await page.getByLabel('O que gerar').fill('Espada curta, pixel art');
   await page.getByLabel('Pasta e nome').fill('Ícones/Espada Curta');
   await page.getByLabel('Fundo transparente').check();
   // A cobrança aparece antes de gerar, e a estimativa acompanha tamanho e referências.
-  await page.getByText('Esta aba cobra por uso.').waitFor();
-  const custo = page.locator('.im-cost strong');
+  await page.getByText('Cada imagem é cobrada na sua conta').waitFor();
+  const custo = page.locator('.custo strong');
   assert.match(await custo.textContent(), /US\$ 0,038 a 0,064/);
   await page.locator('[name=size]').selectOption('4K');
   assert.match(await custo.textContent(), /US\$ 0,117 a 0,143/);
   await page.locator('[name=size]').selectOption('1K');
   await page.getByLabel('Imagens de referência').setInputFiles({ name: 'ref.png', mimeType: 'image/png', buffer: png });
-  await page.locator('.im-refs li').waitFor();
+  await page.locator('.referencias li').waitFor();
   assert.match(await custo.textContent(), /US\$ 0,039 a 0,065/);
   await foto('imagens-antes');
-  const gerar = page.getByRole('button', { name: 'Gerar imagem' });
+  const gerar = page.getByRole('button', { name: /^Gerar imagem ·/ }), sim = page.getByRole('button', { name: 'Confirmar e gerar' });
   await gerar.click();
+  assert.equal(pedidos.length, 0);
+  await sim.click();
   await page.getByRole('button', { name: 'Gerando…' }).waitFor();
   assert.equal((await enviar({ jogo: 'jogo-a', prompt: 'x' })).status, 409);
-  await page.locator('.im-info strong', { hasText: 'icones/espada_curta' }).waitFor();
-  await page.locator('.im-info', { hasText: 'Custou cerca de US$ 0,038' }).waitFor();
+  await page.getByText('icones/espada_curta salva em jogo-b. Custou cerca de US$ 0,038.').waitFor();
+  await page.locator('.details h2', { hasText: 'espada_curta.png' }).waitFor({ state: 'attached' });
   const pasta = join(projetos, 'jogo-b/2d/assets/ia/icones');
   assert.deepEqual(await readFile(join(pasta, 'espada_curta.png')), png);
   assert.ok(!existsSync(join(projetos, 'jogo-a/2d')));
@@ -88,19 +89,23 @@ try {
   await foto('imagens');
 
   // Mesmo nome ganha número. A falha aparece sem a chave e não grava nada.
+  await page.locator('[data-aba=gerar]').click();
   await gerar.click();
-  await page.locator('.im-info strong', { hasText: 'espada_curta_2' }).waitFor();
+  await sim.click();
+  await page.getByText('icones/espada_curta_2 salva em jogo-b.').waitFor();
   falhar = true;
+  await page.locator('[data-aba=gerar]').click();
   await gerar.click();
-  const aviso = page.locator('.im-stage .im-warning');
+  await sim.click();
+  const aviso = page.locator('.avisosPedido [role=alert]');
   await aviso.waitFor();
   assert.match(await aviso.textContent(), /429/);
   assert.ok(!(await page.content()).includes(chave));
   assert.ok(!existsSync(join(pasta, 'espada_curta_3.png')));
 
   // A imagem também aparece na biblioteca, e trocar de projeto troca a lista.
-  await page.locator('[name=project]').selectOption('jogo-a');
-  await page.getByText('Nenhuma imagem gerada neste projeto ainda.').waitFor();
+  await page.goto(url + '/#/p/jogo-a/imagens');
+  await page.getByText('Nenhuma imagem neste projeto ainda').waitFor();
   const acervoAtual = await (await fetch(url + '/api/library')).json();
   assert.ok(acervoAtual.entries.some((e) => e.project === 'jogo-b' && e.name === 'espada_curta.png'));
   // Terminal, passando pelo npm de verdade: comando cortado na quebra de linha não pode cobrar.

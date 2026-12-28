@@ -13,7 +13,7 @@ npm run doctor
 npm test
 ```
 
-To open the viewer: on Windows, run `dev.bat`; on macOS and Linux, run `sh dev.sh`. Any system can run `npm run view` and then open `http://localhost:5183`. Each sandbox has its own launcher, `preview.bat` or `preview.sh`, which uses the same server.
+To open the Forja panel: on Windows, run `dev.bat`; on macOS and Linux, run `sh dev.sh`. Any system can run `npm start` at the repository root. Each sandbox has its own launcher, `preview.bat` or `preview.sh`, which uses the same server.
 
 ## Start with a coding agent
 
@@ -31,7 +31,7 @@ Open this folder and tell the agent which project and asset to work on. [AGENTS.
 | List | `npm run list -- [project] [--json]` |
 | Measure a PNG | `npm run inspect -- <file.png> [--json]` |
 | Capture a page | `npm run capture -- projects/<project>/sandboxes/main/ [--at <ms>]` |
-| Open the viewer | `npm run view` |
+| Start only the server for sandboxes and exports | `npm run view` |
 
 Projects live in [`projects/`](projects/README.md). Each project has `source/` (asset code), `assets/` (outputs), and optionally `AGENTS.md`, `STYLE.md`, `PROJECT.md` and `sandboxes/main/`.
 

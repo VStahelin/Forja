@@ -39,7 +39,7 @@ Os botões FX e Rigs e animações abrem vazios na origem padrão, porque filtra
 
 ## Aguardam decisão do Vitor
 
-Recomendo não trazer: o filtro Blur do 2D, a lista com todos os projetos misturados e o quadro Bench medieval do Music.
+Nada pendente. Em 28/12/2026 o Vitor escolheu "Trazer tudo" para o filtro Blur do 2D, a lista com todos os projetos e o Bench medieval, e os três vieram.
 
 ## 3D
 

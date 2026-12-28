@@ -233,15 +233,26 @@ class ViewerGlobalTests(unittest.TestCase):
             self.assertIn("application/javascript", resp.headers.get("Content-Type"))
             self.assertIn(b"loadAssetObject", resp.read())
 
-        with urllib.request.urlopen(self.global_url + "/lib/inspector.js") as resp:
+        with urllib.request.urlopen(self.global_url + "/lib/rig_document.js") as resp:
             self.assertEqual(resp.status, 200)
             self.assertIn("application/javascript", resp.headers.get("Content-Type"))
-            self.assertIn(b"ModelInspector", resp.read())
+            self.assertIn(b"RigDocument", resp.read())
 
         # Missing lib
         with self.assertRaises(urllib.error.HTTPError) as ctx:
             urllib.request.urlopen(self.global_url + "/lib/unknown_lib.js")
         self.assertEqual(ctx.exception.code, 404)
+
+    def test_only_the_notice_and_the_render_page_are_served(self):
+        for url in (self.global_url, self.scoped_url):
+            with urllib.request.urlopen(url + "/") as resp:
+                page = resp.read().decode("utf-8")
+            self.assertIn("abre no painel", page)
+            self.assertNotIn("<script", page)
+            for path in ("/index.html", "/viewer", "/css/workspace.css", "/js/viewer_app.js", "/js/inspector.js"):
+                with self.assertRaises(urllib.error.HTTPError) as error:
+                    urllib.request.urlopen(url + path)
+                self.assertEqual(error.exception.code, 404, path)
 
     def test_security_confinement(self):
         # 1. Scoped server accessing another project must return 403
@@ -365,113 +376,6 @@ class ViewerGlobalTests(unittest.TestCase):
         before = viewer_server.backend_revision()
         self.assertEqual(before, viewer_server.backend_revision())
         self.assertEqual(len(viewer_server._REVISION_FILES), 4)
-
-    def test_global_and_scoped_ui_inspector_playwright(self):
-        from playwright.sync_api import sync_playwright
-        from Tools.asset_export import asset_export
-        asset_build(f"{self.proj_a}#hero", stages="model,uv,texture")
-        asset_export(f"{self.proj_a}#hero", output="hero/exports/hero.glb", format="glb")
-        with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(
-                headless=True,
-                args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl"]
-            )
-            try:
-                # 1. Global Mode UI verification
-                page = browser.new_page()
-                errors = []
-                page.on("pageerror", lambda err: errors.append(str(err)))
-                page.goto(self.global_url + "/?project=proj_a&asset=hero")
-                page.wait_for_function("window.__VIEWER_READY__ === true && window.inspector !== null")
-
-                # Check sidebar is visible and toolbar has global-mode class
-                self.assertTrue(page.is_visible("#explorer-sidebar"))
-                toolbar_class = page.get_attribute("#toolbar", "class")
-                self.assertIn("global-mode", toolbar_class)
-
-                # Check projects listed in sidebar
-                projects_text = page.text_content("#project-select")
-                self.assertIn("proj_a", projects_text)
-                self.assertIn("proj_b", projects_text)
-
-                # Check outliner rendered
-                outliner_text = page.text_content("#outliner-tree")
-                self.assertIn("hero", outliner_text.lower())
-
-                # Check selection in outliner
-                node = page.locator(".outliner-node").first
-                node.click()
-                self.assertIn("selected", node.get_attribute("class"))
-
-                # Check camera view buttons
-                page.click('[data-inspector-tab="view"]')
-                page.click("#btn-view-left")
-                self.assertIn("active", page.locator("#btn-view-left").get_attribute("class"))
-                page.click("#btn-view-bottom")
-                self.assertIn("active", page.locator("#btn-view-bottom").get_attribute("class"))
-
-                # Check perspective / orthographic toggle button
-                proj_btn = page.locator("#btn-cam-proj")
-                init_text = proj_btn.text_content()
-                proj_btn.click()
-                self.assertNotEqual(proj_btn.text_content(), init_text)
-
-                # Check bones and pivots overlays toggling
-                page.click('[data-inspector-tab="hierarchy"]')
-                page.check("#chk-bones")
-                bones_enabled = page.evaluate("() => window.inspector.showBones")
-                self.assertTrue(bones_enabled)
-
-                page.check("#chk-pivots")
-                pivots_enabled = page.evaluate("() => window.inspector.showPivots")
-                self.assertTrue(pivots_enabled)
-
-                # Check format selector toggle (BBModel vs GLB)
-                format_panel = page.locator("#format-panel")
-                self.assertTrue(format_panel.is_visible())
-
-                page.get_by_role("tab", name="Detalhes", exact=True).click()
-                self.assertEqual(page.locator('[data-detail="format"]').inner_text(), "BBMODEL")
-                self.assertGreater(int(page.locator('[data-detail="triangles"]').inner_text().replace(".", "")), 0)
-
-                # Switch format to GLB
-                page.select_option("#format-select", "glb:hero/exports/hero.glb")
-                page.wait_for_function("() => window.currentLoadedAsset && window.currentLoadedAsset.kind === 'glb'")
-                self.assertIn("glb=hero%2Fexports%2Fhero.glb", page.url)
-                self.assertEqual(page.locator('[data-detail="format"]').inner_text(), "GLB")
-                self.assertEqual(page.locator('[data-detail="faces"]').inner_text(),
-                                 page.locator('[data-detail="triangles"]').inner_text())
-                page.locator(".model-source-metadata summary").click()
-                page.wait_for_function("document.querySelector('.model-source-metadata pre').textContent.includes('generator')")
-
-                # Switch format back to BBModel
-                page.select_option("#format-select", "bbmodel")
-                page.wait_for_function("() => window.currentLoadedAsset && window.currentLoadedAsset.kind === 'bbmodel'")
-                self.assertIn("asset=hero", page.url)
-
-                self.assertFalse(errors, errors)
-                page.close()
-
-                # 2. Scoped Mode UI verification
-                page_scoped = browser.new_page()
-                scoped_errors = []
-                page_scoped.on("pageerror", lambda err: scoped_errors.append(str(err)))
-                page_scoped.goto(self.scoped_url)
-                page_scoped.wait_for_function("window.__VIEWER_READY__ === true && window.inspector !== null")
-
-                # In scoped mode, sidebar is hidden and toolbar does NOT have global-mode
-                self.assertTrue(page_scoped.is_visible("#explorer-sidebar"))
-                scoped_toolbar_class = page_scoped.get_attribute("#toolbar", "class") or ""
-                self.assertNotIn("global-mode", scoped_toolbar_class)
-
-                # Outliner works in scoped mode too
-                scoped_outliner = page_scoped.text_content("#outliner-tree")
-                self.assertIn("hero", scoped_outliner.lower())
-
-                self.assertFalse(scoped_errors, scoped_errors)
-                page_scoped.close()
-            finally:
-                browser.close()
 
 
 if __name__ == "__main__":

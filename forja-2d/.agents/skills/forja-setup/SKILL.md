@@ -1,6 +1,6 @@
 ---
 name: forja-setup
-description: Prepare a Forja 2D checkout to run tests, the viewer and asset exports. Use when the environment is new, when `npm run doctor` fails, or after cloning or copying the repository.
+description: Prepare a Forja 2D checkout to run tests, the panel and asset exports. Use when the environment is new, when `npm run doctor` fails, or after cloning or copying the repository.
 ---
 
 # Forja 2D setup
@@ -40,20 +40,20 @@ npx tsc --noEmit -p tsconfig.json
 - `npm test` runs the core tests, the public boundary check, the documentation snippet check, and the agent command checks. The command checks create a temporary project under `projects/`, export it through Chromium, and remove it afterwards. A passing run therefore confirms that the exporter and the capture command render.
 - The `tsc` command reports errors from every project in the repository. Errors in `core/`, `tests/`, `scripts/` and `tools/` mean the setup is broken. Errors in `projects/` are not caused by setup and are not blocking.
 
-## 4. Open the viewer (optional)
+## 4. Open the panel (optional)
 
 ```bash
-npm run view
+npm start
 ```
 
-Then open `http://localhost:5183`. On Windows, `dev.bat` starts the same server and opens the browser; on macOS and Linux, `sh dev.sh` does the same. The `forja-review` skill explains what to look at.
+Run it at the repository root and open the address it prints. On Windows, `dev.bat` does this and opens the browser; on macOS and Linux, `sh dev.sh` does the same. The `forja-review` skill explains what to look at.
 
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
 | :--- | :--- | :--- |
 | `doctor` says Chromium is missing | `npx playwright install chromium` was not run, or the browser cache is elsewhere | Run the install command. To use a different browser cache, set `PLAYWRIGHT_BROWSERS_PATH` before installing. |
-| `npm run export` fails before writing a file | Chromium is missing | Run `npm run doctor` first, then the install command. The exporter does not need port 5183: it reuses a running viewer or starts its own server. |
+| `npm run export` fails before writing a file | Chromium is missing | Run `npm run doctor` first, then the install command. The exporter does not need port 5183: it reuses a running server or starts its own. |
 | `npm test` fails in `docs.test.ts` | A guide has a fenced `ts` block that is too long or does not compile | Fix the block. Do not add `docs:allow-long` to hide it. |
 | `npm run docs:api` changes files in `core/docs/api/` after setup | The API changed in source, and the generated reference was not updated | Commit the regenerated files. They are generated and must not be edited by hand. |
 

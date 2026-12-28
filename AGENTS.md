@@ -25,7 +25,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | `forge-3d-model` | Criar ou mudar geometria, hierarquia e rig | [abrir](forja-3d/.agents/skills/forge-3d-model/SKILL.md) |
 | `forge-3d-texture` | Abrir UV e pintar a textura | [abrir](forja-3d/.agents/skills/forge-3d-texture/SKILL.md) |
 | `forge-3d-animation` | Criar ou mudar clipes de animação | [abrir](forja-3d/.agents/skills/forge-3d-animation/SKILL.md) |
-| `forge-3d-visualize` | Tirar prints do modelo de vários ângulos ou abrir no visualizador | [abrir](forja-3d/.agents/skills/forge-3d-visualize/SKILL.md) |
+| `forge-3d-visualize` | Tirar prints do modelo de vários ângulos ou montar um sandbox | [abrir](forja-3d/.agents/skills/forge-3d-visualize/SKILL.md) |
 | `forge-3d-visual-conformance` | Dar opinião sobre a forma e as proporções, sem textura | [abrir](forja-3d/.agents/skills/forge-3d-visual-conformance/SKILL.md) |
 | `forge-3d-export` | Entregar GLB, PNG ou BBModel, inteiro ou em partes | [abrir](forja-3d/.agents/skills/forge-3d-export/SKILL.md) |
 | `forge-3d-manual-edits` | O modelo foi mexido à mão no Blockbench, ou veio um `.bbmodel` de fora | [abrir](forja-3d/.agents/skills/forge-3d-manual-edits/SKILL.md) |
@@ -37,7 +37,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 
 | Para fazer | Comando | O que sai |
 | --- | --- | --- |
-| Abrir o [painel](README.md#abrir-o-painel) com o acervo e os visualizadores | `npm start` | http://127.0.0.1:8790 |
+| Abrir o [painel](README.md#abrir-o-painel) com o acervo, as peças e os quadros | `npm start` | http://127.0.0.1:8790 |
 | Abrir [A Forja em teste](docs/a-forja/estudio.md) ou validar a interface isolada | `node hub/estudio/server.mjs` ou `node hub/estudio/estudio.test.mjs` | http://127.0.0.1:8797 em leitura ou teste em porta aleatória |
 | Mostrar o front novo com acervo de exemplo | `node hub/estudio/vitrine.mjs` | http://127.0.0.1:8797/estudio/ sem dados reais |
 | Começar um projeto ou uma peça [2D](forja-2d/README.md) | `npm run forge -- 2d new-project <jogo>` e `2d new-asset <jogo> <pasta/nome> --engine pixel` | Receita `.ts` em `2d/source/` |

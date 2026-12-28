@@ -6,8 +6,8 @@ command forms, the common options and the camera presets.
 
 All commands accept registered `PROJECT#ID` or exact BBModel paths. The facade
 `Tools.forge capture PROJECT --asset ID` forwards the same options. Interactive
-`Tools.forge view PROJECT --open` discovers assets from that project's manifest.
-Global `Tools.forge view --all --open` or `viewer.bat` explores all projects in `projects/`.
+inspection happens in the Forja panel (`npm start` at the repository root, or `viewer.bat`).
+`Tools.forge view PROJECT --asset ID --open` shows one model on a plain page without controls.
 See [viewer contracts](../../../../docs/viewer.md) for automatic refresh and
 project boundaries. None of these commands generate missing geometry.
 
@@ -54,9 +54,9 @@ py -3.12 -m Tools.forge view PROJECT --sandbox NAME [options]
 ### Common options
 | Argument | Meaning |
 |---|---|
-| `--all` | Launch global viewer discovering all projects in `projects/` (port 8775) |
+| `--all` | Serve every project in `projects/` for the panel and the sandboxes (port 8775) |
 | `--sandbox NAME_OR_PATH` | Open sandbox directly in browser |
 | `--serve` / `--port PORT` / `--open` | Local viewer server (default action for `forge view`) |
 | `--export-html PATH` | Single-file portable preview (HTML requires one asset) |
 | `--view iso,front,right,left,back,top,bottom` | Initial camera (default `iso`) |
-| `--texture PATH`, `--reference PATH`, `--variant NAME`, `--wireframe`, `--unlit` | Overrides (`--unlit` starts without scene shading; toggle: Shading) |
+| `--texture PATH`, `--reference PATH`, `--variant NAME`, `--wireframe`, `--unlit` | Overrides (`--unlit` starts without scene shading) |

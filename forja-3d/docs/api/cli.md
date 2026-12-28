@@ -398,7 +398,8 @@ usage: forge.py [-h] [--all] [--projects-root PROJECTS_ROOT]
                 [--filter {nearest,linear}] [--exit-with-parent]
                 [bbmodel]
 
-Forja 3D Model Viewer: view .bbmodel in browser or export to standalone HTML
+Forja 3D Model Viewer: serve models, captures and sandboxes, or export one
+model to standalone HTML
 
 positional arguments:
   bbmodel               Project directory, project#asset or exact .bbmodel

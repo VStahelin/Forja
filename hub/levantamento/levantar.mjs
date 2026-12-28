@@ -40,7 +40,7 @@ function primary(f){
   return !(f.project&&f.format==='json');
 }
 const FILTRO='function primaryAsset(file) {',filterDigest=async root=>{
-  const text=(await readFile(join(root,'hub/ui/app.js'),'utf8')).replaceAll('\r\n','\n'),at=text.indexOf(FILTRO);
+  const text=(await readFile(join(root,'hub/ui/app.js'),'utf8').catch(()=>'')).replaceAll('\r\n','\n'),at=text.indexOf(FILTRO);
   return at<0?null:hash(text.slice(at,text.indexOf('function renderGallery'))).slice(0,12);
 };
 function panel({instante,entries}){

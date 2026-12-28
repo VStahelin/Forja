@@ -1,6 +1,6 @@
 ---
 name: forja-review
-description: Verify Forja 2D outputs before delivery. Covers the verification ladder, the numeric inspect command, the global viewer, per-project sandboxes for layouts and states, and mockups. Use after an export, when a UI layout or state must be checked, or when the user asks to see or review assets.
+description: Verify Forja 2D outputs before delivery. Covers the verification ladder, the numeric inspect command, the Forja panel, per-project sandboxes for layouts and states, and mockups. Use after an export, when a UI layout or state must be checked, or when the user asks to see or review assets.
 ---
 
 # Reviewing assets in Forja 2D
@@ -15,7 +15,7 @@ Go up the ladder only as far as the change needs. Each step is cheaper than the 
 2. **Exported.** `npm run --silent export -- <project> <subpath> --json` exits with code 0, and each output has a path that exists.
 3. **Measured.** `npm run inspect -- <output.png> --json` returns numbers that match what the asset should be (see below).
 4. **Looked at.** Open the absolute output path with your agent's image viewer. Judge form, color and style against the selected project's art direction.
-5. **In context.** Open the viewer or a sandbox in a browser, only when the asset is part of a layout or a state. See the sections below.
+5. **In context.** Open the Forja panel or a sandbox in a browser, only when the asset is part of a layout or a state. See the sections below.
 
 Do not skip step 3 for sprites. A sprite can look right and still be clipped, have soft edges where hard ones were required, or use more colors than the palette allows.
 
@@ -32,9 +32,9 @@ Do not skip step 3 for sprites. A sprite can look right and still be clipped, ha
 
 `inspect` reads PNG files only, with 8-bit RGB or RGBA. For a JPEG output, use the image viewer and skip this step.
 
-## The viewer
+## The panel
 
-`npm run view` starts the dev server and serves the viewer at `http://localhost:5183`. It lists every project, the sources in `source/`, and the outputs in `assets/`. It does not list mockups in `preview-assets/`. A project with a sandbox gets a `Preview: <project>` link.
+Run `npm start` at the repository root and open the address it prints. **Forja 2D** lists the outputs in `assets/` with zoom, frames, animation and export history. It does not list mockups in `preview-assets/`. `npm run view` starts only the server that sandboxes and exports use, at `http://localhost:5183`. Its root page is a notice.
 
 Leave the server running while you work. Stop it with Ctrl+C when you are done.
 
@@ -46,13 +46,13 @@ A sandbox is an HTML page in `projects/<project>/sandboxes/main/`. It is for com
 - The sandbox is free-form. Use any approach: HTML, CSS, JavaScript, canvas, frame-by-frame animation, transforms on separate sprite parts, rigs, or a flow of screens with buttons and hover states. `PROJECT.md`, if the project has one, gives direction for that sandbox only.
 - While `npm run view` runs, outputs are served at `/projects/<project>/assets/`, so a sandbox can read them directly. The atlas JSON written by an animated export lists the rectangle of each frame.
 - Creating a sandbox also creates a launcher for it: `sandboxes/main/open.bat` on Windows and `sandboxes/main/open.sh` on macOS and Linux. Open the sandbox with the launcher, or with `npm run view` and the `http://localhost:5183/projects/<project>/sandboxes/main/` URL.
-- The launcher and the viewer share one server. The launcher never starts a second server for a sandbox. If `npm run view` is not running, the launcher starts it. Do not start a separate server for a sandbox, and do not change the port.
+- The launcher and `npm run view` share one server. The launcher never starts a second server for a sandbox. If `npm run view` is not running, the launcher starts it. Do not start a separate server for a sandbox, and do not change the port.
 
 Use a sandbox when the question is about placement, spacing, or how states look together. Use `inspect` and the image viewer when the question is about one asset.
 
 ## Browser access
 
-To see the viewer or a sandbox, use a browser tool that your harness provides. Navigate to the URL above, take a screenshot, and judge it.
+To see the panel or a sandbox, use a browser tool that your harness provides. Navigate to the URL above, take a screenshot, and judge it.
 
 Browser panes may not advance animation frames, and some panes refuse a localhost server that the agent started. If the pane does not open the page, do not work around it: use the capture command below. For animation, or when no browser tool is available, use the capture command, which waits for the given time and saves a PNG:
 
@@ -70,7 +70,7 @@ Do not change files in `assets/` or `preview-assets/` by hand. They are regenera
 
 A mockup is an export with `--mockup`. It renders with `context.preview = true` into `projects/<project>/preview-assets/`, so it can show sample labels or placeholder content. The official `assets/` folder and any external `outDir` are never touched by mockups.
 
-Review a mockup with the image viewer, using the path the export prints. Mockups are not listed in the viewer. Delete a mockup folder when it is no longer needed. It is regenerated on the next run.
+Review a mockup with the image viewer, using the path the export prints. Mockups are not listed in the panel. Delete a mockup folder when it is no longer needed. It is regenerated on the next run.
 
 ## Reporting
 

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forja 3D · Prévia</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#18181b;color:#edf0f7;font:14px system-ui,sans-serif}
+#canvas-container{position:fixed;inset:0}
+#canvas-container canvas{display:block}
+#message{position:fixed;inset:auto 16px 72px;margin:0;text-align:center}
+#transport{position:fixed;inset:auto 0 0;display:flex;gap:12px;align-items:center;padding:10px 16px;background:#17191fe6;border-top:1px solid #2d3039}
+#transport[hidden]{display:none}
+#transport button,#transport select{min-height:36px;padding:0 12px;border:1px solid #3a3e4a;border-radius:6px;background:#20232b;color:inherit;font:inherit}
+#transport input{flex:1;min-width:80px;accent-color:#ffad72}
+</style>
+</head>
+<body>
+<div id="canvas-container" tabindex="0" aria-label="Modelo 3D"></div>
+<p id="message" role="status"></p>
+<div id="transport" hidden>
+  <button id="play">Tocar</button>
+  <select id="clip" aria-label="Animação"></select>
+  <input id="scrub" type="range" min="0" step="0.001" value="0" aria-label="Tempo">
+  <output id="time">0.00 s</output>
+</div>
+<!-- Scripts -->
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="js/forge_session.js"></script>
+<script src="js/bbmodel_parser.js"></script>
+<script src="js/animation_player.js"></script>
+<script src="js/asset_loader.js"></script>
+<script src="js/scene_setup.js"></script>
+<script src="js/reference_plane.js"></script>
+<script src="js/render.js"></script>
+</body>
+</html>

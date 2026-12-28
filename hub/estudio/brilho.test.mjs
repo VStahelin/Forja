@@ -21,7 +21,7 @@ test('UI-08 brilho de BBModel e GLB, claro, médio e escuro, na miniatura e na p
   run.aoSair.unshift(()=>browser.close());
   const page=await browser.newPage();await page.goto(http.origin+'/estudio/');
   const medir=(url,onde)=>page.evaluate(async([url,onde])=>{
-    const m=await import('/model.js'),stop=new AbortController();
+    const m=await import('/estudio/model.js'),stop=new AbortController();
     let src;
     if(onde==='miniatura')src=await m.modelThumbnail(url,stop.signal);
     else{

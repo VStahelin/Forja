@@ -29,8 +29,9 @@ async function iniciar2d() {
   try {
     await server.listen();
     const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
-    await responde(origin + '/viewer/');
-    return { origin, close: () => server.close(), saude: () => responde(origin + '/viewer/') };
+    const saude = () => responde(origin + '/api/health', data => { if (data.app !== 'forja-2d') throw new Error('O serviço 2D não é o esperado.'); });
+    await saude();
+    return { origin, close: () => server.close(), saude };
   } catch (error) { await server.close(); throw error; }
 }
 

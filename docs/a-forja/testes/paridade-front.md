@@ -265,3 +265,40 @@ Execução em 28/12/2026.
 O quadro deixou de usar Shadow DOM e os estilos antigos. A busca é a da barra de cima e ignora acento. As perguntas saíram das janelas do navegador e usam a janela da Forja. A visão fica no endereço, como em `?ver=subtarefas`.
 
 Próximo passo: conferir a tabela e remover o front antigo.
+
+## PAR-08 Rodada única
+
+Execução em 28/12/2026. Primeira passagem com o front novo completo, segunda depois de apagar o antigo.
+
+| Passagem | Comando | Obtido |
+| --- | --- | --- |
+| Front completo | `node hub/runtime/suite.mjs` com cada suíte | Passaram front-3, quadro-ui, imagem, catalogo, integracao, hub, quadro, imagem-ui, gerador-2d, motores, audio, isolamento e rede. Falhas de front-1, front-2 e estudio corrigidas e repetidas até passar. gerador-3d 83 de 84, com um tempo esgotado sob carga que passou sozinho |
+| Sem o front antigo | As mesmas suítes atingidas pela retirada, mais `node --test hub/runtime/descarte.test.mjs` e `node --test hub/transicao/ensaio.test.mjs` | Passaram hub, imagem-ui, quadro-ui, estudio, front-1, front-2, front-3, integracao, motores, gerador-2d, gerador-3d, rede, isolamento, descarte, ensaio e projetos |
+
+### Conferência das 170 funções antes de apagar
+
+A tabela tem 135 linhas Testada, 35 Mantida e nenhuma A fazer. Antes da retirada, os textos de botões, rótulos, atalhos e parâmetros de endereço foram extraídos do código antigo e comparados com ela. Nenhuma função ficou sem lugar.
+
+Falhas desta passagem, todas nos testes: o ensaio criava uma etiqueta que hoje existe de verdade no repositório, `hub/test.mjs` procurava as camadas pelo nome de classe errado e `imagem-ui` esperava visível um título que fica em outra aba. Corrigidas e repetidas.
+
+### Retirada
+
+Saíram `hub/ui`, as páginas dos visualizadores 2D e 3D, as rotas `/antigo/` e `/legacy/` e os testes que só abriam essas telas. Cada teste retirado tem equivalente:
+
+| Teste antigo | Equivalente |
+| --- | --- |
+| `hub/kanban-ui.test.mjs` | `hub/estudio/quadro.test.mjs` |
+| Telas em `hub/test.mjs` e `hub/imagem-ui.test.mjs` | Os mesmos arquivos, agora na tela nova |
+| Rig, hierarquia, galeria e atualização nos testes do 3D | UI-15 em `hub/estudio/rig.test.mjs` e `hub/estudio/tres.test.mjs` |
+| Página em `forja-2d/tests/viewer.test.ts` | `hub/estudio/dois.test.mjs`. O arquivo antigo confere catálogo, aviso e sandbox |
+
+Ficam o servidor 2D, a página `/render` do 3D e os sandboxes, usados pelo terminal, pela captura e pelo HTML avulso.
+
+### Servidor único
+
+| Verificação | Obtido |
+| --- | --- |
+| MOT-05: segundo `npm start` na mesma porta | Mostra o endereço aberto e sai sem tocar nos dados |
+| Antes e depois, na 8790 | 14.332 itens, 6 projetos e 276 cards iguais. Quadros iguais por hash |
+| Outras instâncias | 8780, 5174, 8796, 8797 e 8802 encerradas, com autorização do Vitor para as que esta frente não abriu |
+| Volta | Etiqueta `antes-do-servidor-unico` e cópia em `.dados/provas-da-troca/servidor-unico/` |

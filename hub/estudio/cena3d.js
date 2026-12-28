@@ -1,6 +1,6 @@
 // Cena 3D da Forja. Uma só para a janela inteira: a tela muda em volta e o modelo aberto continua.
 // Leitura do modelo, luz, câmera e reprodução vêm dos módulos do gerador 3D.
-import { loadDependencies as carregar3d, loadScript as carregarScript, openGltf as abrirGltf, localTextures as prepararBBModel } from '/model.js';
+import { loadDependencies as carregar3d, loadScript as carregarScript, openGltf as abrirGltf, localTextures as prepararBBModel } from './model.js';
 import { h } from './ui.js';
 
 let prontos;

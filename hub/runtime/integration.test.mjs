@@ -79,12 +79,8 @@ test('INT-03 percurso no navegador e links da documentação',{timeout:120000},a
     await page.goto(http.origin+'/#'+antigo);await page.reload();
     await page.waitForURL(u=>u.hash.startsWith('#/p/jogo/'+novo));await page.locator('#main .toolbar').first().waitFor();
   }
-  // O painel anterior segue à mão.
-  await page.goto(http.origin+'/antigo/');await page.getByText('chave',{exact:false}).first().waitFor();
-  for(const tela of ['music','imagens','kanban','2d','3d']){
-    await page.goto(http.origin+'/antigo/#'+tela);await page.reload();
-    await page.locator('#main h1, #main iframe').first().waitFor();
-  }
+  // O painel anterior saiu de vez.
+  for(const rota of ['/antigo/','/app.js','/styles.css','/kanban.js','/images.js','/audio.js','/animations.js','/media-tools.js','/model.js','/legacy/kanban.js'])assert.equal((await fetch(http.origin+rota)).status,404,rota);
   assert.deepEqual(erros,[]);
   // Todo link relativo dos guias da entrega aponta para algo que existe.
   const docs=['README.md','AGENTS.md',...(await readdir(join(repo,'docs/a-forja'),{recursive:true})).filter(n=>n.endsWith('.md')).map(n=>'docs/a-forja/'+n.replaceAll('\\','/'))],quebrados=[];

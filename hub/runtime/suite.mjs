@@ -10,7 +10,7 @@ const suites={
  front:front(telas),'front-1':front([telas[0]]),'front-2':front([telas[1]]),'front-3':front([telas[2]]),
  hub:['hub/test.mjs'],
  quadro:['--test','hub/kanban.test.mjs'],
- 'quadro-ui':['hub/kanban-ui.test.mjs'],
+ 'quadro-ui':['--test','hub/estudio/quadro.test.mjs'],
  imagem:['--test','hub/imagem.test.mjs'],
  'imagem-ui':['hub/imagem-ui.test.mjs'],
  audio:['hub/cli.mjs','audio','testar'],

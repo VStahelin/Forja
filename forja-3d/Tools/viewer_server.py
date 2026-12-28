@@ -183,12 +183,12 @@ class ModelViewerServer:
                     if not self.host_allowed():
                         self.response(json.dumps({"error": "Host not allowed"}).encode(), "application/json", 403)
                         return
-                    if route in ("/", "/index.html", "/viewer"):
-                        self.response((VIEWER_DIR / "index.html").read_bytes(), "text/html; charset=utf-8")
-                    elif route.startswith(("/vendor/", "/js/", "/css/")):
+                    if route in ("/", "/render"):   # The interface is the Forge panel; only the render page lives here.
+                        page = "render.html" if route == "/render" else "aviso.html"
+                        self.response((VIEWER_DIR / page).read_bytes(), "text/html; charset=utf-8")
+                    elif route.startswith(("/vendor/", "/js/")):
                         path = inside(VIEWER_DIR, route.lstrip("/"))
-                        mime = "text/css; charset=utf-8" if path.suffix.lower() == ".css" else "application/javascript; charset=utf-8"
-                        self.response(path.read_bytes(), mime)
+                        self.response(path.read_bytes(), "application/javascript; charset=utf-8")
                     elif route.startswith("/lib/"):
                         owner.serve_lib(self, route)
                     elif route == "/api/health":

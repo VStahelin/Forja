@@ -1,4 +1,5 @@
 import { createJobs, body } from './runtime/jobs.mjs';
+import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createReadStream, readdirSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -20,31 +21,21 @@ import { describePaths, getCategories, httpError, importFile, importPath, listLi
 import { forge3d, idPattern, launch, library, projects, raizUnica } from './workspace.mjs';
 
 const port = Number(process.env.FORGE_PORT ?? portas.painel);
+const abrir = process.argv.includes('--abrir') ? endereco => (process.platform === 'win32' ? spawn('cmd', ['/c', 'start', '', endereco], { windowsHide: true }) : spawn(process.platform === 'darwin' ? 'open' : 'xdg-open', [endereco])) : () => {};
 // Um servidor só: se a Forja já está aberta nesta porta, este processo indica o endereço e sai antes de tocar nos dados.
 if (port) {
   const aberta = await fetch(`http://127.0.0.1:${port}/api/health`, { signal: AbortSignal.timeout(3000) }).then(r => r.json()).catch(() => null);
   if (aberta?.app === 'asset-forge-workspace') {
     console.log(`A Forja já está aberta em http://127.0.0.1:${port}/`);
+    await new Promise(ok => { const filho = abrir(`http://127.0.0.1:${port}/`); filho ? filho.once('exit', ok) : ok(); });
     process.exit(0);
   }
 }
-const ui = fileURLToPath(new URL('./ui/', import.meta.url)), estudio = fileURLToPath(new URL('./estudio/', import.meta.url));
+const estudio = fileURLToPath(new URL('./estudio/', import.meta.url));
 const files = {
   '/estudio/': [join(estudio, 'index.html'), 'text/html'],
   ...Object.fromEntries(readdirSync(estudio).filter(n => /^[\w-]+\.(js|css)$/.test(n)).map(n => ['/estudio/' + n, [join(estudio, n), n.endsWith('.js') ? 'text/javascript' : 'text/css']])),
-  '/kanban.js': [join(ui, 'kanban.js'), 'text/javascript'],
-  '/kanban.css': [join(ui, 'kanban.css'), 'text/css'],
-  '/vendor/markdown-it.min.js': [join(ui, '../../node_modules/markdown-it/dist/markdown-it.min.js'), 'text/javascript'],
-  // Painel anterior, mantido enquanto o novo se firma.
-  '/antigo/': [join(ui, 'index.html'), 'text/html'],
-  '/app.js': [join(ui, 'app.js'), 'text/javascript'],
-  '/styles.css': [join(ui, 'styles.css'), 'text/css'],
-  '/model.js': [join(ui, 'model.js'), 'text/javascript'],
-  '/media-tools.js': [join(ui, 'media-tools.js'), 'text/javascript'],
-  '/animations.js': [join(ui, 'animations.js'), 'text/javascript'],
-  '/audio.js': [join(ui, 'audio.js'), 'text/javascript'],
-  '/images.js': [join(ui, 'images.js'), 'text/javascript'],
-  '/images.css': [join(ui, 'images.css'), 'text/css'],
+  '/vendor/markdown-it.min.js': [join(estudio, '../../node_modules/markdown-it/dist/markdown-it.min.js'), 'text/javascript'],
   '/vendor/three.min.js': [join(forge3d, 'Tools/viewer/vendor/three.min.js'), 'text/javascript'],
   '/vendor/GLTFLoader.js': [join(forge3d, 'Tools/viewer/vendor/GLTFLoader.js'), 'text/javascript'],
   '/vendor/OrbitControls.js': [join(forge3d, 'Tools/viewer/vendor/OrbitControls.js'), 'text/javascript'],
@@ -56,8 +47,6 @@ const files = {
 for (const name of ['rig_document', 'rig_overlay', 'reference_plane', 'model_details']) files[`/vendor/${name}.js`] = [join(forge3d, `Tools/viewer/js/${name}.js`), 'text/javascript'];
 const started = Date.now();
 const operations = createOperations();
-// Módulos do painel anterior que o front novo ainda monta.
-for (const name of ['kanban.js', 'kanban.css', 'styles.css', 'images.css', 'images.js', 'audio.js', 'animations.js', 'media-tools.js', 'model.js']) files['/legacy/' + name] = files['/' + name];
 const running = new Set();
 const children = new Set();
 const engines = createEngines();
@@ -230,7 +219,11 @@ server.on('error', async error => {
   await watcher.close();
   process.exitCode = 1;
 });
-server.listen(port, '127.0.0.1', () => console.log(`Forja e biblioteca em http://127.0.0.1:${server.address().port}/`));
+server.listen(port, '127.0.0.1', () => {
+  const endereco = `http://127.0.0.1:${server.address().port}/`;
+  console.log('Forja e biblioteca em ' + endereco);
+  abrir(endereco);
+});
 
 let closing = false;
 async function stop() {

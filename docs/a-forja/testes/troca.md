@@ -37,7 +37,7 @@ Não coberto: troca de nome com o painel aberto e registro real do MCP.
 | Quadros | 4 arquivos copiados e conferidos. Medieval Runner na revisão 628 com 241 cards, forge-assets na 4 com 1 card, iguais aos de `~/.forja` |
 | Penumbra 2D | 57 arquivos copiados e iguais por hash, receitas sem erro de tipo. A origem ficou |
 | Catálogo | 6 projetos, 12.272 peças, 17.975 arquivos |
-| Painel na 8790 | Biblioteca, bancada 3D e Kanban abrem com o acervo real, sem erro na página. `/antigo/` responde |
+| Painel na 8790 | Biblioteca, bancada 3D e Kanban abrem com o acervo real, sem erro na página. `/antigo/` respondia nesta data e saiu depois, em [PAR-08](paridade-front.md#par-08-rodada-única) |
 | MCP | Lista os 6 projetos, acha peças do Medieval Runner e do Penumbra e lê os quadros |
 
 `hub`, `integracao` e `projetos` passam nesta pasta. AMB-04, de `projetos`, usa a porta 8790: feche o painel antes de rodar. Ele também supunha que a pasta não tinha quadros, e agora confere que os existentes não mudam. Às 18:08 uma janela antiga criou um card em `~/.forja`, e a importação foi repetida: revisão 629, 242 cards.

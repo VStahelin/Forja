@@ -62,7 +62,7 @@ npm run projeto -- listar
 npm start
 ```
 
-- O painel abre em http://127.0.0.1:8790 com os mesmos projetos, e o anterior em `/antigo/`.
+- O painel abre em http://127.0.0.1:8790 com os mesmos projetos.
 - Uma leitura do Kanban pelo MCP mostra a mesma revisão de `~/.forja/kanban`.
 - Penumbra 2D: copiar `forja-2d/projects/penumbra` para o projeto Penumbra do acervo, sem apagar a origem e sem sobrescrever (critério 6).
 

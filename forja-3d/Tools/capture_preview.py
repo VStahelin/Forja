@@ -236,7 +236,7 @@ def capture_views(
                 texture_filter = "nearest"
         query.append(f"filter={texture_filter}")
 
-        url = f"http://{server.host}:{server.port}/?{'&'.join(query)}"
+        url = f"http://{server.host}:{server.port}/render?{'&'.join(query)}"
 
         # Determine views list
         requested_views = list(views)
@@ -262,16 +262,6 @@ def capture_views(
             status = page.evaluate("window.__FORGE_STATUS__")
             if status["state"] == "error":
                 raise RuntimeError(f"Viewer failed to load: {status['error']}")
-
-            # Hide toolbar and UI badges for clean screenshots
-            page.evaluate(
-                """() => {
-                    const tb = document.getElementById('toolbar');
-                    if (tb) tb.style.display = 'none';
-                    const badge = document.getElementById('model-badge');
-                    if (badge) badge.style.display = 'none';
-                }"""
-            )
 
             if clip is not None:
                 info = page.evaluate(

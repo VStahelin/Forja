@@ -24,7 +24,7 @@ py -3.12 -m playwright install chromium
 npm ci
 ```
 
-Double-click `viewer.bat` to open the global viewer over every project in `projects/`.
+Double-click `viewer.bat` to open the Forja panel, which shows every project.
 
 ## Start a project
 

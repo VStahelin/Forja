@@ -12,12 +12,9 @@ from playwright.sync_api import sync_playwright
 from Tools.asset_init import init_project
 from Tools._resolve import resolve_asset
 from Tools.asset_build import asset_build
-from Tools.texture_variant import register_variant
 from Tools.viewer_server import ModelViewerServer
 from Tools.model_viewer import export_standalone_html
-from lib import AnimationEditor, ModelBuilder
-from lib.animation import validate_animations
-from tests.test_armature import rigid_weights, rigged_builder
+from lib import AnimationEditor
 
 
 class ProjectViewerTests(unittest.TestCase):
@@ -56,51 +53,6 @@ class ProjectViewerTests(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError):
                 urllib.request.urlopen(self.url+path)
 
-    def test_browser_empty_state_selection_variants_and_file_refresh(self):
-        with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True, args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl"])
-            try:
-                page = browser.new_page(viewport={"width":1000,"height":750})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(self.url)
-                page.wait_for_function("window.__VIEWER_READY__ === true")
-                self.assertIn("não gerado", page.locator("#asset-message").inner_text())
-                self.assertFalse(self.context.model.exists())
-                self.assertEqual(asset_build(f"{self.root}#hero", stages="model,uv,texture,animation")["status"], "pass")
-                page.wait_for_function("currentModelData && currentModelData.name === 'hero'", timeout=10000)
-                before = self.context.model.read_bytes()
-                recipe = self.context.scripts / "generate_model.py"
-                recipe_before = recipe.read_bytes()
-                register_variant(f"{self.root}#hero", "angry")
-                path = self.context.directory / "textures/angry.png"
-                path.parent.mkdir(parents=True, exist_ok=True)
-                resolution = json.loads(before)["resolution"]
-                Image.new("RGBA", (resolution["width"],resolution["height"]), "red").save(path)
-                page.wait_for_function("[...document.querySelector('#texture-select').options].some(option => option.value === 'angry')")
-                page.select_option("#texture-select", "angry")
-                page.wait_for_function("window.__VIEWER_VARIANT__ === 'angry' && parser.texture && parser.texture.image.src.includes('/variant/angry')")
-                self.assertEqual(self.context.model.read_bytes(), before)
-                init_project(self.root, asset_id="sword", mode="box")
-                self.assertEqual(asset_build(f"{self.root}#sword", stages="model")["status"], "pass")
-                page.get_by_role("button", name="Expandir sword", exact=True).click()
-                page.locator('[data-asset="sword"]').click()
-                page.wait_for_function("currentModelData && currentModelData.name === 'sword'")
-                page.locator('[data-asset="hero"]').click()
-                page.wait_for_function("currentModelData && currentModelData.name === 'hero'")
-                data = json.loads(self.context.model.read_text())
-                data["name"] = "edited manually"
-                self.context.model.write_text(json.dumps(data))
-                page.wait_for_function("currentModelData && currentModelData.name === 'edited manually'", timeout=10000)
-                self.assertEqual(recipe.read_bytes(), recipe_before)
-                self.assertEqual(json.loads(self.context.model.read_text())["name"], "edited manually")
-                self.assertFalse(errors, errors)
-                review = Path(__file__).resolve().parents[1] / ".runtime/checks"
-                review.mkdir(parents=True, exist_ok=True)
-                page.screenshot(path=str(review / "project-viewer.png"))
-            finally:
-                browser.close()
-
     def test_native_multiple_textures_and_external_controls_in_viewer_and_standalone(self):
         self.context.directory.mkdir(parents=True, exist_ok=True)
         Image.new("RGBA", (16,32), "red").save(self.context.directory / "red.png")
@@ -124,7 +76,7 @@ class ProjectViewerTests(unittest.TestCase):
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True, args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl"])
             try:
-                for url in (self.url, standalone.as_uri()):
+                for url in (self.url + "/render?model=/api/assets/hero/model", standalone.as_uri()):
                     page = browser.new_page()
                     errors = []
                     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -152,88 +104,6 @@ class ProjectViewerTests(unittest.TestCase):
                 browser.close()
         self.assertEqual(self.context.model.read_bytes(), original)
 
-    def test_rig_editor_can_pose_rebind_and_export_a_skinned_character(self):
-        builder, rig, mesh = rigged_builder()
-        rig.bind(mesh, weights=rigid_weights(builder, mesh, "upper"))
-        builder.export_bbmodel(self.context.model)
-        editor = AnimationEditor.from_bbmodel(self.context.model)
-        track = editor.animation("turn", duration=1).bone("upper")
-        track.key(0, rotation=(0, 0, 0)).key(1, rotation=(0, 0, 40))
-        editor.save()
-        model = json.loads(self.context.model.read_bytes())
-        model["textures"] = [{"name": "skin.png", "relative_path": "skin.png"}]
-        self.context.model.write_text(json.dumps(model), encoding="utf-8")
-        Image.new("RGBA", (8, 8), "red").save(self.context.model.parent / "skin.png")
-        original = self.context.model.read_bytes()
-
-        with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True, args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl"])
-            try:
-                page = browser.new_page(viewport={"width": 1440, "height": 980})
-                page.set_default_timeout(10000)
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(self.url)
-                page.wait_for_function("window.__VIEWER_READY__ && parser?.skinnedMeshes.length === 1")
-                page.evaluate("seekAnimation(0.5)")
-                page.get_by_role("tab", name="Rig", exact=True).click()
-                page.wait_for_function("rigEditor.overlay.points.length === 2")
-                joint = page.evaluate("""() => {
-                    const id = [...rigEditor.rig.entries.values()].find(entry => entry.object.name === 'upper').id;
-                    const point = rigEditor.overlay.points.find(point => point.id === id);
-                    const rect = document.getElementById('rig-overlay').getBoundingClientRect();
-                    return {x: rect.x + point.x, y: rect.y + point.y};
-                }""")
-                page.mouse.click(joint["x"], joint["y"])
-                self.assertEqual(page.locator("#rig-joint-name").inner_text(), "upper")
-                self.assertEqual(page.get_by_role("spinbutton", name="Rotação (°) Z", exact=True).input_value(), "20")
-
-                page.get_by_role("button", name="Repouso", exact=True).click()
-                upper_y = page.get_by_role("spinbutton", name="Pivô local Y", exact=True)
-                self.assertTrue(upper_y.is_disabled())
-                rest_vertices = page.evaluate("Array.from(parser.skinnedMeshes[0].mesh.geometry.attributes.position.array)")
-                page.get_by_role("button", name="lower", exact=True).click()
-                length = page.get_by_role("spinbutton", name="Comprimento", exact=True)
-                length.fill("4")
-                length.press("Enter")
-                page.get_by_role("button", name="upper", exact=True).click()
-                self.assertEqual(upper_y.input_value(), "4")
-                next_vertices = page.evaluate("Array.from(parser.skinnedMeshes[0].mesh.geometry.attributes.position.array)")
-                self.assertEqual(rest_vertices, next_vertices)
-
-                page.get_by_role("button", name="Pose", exact=True).click()
-                rotation_z = page.get_by_role("spinbutton", name="Rotação (°) Z", exact=True)
-                rotation_z.fill("65")
-                rotation_z.press("Enter")
-                page.locator("#rig-pose-name").fill("Braço alto")
-                page.locator("#rig-save-pose").click()
-                page.locator("#rig-neutral").click()
-                self.assertEqual(rotation_z.input_value(), "0")
-                page.locator("#rig-apply-pose").click()
-                self.assertEqual(rotation_z.input_value(), "65")
-                self.assertNotEqual(rest_vertices, page.evaluate("Array.from(parser.skinnedMeshes[0].mesh.geometry.attributes.position.array)"))
-                page.get_by_role("tab", name="Animações", exact=False).click()
-                self.assertEqual(page.evaluate("animationPlayer.time"), 0.5)
-                page.reload()
-                page.wait_for_function("window.__VIEWER_READY__")
-                page.get_by_role("tab", name="Rig", exact=True).click()
-                self.assertEqual(page.locator("#rig-poses option").inner_text(), "Braço alto")
-                with page.expect_download() as downloaded:
-                    page.locator("#rig-export").click()
-                result = json.loads(downloaded.value.path().read_bytes())
-                self.assertEqual([clip["name"] for clip in result["animations"]], ["turn", "pose.braco_alto"])
-                pose = result["animations"][-1]
-                self.assertAlmostEqual(list(pose["animators"].values())[0]["keyframes"][0]["data_points"][0]["z"], 65)
-                self.assertEqual(result["elements"][1]["length"], 4)
-                self.assertEqual(result["elements"][2]["origin"], [0, 4, 0])
-                self.assertEqual(result["elements"][2]["vertex_weights"], model["elements"][2]["vertex_weights"])
-                self.assertTrue(result["textures"][0]["source"].startswith("data:image/png;base64,"))
-                self.assertFalse(ModelBuilder.from_bbmodel_data(result).validate()["errors"])
-                validate_animations(result)
-                self.assertEqual(self.context.model.read_bytes(), original)
-                self.assertFalse(errors, errors)
-            finally:
-                browser.close()
 
 if __name__ == "__main__":
     unittest.main()

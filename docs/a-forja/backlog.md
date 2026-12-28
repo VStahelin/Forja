@@ -56,10 +56,10 @@ A [situação verificada](#situação-verificada-em-28122026) diz o que já foi 
 | 5.1 Identidade | 4.1 | a Entregar tokens, componentes e marca independente do acervo. b Atualizar textos visíveis e nomes acessíveis. | A Forja aparece sem forge-assets. Nomes técnicos e parsers legados continuam válidos. |
 | 5.2 Navegação | 5.1, 2.2 | a Implementar gestão, seletor global e rotas. b Tratar rascunhos, recarga e jobs em segundo plano. | Testes A/B, duas janelas e links antigos mantêm contexto e destino corretos. |
 | 5.3 Biblioteca | 5.2, 3.4 | a Migrar filtros, grade, lista e inspetor. b Validar importação, mover, download e prévias especiais. | Amostras de E0 localizáveis por filtros equivalentes, incluindo auxiliares e referências. |
-| 5.4 Bancadas | 5.2, 4.2 | a Integrar contexto e tema nos frames. b Testar check, exportação, rig, clipes e perda de motor. | Sem seletor divergente. Frame não confirmado não grava. Falha local não derruba outras abas. Reaberta (paridade nativa). Entrega anterior em 28/12: UI-03 em [interface](testes/interface.md). |
-| 5.5 Music e Imagens | 5.2, 4.3 | a Migrar player, camadas e andamento. b Migrar galeria, referências e confirmação paga simulada. | Troca de projeto interrompe reprodução e invalida estimativa antiga. Resultado tardio mantém dono. Reaberta (paridade nativa). Entrega anterior em 28/12: UI-04 em [interface](testes/interface.md). |
-| 5.6 Kanban | 5.2, 4.4 | a Migrar hierarquia, filtros, editor e backups de teste. b Exercitar conflito e fluxo por teclado. | Rascunho recuperável, revisão respeitada e restauração apenas explícita no ambiente fictício. Reaberta (paridade nativa). Entrega anterior em 28/12: UI-05 em [interface](testes/interface.md). |
-| 5.7 Paridade | 5.3, 5.4, 5.5, 5.6 | a Executar [matriz visual](interface.md) em três larguras. b Corrigir foco, contraste, estados e regressões. | Capturas e testes cobrem todas as áreas, zoom e falhas. Zero fluxo essencial bloqueado. Reaberta (paridade nativa). Entrega anterior em 28/12: UI-10 em [interface](testes/interface.md). |
+| 5.4 Bancadas | 5.2, 4.2 | a Integrar contexto e tema nos frames. b Testar check, exportação, rig, clipes e perda de motor. | Sem seletor divergente. Frame não confirmado não grava. Falha local não derruba outras abas. Concluída de novo em 28/12 com a tela nativa: [PAR-08](testes/paridade-front.md#par-08-rodada-única). Entrega anterior: UI-03 em [interface](testes/interface.md). |
+| 5.5 Music e Imagens | 5.2, 4.3 | a Migrar player, camadas e andamento. b Migrar galeria, referências e confirmação paga simulada. | Troca de projeto interrompe reprodução e invalida estimativa antiga. Resultado tardio mantém dono. Concluída de novo em 28/12 com a tela nativa: [PAR-08](testes/paridade-front.md#par-08-rodada-única). Entrega anterior: UI-04 em [interface](testes/interface.md). |
+| 5.6 Kanban | 5.2, 4.4 | a Migrar hierarquia, filtros, editor e backups de teste. b Exercitar conflito e fluxo por teclado. | Rascunho recuperável, revisão respeitada e restauração apenas explícita no ambiente fictício. Concluída de novo em 28/12 com a tela nativa: [PAR-08](testes/paridade-front.md#par-08-rodada-única). Entrega anterior: UI-05 em [interface](testes/interface.md). |
+| 5.7 Paridade | 5.3, 5.4, 5.5, 5.6 | a Executar [matriz visual](interface.md) em três larguras. b Corrigir foco, contraste, estados e regressões. | Capturas e testes cobrem todas as áreas, zoom e falhas. Zero fluxo essencial bloqueado. Concluída de novo em 28/12 com a tela nativa: [PAR-08](testes/paridade-front.md#par-08-rodada-única). Entrega anterior: UI-10 em [interface](testes/interface.md). |
 
 ## E6 · P2 · Transição com retorno verificável
 
@@ -96,9 +96,9 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 5.1 Identidade | **Concluída** | [UI-06](testes/interface.md): marca e textos próprios. Nomes técnicos e endereços antigos seguem válidos. |
 | 5.2 Navegação | **Concluída** | [UI-07](testes/interface.md): duas janelas, links antigos, rascunho e comando mantêm o projeto certo. |
 | 5.3 a 5.7 | **Reabertas** | O Vitor recusou a tela antiga embutida em 28/12. O aceite passa a exigir cada função nativa no front novo, conforme a [tabela de paridade](paridade-front.md). As linhas abaixo registram a entrega anterior, com telas embutidas. |
-| 5.3 Biblioteca | Reaberta | [UI-02](testes/interface.md): amostras do E0 achadas pelos filtros, importar, mover, baixar e prévias. |
-| 5.4 a 5.6 | Reabertas | [UI-03, UI-04 e UI-05](testes/interface.md). |
-| 5.7 Paridade | Reaberta | [UI-10](testes/interface.md): todas as áreas e painéis em 1280, 768 e 360, zoom de 200%, foco e falhas. O front novo é a tela inicial. |
+| 5.3 Biblioteca | **Concluída** | [UI-02](testes/interface.md): amostras do E0 achadas pelos filtros, importar, mover, baixar e prévias. |
+| 5.4 a 5.6 | **Concluídas** | [UI-03, UI-04 e UI-05](testes/interface.md). |
+| 5.7 Paridade | **Concluída** | [UI-10](testes/interface.md): todas as áreas e painéis em 1280, 768 e 360, zoom de 200%, foco e falhas. O front novo é a única tela, conferida em [PAR-08](testes/paridade-front.md#par-08-rodada-única). |
 | 6.1 e 6.2 | **Concluídas** | [TRO-01 e TRO-02](testes/troca.md): 22.564 arquivos conferidos por hash, sem perda. |
 | 6.3 Troca | Feita na pasta original | [TRO-02](testes/troca.md). Faltam as janelas antigas do Kanban fecharem e a pasta mudar de nome. |
 

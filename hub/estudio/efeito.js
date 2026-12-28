@@ -1,6 +1,6 @@
 // Palco e inspetor dos efeitos do Godot. A gravação mostra o resultado do Godot. A órbita é uma aproximação em 3D.
 import { h, bloco, botao, ficha, chave, escolha, segmentos, segundos } from './ui.js';
-import { loadPreviewRuntime } from '/model.js';
+import { loadPreviewRuntime } from './model.js';
 
 const numbers = value => (value?.match(/[-+]?\d*\.?\d+(?:e[-+]?\d+)?/gi) || []).map(Number);
 const vector = (value, fallback) => value ? numbers(value.replace(/^\w+\(/, '')) : fallback;

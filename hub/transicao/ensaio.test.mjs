@@ -49,7 +49,7 @@ test('TRO-01 pull, quadros, troca de nome e volta sem perder arquivo',{timeout:3
   const vem=roda(repo,'git',['rev-parse','HEAD']).stdout.trim();
   g('fetch','-q',repo,vem);
   const {foraDoGit,nosDoisLados}=await colisoes(velha,vem);assert.deepEqual([foraDoGit,nosDoisLados],[[],[]]);
-  g('tag','antes-da-reestruturacao');const inicio=performance.now();
+  g('tag','ensaio-volta');const inicio=performance.now();
   g('merge','--no-ff','-m','Forja reestruturada',vem);
   const depois=comparar(antes,await foto(velha));assert.deepEqual([depois.sumiram,depois.mudaram],[[],[]]);
   t.diagnostic(`Pull e conferência em ${Math.round(performance.now()-inicio)} ms, ${depois.iguais} arquivos iguais`);
@@ -95,7 +95,7 @@ test('TRO-01 pull, quadros, troca de nome e volta sem perder arquivo',{timeout:3
   const v=(...x)=>{const r=roda(nova,'git',x);assert.equal(r.status,0,r.texto);return r.stdout.trim();};
   const antesDaVolta=await foto(nova);v('revert','--no-edit','-m','1','HEAD');
   const volta=comparar(antesDaVolta,await foto(nova));assert.deepEqual([volta.sumiram,volta.mudaram],[[],[]]);
-  assert.equal(v('diff','--name-only','antes-da-reestruturacao','HEAD'),'');
+  assert.equal(v('diff','--name-only','ensaio-volta','HEAD'),'');
   const lista=cli(nova,'--input-type=module','-e',"const {listLibrary}=await import('./hub/library.mjs');console.log((await listLibrary()).map(e=>e.path).join('\\n'))");
   for(const nome of ['salvo.png','novo.png','tardio.png'])assert.ok(lista.includes(nome),nome);
 });

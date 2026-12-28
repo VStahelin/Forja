@@ -1,6 +1,6 @@
 # Forja de Assets
 
-Painel local para navegar pelo acervo e usar as forjas 2D, 3D e de áudio. Os visualizadores abrem dentro da mesma interface, com os controles de cada gerador.
+Painel local para navegar pelo acervo e usar as forjas 2D, 3D e de áudio. As peças 3D e 2D, os efeitos e as músicas abrem na própria tela, com os comandos no inspetor à direita.
 
 > [!WARNING]
 > **Gerar imagens por prompt é pago por uso.** A aba Imagens, `npm run imagem` e a ferramenta `imagem_gerar` do MCP cobram cada imagem na conta do Google AI Studio do dono da chave. Veja os valores em [Imagens por prompt](#imagens-por-prompt).
@@ -13,7 +13,7 @@ Na raiz do workspace, execute:
 npm start
 ```
 
-Abra [A Forja](http://127.0.0.1:8790/). O painel anterior continua em [/antigo/](http://127.0.0.1:8790/antigo/). O serviço sobe os dois visualizadores em loopback e usa as dependências dos geradores. Em outra máquina, prepare primeiro o [2D](forja-2d/README.md) com Node.js 20+ e Chromium e o [3D](forja-3d/README.md) com Python 3.12. Para a aba **Forja Music**, siga o [README da Forja Music](forja-music/README.md), que também explica como conectar o Suno e o ElevenLabs. O painel lê as mudanças da biblioteca e permite atualizar o catálogo. A geração de assets usa os comandos da raiz, descritos abaixo.
+Abra [A Forja](http://127.0.0.1:8790/). Há um servidor só: rodar `npm start` de novo mostra o endereço que já está aberto. Com `npm start -- --abrir`, o navegador abre junto. O serviço liga os geradores 2D e 3D em loopback, quando são necessários, e usa as dependências dos geradores. Em outra máquina, prepare primeiro o [2D](forja-2d/README.md) com Node.js 20+ e Chromium e o [3D](forja-3d/README.md) com Python 3.12. Para a aba **Forja Music**, siga o [README da Forja Music](forja-music/README.md), que também explica como conectar o Suno e o ElevenLabs. O painel lê as mudanças da biblioteca e permite atualizar o catálogo. A geração de assets usa os comandos da raiz, descritos abaixo.
 
 ## Onde ficam os arquivos
 
@@ -53,7 +53,7 @@ Um clique em um cartão de modelo carrega a prévia e os metadados à direita. *
 
 ## Sonoplastia e serviços locais
 
-O `npm start` inicia o painel. Os visualizadores 2D e 3D ligam na primeira vez que a bancada é aberta. A biblioteca, o quadro de projetos, as imagens e a aba Music usam o servidor do painel. Os comandos de áudio executam o Python sob demanda e funcionam com o painel fechado. O [MCP de projetos](#agentes-via-mcp) é iniciado pelo cliente de agentes. O Blender e seu complemento são independentes.
+O `npm start` inicia o painel. Os serviços 2D e 3D ligam na primeira vez que uma peça precisa deles. A biblioteca, o quadro de projetos, as imagens e a aba Music usam o servidor do painel. Os comandos de áudio executam o Python sob demanda e funcionam com o painel fechado. O [MCP de projetos](#agentes-via-mcp) é iniciado pelo cliente de agentes. O Blender e seu complemento são independentes.
 
 Após [instalar a Forja Music](forja-music/README.md#instalar), procure no acervo, [crie o efeito](forja-music/docs/criar-efeitos.md), [edite a gravação](forja-music/docs/sonoplastia.md) e [misture a cena](forja-music/docs/mesa.md). Os controles avançados ficam na linha de comando.
 
@@ -159,4 +159,4 @@ codex mcp add a-forja -- node (Resolve-Path ./hub/kanban-mcp.mjs).Path
 
 Em outros clientes, use o comando `node` com o caminho absoluto de `hub/kanban-mcp.mjs` como único argumento. As ferramentas são `kanban_list`, `kanban_read`, `kanban_create`, `kanban_update`, `kanban_move`, `kanban_comment`, `kanban_backup`, `kanban_restore`, `imagem_estimar`, `imagem_gerar` e `imagem_listar`. **`imagem_gerar` é paga por uso.** No `kanban_read`, use `status`, `parent` ou `ids` para receber só parte do quadro e `summary: true` para uma linha por card. Sem filtro, vem o quadro inteiro. Criar, editar, mover e comentar devolvem só o card alterado, resumido, e a revisão nova em `board.revision`. Use a revisão mais recente do quadro em cada escrita. Se houver conflito, releia o card antes de aplicar as mudanças. O servidor não executa comandos Git.
 
-Para testar, rode `npm run quadro:testar` e `node hub/kanban-ui.test.mjs`. O segundo teste usa o Chromium do Playwright ou o executável indicado em `FORGE_BROWSER`. Ambos usam quadros temporários.
+Para testar, rode `npm run quadro:testar` e `node hub/runtime/suite.mjs quadro-ui`. O segundo teste usa o Chromium do Playwright ou o executável indicado em `FORGE_BROWSER`. Ambos usam quadros temporários.
