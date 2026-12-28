@@ -1,6 +1,7 @@
 """Muda um áudio pronto sem tocar no original: corte, tom, velocidade, equalização, espaço e variações."""
 from __future__ import annotations
 
+import os
 import json
 from pathlib import Path
 
@@ -176,9 +177,15 @@ def gravar(caminho: Path, x: np.ndarray) -> None:
     formato = {".ogg": dict(format="OGG", subtype="VORBIS", compression_level=.35),
                ".wav": dict(format="WAV", subtype="PCM_16"), ".flac": dict(format="FLAC", subtype="PCM_16")}[ext]
     # Em blocos: gravar minutos de Vorbis de uma vez derruba a libsndfile.
-    with sf.SoundFile(caminho, "w", TAXA, x.shape[1], **formato) as f:
-        for i in range(0, len(x), 65536):
-            f.write(x[i:i + 65536])
+    # Ao lado e depois troca: uma queda no meio não deixa arquivo pela metade.
+    provisorio = Path(caminho).with_name(f".{Path(caminho).name}.{os.getpid()}.tmp")
+    try:
+        with sf.SoundFile(provisorio, "w", TAXA, x.shape[1], **formato) as f:
+            for i in range(0, len(x), 65536):
+                f.write(x[i:i + 65536])
+        os.replace(provisorio, caminho)
+    finally:
+        provisorio.unlink(missing_ok=True)
 
 
 def editar(entrada: Path, saida: Path, receita: dict, variacoes: int = 0, forcar: bool = False) -> list[Path]:

@@ -8,6 +8,7 @@ import os
 import re
 import runpy
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -82,6 +83,17 @@ def _abrir(receita: Path):
 
 
 def tocar(jogo: str, nome: str, wav: bool = False, andamento=lambda *a, **k: None) -> int:
+    """Grava tudo numa pasta provisória e só troca os arquivos no fim. Uma queda preserva a música anterior."""
+    receita = _receita(jogo, nome)
+    if not receita.exists():
+        _abrir(receita)
+    pasta = receita.parents[1] / "assets" / nome
+    pasta.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=pasta, prefix=".tocar-") as provisoria:
+        return _tocar(jogo, nome, wav, andamento, pasta, Path(provisoria))
+
+
+def _tocar(jogo: str, nome: str, wav: bool, andamento, destino: Path, pasta: Path) -> int:
     from . import midi
     from .conferir import conferir
     from .editar import gravar
@@ -93,11 +105,7 @@ def tocar(jogo: str, nome: str, wav: bool = False, andamento=lambda *a, **k: Non
     marca = hashlib.sha1(receita.read_text(encoding="utf-8").encode()).hexdigest()
     andamento("tocando os instrumentos")
     r = renderizar(m, Banco(INSTRUMENTOS, PROPRIOS))
-    pasta = _projeto(jogo) / "assets" / nome
-    pasta.mkdir(parents=True, exist_ok=True)
     andamento("gravando os arquivos")
-    for velho in pasta.glob(f"{nome}*.ogg"):
-        velho.unlink()
     arquivos = {f"{nome}.ogg": r.mix}
     if len(r.camadas) > 1:
         arquivos |= {f"{nome}__{c}.ogg": x for c, x in r.camadas.items()}
@@ -118,6 +126,12 @@ def tocar(jogo: str, nome: str, wav: bool = False, andamento=lambda *a, **k: Non
              "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0", "conferencia": laudos, "avisos": r.avisos,
              "partitura_sha1": marca}  # o painel compara com a partitura atual; a data muda a cada git pull
     (pasta / f"{nome}.json").write_text(json.dumps(ficha, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    prontos = {p.name for p in pasta.iterdir()}
+    for p in sorted(pasta.iterdir(), key=lambda p: p.name == f"{nome}.json"):  # a ficha por último
+        os.replace(p, destino / p.name)
+    for velho in destino.glob(f"{nome}*.ogg"):  # camada que saiu da partitura
+        if velho.name not in prontos:
+            velho.unlink()
     for a in r.avisos:
         print(f"aviso  {a}")
     ruins = 0
@@ -126,7 +140,7 @@ def tocar(jogo: str, nome: str, wav: bool = False, andamento=lambda *a, **k: Non
         print(f"{'FALHOU' if l['falhas'] else 'OK    '} {l['arquivo']} · " + " · ".join(f"{k} {v}" for k, v in l["medidas"].items()))
         for f in l["falhas"]:
             print(f"       {f}")
-    print(f"{pasta} ({time.time() - t0:.0f} s)")
+    print(f"{destino} ({time.time() - t0:.0f} s)")
     return 1 if ruins else 0
 
 

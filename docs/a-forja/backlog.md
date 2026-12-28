@@ -89,6 +89,8 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 3.2 Atualização | **Concluída** | [CAT-03](testes/catalogo.md). Queda em qualquer ponto mantém revisão válida, acervo fora do ar não apaga itens. |
 | 3.3 MCP | **Concluída** | [CAT-02, 04, 05 e 06](testes/catalogo.md). 20 mil arquivos, p95 abaixo de 10 ms, nenhuma leitura do acervo nas consultas. |
 | 3.4 HTTP | **Concluída** | [CAT-07](testes/catalogo.md): paginação estável, arquivos, donos e auxiliares conferidos com a leitura antiga, que segue ativa. |
+| 4.1 Supervisão | **Concluída** | [MOT-01 a 04](testes/motores.md): abre sem Python ou Vite, e fechar ou derrubar o painel não deixa filhos nem afeta outro. |
+| 4.2 Motores | **Concluída** | [EXE-01 a 04](testes/motores.md): mesmos formatos e lugares, e uso simultâneo sem sobrescrever. |
 | Demais | Pendentes | Sem execução nesta campanha, além do piloto do front. |
 
 Os épicos E0 a E3 estão fechados. Nenhum dado real foi migrado.
