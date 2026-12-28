@@ -13,7 +13,7 @@ class Servidor extends McpServer {
   }
 }
 
-const server = new Servidor({ name:'forja-projetos', version:'1.0.0' });
+const server = new Servidor({ name:'a-forja', version:'1.0.0' });
 // Escrita em um card devolve só ele, resumido, e a revisão nova. O painel usa execute direto e recebe tudo.
 const writes = ['create', 'update', 'move', 'comment'];
 const descriptions = {

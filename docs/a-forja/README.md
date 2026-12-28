@@ -1,6 +1,6 @@
 # A Forja | Topologia e arquitetura
 
-**Front em teste** · [Abrir o estúdio local](http://127.0.0.1:8796/) · [Demonstração offline](../../hub/estudio/index.html) · [Roteiro, capturas e limites](estudio.md)
+**Front em teste** · [Abrir o estúdio local](http://127.0.0.1:8797/) · [Demonstração offline](../../hub/estudio/index.html) · [Roteiro, capturas e limites](estudio.md)
 
 Após o levantamento, a primeira implementação em [hub/estudio](../../hub/estudio/) passou a consultar o acervo do worktree diretamente. Os diagramas abaixo continuam descrevendo o painel original e a arquitetura de destino. O piloto não substitui a entrada pública da porta 8780.
 

@@ -24,7 +24,7 @@ Os testes cobrem seleção, atualização incremental, isolamento entre abas, re
 
 ## 3D
 
-`viewer.bat` abre o catálogo global; `py -3.12 -m Tools.forge view <projeto> --open` mantém o modo escopado. O modo global prefere a porta 8765; se estiver ocupada por outro processo, usa a primeira livre entre as 20 seguintes (a URL impressa e a abertura no navegador usam a porta escolhida). `--port` explícito é estrito. Um viewer do mesmo workspace já ativo em qualquer dessas portas é reutilizado; outro workspace/modo/protocolo nunca é adotado. As capturas usam servidores próprios e escopados.
+`viewer.bat` abre o catálogo global; `py -3.12 -m Tools.forge view <projeto> --open` mantém o modo escopado. O modo global prefere a porta 8775; se estiver ocupada por outro processo, usa a primeira livre entre as 20 seguintes (a URL impressa e a abertura no navegador usam a porta escolhida). `--port` explícito é estrito. Um viewer do mesmo workspace já ativo em qualquer dessas portas é reutilizado; outro workspace/modo/protocolo nunca é adotado. As capturas usam servidores próprios e escopados.
 
 Segurança: o servidor escuta apenas em localhost e rejeita (403) requisições cujo cabeçalho `Host` não seja `127.0.0.1`, `localhost` ou `::1` na porta do servidor (proteção contra DNS rebinding). O código de um sandbox é confiável e roda na mesma origem do viewer. Dados corrompidos no disco (JSON, base64) respondem 500, não 403; erros inesperados também respondem 500 em JSON.
 

@@ -2,6 +2,7 @@ import { once } from 'node:events';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { portas } from './ambiente.mjs';
 import { forge2d, launch, projects } from './workspace.mjs';
 
 export async function startEngines() {
@@ -10,7 +11,7 @@ export async function startEngines() {
   const { createServer } = await import(pathToFileURL(join(forge2d, 'node_modules/vite/dist/node/index.js')));
   const two = await createServer({
     root: forge2d,
-    server: { port: 5174, strictPort: false, open: false, host: '127.0.0.1', watch: null },
+    server: { port: portas.vite, strictPort: false, open: false, host: '127.0.0.1', watch: null },
     logLevel: 'error',
   });
   let child;

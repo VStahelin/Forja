@@ -1,12 +1,12 @@
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { basename, delimiter, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { conferirArgumentos, proprio, root } from './ambiente.mjs';
 
-export const root = fileURLToPath(new URL('../', import.meta.url));
+export { root };
 const preferredLibrary = join(root, 'Assets Library');
-export const library = resolve(process.env.ASSET_LIBRARY_ROOT || (existsSync(preferredLibrary)
-  ? preferredLibrary : join(root, 'Assets Libary')));
+export const library = proprio(resolve(process.env.ASSET_LIBRARY_ROOT || (existsSync(preferredLibrary)
+  ? preferredLibrary : join(root, 'Assets Libary'))));
 export const projects = join(library, 'generated', 'projects');
 export const forge2d = join(root, 'forja-2d');
 export const forge3d = join(root, 'forja-3d');
@@ -24,6 +24,7 @@ const python = process.env.FORGE_PYTHON || (process.platform === 'win32' ? 'py' 
 const pythonFlags = basename(python).toLowerCase().replace(/\.exe$/, '') === 'py' ? ['-3.12'] : [];
 
 export function launch(engine, args, options = {}) {
+  conferirArgumentos(args, engine === '2d' ? forge2d : engine === '3d' ? forge3d : root);
   const common = { windowsHide: true, ...options, env: { ...process.env, PYTHONUTF8: '1', FORGE_PROJECTS_ROOT: projects } };
   if (engine === '2d') {
     const [action, ...rest] = args;

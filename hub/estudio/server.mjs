@@ -3,16 +3,15 @@ import { createServer } from 'node:http';
 import { readFile, readdir, realpath } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { portas } from '../ambiente.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const root = await realpath(resolve(here, '../..'));
-const library = join(root, 'Assets Libary');
-for (const path of [library, join(library, 'generated', 'projects')]) {
+const { library, projects, idPattern } = await import('../workspace.mjs');
+for (const path of [library, projects]) {
   if ((await realpath(path)) !== path) throw Error('Raiz do acervo redirecionada.');
 }
-process.env.ASSET_LIBRARY_ROOT = library;
 const { listLibrary, readMetadata, serveMedia } = await import('../library.mjs');
-const { projects, idPattern } = await import('../workspace.mjs');
 const files = new Map(
   ['index.html', 'app.js', 'arte.js', 'estilo.css'].map((name) => ['/' + name, join(here, name)]),
 );
@@ -94,6 +93,6 @@ const server = createServer(async (req, res) => {
     reply(err.status || 500, { error: 'Falha ao consultar o acervo deste worktree.' });
   }
 });
-server.listen(Number(process.env.ESTUDIO_PORT ?? 8796), '127.0.0.1', () =>
+server.listen(Number(process.env.ESTUDIO_PORT ?? portas.estudio), '127.0.0.1', () =>
   console.log('A Forja · http://127.0.0.1:' + server.address().port + '/'),
 );

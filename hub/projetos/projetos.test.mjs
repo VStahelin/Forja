@@ -219,7 +219,8 @@ test('PRO-05 ensaio incremental, interrupção em cada passo, retomada e volta',
   assert.notEqual(spawnSync(process.execPath,['--input-type=module','-e',script],{windowsHide:true}).status,0);
   assert.equal(Object.keys(await digests(c.target)).length,1+3);
   await assert.rejects(c.m.resume(),{code:'BUSY'});
-  await new Promise(r=>setTimeout(r,2300));
+  // proper-lockfile arredonda a data da trava para o segundo seguinte: ela vence entre 2 e 3 s depois da queda.
+  await new Promise(r=>setTimeout(r,3300));
   await c.m.resume();
   assert.equal((await c.m.readiness()).ready,true);
   assert.deepEqual((await readdir(c.target,{recursive:true})).filter(n=>n.includes('.forja-migracao')),[]);

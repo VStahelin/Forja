@@ -1,12 +1,12 @@
 # A Forja · Estúdio em teste
 
-[Abrir o acervo local](http://127.0.0.1:8796/) · [Abrir demonstração](http://127.0.0.1:8796/?demo) · [Índice](README.md) · [Especificação de destino](interface.md)
+[Abrir o acervo local](http://127.0.0.1:8797/) · [Abrir demonstração](http://127.0.0.1:8797/?demo) · [Índice](README.md) · [Especificação de destino](interface.md)
 
 ![Biblioteca no desktop](biblioteca.png)
 
 ## Acesso e fronteiras
 
-Para reabrir depois de encerrar o servidor, usar Node 20+ na raiz deste worktree. Nenhuma instalação npm é necessária para navegar. A porta padrão é 8796. Se ocupada, definir `$env:ESTUDIO_PORT='8798'` apenas na nova janela do PowerShell e usar o endereço impresso. Encerrar com Ctrl+C no terminal que iniciou essa instância.
+Para reabrir depois de encerrar o servidor, usar Node 20+ na raiz deste worktree. Nenhuma instalação npm é necessária para navegar. A porta padrão é 8797. Se ocupada, definir `$env:ESTUDIO_PORT='8798'` apenas na nova janela do PowerShell e usar o endereço impresso. Encerrar com Ctrl+C no terminal que iniciou essa instância.
 
 ```powershell
 node hub/estudio/server.mjs

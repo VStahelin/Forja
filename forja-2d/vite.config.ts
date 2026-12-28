@@ -21,9 +21,9 @@ export default defineConfig({
       },
     },
   },
-  // Fixed port: if 5173 is taken, fail with a clear error instead of silently serving elsewhere.
+  // Fixed port: if 5183 is taken, fail with a clear error instead of silently serving elsewhere.
   server: {
-    port: 5173,
+    port: 5183,
     strictPort: true,
     open: false,
     // Local only: the viewer and sandboxes are not reachable from other machines on the network.

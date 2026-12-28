@@ -64,3 +64,24 @@ Execução 1 em 28/12/2026, Windows, Node 20.20.2: passou, 1/1 em 55 s. Execuç�
 
 Limites: o prazo de 24 h foi simulado alterando o horário do marcador e do sinal. Se o Windows reutilizar o PID de uma execução morta, a coleta recusa até esse PID ficar livre. Resíduos antigos de `.runtime` não foram tocados.
 Retestes em 28/12/2026 após ligar o catálogo ao painel e ao MCP: ISO-03, quadro, quadro-ui, imagem-ui e hub passaram. Na primeira execução de PRO-04, uma falha deixou uma junction na sessão e a coleta recusou, como esperado. A junction e a sessão foram removidas à mão, e o teste agora solta a junction antes de terminar.
+
+## AMB · dados e portas próprios (tarefa 1.1)
+
+`hub/ambiente.mjs` define o lugar dos dados e as portas. Sem nenhuma variável, tudo fica em `.dados/` na pasta da Forja, ignorado pelo Git: quadros, índices do catálogo e chave de imagem. Portas: painel 8790, 2D 5184, estúdio 8797, Vite avulso 5183 e 5209, visualizadores 3D 8775 e 8080 → 8090.
+
+Painel, terminal, MCP, catálogo, registro de projetos e migração recusam, com o código `DADOS_DA_ORIGINAL`, qualquer raiz ou destino em `~/.forja`, `~/.codex/worktrees` ou `forja de assets`, mesmo por variável, pasta acima, maiúsculas ou junction.
+
+`node --test hub/ambiente.test.mjs`. A original dos testes é sintética, informada por `FORJA_PROTEGIDAS`, que só acrescenta pastas à lista. As reais só têm o caminho comparado, sem leitura nem gravação.
+
+| Teste | Esperado |
+| --- | --- |
+| AMB-01 | Padrões dentro da pasta, original real recusada, pastas parecidas aceitas, portas diferentes |
+| AMB-02 | Painel, MCP, quadro, 2D e catálogo param antes de gravar em 5 combinações de raiz. Destino da original em argumento é recusado. Hashes iguais antes e depois |
+| AMB-03 | Backup do quadro feito no jogo por outra instalação não é sobrescrito até ser restaurado aqui |
+| AMB-04 | Sem `FORGE_PORT`, o painel abre em 8790 com 8780 e 5174 ocupadas |
+
+Execução 1 em 28/12/2026: 3 de 4. AMB-04 esperava a porta 2D exata, mas as suítes em paralelo ocupavam 5184 e o Vite passa para a próxima livre, por desenho. O teste agora aceita a faixa 5184 a 5193. Execução 2: 4 de 4, com a Forja original aberta em 8780 e 5174.
+
+Reteste: hub, quadro, quadro-ui, imagem, imagem-ui, audio, isolamento, ISO-03, catálogo e visualizador 3D (25 de 25) passaram. PRO-05 falhou uma vez com `BUSY`: o `proper-lockfile` arredonda a data da trava para o segundo seguinte, então ela vence entre 2 e 3 s depois da queda, e o teste esperava 2,3 s. Com 3,3 s, passou 7 de 7. O código da migração não mudou por isso.
+
+Limites: caminhos escritos dentro de um JSON de lote ou de cena do áudio não são conferidos. `git clean -fdx` apaga `.dados/`. O MCP registrado neste PC continua sendo o da original.

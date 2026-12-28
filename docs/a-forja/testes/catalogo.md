@@ -27,7 +27,7 @@ CAT-06 carrega no servidor MCP um registro de toda operação de arquivo dentro 
 ## Decisões
 
 - **Formato.** SQLite não foi adotado. O Node 20 não traz o módulo e um driver externo exigiria instalar binário. O índice é um JSON por revisão, com hash, trocado por um ponteiro, e a revisão anterior fica guardada. As medidas acima cumprem a meta. Reavaliar se o acervo passar muito de 20 mil arquivos.
-- **Local.** `FORJA_CATALOG_HOME`, ou `~/.forja/catalogos`, em uma pasta por raiz de acervo. `identidade.json` guarda o que faz os IDs sobreviverem à reconstrução. Apagar a pasta inteira perde os IDs de peças renomeadas.
+- **Local.** `FORJA_CATALOG_HOME`, ou `.dados/catalogos` na pasta da Forja, em uma pasta por raiz de acervo. `identidade.json` guarda o que faz os IDs sobreviverem à reconstrução. Apagar a pasta inteira perde os IDs de peças renomeadas.
 - **Renomeio sem aviso** fica `pending` com ID novo. `notify` com origem e destino confirma e devolve o ID anterior.
 - **Atraso.** `fresh:false` traz o motivo: `PENDING_CHANGES`, `SYNC_OLD` (15 min), `EVENTS_LOST`, `LIBRARY_OFFLINE`, `LIBRARY_CONFLICT` ou `INDEX_DAMAGED`.
 

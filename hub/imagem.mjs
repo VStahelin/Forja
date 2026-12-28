@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Gera ou edita imagens por prompt com o Nano Banana, pela API do Google AI Studio.
-// A chave vem de GEMINI_API_KEY ou de ~/.forja/google-ai-studio.env. Ela nunca é impressa nem gravada na receita.
+// A chave vem de GEMINI_API_KEY ou de .dados/google-ai-studio.env. Ela nunca é impressa nem gravada na receita.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
+import { chaveGoogle } from './ambiente.mjs';
 import { idPattern, library, projectPath, projects, root, sourcePattern } from './workspace.mjs';
 
-export const arquivoDaChave = process.env.FORJA_GOOGLE_ENV || join(homedir(), '.forja', 'google-ai-studio.env');
+export const arquivoDaChave = chaveGoogle();
 // O teste troca o endereço por um servidor local. Outro destino é recusado, porque a chave vai junto.
 const apiDeTeste = process.env.FORJA_GOOGLE_TESTE;
 if (apiDeTeste && !/^http:\/\/127\.0\.0\.1:\d+$/.test(apiDeTeste)) throw new Error('FORJA_GOOGLE_TESTE precisa ser http://127.0.0.1:<porta>.');

@@ -6,6 +6,7 @@ import { lstat, mkdir, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
+import { portas } from './ambiente.mjs';
 import { startEngines } from './engines.mjs';
 import { createCatalog } from './catalogo/store.mjs';
 import { execute as kanban } from './kanban.mjs';
@@ -149,7 +150,7 @@ const server = createServer(async (request, response) => {
 
 await mkdir(library, { recursive: true });
 const watcher = catalog.watch({ onError: warn });
-const port = Number(process.env.FORGE_PORT ?? 8780);
+const port = Number(process.env.FORGE_PORT ?? portas.painel);
 server.on('error', async error => {
   console.error(error.message);
   await engines.close();

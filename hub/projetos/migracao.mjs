@@ -5,6 +5,7 @@ import {createReadStream} from 'node:fs';
 import {appendFile,copyFile,link,mkdir,open,rename,rmdir,unlink,constants} from 'node:fs/promises';
 import {dirname,join,posix} from 'node:path';
 import lockfile from 'proper-lockfile';
+import {proprio} from '../ambiente.mjs';
 import {checkPath,disjoint,fail,hash,info,json,put,rootAt,safe} from './files.mjs';
 import {inventory} from './inventario.mjs';
 
@@ -26,6 +27,7 @@ async function digestOf(path){
 
 export function createMigration({sources,target,state,stale=10000}){
   if(!Array.isArray(sources)||!sources.length)fail('INVALID_ROOT','Informe ao menos uma origem.');
+  proprio(target);proprio(state);
   disjoint(target,state,...sources.map(s=>s.root));
   for(const {name,prefix=''} of sources){
     if(typeof name!=='string'||!/^[\w-]+(?:\/[\w-]+)*$/.test(name))fail('INVALID_SOURCE','Nome de origem inválido.');

@@ -13,7 +13,7 @@ npm run doctor
 npm test
 ```
 
-To open the viewer: on Windows, run `dev.bat`; on macOS and Linux, run `sh dev.sh`. Any system can run `npm run view` and then open `http://localhost:5173`. Each sandbox has its own launcher, `preview.bat` or `preview.sh`, which uses the same server.
+To open the viewer: on Windows, run `dev.bat`; on macOS and Linux, run `sh dev.sh`. Any system can run `npm run view` and then open `http://localhost:5183`. Each sandbox has its own launcher, `preview.bat` or `preview.sh`, which uses the same server.
 
 ## Start with a coding agent
 

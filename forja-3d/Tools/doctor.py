@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VIEWER_PORT = 8765
+VIEWER_PORT = 8775
 PASS, WARN, FAIL = "PASS", "WARN", "FAIL"
 
 
@@ -138,7 +138,7 @@ def check_port(port=VIEWER_PORT):
         health = None
     if health:
         return _check("viewer port", PASS, f"{port} already serves a Forge viewer (mode {health.get('mode')}); "
-                      "single-project viewers use 8080 by default", required=False)
+                      "single-project viewers use 8090 by default", required=False)
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
@@ -147,7 +147,7 @@ def check_port(port=VIEWER_PORT):
         except OSError:
             return _check("viewer port", WARN, f"port {port} is taken by another program; the global viewer will use the next free port",
                           required=False)
-    return _check("viewer port", PASS, f"{port} is free (global viewer; single-project viewers use 8080 by default)", required=False)
+    return _check("viewer port", PASS, f"{port} is free (global viewer; single-project viewers use 8090 by default)", required=False)
 
 
 def check_writable():

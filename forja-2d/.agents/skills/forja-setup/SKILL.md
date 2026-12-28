@@ -46,14 +46,14 @@ npx tsc --noEmit -p tsconfig.json
 npm run view
 ```
 
-Then open `http://localhost:5173`. On Windows, `dev.bat` starts the same server and opens the browser; on macOS and Linux, `sh dev.sh` does the same. The `forja-review` skill explains what to look at.
+Then open `http://localhost:5183`. On Windows, `dev.bat` starts the same server and opens the browser; on macOS and Linux, `sh dev.sh` does the same. The `forja-review` skill explains what to look at.
 
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
 | :--- | :--- | :--- |
 | `doctor` says Chromium is missing | `npx playwright install chromium` was not run, or the browser cache is elsewhere | Run the install command. To use a different browser cache, set `PLAYWRIGHT_BROWSERS_PATH` before installing. |
-| `npm run export` fails before writing a file | Chromium is missing | Run `npm run doctor` first, then the install command. The exporter does not need port 5173: it reuses a running viewer or starts its own server. |
+| `npm run export` fails before writing a file | Chromium is missing | Run `npm run doctor` first, then the install command. The exporter does not need port 5183: it reuses a running viewer or starts its own server. |
 | `npm test` fails in `docs.test.ts` | A guide has a fenced `ts` block that is too long or does not compile | Fix the block. Do not add `docs:allow-long` to hide it. |
 | `npm run docs:api` changes files in `core/docs/api/` after setup | The API changed in source, and the generated reference was not updated | Commit the regenerated files. They are generated and must not be edited by hand. |
 

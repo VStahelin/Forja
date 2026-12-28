@@ -18,7 +18,7 @@ export const workspaceId = (root: string) => {
   const identity = process.env.FORGE_PROJECTS_ROOT ? [resolve(root), storageRoot(root)].join('\0') : resolve(root);
   return createHash('sha256').update(process.platform === 'win32' ? identity.toLowerCase() : identity).digest('hex');
 };
-export const DEFAULT_PORT = 5173;
+export const DEFAULT_PORT = 5183;
 const PROBE_ORIGINS = [`http://127.0.0.1:${DEFAULT_PORT}`, `http://localhost:${DEFAULT_PORT}`];
 
 export interface ForgeServer {
@@ -62,13 +62,13 @@ export async function ensureForgeServer(preferredUrl?: string, scope: string | n
   const server: ViteDevServer = await createServer({
     root: resolve(process.cwd()),
     define: { __FORGE_SCOPE__: JSON.stringify(scope) },
-    server: { port: scope ? 5199 : DEFAULT_PORT, host: '127.0.0.1', strictPort: false,
+    server: { port: scope ? 5209 : DEFAULT_PORT, host: '127.0.0.1', strictPort: false,
       ...(scope ? { fs: { strict: true, allow: [...['core', 'viewer', 'tools', 'stamps', 'node_modules'].map(path => resolve(process.cwd(), path)), projectDirectory(process.cwd(), scope)] } } : {}) },
     logLevel: 'silent',
   });
   await server.listen();
   const address = server.httpServer?.address();
-  const port = typeof address === 'object' && address ? address.port : 5199;
+  const port = typeof address === 'object' && address ? address.port : 5209;
   const origin = `http://127.0.0.1:${port}`;
   if (!scope) { await mkdir(resolve(registry, '..'), { recursive: true }); await writeFile(registry, JSON.stringify({ origin })); }
   return {

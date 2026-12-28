@@ -196,7 +196,7 @@ ${pc.bold('Options:')}
   --no-json            Disable generating the companion atlas metadata JSON file
   --scale=<num>        Override device scale factor (e.g. 2 for 2x retina)
   --format=<png|jpeg>  Override target output format
-  --server=<url>       Use existing running dev server (default: the forge server on 5173 if it identifies itself, else a private one)
+  --server=<url>       Use existing running dev server (default: the forge server on 5183 if it identifies itself, else a private one)
   --mockup             Render with context.preview = true into projects/<p>/preview-assets/ (never touches assets/ or outDir)
   --json               Print a JSON summary on stdout (human logs go to stderr)
   --help, -h           Show this help message

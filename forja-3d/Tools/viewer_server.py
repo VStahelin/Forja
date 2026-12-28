@@ -50,7 +50,7 @@ def runtime_version():
     return _RUNTIME_VERSION
 
 
-GLOBAL_PREFERRED_PORT = 8765
+GLOBAL_PREFERRED_PORT = 8775
 GLOBAL_FALLBACK_PORTS = 20
 
 
@@ -91,7 +91,7 @@ def stamp(path):
         return None
 
 
-def probe_health(host: str = "127.0.0.1", port: int = 8765, timeout: float = 1.0) -> dict | None:
+def probe_health(host: str = "127.0.0.1", port: int = 8775, timeout: float = 1.0) -> dict | None:
     """Check if an active forja-3d-viewer is already running on host:port."""
     try:
         url = f"http://{host}:{port}/api/health"
@@ -106,7 +106,7 @@ def probe_health(host: str = "127.0.0.1", port: int = 8765, timeout: float = 1.0
     return None
 
 
-def is_server_running(host: str = "127.0.0.1", port: int = 8765, timeout: float = 1.0) -> bool:
+def is_server_running(host: str = "127.0.0.1", port: int = 8775, timeout: float = 1.0) -> bool:
     """Return True if a forja-3d-viewer server is answering on host:port."""
     return probe_health(host=host, port=port, timeout=timeout) is not None
 
@@ -128,7 +128,7 @@ class ModelViewerServer:
             self.allowed_files.add(self.direct_model)
 
         if port is None:
-            port = GLOBAL_PREFERRED_PORT if self.projects_root is not None else 8080
+            port = GLOBAL_PREFERRED_PORT if self.projects_root is not None else 8090
             self._port_explicit = False
         else:
             self._port_explicit = True
@@ -282,7 +282,7 @@ class ModelViewerServer:
                 pass
 
         if self.projects_root is not None:
-            # The default global port is a preference: a busy 8765 falls through the next ports. An explicit port is strict.
+            # The default global port is a preference: a busy 8775 falls through the next ports. An explicit port is strict.
             if port == 0 or self._port_explicit:
                 candidates = [port]
             else:

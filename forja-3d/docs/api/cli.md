@@ -409,7 +409,7 @@ options:
                         projects/)
   --sandbox SANDBOX     Path or name of sandbox to open directly
   --serve               Launch local HTTP web viewer
-  --port PORT           Server port (default: 8080 for a project viewer, 8765
+  --port PORT           Server port (default: 8090 for a project viewer, 8775
                         for the global viewer)
   --open                Automatically open browser on serve
   --export-html OUT_FILE

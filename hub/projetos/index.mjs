@@ -2,6 +2,7 @@ import {randomUUID} from 'node:crypto';
 import {readFile, readdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {posix} from 'node:path';
+import {proprio} from '../ambiente.mjs';
 import {relations} from './inventario.mjs';
 import {hash, fail, segment, checkPath, disjoint, info, rootAt, safe, json, write, put, locked, validateId} from './files.mjs';
 
@@ -42,6 +43,7 @@ async function dirs(root,folder){
 }
 
 export function createRegistry({library,home}){
+  proprio(library);proprio(home);
   disjoint(library,home);
   const base=async()=>{if(!await rootAt(library))fail('OFFLINE','Biblioteca indisponível.',503);};
   async function identity(create){

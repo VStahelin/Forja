@@ -3,17 +3,16 @@
 import {randomBytes,randomUUID} from 'node:crypto';
 import {watch as observe} from 'node:fs';
 import {lstat,mkdir,open,readFile,readdir,realpath,rename,rm} from 'node:fs/promises';
-import {homedir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import lockfile from 'proper-lockfile';
+import {catalogoHome,proprio} from '../ambiente.mjs';
 import {error,parse,prepare,querySnapshot} from './contract.mjs';
 import {hash,safePath,scan} from './scan.mjs';
 
 const none=e=>{if(e.code!=='ENOENT')throw e;return null;};
 const owned=v=>v===null||(typeof v==='string'&&/^[a-z0-9][a-z0-9_-]{0,79}$/.test(v));
 const minute=60000;
-export const catalogHome=()=>resolve(process.env.FORJA_CATALOG_HOME||join(homedir(),'.forja','catalogos'));
 
 async function save(path,text){
   const stage=path+'.'+randomUUID()+'.tmp',file=await open(stage,'wx');
@@ -25,8 +24,8 @@ async function save(path,text){
 }
 const load=async path=>{const text=await readFile(path,'utf8').catch(none);return text===null?null:JSON.parse(text);};
 
-export function createCatalog({library,home=catalogHome(),maxAge=15*minute,stale=20000}){
-  const root=resolve(library),dir=join(home,hash(process.platform==='win32'?root.toLowerCase():root).slice(0,24)),events=join(dir,'eventos');
+export function createCatalog({library,home=catalogoHome(),maxAge=15*minute,stale=20000}){
+  const root=resolve(library),dir=join(proprio(home),hash(process.platform==='win32'?root.toLowerCase():root).slice(0,24)),events=join(dir,'eventos');
   const at=name=>join(dir,name);
   let cached=null;
 

@@ -19,7 +19,7 @@ Conservar o ID de pasta de [workspace.mjs](../../hub/workspace.mjs) como `projec
     2d/source/   2d/assets/ia/            receitas, PNG e metadados de IA
     3d/project.json   3d/scripts/   3d/assets/
     audio/source/   audio/assets/
-~/.forja/
+<Forja>/.dados/                            próprio desta instalação, fora do Git
   kanban/                                 quadros e vínculos atuais
   google-ai-studio.env                    segredo fora da biblioteca
   catalogos/<libraryId>/                  índice reconstruível e estado de sincronização

@@ -475,7 +475,7 @@ function inspect(positionals: string[], flags: Record<string, string | true>): v
 // ---------------------------------------------------------------------------
 // capture: screenshot of a page served by the dev server, after a wait.
 // Use it to see animation (the browser pane may not advance frames) or any
-// state of a sandbox. Reuses the forge server on 5173 when one identifies itself, else starts its own.
+// state of a sandbox. Reuses the forge server on 5183 when one identifies itself, else starts its own.
 // ---------------------------------------------------------------------------
 
 async function capture(positionals: string[], flags: Record<string, string | true>): Promise<void> {

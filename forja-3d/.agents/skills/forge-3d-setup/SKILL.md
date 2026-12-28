@@ -20,7 +20,7 @@ It changes nothing by itself. Exit code 0 means ready; 1 means a required item f
 | `Pillow`, `numpy`, `playwright` at the versions in `requirements.txt` | yes | `py -3.12 -m pip install -r requirements.txt` |
 | Playwright Chromium (captures, inspection renders) | yes | `py -3.12 -m playwright install chromium` |
 | Node + `node_modules/gltf-validator` (GLB validation in export and tests) | no | `winget install --id OpenJS.NodeJS.LTS -e`, then `npm ci` |
-| Viewer port 8765 | no | The viewer falls back to the next free port |
+| Viewer port 8775 | no | The viewer falls back to the next free port |
 | Write access to `projects/` and `.runtime/checks` | yes | Move the repository out of protected folders |
 
 The desktop Blockbench application is **not** a dependency and is not checked by `doctor`. All `.bbmodel` files are parsed, generated, and animated natively by Python code.
