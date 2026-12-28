@@ -82,3 +82,9 @@ Só conta como concluída a tarefa com todo o aceite cumprido e as dependências
 | 2.1 Registro e 2.2 Ciclo de projeto | Parcial, aguardam 0.3 e 1.2 | PRO-01 e PRO-02 passam. Falta provar raiz dupla (`Assets Library` e `Assets Libary`) e ligar o registro ao painel e ao terminal. |
 | 2.3 Arquivos | Aceite próprio cumprido, aguarda 2.2 | [PRO-03 e PRO-04](testes/projetos.md) passam, com dependência quebrada, colisão e saída da raiz recusadas. |
 | 2.4 Migração lógica | Aceite próprio cumprido em réplica sintética, aguarda 2.3 | [PRO-05 e PRO-06](testes/projetos.md) passam. Nenhum dado real foi migrado. |
+| 3.1 Índice | Aceite próprio cumprido, aguarda 2.3 | [CAT-01](testes/catalogo.md). Variantes, fontes e auxiliares reunidos por peça, IDs iguais após reconstruir. |
+| 3.2 Atualização | Aceite próprio cumprido, aguarda 3.1 | [CAT-03](testes/catalogo.md). Queda em qualquer ponto mantém revisão válida, acervo fora do ar não apaga itens. |
+| 3.3 MCP | Aceite próprio cumprido, aguarda 3.2 | [CAT-02, 04, 05 e 06](testes/catalogo.md). 20 mil arquivos, p95 abaixo de 10 ms, nenhuma leitura do acervo nas consultas. |
+| Demais | Pendentes | Sem execução nesta campanha, além do piloto do front. |
+
+Nenhuma tarefa está marcada como concluída: as que cumprem o próprio aceite dependem de 0.1 a 0.3, 1.1 e 1.2.

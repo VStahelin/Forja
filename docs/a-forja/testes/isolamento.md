@@ -63,3 +63,4 @@ Mudanças que a prova exigiu em `hub/runtime/`:
 Execução 1 em 28/12/2026, Windows, Node 20.20.2: passou, 1/1 em 55 s. Execução 2: passou, 1/1 em 68 s, com a checagem extra de que a busca de processos encontra a suíte viva antes da queda. Reteste das suítes afetadas: isolamento, audio, imagem-ui e quadro-ui passaram. A suíte hub passou dentro da réplica, com o novo inicializador.
 
 Limites: o prazo de 24 h foi simulado alterando o horário do marcador e do sinal. Se o Windows reutilizar o PID de uma execução morta, a coleta recusa até esse PID ficar livre. Resíduos antigos de `.runtime` não foram tocados.
+Retestes em 28/12/2026 após ligar o catálogo ao painel e ao MCP: ISO-03, quadro, quadro-ui, imagem-ui e hub passaram. Na primeira execução de PRO-04, uma falha deixou uma junction na sessão e a coleta recusou, como esperado. A junction e a sessão foram removidas à mão, e o teste agora solta a junction antes de terminar.

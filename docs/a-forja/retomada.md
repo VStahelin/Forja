@@ -10,15 +10,20 @@ As menções ao worktree nos demais documentos descrevem o ambiente anterior.
 
 ## Estado em 28/12/2026 no Windows
 
-Passam: sessão, PRO-01 a PRO-03, imagem, imagem-ui, audio, hub e quadro-ui. Falham por parte ainda não implementada: quadro (ferramentas MCP do catálogo) e integracao (teste não escrito). Falha por falta do acervo: estudio. Motivos e retestes em [isolamento](testes/isolamento.md).
+Todas as suítes passam, menos duas: integracao (teste ainda não escrito) e estudio (depende do acervo). Situação de cada tarefa em [backlog](backlog.md#situação-verificada-em-28122026).
 
-Próximo passo, na ordem do [backlog](backlog.md):
+| Área | Código | Comando |
+| --- | --- | --- |
+| Temporários | `hub/runtime/` | `node --test hub/runtime/descarte.test.mjs` e `node hub/runtime/suite.mjs isolamento` |
+| Projetos e migração | `hub/projetos/` | `node --test hub/projetos/projetos.test.mjs` |
+| Catálogo | `hub/catalogo/` | `node --test hub/catalogo/catalogo.test.mjs hub/catalogo/volume.test.mjs` |
+| Painel e MCP atuais | `hub/` | `node hub/runtime/suite.mjs hub quadro quadro-ui imagem imagem-ui audio` |
 
-1. 1.3, completar a prova de descarte em `hub/runtime/session.test.mjs`.
-2. 2.3 e 2.4, escrever PRO-04 a PRO-06 em `hub/projetos/projetos.test.mjs` para `inventario.mjs`.
-3. 3.1 a 3.3, índice do catálogo e as quatro ferramentas MCP, que liberam a suíte quadro.
+Próximo passo:
 
-Rodar cada suíte com `node hub/runtime/suite.mjs <nome>`. Suítes diferentes podem rodar ao mesmo tempo, pois cada uma tem a própria sessão.
+1. Fechar a base, que segura todo o resto: 1.2 (suíte estudio com amostra sintética e bloqueio de rede), 1.1 (pasta de estado própria por padrão, em vez de `~/.forja`) e 0.1 a 0.3 (relatório repetível e matriz de equivalência, só com leitura do acervo original).
+2. 2.1 e 2.2: raiz dupla, e o registro de projetos ligado ao painel e ao terminal.
+3. 3.4: consultas do catálogo por HTTP.
 
 ## Regras herdadas
 
