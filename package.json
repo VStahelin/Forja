@@ -11,6 +11,7 @@
     "quadro:mcp": "node hub/kanban-mcp.mjs",
     "quadro:testar": "node --test hub/kanban.test.mjs",
     "forge": "node hub/cli.mjs",
+    "catalogo": "node hub/catalogo/cli.mjs",
     "adopt": "node hub/adopt.mjs",
     "test": "node hub/test.mjs",
     "validar": "node .agents/skills/ciclo-de-vida/scripts/validar.mjs",

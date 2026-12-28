@@ -67,6 +67,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | Alinhar pixel art de IA | `npm run alinhar -- <entrada> <saida> --cores 24` | PNG na grade, com poucas cores |
 | Instalar o [kit Godot](kits/godot/README.md) num jogo | `npm run kit-godot -- <pasta do projeto> --simular` | Lista do que seria copiado. Sem `--simular`, copia e verifica |
 | Trazer projetos antigos para a biblioteca | `npm run adopt` | Cópias em `generated/projects/` |
+| Atualizar o índice que os agentes consultam, ou ver se ele está em dia | `npm run catalogo -- sincronizar`, `conferir` ou `estado`. No MCP `forja-projetos`: `projeto_listar`, `asset_listar`, `asset_buscar` e `asset_detalhar` | Revisão, contagens e pendências. As consultas não abrem o acervo |
 | Testar os geradores e o painel | `npm test` | Passou ou falhou |
 
 ### Acervo pronto

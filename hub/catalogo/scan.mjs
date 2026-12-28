@@ -133,11 +133,19 @@ function descriptors(files,owner){
 }
 function associate(files,owner,namespace,aliases){
  const records=descriptors(files,owner);
- const groups=new Map(),claimed=new Set();
+ const groups=new Map(),claimed=new Set(),reserved=new Map([...aliases].map(([k,v])=>[v,k]));
+ // Uma peça nova no caminho antigo de outra, já renomeada, não pode herdar o ID dela.
+ function fresh(path){
+  const own=key(owner,path);
+  for(let n=0;;n++){
+   const id='a_'+hash(namespace+own+(n?':'+n:'')).slice(0,32);
+   if(!reserved.has(id)||reserved.get(id)===own)return id;
+  }
+ }
  function main(path,label,engine){
   if(!files.has(path)||claimed.has(path))return;
   const entry=files.get(path),record=records.get(path),ext=format(path);
-  const id=record?.assetId||aliases.get(key(owner,path))||'a_'+hash(namespace+key(owner,path)).slice(0,32);
+  const id=record?.assetId||aliases.get(key(owner,path))||fresh(path);
   const asset={id,owner,engine,name:safeString(label)?label:stem(path),main:path,format:ext,kind:kind(path,ext),
    digest:entry.file.digest,license:null,tags:[],files:[],status:'ready'};
   for(const k of ['dimensions','duration'])if(entry.file[k]!=null)asset[k]=entry.file[k];
@@ -251,9 +259,13 @@ export async function scan(root,prior,events,verify){
  }).sort((a,b)=>normalize(a.name).localeCompare(normalize(b.name),'pt-BR')||a.projectId.localeCompare(b.projectId));
  for(const {owner,from,to} of events){
   if(!from||!to)continue;
-  const old=prior?.assets.find(a=>a.owner===owner&&a.main===from);
-  if(!old||!owners.get(owner)?.has(to)||owners.get(owner).has(from))continue;
-  aliases.delete(key(owner,from));aliases.set(key(owner,to),old.id);
+  // O aviso pode ser de um arquivo ou de uma pasta inteira.
+  for(const old of prior?.assets||[]){
+   if(old.owner!==owner||(old.main!==from&&!old.main.startsWith(from+'/')))continue;
+   const target=to+old.main.slice(from.length);
+   if(!owners.get(owner)?.has(target)||owners.get(owner).has(old.main))continue;
+   aliases.delete(key(owner,old.main));aliases.set(key(owner,target),old.id);
+  }
  }
  const assets=[...owners].flatMap(([owner,files])=>associate(files,owner,namespace,aliases));
  return {libraryId,namespace,projects,assets,aliases:[...aliases],skipped,files:entries.length};
