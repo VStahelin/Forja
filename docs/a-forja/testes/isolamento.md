@@ -105,3 +105,12 @@ Execuções em 28/12/2026: a 1 falhou porque o erro chegava antes de o chamador 
 Reteste com o bloqueio ligado: hub, quadro, quadro-ui, imagem, imagem-ui, audio, estudio, isolamento, ISO-03, projetos, ambiente, catálogo e volume passaram. Nenhuma tentou sair para a rede.
 
 **Limite exato.** Sem mexer no sistema, não há bloqueio de socket dentro de programas nativos que não são Node, Python nem Chromium: `powershell`, `cmd`, `sh`, `bash`, `ffmpeg`, `ffprobe`, `esbuild`, `taskkill`, `tasklist` e `ps`. Eles recebem só o proxy morto nas variáveis, que podem ignorar. O mesmo vale para um programa qualquer aberto por um desses ou pelo Python, porque a lista de programas só é conferida no Node. Tentativas do Chromium são recusadas, mas não aparecem em `rede.log`. O bloqueio evita saída acidental, não contém código hostil.
+
+## GER · testes próprios dos geradores na sessão (tarefa 1.2)
+
+`node hub/runtime/suite.mjs gerador-2d gerador-3d`. Os testes gravam na pasta do gerador, por isso `hub/runtime/geradores.mjs` os roda numa cópia do código dentro da sessão, com o bloqueio de rede. Quatro arquivos por vez, cerca de 2 minutos no 3D, por causa de `test_api_reference`.
+
+| Execução em 28/12/2026 | Obtido | Causa e correção |
+| --- | --- | --- |
+| 1 | 2D 5 de 6, 3D 79 de 84 | Três testes 3D precisam de `tests/` no caminho: passou a usar `unittest discover`. Um lê a saída do `cmd` na codificação do Windows: a suíte 3D não força `PYTHONUTF8`. A referência gerada `docs/api/cli.md` já estava desatualizada antes desta rodada (faltava `--project-id`) e foi gerada de novo. `cli.test.ts` testa o modo avulso, com `projects/` na pasta do gerador: daí a cópia |
+| 2 | 2D 6 de 6, 3D 84 de 84 | Nenhum teste foi alterado. Repositório sem mudança depois da execução, nenhuma tentativa de rede. Quatro casos de `test_asset_exports` são pulados pelo próprio teste quando falta o validador de GLB do 3D |

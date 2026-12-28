@@ -10,8 +10,8 @@ Canonical invocation: `py -3.12 -m Tools.forge <command>`. Options below are cap
 Backing module: `Tools.project_init`.
 
 ```text
-usage: forge.py [-h] [--asset ASSET] [--mode {free,box,mixed}] [--open]
-                [--json]
+usage: forge.py [-h] [--asset ASSET] [--project-id PROJECT_ID]
+                [--mode {free,box,mixed}] [--open] [--json]
                 project
 
 Initialize a multi-asset project.
@@ -22,6 +22,9 @@ positional arguments:
 options:
   -h, --help            show this help message and exit
   --asset ASSET         Initial asset id (default: project name)
+  --project-id PROJECT_ID
+                        Manifest ID for a project stored in a differently
+                        named directory
   --mode {free,box,mixed}
   --open                Open this project's automatic viewer
   --json
@@ -395,8 +398,7 @@ usage: forge.py [-h] [--all] [--projects-root PROJECTS_ROOT]
                 [--filter {nearest,linear}]
                 [bbmodel]
 
-Forja 3D Model Viewer: view .bbmodel in browser or export to
-standalone HTML
+Forja 3D Model Viewer: view .bbmodel in browser or export to standalone HTML
 
 positional arguments:
   bbmodel               Project directory, project#asset or exact .bbmodel
