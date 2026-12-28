@@ -252,7 +252,7 @@ export async function mount(target,key,ctx){
    if(input.action!=='read')ctx.record('Quadro · '+input.action,owner)
    return result
   }
-  await mount(root,{post,svg,esc:ctx.html,announce:ctx.toast,signal})
+  await mount(root,{post,svg,esc:ctx.html,announce:ctx.toast,signal,drafts:{read:()=>ctx.drafts.read('quadro.'+owner),write:value=>ctx.drafts.write('quadro.'+owner,value)}})
   return
  }
  if(key==='imagens'){

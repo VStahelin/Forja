@@ -58,7 +58,7 @@ A [situação verificada](#situação-verificada-em-28122026) diz o que já foi 
 | 5.3 Biblioteca | 5.2, 3.4 | a Migrar filtros, grade, lista e inspetor. b Validar importação, mover, download e prévias especiais. | Amostras de E0 localizáveis por filtros equivalentes, incluindo auxiliares e referências. |
 | 5.4 Bancadas | 5.2, 4.2 | a Integrar contexto e tema nos frames. b Testar check, exportação, rig, clipes e perda de motor. | Sem seletor divergente. Frame não confirmado não grava. Falha local não derruba outras abas. **Concluída** em 28/12: UI-03 em [interface](testes/interface.md). |
 | 5.5 Music e Imagens | 5.2, 4.3 | a Migrar player, camadas e andamento. b Migrar galeria, referências e confirmação paga simulada. | Troca de projeto interrompe reprodução e invalida estimativa antiga. Resultado tardio mantém dono. **Concluída** em 28/12: UI-04 em [interface](testes/interface.md). |
-| 5.6 Kanban | 5.2, 4.4 | a Migrar hierarquia, filtros, editor e backups de teste. b Exercitar conflito e fluxo por teclado. | Rascunho recuperável, revisão respeitada e restauração apenas explícita no ambiente fictício. |
+| 5.6 Kanban | 5.2, 4.4 | a Migrar hierarquia, filtros, editor e backups de teste. b Exercitar conflito e fluxo por teclado. | Rascunho recuperável, revisão respeitada e restauração apenas explícita no ambiente fictício. **Concluída** em 28/12: UI-05 em [interface](testes/interface.md). |
 | 5.7 Paridade | 5.3, 5.4, 5.5, 5.6 | a Executar [matriz visual](interface.md) em três larguras. b Corrigir foco, contraste, estados e regressões. | Capturas e testes cobrem todas as áreas, zoom e falhas. Zero fluxo essencial bloqueado. |
 
 ## E6 · P2 · Transição com retorno verificável

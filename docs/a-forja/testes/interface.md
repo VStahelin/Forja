@@ -8,7 +8,7 @@
 | UI-02 | `node hub/estudio/replica.test.mjs` | Navegador com respostas de réplica sintética em memória. Criar projeto, configurar, importar, abrir prévias e verificar payloads por dono. |
 | UI-03 | `node --test hub/estudio/bancadas.test.mjs` | Visualizadores presos ao projeto e à peça aberta, frame não confirmado escondido, queda de motor isolada e comandos 2D pela tela. |
 | UI-04 | `node --test hub/estudio/midia.test.mjs` | Imagens com valor confirmado, dono do pedido, rascunho e envio incerto, com Google falso. Music com geração, camadas e parada ao trocar de projeto. |
-| UI-05 | Mesmo comando de UI-02 | Navegação por teclado e leitura sem transbordamento nas larguras de desktop, notebook e celular. |
+| UI-05 | `node --test hub/estudio/quadro.test.mjs` | Quadro no front novo: hierarquia por teclado, rascunho, conflito, backup e restauração confirmada, em pasta de jogo temporária. |
 | UI-06 | `node --test hub/estudio/replica.test.mjs` | Identidade própria, todo botão com nome e nenhum texto do acervo ou da fase de testes. |
 | UI-07 | Mesmo comando de UI-06 | Endereço, voltar e avançar, duas janelas, links antigos, rascunho e comando em segundo plano. |
 | UI-08 | `node --test hub/estudio/brilho.test.mjs` | Cor de BBModel e GLB, claro, médio e escuro, na miniatura e na prévia, dentro da faixa da textura e sem estourar. |
@@ -93,6 +93,16 @@ Na primeira rodada, com seis suítes ao mesmo tempo, dois testes estouraram o te
 - Música: gerar pela partitura, desligar camada tocando e parar ao trocar de projeto, no painel e na prévia simples.
 
 Falha encontrada: a primeira versão da releitura bloqueava cliques por um instante. Passou a ser silenciosa.
+
+### UI-05 · Kanban · passou
+
+28/12/2026. O quadro usa a mesma tela do painel anterior (`hub/ui/kanban.js`), preso ao projeto ativo.
+
+- Texto não salvo fica guardado por card, na aba do navegador. Aparece numa faixa acima do quadro depois de fechar, trocar de projeto ou recarregar. “Cancelar” é o que descarta, com pergunta.
+- Se outra pessoa mudou a descrição, salvar avisa primeiro e só troca no segundo “Salvar”.
+- Restaurar pede confirmação e é recusado quando há mudança que a tela ainda não leu.
+
+Falhas encontradas e corrigidas: dentro do front novo, a atualização automática não percebia que alguém digitava e podia apagar o título em edição; depois de um conflito, o aviso aparecia duas vezes. `quadro-ui`, do painel anterior, continua passando.
 
 ## Retomada
 
