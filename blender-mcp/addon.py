@@ -7638,7 +7638,7 @@ def register():
     bpy.types.Scene.blendermcp_auto_start_server = bpy.props.BoolProperty(
         name="Auto-Start Server",
         description="Automatically start the MCP server when Blender loads",
-        default=True
+        default=False  # Forja: a porta só abre quando alguém clica em conectar
     )
 
     bpy.types.Scene.blendermcp_use_polyhaven = bpy.props.BoolProperty(
@@ -7848,8 +7848,7 @@ def register():
     for cls in PREMIUM_CLASSES:
         bpy.utils.register_class(cls)
 
-    # Off the register path: no network until Blender has finished starting.
-    bpy.app.timers.register(_addon_update_check_on_startup, first_interval=5.0)
+    # Forja: sem consulta automática ao GitHub. O botão de procurar atualização continua no painel.
 
     # Add-on registration can run before Blender has a stable UI/scene context.
     # Defer socket startup and retry after startup-file or .blend loads.

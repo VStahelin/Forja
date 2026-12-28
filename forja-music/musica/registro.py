@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from datetime import date
 from pathlib import Path
@@ -34,10 +35,21 @@ def registrar(projeto: Path, nome: str, arquivo: Path, receita: Path) -> Path:
     pasta = permitido(Path(projeto) / "assets" / nome)
     pasta.mkdir(parents=True, exist_ok=True)
     destino = pasta / (nome + Path(arquivo).suffix.lower())
-    if destino.exists():
-        raise ValueError(f"já existe {destino}. Use outro nome, como {nome}_2")
-    shutil.copyfile(arquivo, destino)
-    r.update(titulo=r.get("titulo", nome), segundos=round(sf.info(destino).duration, 3), guardado=date.today().isoformat(),
+    ficha = pasta / f"{nome}.json"
+    # A ficha também conta: o mesmo nome com outra extensão apagaria a licença do primeiro.
+    for ocupado in (destino, ficha):
+        if ocupado.exists():
+            raise ValueError(f"já existe {ocupado}. Use outro nome, como {nome}_2")
+    r.update(titulo=r.get("titulo", nome), segundos=round(sf.info(arquivo).duration, 3), guardado=date.today().isoformat(),
              licenca="pode vender" if r["pode_vender"] else "rascunho, não pode vender")
-    (pasta / f"{nome}.json").write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Grava ao lado e troca. A ficha vai antes: nunca fica áudio guardado sem licença.
+    provisorio, nota = pasta / f".{destino.name}.tmp", pasta / f".{ficha.name}.tmp"
+    try:
+        shutil.copyfile(arquivo, provisorio)
+        nota.write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(nota, ficha)
+        os.replace(provisorio, destino)
+    finally:
+        provisorio.unlink(missing_ok=True)
+        nota.unlink(missing_ok=True)
     return destino

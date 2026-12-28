@@ -50,3 +50,25 @@ A execução 1 falhou por dois erros do teste, sem mudança no código: um ID co
 Reteste de `imagem`, `imagem-ui` e `quadro`: passaram.
 
 Limite: pedidos sem `operationId`, como os do terminal, ganham um ID novo a cada comando. Dois comandos iguais são dois pedidos, exceto quando o anterior ficou sem resposta.
+
+## CON · conectores (4.4)
+
+`node --test --test-concurrency=1 hub/conectores.test.mjs`, em um jogo fictício.
+
+| Teste | Esperado | Obtido em 28/12/2026 |
+| --- | --- | --- |
+| CON-01 | Quadro no formato da Forja original abre com a mesma revisão, vínculo e cards. Painel e MCP juntos dão um conflito. Backup de outra instalação só é trocado depois de restaurado | Passou |
+| CON-02 | O kit Godot simula sem escrever, preserva o que o jogo já tinha, refaz uma cópia interrompida e mantém as licenças. Recusa pasta fora do jogo | Passou na segunda execução |
+| CON-03 | O complemento do Blender carrega sem abrir porta, sem rede e sem envio de dados | Passou na quarta execução |
+| CON-04 | Áudio de fora guarda origem e licença. O mesmo nome com outra extensão não troca a licença anterior | Passou |
+| CON-05 | Validar e inspecionar não mudam o GLB. A importação mantém o pacote e a licença, sem sobrescrever | Passou |
+
+**Não executado:** Godot e Blender reais. Na execução 1, o bloqueio de rede dos testes recusou os dois programas, porque não controla o que eles enviam. O bloqueio ficou como estava. CON-02 e CON-03 usam dublês: um Godot em Node e um `bpy` em Python. Falta abrir os dois de verdade, à parte.
+
+As outras falhas foram do teste: CON-03 contava como rede a montagem de cabeçalhos em memória.
+
+Correções no código:
+
+- `registrar` podia trocar a ficha de licença quando o nome já existia com outra extensão. Agora recusa, e grava ao lado antes de trocar.
+- O kit deixava uma skill pela metade depois de uma queda e a tratava como pronta. Agora copia ao lado e troca. Também recusa a Forja original como destino.
+- O complemento do Blender abria a porta e consultava o GitHub sozinho ao iniciar. Nesta cópia, os dois dependem de um clique.
