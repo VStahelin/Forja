@@ -1,7 +1,7 @@
 """Clipes de batalha (23/12/2026), somados aos modelos originais sem mexer nos clipes que já existiam.
 
 Heróis: Hurt em todos. Guerreiro: Axe_Sweep_L, Axe_Sweep_R, Axe_Chop e as variações (Axe_Cross, Axe_Upper,
-Axe_Thrust, Shield_Bash, Axe_Spin, Axe_Quake), golpes de perto com o machado na mão esquerda. O jogo estica o tempo deles para casar com o acerto (scripts/hero_combat.gd): a lâmina entra em
+Axe_Thrust, Shield_Bash, Axe_Spin, Axe_Quake), Roll_L e Roll_R (rolagem do dash para o lado), golpes de perto com o machado na mão esquerda. O jogo estica o tempo deles para casar com o acerto (scripts/hero_combat.gd): a lâmina entra em
 GOLPE_ENTRA e termina o arco em GOLPE_SAI.
 Inimigos: Windup (arma e segura) e Strike (solta), Hit_L, Hit_R e Hit_F (reação para cada lado), Death_Fly,
 Death_Spin e Death_Slam. O deslocamento pelo chão fica com o jogo.
@@ -83,6 +83,7 @@ def _guerreiro(editor, g):
     suave(editor, g, 'Axe_Chop', [(0, base), (.105, arma, 'out'), (GOLPE_ENTRA, entra, 'in'), (GOLPE_SAI - .03, sai, 'lin'), (.35, passa, 'out'), (GOLPE_FIM, base)], 60)
 
     _guerreiro_variacoes(editor, g, base)
+    _rolagem(editor, g, base)
 
 
 def _guerreiro_variacoes(editor, g, base):
@@ -125,6 +126,48 @@ def _guerreiro_variacoes(editor, g, base):
           {'Body': (-10, 0, 0), 'Head': (0, 0, 0), 'Shoulder_L': (-160, -16, 0), 'Elbow_L': (-14, 0, 0), 'Wrist_L': (146, 0, 0), 'Shoulder_R': (-156, 24, 0), 'Elbow_R': (-24, 0, 0)},
           {'Body': (60, 0, 0), 'Head': (-40, 0, 0), 'Shoulder_L': (-56, -16, 0), 'Elbow_L': (0, 0, 0), 'Wrist_L': (150, 0, 0), 'Shoulder_R': (-54, 24, 0), 'Elbow_R': (-10, 0, 0)},
           {'Body': (56, 0, 0), 'Head': (-36, 0, 0), 'Shoulder_L': (-52, -16, 0), 'Elbow_L': (-6, 0, 0), 'Wrist_L': (144, 0, 0), 'Shoulder_R': (-50, 24, 0), 'Elbow_R': (-14, 0, 0)}, GOLPE_SAI - .03, .38)
+
+
+# Rolagem do dash para o lado (28/12/2026). Corpo inteiro, ao contrário dos golpes: o jogo troca a corrida por ela.
+# Deslocamento da bacia a cada 0,02 s, calculado sobre a malha para o ponto mais baixo encostar no chão e o corpo girar
+# em volta do próprio centro. Mudou uma pose, precisa refazer a tabela.
+ROLA_BACIA = [
+    (0.0, -0.47, 0.0), (-0.38, -0.09, -0.36), (-2.23, -0.06, -1.02), (-4.26, -0.13, -1.4), (-4.89, 0.27, -1.06),
+    (-3.2, 4.1, 0.12), (-0.47, 5.81, 1.32), (2.52, 3.47, 2.11), (4.59, 0.04, 2.83), (5.82, -1.79, 3.45), (6.02, -5.36,
+    3.8), (5.18, -7.81, 3.72), (3.48, -7.23, 3.15), (1.24, -7.54, 2.14), (-0.75, -7.27, 0.8), (-1.5, -6.7, -0.51),
+    (-1.61, -5.13, -1.33), (-1.56, -3.89, -1.68), (-1.51, -3.61, -1.71), (-1.17, -2.66, -1.49), (-0.66, -1.35, -1.02),
+    (-0.25, -0.35, -0.49), (-0.05, -0.05, -0.14), (0.0, -0.27, -0.01), (0.0, -0.47, 0.0)]
+
+
+def _rolagem(editor, g, base):
+    pe = dict(base, Body=(12, 0, 0), Head=(-8, 0, 0), Shoulder_R=(-12, 0, -14), Cape=(16, 0, 0), Hem=(8, 0, 0), Pelvis=(0, 0, 0),
+              Hip_L=(-34, 0, 0), Knee_L=(40, 0, 0), Ankle_L=(-10, 0, 0), Hip_R=(16, 0, 0), Knee_R=(30, 0, 0), Ankle_R=(-20, 0, 0))
+    mergulha = dict(pe, Pelvis=(38, 58, 0), Body=(30, 0, 0), Head=(14, 0, 0), Shoulder_L=(-104, 0, 14), Elbow_L=(-36, 0, 0),
+                    Shoulder_R=(-104, 0, -14), Elbow_R=(-36, 0, 0), Hip_L=(-66, 0, 0), Knee_L=(70, 0, 0), Ankle_L=(10, 0, 0),
+                    Hip_R=(-14, 0, 0), Knee_R=(34, 0, 0), Ankle_R=(20, 0, 0), Cape=(4, 0, 0), Hem=(2, 0, 0))
+    bola = dict(pe, Pelvis=(128, 76, 0), Body=(60, 0, 0), Head=(44, 0, 0), Shoulder_L=(-66, 0, 8), Elbow_L=(-96, 0, 0),
+                Shoulder_R=(-66, 0, -8), Elbow_R=(-96, 0, 0), Hip_L=(-112, 0, 6), Knee_L=(122, 0, 0), Ankle_L=(20, 0, 0),
+                Hip_R=(-104, 0, -6), Knee_R=(118, 0, 0), Ankle_R=(20, 0, 0), Cape=(0, 0, 0), Hem=(0, 0, 0))
+    agachado = dict(pe, Pelvis=(340, 26, 0), Body=(44, 0, 0), Head=(-14, 0, 0), Shoulder_L=(-30, 0, 26), Elbow_L=(-50, 0, 0),
+                    Shoulder_R=(-30, 0, -30), Elbow_R=(-50, 0, 0), Hip_L=(-92, 0, 6), Knee_L=(104, 0, 0), Ankle_L=(8, 0, 0),
+                    Hip_R=(-52, 0, -6), Knee_R=(100, 0, 0), Ankle_R=(-10, 0, 0), Cape=(10, 0, 0), Hem=(14, 0, 0))
+    poses = [(0, pe), (.06, mergulha, 'out'), (.14, bola, 'lin'), (.26, dict(bola, Pelvis=(272, 62, 0)), 'lin'),
+             (.35, agachado, 'out'), (.48, dict(pe, Pelvis=(360, 0, 0)), 'io')]
+    esquerda, direita = [], []
+    for i, (x, y, z) in enumerate(ROLA_BACIA):
+        t = round(.02 * i, 2)
+        k = next(k for k in range(1, len(poses)) if t <= poses[k][0] + 1e-6)
+        a, b = poses[k - 1], poses[k]
+        u = EASE[b[2]](min(1, (t - a[0]) / (b[0] - a[0])))
+        pose = {j: _mistura(a[1][j], b[1][j], u) for j in pe}
+        # A direita é a esquerda no espelho: troca os lados e inverte os giros em Y e Z.
+        outra = {j[:-1] + {'L': 'R', 'R': 'L'}[j[-1]] if j[-2:] in ('_L', '_R') else j: (r[0], -r[1], -r[2]) for j, r in pose.items()}
+        outra['Wrist_L'] = pose['Wrist_L']  # o machado fica na mão esquerda dos dois lados
+        outra.pop('Wrist_R')
+        esquerda.append((t, dict(pose, Pelvis=(pose['Pelvis'], (x, y, z))), 'lin'))
+        direita.append((t, dict(outra, Pelvis=(outra['Pelvis'], (-x, y, z))), 'lin'))
+    suave(editor, g, 'Roll_L', esquerda, 50)
+    suave(editor, g, 'Roll_R', direita, 50)
 
 
 def _dor(editor, g):
