@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { join,resolve,dirname,delimiter } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { mkdir, lstat, readFile, realpath, writeFile, readdir, rm, unlink, utimes, rename } from 'node:fs/promises'
+import { mkdir, lstat, readFile, realpath, writeFile, readdir, rm, rmdir, unlink, utimes, rename } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 export const repo=fileURLToPath(new URL('../../',import.meta.url))
 export const base=resolve(repo,'temp')
@@ -37,17 +37,43 @@ async function inspect(id,token){
  const beat=await lstat(join(dir,'heartbeat'))
  const age=Date.now()-Math.max(m.started,beat.mtimeMs)
  const own=token===m.nonce&&m.pid===process.pid
- if(!own&&(age<day||alive(m.pid)||await lstat(join(dir,'lease.lock')).catch(missing)))throw Error('Execução ativa, recente ou com lease')
+ if(!own){
+  // Queda abrupta deixa o lease para trás. Ele só vale como vencido se for do próprio dono, sem processo e sem sinal há 24 h.
+  if(age<day||alive(m.pid))throw Error('Execução ativa, recente ou com lease')
+  const lease=join(dir,'lease.lock'),info=await lstat(lease).catch(missing)
+  if(info&&(!info.isFile()||await readFile(lease,'utf8')!==m.nonce))throw Error('Lease de outro dono')
+ }
  return {dir,id,ino:stat.ino,age,pid:m.pid,suite:m.suite,bytes:await checkTree(dir)}
+}
+// Termina uma coleta interrompida depois da quarentena. O registro foi gravado antes do rename, com o alvo já verificado.
+export async function resume(id,{apply=false}={}){
+ if(!uuid.test(id))throw Error('Identificador inválido')
+ await directory(base)
+ const lock=join(base,'.collect-'+id)
+ await directory(lock)
+ const plan=join(lock,'plano.json'),names=await readdir(lock)
+ if(names.some(n=>!['plano.json','verified'].includes(n)))throw Error('Conteúdo desconhecido na quarentena')
+ const m=names.includes('plano.json')?JSON.parse(await readFile(plan,'utf8')):null
+ if(!m&&names.length)throw Error('Quarentena sem registro')
+ if(m?(m.id!==id||!Number.isSafeInteger(m.pid)||alive(m.pid)):Date.now()-(await lstat(lock)).mtimeMs<day)throw Error('Coleta ativa ou desconhecida')
+ const target=join(lock,'verified'),moved=names.includes('verified'),bytes=moved?await checkTree(target):0
+ if(moved&&(await directory(target)).ino!==m.ino)throw Error('Alvo não confere')
+ const result={id,bytes,resumed:true}
+ if(!apply)return result
+ await rm(target,{recursive:true,force:true,maxRetries:3,retryDelay:150})
+ await rm(plan,{force:true});await rmdir(lock)
+ return result
 }
 export async function collect(id,{apply=false,token}={}){
  const before=await inspect(id,token)
  if(!apply)return before
  const lock=join(base,'.collect-'+id)
- await mkdir(lock)
+ await mkdir(lock).catch(e=>{throw e.code==='EEXIST'?Error('Coleta em andamento ou interrompida'):e})
+ const plan=join(lock,'plano.json')
  try{
   const now=await inspect(id,token)
   if(now.ino!==before.ino)throw Error('Alvo substituído')
+  await writeFile(plan,JSON.stringify({id,ino:now.ino,pid:process.pid}),{flag:'wx'})
   const quarantine=join(lock,'verified')
   await rename(now.dir,quarantine)
   if((await directory(quarantine)).ino!==before.ino)throw Error('Alvo não confere')
@@ -55,7 +81,7 @@ export async function collect(id,{apply=false,token}={}){
   await rm(quarantine,{recursive:true,maxRetries:3,retryDelay:150})
   return now
  }finally{
-  if(!(await readdir(lock)).length)await import('node:fs/promises').then(fs=>fs.rmdir(lock))
+  if(!(await readdir(lock)).includes('verified')){await rm(plan,{force:true});await rmdir(lock)}
  }
 }
 export async function session(suite){
@@ -122,8 +148,9 @@ export async function fixtures(run){
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const [, , id,flag]=process.argv
- if(id)console.log(await collect(id,{apply:flag==='--aplicar'}))
+ const apply=flag==='--aplicar'
+ if(id)console.log(id.startsWith('.collect-')?await resume(id.slice(9),{apply}):await collect(id,{apply}))
  else for(const entry of await readdir(base).catch(missing)||[]){
-  try{console.log(await collect(entry))}catch(e){console.log(entry,e.message)}
+  try{console.log(entry.startsWith('.collect-')?await resume(entry.slice(9)):await collect(entry))}catch(e){console.log(entry,e.message)}
  }
 }

@@ -68,3 +68,14 @@ Planejamento exclusivamente documental. Todas as tarefas abaixo estão propostas
 | 6.1 Réplica | 2.4, 3.3, 5.7 | a Selecionar dados autorizados e verificar cópia por hash. b Conciliar deltas concorrentes por três vias. | Nenhuma lacuna sem explicação. Destino protegido, original operacional e divergências resolvidas antes de avançar. |
 | 6.2 Ensaio | 6.1 | a Conferir painel, CLI e MCP lado a lado. b Cronometrar último delta e volta incluindo escrita tardia. | Evidência de retorno sem perda, limite de pausa acordado e critérios de aborto registrados. |
 | 6.3 Troca futura | 6.2 | a Em janela autorizada drenar escritas, conferir delta e alternar configurações. b Validar ou executar [retorno](conciliacao.md). | Uma única instalação oficial gravável, agentes apontando à raiz confirmada, histórico íntegro e original preservado. |
+
+## Situação verificada em 28/12/2026
+
+Só conta como concluída a tarefa com todo o aceite cumprido e as dependências aceitas.
+
+| Tarefa | Situação | Evidência e o que falta |
+| --- | --- | --- |
+| 0.1 a 0.3 | Parcial | [Levantamento](levantamento.md) e [conciliação](conciliacao.md) têm contagens, raízes e divergências. Faltam o relatório repetível sobre o acervo atual e a matriz de equivalência por superfície. |
+| 1.1 Ambiente | Parcial | Pasta própria, com dependências e testes isolados. Fora do `suite.mjs`, os comandos ainda usam `~/.forja` por padrão, a mesma pasta da instalação original. |
+| 1.2 Temporários | Parcial | Execuções paralelas gravam só na própria sessão. Falta isolar a suíte estudio e bloquear a rede de verdade. |
+| 1.3 Coleta | Aceite próprio cumprido, aguarda 1.2 | [ISO-03](testes/isolamento.md) passa inteira. Resíduos antigos seguem intocados. |

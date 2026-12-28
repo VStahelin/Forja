@@ -39,3 +39,27 @@ ISO-02 · Execução 3, reteste após a correção. imagem-ui passou. isolamento
 Limite: as suítes trocam chaves e o endereço do Google por valores fictícios, mas não há bloqueio de rede no sistema. A regra de bloquear saída externa em [isolamento](../isolamento.md) segue sem implementação.
 
 Próximo passo: concluir a [prova de descarte](../isolamento.md) da tarefa 1.3. Faltam casos para link dentro da execução, marcador adulterado com órfã válida, interrupção durante exportação e duas suítes simultâneas com comparação de hashes.
+
+## ISO-03 · prova de descarte (tarefa 1.3)
+
+`node --test hub/runtime/descarte.test.mjs`. Rodar direto, fora do `suite.mjs`, porque a réplica do código não pode ficar dentro do repositório. Ela é criada na pasta temporária do sistema e removida no fim.
+
+| Passo | Esperado |
+| --- | --- |
+| Duas suítes `hub` completas ao mesmo tempo | A primeira é derrubada durante uma exportação 3D e a segunda termina normalmente |
+| Coleta de execução ativa ou recente | Recusa |
+| Junction dentro da órfã, junction no lugar da execução, marcador vazio, com outra pasta ou outro ID, lease de outro dono, ID inválido | Recusa sem mudança nos arquivos nem na sentinela |
+| Simular, aplicar e repetir | Simular não muda nada, aplicar remove só a órfã e repetir não tem efeito |
+| Coleta derrubada no meio da remoção | `resume` recusa link na quarentena e depois termina a remoção |
+| Remover todo o `temp` da réplica e reabrir | Painel, CLI e MCP abrem o projeto e o quadro sintéticos com a mesma revisão |
+| Comparação final | Mesmos hashes fora de `temp`, mesmo estado Git, `/temp/` ignorado e nenhum processo da réplica |
+
+Mudanças que a prova exigiu em `hub/runtime/`:
+
+- `guarda.mjs`, pré-carregado por `suite.mjs`, encerra a suíte e seus filhos quando o inicializador cai ou é cancelado. No Windows os filhos continuariam abertos.
+- O lease de uma queda abrupta nunca era solto, então a órfã nunca poderia ser coletada. Agora ele vence quando pertence ao próprio dono, o processo não existe e o último sinal tem mais de 24 h. O texto original pedia ausência de lease.
+- A coleta grava `plano.json` antes de mover o alvo e pode ser retomada com `node hub/runtime/session.mjs .collect-<id> --aplicar`. Sem `--aplicar`, só simula.
+
+Execução 1 em 28/12/2026, Windows, Node 20.20.2: passou, 1/1 em 55 s. Execução 2: passou, 1/1 em 68 s, com a checagem extra de que a busca de processos encontra a suíte viva antes da queda. Reteste das suítes afetadas: isolamento, audio, imagem-ui e quadro-ui passaram. A suíte hub passou dentro da réplica, com o novo inicializador.
+
+Limites: o prazo de 24 h foi simulado alterando o horário do marcador e do sinal. Se o Windows reutilizar o PID de uma execução morta, a coleta recusa até esse PID ficar livre. Resíduos antigos de `.runtime` não foram tocados.
