@@ -2,6 +2,7 @@ import {session,fixtures,repo} from './session.mjs'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {join} from 'node:path'
+import {readFile} from 'node:fs/promises'
 const suites={
  hub:['hub/test.mjs'],
  quadro:['--test','hub/kanban.test.mjs'],
@@ -12,6 +13,7 @@ const suites={
  estudio:['hub/estudio/estudio.test.mjs'],
  integracao:['--test','hub/runtime/integration.test.mjs'],
  descarte:['--test','hub/runtime/descarte.test.mjs'],
+ rede:['--test','hub/runtime/rede/rede.test.mjs'],
  isolamento:['--test','hub/runtime/session.test.mjs']
 }
 const guard=new URL('./guarda.mjs',import.meta.url).href
@@ -30,6 +32,9 @@ for(const name of process.argv.slice(2)){
   const child=active=spawn(process.execPath,['--import',guard,...suites[name]],{cwd:repo,env:run.env,stdio:['inherit','inherit','inherit','ipc'],windowsHide:true})
   const [code]=await once(child,'exit')
   if(code!==0)process.exitCode=1
+  // Tentativa recusada também reprova: a suíte não pode depender da rede.
+  const attempts=await readFile(join(run.dir,'logs/rede.log'),'utf8').catch(e=>{if(e.code!=='ENOENT')throw e;return ''})
+  if(attempts){process.exitCode=1;console.log('Tentativas de rede externa recusadas em '+name+':\n'+attempts.trimEnd())}
   console.log('Resultado',name,code)
  }finally{await run.finish()}
 }

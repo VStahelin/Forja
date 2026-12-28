@@ -67,7 +67,7 @@ Retestes em 28/12/2026 após ligar o catálogo ao painel e ao MCP: ISO-03, quadr
 
 ## AMB · dados e portas próprios (tarefa 1.1)
 
-`hub/ambiente.mjs` define o lugar dos dados e as portas. Sem nenhuma variável, tudo fica em `.dados/` na pasta da Forja, ignorado pelo Git: quadros, índices do catálogo e chave de imagem. Portas: painel 8790, 2D 5184, estúdio 8797, Vite avulso 5183 e 5209, visualizadores 3D 8775 e 8080 → 8090.
+`hub/ambiente.mjs` define o lugar dos dados e as portas. Sem nenhuma variável, tudo fica em `.dados/` na pasta da Forja, ignorado pelo Git: quadros, índices do catálogo e chave de imagem. Portas: painel 8790, 2D 5184, estúdio 8797, Vite avulso 5183 e 5209, visualizadores 3D 8775 e 8090.
 
 Painel, terminal, MCP, catálogo, registro de projetos e migração recusam, com o código `DADOS_DA_ORIGINAL`, qualquer raiz ou destino em `~/.forja`, `~/.codex/worktrees` ou `forja de assets`, mesmo por variável, pasta acima, maiúsculas ou junction.
 
@@ -85,3 +85,23 @@ Execução 1 em 28/12/2026: 3 de 4. AMB-04 esperava a porta 2D exata, mas as su�
 Reteste: hub, quadro, quadro-ui, imagem, imagem-ui, audio, isolamento, ISO-03, catálogo e visualizador 3D (25 de 25) passaram. PRO-05 falhou uma vez com `BUSY`: o `proper-lockfile` arredonda a data da trava para o segundo seguinte, então ela vence entre 2 e 3 s depois da queda, e o teste esperava 2,3 s. Com 3,3 s, passou 7 de 7. O código da migração não mudou por isso.
 
 Limites: caminhos escritos dentro de um JSON de lote ou de cena do áudio não são conferidos. `git clean -fdx` apaga `.dados/`. O MCP registrado neste PC continua sendo o da original.
+
+## REDE · bloqueio de rede nos testes (tarefa 1.2)
+
+`hub/runtime/rede/rede.cjs` entra em todo Node da execução por `NODE_OPTIONS`, e `sitecustomize.py` em todo Python por `PYTHONPATH`. Cada filho recebe os dois de novo, mesmo com ambiente montado do zero. Só passa o que fica neste computador. Uma tentativa recusada recebe `REDE_BLOQUEADA`, vai para `logs/rede.log` da sessão e reprova a suíte, mesmo que o código engula o erro. Firewall e sistema não mudam.
+
+`node hub/runtime/suite.mjs rede`. Os destinos da prova são endereços reservados para documentação (`192.0.2.1`, `2001:db8::1` e `example.invalid`).
+
+| Processo | Provado |
+| --- | --- |
+| Node, filho com ambiente limpo, filho do npm e worker | fetch, TCP, TLS, HTTPS, IPv6, UDP e DNS recusados. Local continua funcionando |
+| Python e filho do Python | TCP, UDP, DNS, urllib e asyncio recusados. Local funciona |
+| Chromium aberto pelo Node e pelo Python | IP e nome recusados por proxy morto, sem candidato UDP de WebRTC. Local funciona |
+| Git | HTTPS e SSH recusados por `GIT_ALLOW_PROTOCOL=file` |
+| Programa fora da lista, como `curl` | Não abre a partir do Node |
+
+Execuções em 28/12/2026: a 1 falhou porque o erro chegava antes de o chamador escutar e porque o teste travava o próprio servidor com uma chamada síncrona. A 2 falhou por falta de `SystemRoot` no ambiente limpo do teste. A 3 mostrou uma fuga real: com `--import`, um worker podia tentar conectar antes de o bloqueio carregar. O módulo virou CommonJS com `--require`, e o worker foi recusado em 8 de 8. Execução 4: 2 de 2. Uma suíte de prova que engole o erro terminou com código 1, como esperado.
+
+Reteste com o bloqueio ligado: hub, quadro, quadro-ui, imagem, imagem-ui, audio, estudio, isolamento, ISO-03, projetos, ambiente, catálogo e volume passaram. Nenhuma tentou sair para a rede.
+
+**Limite exato.** Sem mexer no sistema, não há bloqueio de socket dentro de programas nativos que não são Node, Python nem Chromium: `powershell`, `cmd`, `sh`, `bash`, `ffmpeg`, `ffprobe`, `esbuild`, `taskkill`, `tasklist` e `ps`. Eles recebem só o proxy morto nas variáveis, que podem ignorar. O mesmo vale para um programa qualquer aberto por um desses ou pelo Python, porque a lista de programas só é conferida no Node. Tentativas do Chromium são recusadas, mas não aparecem em `rede.log`. O bloqueio evita saída acidental, não contém código hostil.

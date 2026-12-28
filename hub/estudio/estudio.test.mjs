@@ -4,11 +4,16 @@ import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { once } from 'node:events';
+import { acervo } from './acervo.mjs';
+import { session } from '../runtime/session.mjs';
 const require = createRequire(new URL('../../forja-2d/package.json', import.meta.url));
 const { chromium } = require('playwright');
+// Sempre com acervo sintético em pasta própria, também quando roda fora de suite.mjs.
+const run = await session('estudio');
+const amostras = await acervo(run.library);
 const child = spawn(process.execPath, [fileURLToPath(new URL('./server.mjs', import.meta.url))], {
   windowsHide: true,
-  env: { ...process.env, ESTUDIO_PORT: '0' },
+  env: run.env,
   stdio: ['ignore', 'pipe', 'inherit'],
 });
 let browser;
@@ -18,6 +23,7 @@ try {
   const response = await fetch(origin + '/api/library');
   assert.equal(response.status, 200);
   const data = await response.json();
+  assert.deepEqual(data.entries.map((f) => f.path).sort(), [...amostras].sort());
   assert.ok(data.ids.includes('medieval-runner') && data.ids.includes('penumbra'));
   for (const path of ['/api/job', '/api/images', '/api/kanban', '/api/import']) {
     assert.equal((await fetch(origin + path, { method: 'POST' })).status, 405);
@@ -135,5 +141,8 @@ try {
   console.log('OK · ' + data.entries.length + ' arquivos, sete áreas, seis larguras e modo offline');
 } finally {
   await browser?.close();
+  const fim = child.exitCode === null && once(child, 'exit');
   child.kill();
+  await fim;
+  await run.finish();
 }

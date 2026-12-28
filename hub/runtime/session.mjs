@@ -3,6 +3,7 @@ import { join,resolve,dirname,delimiter } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { mkdir, lstat, readFile, realpath, writeFile, readdir, rm, rmdir, unlink, utimes, rename } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
+import { proteger } from './rede/rede.cjs'
 export const repo=fileURLToPath(new URL('../../',import.meta.url))
 export const base=resolve(repo,'temp')
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/
@@ -115,6 +116,7 @@ export async function session(suite){
  // O npm que acompanha o Node, para suítes que passam pelo terminal. O caminho herdado sai com o resto do ambiente.
  const npm=[process.env.npm_execpath,join(dirname(process.execPath),'node_modules/npm/bin/npm-cli.js'),join(dirname(process.execPath),'../lib/node_modules/npm/bin/npm-cli.js')].find(p=>p&&existsSync(p))
  if(npm)env.npm_execpath=npm
+ Object.assign(env,proteger(env))
  let finished=false
  return {dir,id,library,home,env,
   async finish({retain=false}={}){
