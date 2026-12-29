@@ -5,11 +5,13 @@ Toll_Death_Knee e Toll_Death_Turn, _L e _R: as mortes do cobrador da cancela, at
 
 Ato 3. esqueleto: March (passo de fila, escudo na frente e lança deitada) e Thrust (a estocada da fila).
 cultista: Haul (corre puxando a corrente com a mão direita) e Stuck (preso ao peso, puxa e não sai do lugar).
-brutamonte: March (anda batendo de leve no tambor) e Drum (a batida forte, que pega em BATIDA segundos).
+brutamonte: March (anda batendo de leve no tambor), Drum (a batida forte, que pega em BATIDA segundos) Drum_Windup e Drum_Strike (o golpe de perto) e Drum_Death (cai de joelhos com o tambor).
 """
-from math import cos, sin, tau
+from math import cos, radians, sin, tau
 
-from mr_lib.arma_na_mao import aponta
+import numpy as np
+
+from mr_lib.arma_na_mao import _euler, _giro, _limpa, _pontos, aponta
 from mr_lib.batalha_anima import suave
 from mr_lib.run_piloto_anima import _chaves
 
@@ -120,17 +122,84 @@ def _cultista(editor, g):
                                                 Hip_L=(-56, 0, 6), Knee_L=(54 + 4 * sin(p), 0, 0), Hip_R=(24, 0, -8), Knee_R=(22, 0, 0)))
 
 
+# Braço esquerdo do tamboreiro, resolvido no espaço do tronco (o tambor é preso nele): a mão fica do lado de fora do aro e
+# a cabeça da baqueta cai na pele. Se o tambor ou a baqueta mudarem em ato_ponte.py, estas poses mudam junto.
+TOQUE = dict(Shoulder_L=(-34, 20, 56), Elbow_L=(-52, -20, 0), Wrist_L=(23, -25, -1))
+MEIO = dict(Shoulder_L=(-54, 19, 54), Elbow_L=(-33, -20, 0), Wrist_L=(34, -25, 2))
+FORTE = dict(Shoulder_L=(-38, 17, 56), Elbow_L=(-49, -20, 0), Wrist_L=(25, -26, -1))
+REPIQUE = dict(Shoulder_L=(-44, 23, 54), Elbow_L=(-46, -20, 0), Wrist_L=(27, -25, 0))
+ALTO = dict(Shoulder_L=(-99, 17, -1), Elbow_L=(-74, 1, 0), Wrist_L=(51, -3, 1))
+
+
+def _entre(a, b, u):
+    return {j: tuple(x + (y - x) * u for x, y in zip(a[j], b[j])) for j in a}
+
+
 def _brutamonte(editor, g):
-    # A mão direita segura a clava e a esquerda a baqueta: as pontas caem na pele do tambor, na frente da barriga.
-    def toca(p):
-        a, b = max(0, sin(2 * p)), max(0, -sin(2 * p))
-        return dict(Shoulder_L=(-48 - 26 * a, 0, 8), Elbow_L=(-52 - 14 * a, -34, 0), Wrist_L=(30, 0, 0), Shoulder_R=(-48 - 26 * b, 0, -8), Elbow_R=(-52 - 14 * b, 34, 0), Wrist_R=(30, 0, 0))
-    _laco(editor, g, 'March', 1.0, lambda p: dict(_passo(p, 0.8), **toca(p), Pelvis=((-4, 0, 0), (0, 0.4 * abs(cos(p)), 0)), Body=(-4, 3 * sin(p), 3 * sin(p)), Head=(4, 0, 6 * sin(p))))
-    base = dict(toca(0), Pelvis=((-4, 0, 0), (0, 0, 0)), Body=(-4, 0, 0), Head=(4, 0, 0))
-    ergue = dict(base, Body=(-20, 0, 0), Head=(-10, 0, 0), Shoulder_L=(-158, 0, 18), Elbow_L=(-40, -10, 0), Shoulder_R=(-158, 0, -18), Elbow_R=(-40, 10, 0), Hip_L=(-8, 0, 6), Hip_R=(-8, 0, -6))
-    bate = dict(base, Pelvis=((6, 0, 0), (0, -1.6, 0)), Body=(12, 0, 0), Head=(6, 0, 0), Shoulder_L=(-54, 0, 6), Elbow_L=(-28, -34, 0), Wrist_L=(24, 0, 0), Shoulder_R=(-54, 0, -6), Elbow_R=(-28, 34, 0), Wrist_R=(24, 0, 0),
-                Hip_L=(-24, 0, 8), Knee_L=(26, 0, 0), Hip_R=(-24, 0, -8), Knee_R=(26, 0, 0))
-    suave(editor, g, 'Drum', [(0, base), (.2, ergue, 'out'), (.26, ergue), (BATIDA, bate, 'in'), (.42, dict(bate, Shoulder_L=(-70, 0, 8), Shoulder_R=(-70, 0, -8)), 'out'), (.7, base)])
+    """O tamboreiro. As duas mãos levam baqueta: no jogo, mob_peca.gd troca a clava por uma igual à da esquerda."""
+    dois = lambda pose: dict(pose, **_espelho(pose))
+    flexao = lambda a: dict(Hip_L=(-a, 0, 3), Knee_L=(2 * a, 0, 0), Ankle_L=(-a, 0, 0), Hip_R=(-a, 0, -3), Knee_R=(2 * a, 0, 0), Ankle_R=(-a, 0, 0))
+
+    # Uma batida por passo, mãos alternadas: a baqueta quica na pele, sobe e volta a cair.
+    def marcha(p):
+        esq, dire = _entre(TOQUE, MEIO, abs(sin(p / 2))), _entre(TOQUE, MEIO, abs(cos(p / 2)))
+        return dict(_passo(p, 0.8), **esq, **_espelho(dire), Pelvis=((-4, 0, 0), (0, 0.4 * abs(cos(p)), 0)), Body=(-4, 3 * sin(p), 2.5 * cos(p)), Head=(4 + 3 * abs(cos(p)), 5 * cos(p), 0))
+    _laco(editor, g, 'March', 1.0, marcha, 24)
+
+    # A batida forte: as duas baquetas sobem acima da cabeça e caem juntas na pele, em BATIDA segundos.
+    base = dict(dois(MEIO), Pelvis=((-4, 0, 0), (0, 0, 0)), Body=(-4, 0, 0), Head=(6, 0, 0))
+    ergue = dict(dois(ALTO), Pelvis=((-6, 0, 0), (0, 0, 0)), Body=(-10, 0, 0), Head=(-8, 0, 0))
+    bate = dict(dois(FORTE), **flexao(27), Pelvis=((0, 0, 0), (0, -1.2, 0)), Body=(3, 0, 0), Head=(16, 0, 0))
+    solta = dict(dois(REPIQUE), **flexao(18), Pelvis=((-2, 0, 0), (0, -0.5, 0)), Body=(-1, 0, 0), Head=(10, 0, 0))
+    suave(editor, g, 'Drum', [(0, base), (.19, ergue, 'out'), (.25, ergue), (BATIDA, bate, 'in'), (.37, bate), (.46, solta, 'out'), (.7, base)], 60)
+
+    # De perto: o golpe do Brutamonte dobrava o corpo e enterrava o tambor. Aqui ele se inclina pouco, avança um passo e
+    # desce as duas baquetas por cima do aro. Mesmos tempos de Windup e Strike, que o jogo usa para o acerto.
+    arma = dict(ergue, Pelvis=((-6, 0, 0), (0, 0, -1.2)), Body=(-12, 0, 0), Head=(4, 0, 0))
+    treme = dict(arma, Pelvis=((-7, 0, 0), (0, 0, -1.6)), Body=(-14, 0, 0))
+    desce = dict(Shoulder_L=(-86, -10, 6), Elbow_L=(-4, 0, 0), Wrist_L=(80, 0, 0), Pelvis=((3, 0, 0), (0, -0.9, 2.6)), Body=(5, 0, 0), Head=(-6, 0, 0),
+                 Hip_L=(-40, 0, 5), Knee_L=(40, 0, 0), Ankle_L=(-3, 0, 0), Hip_R=(16, 0, -5), Knee_R=(18, 0, 0), Ankle_R=(-20, 0, 0))
+    desce.update({j: v for j, v in _espelho({k: desce[k] for k in ('Shoulder_L', 'Elbow_L', 'Wrist_L')}).items()})
+    peso = dict(desce, Pelvis=((4, 0, 0), (0, -1.1, 2.6)), Body=(6, 0, 0), Shoulder_L=(-80, -10, 6), Shoulder_R=(-80, 10, -6))
+    suave(editor, g, 'Drum_Windup', [(0, base), (.2, arma, 'out'), (.6, treme, 'lin')])
+    suave(editor, g, 'Drum_Strike', [(0, treme), (.07, desce, 'in'), (.24, peso, 'out'), (.42, base)], 60)
+
+    # A morte: cai de joelhos, o tambor bate no chão e segura o peso; ele desaba com a cara na pele e os braços escorregam.
+    solto = lambda a, z, c, m=10: dict(Shoulder_L=(a, 0, z), Elbow_L=(c, 0, 0), Shoulder_R=(a, 0, -z), Elbow_R=(c, 0, 0), Wrist_L=(m, 0, 0), Wrist_R=(m, 0, 0))
+    joelhos = lambda q, k: dict(Hip_L=(q, 0, 9), Knee_L=(k, 0, 0), Ankle_L=(30, 0, 0), Hip_R=(q, 0, -9), Knee_R=(k, 0, 0), Ankle_R=(30, 0, 0))
+    leva = dict(solto(-80, 66, -20), **flexao(14), Pelvis=((-8, 0, 0), (0, 0, -1.2)), Body=(-8, 12, 0), Head=(-24, -12, 0))
+    cai = dict(solto(-96, 58, -30), **joelhos(0, 84), Pelvis=((-4, 0, 0), (0, 0, -0.6)), Body=(-2, 4, 0), Head=(-6, 0, 0))
+    chao = dict(solto(-40, 40, -40, 30), **joelhos(4, 88), Pelvis=((-5, 0, 0), (0, 0, -0.6)), Body=(-1, 0, 0), Head=(40, 0, 6))
+    quica = dict(solto(-58, 46, -34, 20), **joelhos(4, 86), Pelvis=((-7, 0, 3), (0, 0, -0.8)), Body=(-3, 0, 2), Head=(16, 0, -4))
+    curva = dict(solto(-34, 34, -30, 44), **joelhos(4, 88), Pelvis=((-5, 0, 0), (0, 0, -0.6)), Body=(0, 0, 0), Head=(58, 8, 14))
+    fim = dict(solto(-20, 30, -22, 52), **joelhos(4, 88), Pelvis=((-5, 0, -3), (0, 0, -0.6)), Body=(1, 0, -4), Head=(62, 10, 20))
+    _no_piso(editor, g, 'Drum_Death', [(0, dict(dois(MEIO), Pelvis=((0, 0, 0), (0, 0, 0)))), (.1, leva, 'out'), (.36, cai, 'in'), (.44, chao, 'in'), (.56, quica, 'out'), (.68, curva, 'in'), (.95, fim), (1.4, fim)])
+
+
+def _no_piso(editor, g, nome, quadros, fps=60):
+    """Como `suave`, mas a altura da bacia é a que faz o ponto mais baixo do corpo e do tambor encostar no chão."""
+    suave(editor, g, nome, quadros, fps)
+    clip = editor._clips[nome]
+    pontos = {}
+    for junta in ('Body', 'Head', 'Shoulder_L', 'Shoulder_R', 'Elbow_L', 'Elbow_R', 'Knee_L', 'Knee_R', 'Ankle_L', 'Ankle_R'):
+        P = _pontos(editor, junta)
+        a, b = P.min(0), P.max(0)
+        pontos[junta] = np.array([(x, y, z) for x in (a[0], b[0]) for y in (a[1], b[1]) for z in (a[2], b[2])])
+    n, v = np.array((0, cos(radians(34)), sin(radians(34)))), np.array((0, -sin(radians(34)), cos(radians(34))))
+    aro = [np.array((0, 14.6, 14.2)) + n * h + 8.8 * (np.array((cos(a), 0, 0)) + v * sin(a)) for h in (-6.6, 7.6) for a in np.linspace(0, tau, 16, endpoint=False)]
+    pontos['Body'] = np.vstack([pontos['Body'], aro])
+    total = round(clip.duration * fps)
+    alturas = []
+    for t in [min(round(clip.duration * i / total, 4), clip.duration) for i in range(total + 1)]:
+        baixo = 99.0
+        for junta, P in pontos.items():
+            o, p = np.array(clip.world_point(junta, t)), np.array(editor.rest_point(junta))
+            baixo = min(baixo, ((P - p) @ _giro(editor, clip, junta, t).T + o)[:, 1].min())
+        alturas.append((t, _euler(_giro(editor, clip, 'Pelvis', t)), clip.world_point('Pelvis', t), baixo))
+    p0 = editor.rest_point('Pelvis')
+    _limpa(editor, clip, 'Pelvis')
+    for t, giro, o, baixo in alturas:
+        clip.group('Pelvis').key(t, rotation=giro, position=(o[0] - p0[0], o[1] - p0[1] - baixo, o[2] - p0[2]))
 
 
 DO_TIPO = dict(goblin=_goblin, esqueleto=_esqueleto, cultista=_cultista, brutamonte=_brutamonte)
