@@ -6352,6 +6352,28 @@
         }
       },
       "default_variant": "default"
+    },
+    "prop_loja_ferro_02": {
+      "name": "prop_loja_ferro_02",
+      "model": "assets/prop_loja_ferro_02/model.bbmodel",
+      "scripts": "scripts/prop_loja_ferro_02",
+      "variants": {
+        "default": {
+          "path": "assets/prop_loja_ferro_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_loja_selo_02": {
+      "name": "prop_loja_selo_02",
+      "model": "assets/prop_loja_selo_02/model.bbmodel",
+      "scripts": "scripts/prop_loja_selo_02",
+      "variants": {
+        "default": {
+          "path": "assets/prop_loja_selo_02/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }
