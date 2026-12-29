@@ -18,6 +18,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | `alinhar-pixel-art` | Uma imagem de IA vai virar pixel art de grade real e poucas cores | [abrir](.agents/skills/alinhar-pixel-art/SKILL.md) |
 | `instalar-kit-godot` | Levar skills de jogo e verificador para um projeto Godot | [abrir](.agents/skills/instalar-kit-godot/SKILL.md) |
 | `forja-audio` | Música, trilha, som, voz ou editar um arquivo de áudio, inclusive com Suno e ElevenLabs | [abrir](.agents/skills/forja-audio/SKILL.md) |
+| `forja-video` | Trailer, teaser ou vídeo curto, ou revisar um vídeo pronto | [abrir](.agents/skills/forja-video/SKILL.md) |
 | `forja-2d` | Desenhar em código sprites, texturas, ícones e UI (2D) | [abrir](forja-2d/.agents/skills/forja-2d/SKILL.md) |
 | `forja-review` | Conferir um PNG exportado ou uma tela montada (2D) | [abrir](forja-2d/.agents/skills/forja-review/SKILL.md) |
 | `forja-setup` | Preparar o PC para a Forja 2D, ou algo do ambiente falhou | [abrir](forja-2d/.agents/skills/forja-setup/SKILL.md) |
@@ -65,6 +66,8 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | Gerar um som retrô | `npm run gerar-som -- <som.json> <saida.wav>`, ou um modelo como `pickupCoin`, `hitHurt` ou `explosion` no lugar do JSON | WAV. Com modelo, sai também o JSON para repetir o mesmo som |
 | Gerar ou editar [imagem por prompt](README.md#imagens-por-prompt) com o Nano Banana 3. **Pago por uso** | `npm run imagem -- <jogo> <pasta/nome> "<prompt>" --transparente --gerar`. Sem `--gerar` no fim, só simula. Prompt com mais de uma linha: `--prompt-arquivo <texto>`. No MCP `a-forja`: `imagem_estimar`, `imagem_gerar` e `imagem_listar` | PNG e receita em `2d/assets/ia/`, também na aba Imagens do painel |
 | Testar a geração de imagem, sem gastar crédito | `npm run imagem:testar` | Passou ou falhou |
+| [Montar um vídeo](forja-video/README.md) por arquivo de edição | `npm run video -- montar <edicao.mjs> --rascunho`. Também `som`, `quadro` e `falas` | MP4 com zoom, transições, legendas, textos e som misturado |
+| Conferir um vídeo | `npm run video -- conferir <video.mp4>` e `folha <video.mp4> <folha.jpg>` | Piscadas, telas pretas, imagem parada, volume e folha de quadros |
 | Alinhar pixel art de IA | `npm run alinhar -- <entrada> <saida> --cores 24` | PNG na grade, com poucas cores |
 | Instalar o [kit Godot](kits/godot/README.md) num jogo | `npm run kit-godot -- <pasta do projeto> --simular` | Lista do que seria copiado. Sem `--simular`, copia e verifica |
 | Trazer projetos antigos para a biblioteca | `npm run adopt` | Cópias em `generated/projects/` |
