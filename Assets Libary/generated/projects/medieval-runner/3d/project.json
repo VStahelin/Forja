@@ -6429,6 +6429,83 @@
         }
       },
       "default_variant": "default"
+    },
+    "char_hamster_cavaleiro_02": {
+      "name": "char_hamster_cavaleiro_02",
+      "model": "assets/char_hamster_cavaleiro_02/model.bbmodel",
+      "scripts": "scripts/char_hamster_cavaleiro_02",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_cavaleiro_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_espada_02": {
+      "name": "prop_hamster_espada_02",
+      "model": "assets/prop_hamster_espada_02/model.bbmodel",
+      "scripts": "scripts/prop_hamster_espada_02",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_espada_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_escudo_aco_02": {
+      "name": "prop_hamster_escudo_aco_02",
+      "model": "assets/prop_hamster_escudo_aco_02/model.bbmodel",
+      "scripts": "scripts/prop_hamster_escudo_aco_02",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_escudo_aco_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_guerreiro_02": {
+      "name": "char_hamster_guerreiro_02",
+      "model": "assets/char_hamster_guerreiro_02/model.bbmodel",
+      "scripts": "scripts/char_hamster_guerreiro_02",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_guerreiro_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "char_hamster_malhado_02": {
+      "name": "char_hamster_malhado_02",
+      "model": "assets/char_hamster_malhado_02/model.bbmodel",
+      "scripts": "scripts/char_hamster_malhado_02",
+      "variants": {
+        "default": {
+          "path": "assets/char_hamster_malhado_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_machado_02": {
+      "name": "prop_hamster_machado_02",
+      "model": "assets/prop_hamster_machado_02/model.bbmodel",
+      "scripts": "scripts/prop_hamster_machado_02",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_machado_02/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_hamster_escudo_madeira_02": {
+      "name": "prop_hamster_escudo_madeira_02",
+      "model": "assets/prop_hamster_escudo_madeira_02/model.bbmodel",
+      "scripts": "scripts/prop_hamster_escudo_madeira_02",
+      "variants": {
+        "default": {
+          "path": "assets/prop_hamster_escudo_madeira_02/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }

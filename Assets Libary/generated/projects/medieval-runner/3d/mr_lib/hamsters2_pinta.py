@@ -6,7 +6,10 @@ import numpy as np
 
 from mr_lib.aldeoes import PALETA
 from mr_lib.hamsters2 import PELAGEM, montar
+from mr_lib import pinta2
 from mr_lib.pinta2 import ruido, tinta
+
+pinta2.PANO += ('vinho',)          # vermelho escuro da crista e da barra do cavaleiro
 
 PELO = ('pc', 'pk', 'po', 'pp', 'cl')
 rgb = lambda m: np.array(list(bytes.fromhex(PALETA[m])), dtype=float)

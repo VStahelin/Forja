@@ -21,7 +21,7 @@ from mr_lib.hamsters import ESCALA, KitFofo
 PALETA.update(hcaram='c4894f', hcarame='a0683a', hcaramc='cc9355', hneve='cdc5b6', hnevee='a9a194', hnevec='dbd4c6',
               hpreto='383436', hpretoe='262326', hpretoc='4e494a', hsiam='d6c3a0', hsiame='4a3428', hsiamc='e4d6ba',
               hcinzae='524d4b', hcinzac='989087', hchoc='6b4428', hchoce='482d1c', hchocc='8a5c38', hdourm='bd7e42',
-              hcremee='b0905f', hcremec='d9c49c', hleite='d8cbb1', hrosac='d39a88')
+              hcremee='b0905f', hcremec='d9c49c', hleite='d8cbb1', hrosac='d39a88', vinho='571f1b')
 
 # base, escuro (dorso e risca), médio (flancos), claro (barriga e bochechas), desenho
 PELAGEM = dict(
@@ -35,6 +35,7 @@ PELAGEM = dict(
     fuligem=('hcinza', 'hcinzae', 'hcinzac', 'hleite', 'fuligem'),
     creme=('hcreme', 'hcremee', 'hcremec', 'hleite', 'liso'),
     malhado=('hchoc', 'hchoce', 'hchocc', 'hleite', 'manchas'),
+    bandado=('hchoc', 'hchoce', 'hchocc', 'hleite', 'faixa'),
 )
 
 
@@ -540,6 +541,176 @@ def vigia(k):
     k.bl('leather', h, (0, y - 3.9, z + 1.4), (9.6, 0.5, 0.9), ch=0.1)
 
 
+def cavaleiro(k):
+    """Cavaleiro dourado: elmo de viseira erguida com crista vermelha, couraça, tabardo com a semente de brasão."""
+    em_pe(k, 'dourado', manga='iron', punho='steel', luva='leather', tufo=False, orelha=(5.7, 3.3), **ARMADO)
+    b, h = 'Body', 'Head'
+    # Couraça em degraus, gola e cinto.
+    k.monte('plate', b, (0, 7.6, 0.05), (9.9, 5.4, 8.9), 1.0)
+    k.cinta('steel', b, (0, 6.15, 0.0), (10.4, 1.2, 9.8), 1.0)
+    k.cinta('steel', b, (0, 10.1, 0.2), (10.2, 1.4, 9.2), 1.0)
+    k.cinta('brass', b, (0, 10.85, 0.2), (9.6, 0.5, 8.6), 1.0)
+    k.cinta('leather', b, (0, 5.2, -0.4), (11.9, 1.1, 10.6), 1.3)
+    # Saia de placas, na frente e atrás.
+    for i in range(5):
+        x, m = -4.4 + 2.2 * i, 'iron' if i % 2 else 'plate'
+        for z, zc, r in ((4.9, 4.3, 4), (-5.65, -4.85, -4)):
+            k.bl(m, b, (x, 3.75, z if 0 < i < 4 else zc), (2.15, 2.3, 0.7), (r, 0, 0), 0.14)
+            k.bl('steel', b, (x, 2.55, (z if 0 < i < 4 else zc) * 1.02), (2.2, 0.5, 0.75), (r, 0, 0), 0.1)
+    # Tabardo vermelho, barra dourada e a semente de girassol.
+    k.bl('red', b, (0, 7.7, 4.75), (4.4, 5.0, 0.6), ch=0.14)
+    k.bl('red', b, (0, 2.95, 5.3), (4.2, 3.7, 0.6), ch=0.14)
+    k.bl('vinho', b, (0, 1.75, 5.36), (4.25, 0.5, 0.6), ch=0.1)
+    k.bl('ouro', b, (0, 1.15, 5.38), (4.3, 0.6, 0.62), ch=0.1)
+    k.bl('brass', b, (0, 5.2, 5.1), (1.9, 1.7, 0.7), ch=0.2)
+    k.bl('dark', b, (0, 5.2, 5.4), (0.8, 0.7, 0.4), ch=0.1)
+    for w, hh in ((1.7, 1.5), (1.1, 2.5)):
+        k.bl('ouro', b, (0, 7.75, 5.1), (w, hh, 0.4), ch=0.12)
+    k.box('dark', b, (0, 7.7, 5.32), (0.4, 1.4, 0.2))
+    # Costas: pano vermelho e correias cruzadas.
+    k.bl('red', b, (0, 7.7, -4.65), (4.4, 5.0, 0.6), ch=0.14)
+    k.bl('red', b, (0, 2.9, -6.05), (4.2, 3.6, 0.6), ch=0.14)
+    k.bl('ouro', b, (0, 1.2, -6.1), (4.3, 0.6, 0.62), ch=0.1)
+    for s in (-1, 1):
+        k.bl('leather', b, (0, 7.9, -4.95), (0.9, 6.6, 0.4), (0, 0, s * 42), 0.1)
+        for y in (7.2, 8.4, 9.6):
+            k.box('brass', b, (s * 2.9, y, 4.62), (0.5, 0.5, 0.35))
+        # Ombreiras em três lâminas e cotoveleira.
+        sh = 'Shoulder_' + ('L' if s > 0 else 'R')
+        k.bl('plate', sh, (s * 4.9, 10.0, 1.0), (3.6, 1.6, 4.6), (0, 0, s * -16))
+        k.bl('steel', sh, (s * 5.5, 8.9, 1.1), (3.2, 1.5, 4.2), (0, 0, s * -24))
+        k.bl('iron', sh, (s * 5.8, 7.9, 1.6), (2.8, 1.3, 3.6), (10, 0, s * -28))
+        k.bl('brass', sh, (s * 4.7, 10.85, 1.0), (2.2, 0.4, 3.4), (0, 0, s * -16), 0.1)
+        for z in (-0.5, 2.5):
+            k.box('brass', sh, (s * 6.55, 9.45, z), (0.35, 0.55, 0.55), (0, 0, s * -24))
+        # Joelheira.
+        k.bl('plate', 'Pelvis', (s * 4.6, 3.5, 3.6), (2.9, 2.6, 1.3), (-10, s * 14, 0))
+        k.box('brass', 'Pelvis', (s * 4.65, 3.5, 4.35), (0.7, 0.7, 0.35), (-10, s * 14, 0))
+    # Elmo: calota, faixa da testa, nuca e faces. As orelhas saem pelos lados.
+    y, z = k.cab[1], k.cab[2]
+    k.monte('plate', h, (0, y + 4.5, z - 0.3), (10.8, 3.4, 9.4), 0.9)
+    k.monte('plate', h, (0, y + 6.2, z - 0.4), (8.2, 2.0, 7.2), 0.6)
+    k.cinta('steel', h, (0, y + 3.25, z - 0.2), (11.3, 0.9, 10.0), 1.1)
+    k.bl('plate', h, (0, y + 0.3, z - 3.7), (10.6, 6.2, 2.4))
+    k.bl('steel', h, (0, y - 2.7, z - 4.1), (11.0, 1.0, 2.6), (8, 0, 0), 0.14)
+    k.bl('steel', h, (0, y + 7.2, z - 0.4), (1.9, 0.9, 7.8), ch=0.16)
+    # Nuca em três lâminas, com rebites.
+    for j, (dy, dz) in enumerate(((1.3, -4.95), (-0.5, -5.1))):
+        k.bl('iron' if j else 'steel', h, (0, y + dy, z + dz), (9.4 + 0.6 * j, 1.5, 0.6), (6, 0, 0), 0.14)
+        for x in (-3.9, 3.9):
+            k.box('brass', h, (x, y + dy, z + dz - 0.32), (0.55, 0.55, 0.3))
+    for s in (-1, 1):
+        k.bl('plate', h, (s * 5.35, y - 0.3, z - 1.5), (1.0, 6.2, 3.2), (0, 0, s * 2))
+        k.bl('steel', h, (s * 5.6, y - 2.9, z - 1.4), (0.9, 1.0, 3.3), (0, 0, s * 2), 0.12)
+        k.bl('brass', h, (s * 5.75, y + 3.5, z + 1.9), (0.8, 1.9, 1.9), ch=0.2)
+        k.box('dark', h, (s * 6.15, y + 3.5, z + 1.9), (0.3, 0.7, 0.7))
+        for x in (1.5, 3.7):
+            k.box('brass', h, (s * x, y + 3.25, z + 4.85), (0.55, 0.55, 0.3))
+        # Braço que prende a viseira.
+        k.bl('steel', h, (s * 5.2, y + 4.7, z + 3.3), (0.7, 1.2, 3.4), (-34, 0, 0), 0.12)
+    # Viseira erguida, com fendas escuras e quina no meio.
+    g = (-28, 0, 0)
+    V = lambda x, a, c: (x, y + 5.7 + 0.883 * a + 0.469 * c, z + 4.75 - 0.469 * a + 0.883 * c)
+    k.bl('steel', h, V(0, 0, 0), (9.6, 2.7, 0.9), g)
+    k.bl('plate', h, V(0, 1.35, 0.1), (8.4, 0.7, 1.2), g, 0.14)
+    k.bl('plate', h, V(0, -1.35, 0.1), (9.8, 0.7, 1.2), g, 0.14)
+    k.bl('plate', h, V(0, 0, 0.35), (1.0, 2.8, 0.9), g, 0.16)
+    for s in (-1, 1):
+        for x in (1.35, 2.35, 3.35):
+            k.box('dark', h, V(s * x, 0, 0.42), (0.45, 1.5, 0.22), g)
+    # Crista vermelha em gomos, do alto da testa até a nuca.
+    for i, (dy, dz, w, a, r) in enumerate(((8.3, 2.7, 1.5, 2.2, 24), (9.0, 1.3, 1.7, 3.1, 10), (9.3, -0.3, 1.8, 3.5, -4), (9.1, -1.9, 1.8, 3.4, -20),
+                                           (8.3, -3.5, 1.7, 3.3, -42), (6.9, -4.9, 1.6, 3.1, -66), (5.0, -5.8, 1.5, 3.0, -84), (2.9, -6.1, 1.3, 2.8, -96))):
+        k.bl('red', h, (0, y + dy, z + dz), (w, a, 1.9), (r, 0, 0), 0.2)
+        k.bl('vinho', h, (0, y + dy - 0.5 * cos(r * pi / 180), z + dz - 0.5 * sin(r * pi / 180)), (w + 0.3, a * 0.45, 1.5), (r, 0, 0), 0.14)
+
+
+def malhado_2(k):
+    """Sírio bandado, sempre nas quatro patas: castanho com a faixa clara no meio do corpo."""
+    de_quatro(k, 'bandado')
+
+
+def guerreiro_2(k):
+    """Miniatura do herói: elmo de chifres, colete de couro com correias cruzadas, gola de pele, ombreiras e capa vermelha."""
+    em_pe(k, 'cinza', punho='iron', tufo=False, orelha=(5.7, 2.7), **ARMADO)
+    b, h = 'Body', 'Head'
+    # Colete de couro, cinto largo e tiras com rebite.
+    k.monte('leather', b, (0, 7.6, 0.05), (9.8, 5.0, 8.8), 1.0)
+    k.cinta('couroc', b, (0, 6.0, 0.0), (10.3, 0.8, 9.6), 1.0)
+    k.cinta('dark', b, (0, 4.9, -0.4), (12.0, 1.5, 10.7), 1.3)
+    k.bl('brass', b, (0, 4.9, 5.1), (2.6, 2.2, 0.7), ch=0.2)
+    k.bl('dark', b, (0, 4.9, 5.4), (1.4, 1.1, 0.4), ch=0.1)
+    k.box('brass', b, (0.3, 4.9, 5.6), (1.2, 0.35, 0.25))
+    for i in range(5):
+        x, m = -4.4 + 2.2 * i, 'couroc' if i % 2 else 'leather'
+        for z, zc, g in ((5.0, 4.4, 4), (-5.65, -4.85, -4)):
+            zz = z if 0 < i < 4 else zc
+            k.bl(m, b, (x, 3.05 - 0.25 * (i % 2), zz), (1.95, 2.9, 0.6), (g, 0, 0), 0.14)
+            k.box('brass', b, (x, 2.3 - 0.25 * (i % 2), zz + (0.34 if z > 0 else -0.34)), (0.5, 0.5, 0.25), (g, 0, 0))
+    k.bl('leather', b, (-4.3, 4.1, 4.75), (1.9, 2.0, 1.2), (0, -16, 0), 0.2)      # bolsa no cinto
+    k.bl('dark', b, (-4.35, 4.75, 4.95), (2.0, 0.8, 1.2), (0, -16, 0), 0.14)
+    k.bl('leather', b, (0, 7.6, 4.5), (6.6, 4.4, 0.7), ch=0.14)
+    # Correias cruzadas no peito, com o fecho de aço no meio.
+    for s in (-1, 1):
+        k.bl('dark', b, (0, 7.5, 4.95 + 0.06 * s), (1.35, 8.4, 0.5), (0, 0, s * 52), 0.12)
+        for d in (-2.3, 2.3):
+            k.box('brass', b, (-s * d * 0.79, 7.5 + d * 0.62, 5.27), (0.55, 0.55, 0.25), (0, 0, s * 52))
+        # Ombreiras de ferro com uma ponta de osso.
+        sh = 'Shoulder_' + ('L' if s > 0 else 'R')
+        k.bl('plate', sh, (s * 4.9, 9.9, 1.0), (3.6, 1.7, 4.6), (0, 0, s * -18))
+        k.bl('steel', sh, (s * 5.5, 8.8, 1.1), (3.2, 1.4, 4.2), (0, 0, s * -26))
+        k.bl('iron', sh, (s * 5.8, 7.8, 1.6), (2.8, 1.2, 3.6), (10, 0, s * -30))
+        k.bl('iron', sh, (s * 5.2, 10.75, 1.0), (1.7, 0.7, 1.7), (0, 0, s * -18), 0.14)
+        k.bl('osso', sh, (s * 6.9, 10.0, 1.0), (1.1, 1.2, 1.1), (0, 0, s * -48), 0.16)
+        k.bl('osso', sh, (s * 7.6, 10.75, 1.0), (0.7, 1.2, 0.7), (0, 0, s * -36), 0.12)
+        for z in (-0.6, 2.6):
+            k.box('brass', sh, (s * 6.55, 9.3, z), (0.35, 0.55, 0.55), (0, 0, s * -26))
+        # Joelheira de couro.
+        k.bl('leather', 'Pelvis', (s * 4.6, 3.3, 3.6), (2.8, 2.4, 1.2), (-10, s * 14, 0))
+        k.box('steel', 'Pelvis', (s * 4.65, 3.3, 4.3), (0.9, 0.9, 0.35), (-10, s * 14, 0))
+    for w, hh in ((2.0, 1.3), (1.3, 2.0)):
+        k.bl('steel', b, (0, 7.5, 5.35), (w, hh, 0.5), ch=0.14)
+    k.bl('plate', b, (0, 7.5, 5.65), (0.9, 0.9, 0.4), ch=0.14)
+    # Gola de pele em tufos, aberta na frente.
+    for i in range(11):
+        a = (i / 10 * 2 - 1) * 2.35
+        k.bl('cerda' if i % 2 else 'pele', b, (5.5 * sin(a), 9.2 - 0.4 * (i % 2), 0.2 - 5.3 * cos(a)), (2.6, 2.6 - 0.4 * (i % 2), 1.6), (0, degrees(-a), 0), 0.3)
+    # Capa em três panos, com a barra mais escura e remendo.
+    cape = k.joint('Cape', b, (0, 9.6, -4.3))
+    for i, x in enumerate((-3.1, 0, 3.1)):
+        m = i == 1
+        k.bl('red', cape, (x, 5.7 - 0.3 * m, -5.9 - 0.3 * m), (3.2, 8.4, 0.7), (9, 0, x * 1.4), 0.16)
+        k.bl('vinho', cape, (x * 1.08, 1.9 - 0.3 * m, -6.55 - 0.3 * m), (3.25, 1.1, 0.8), (9, 0, x * 1.4), 0.14)
+    k.bl('vinho', cape, (1.2, 6.2, -6.55), (2.0, 2.2, 0.3), (9, 0, 6), 0.08)
+    k.bl('vinho', cape, (-3.3, 4.4, -6.4), (1.5, 1.7, 0.3), (9, 0, -8), 0.08)
+    # Elmo: calota em degraus, crista de ferro, faixa com rebites, protetor de nariz, nuca e faces.
+    y, z = k.cab[1], k.cab[2]
+    k.monte('plate', h, (0, y + 4.5, z - 0.3), (10.8, 3.2, 9.4), 0.9)
+    k.monte('plate', h, (0, y + 6.1, z - 0.4), (8.4, 1.9, 7.2), 0.6)
+    k.cinta('iron', h, (0, y + 3.3, z - 0.1), (11.4, 1.4, 10.2), 1.1)
+    k.bl('iron', h, (0, y + 6.0, z - 0.3), (1.8, 2.9, 8.0), ch=0.16)
+    k.bl('iron', h, (0, y + 4.3, z + 4.3), (1.8, 2.4, 1.0), ch=0.16)
+    k.bl('iron', h, (0, y + 2.2, z + 4.75), (1.3, 1.7, 0.7), ch=0.16)
+    k.bl('steel', h, (0, y + 2.3, z + 5.05), (0.6, 1.4, 0.4), ch=0.1)
+    k.bl('plate', h, (0, y + 0.3, z - 3.7), (10.6, 5.6, 2.4))
+    k.bl('iron', h, (0, y - 2.5, z - 4.1), (11.0, 1.0, 2.6), (8, 0, 0), 0.14)
+    for x in (-3.6, 0, 3.6):
+        k.box('brass', h, (x, y + 3.3, z - 5.3), (0.6, 0.6, 0.35))
+    for s in (-1, 1):
+        k.bl('plate', h, (s * 5.35, y - 0.1, z - 1.6), (1.0, 5.6, 3.0), (0, 0, s * 2))
+        k.bl('iron', h, (s * 5.6, y - 2.5, z - 1.5), (0.9, 0.9, 3.1), (0, 0, s * 2), 0.12)
+        for x in (1.7, 3.7):
+            k.box('brass', h, (s * x, y + 3.3, z + 5.05), (0.65, 0.65, 0.35))
+        for zz in (-2.6, 2.6):
+            k.box('brass', h, (s * 5.75, y + 3.3, z + zz), (0.35, 0.65, 0.65))
+        # Chifres: base de ferro e cinco gomos que sobem e afinam.
+        k.bl('iron', h, (s * 5.3, y + 5.0, z + 0.2), (1.5, 2.7, 2.7), (0, 0, s * -20))
+        k.bl('brass', h, (s * 5.95, y + 5.2, z + 0.2), (0.6, 2.3, 2.3), (0, 0, s * -20), 0.14)
+        for x, dy, w, a, g in ((6.8, 5.6, 1.95, 2.0, -66), (8.0, 6.6, 1.75, 2.1, -40), (8.7, 8.1, 1.45, 2.1, -14), (8.8, 9.6, 1.1, 1.8, 6), (8.55, 10.8, 0.7, 1.3, 16)):
+            k.bl('osso', h, (s * x, y + dy, z + 0.2), (w, a, w), (0, 0, s * g), 0.2)
+        k.bl('pele', h, (s * 7.4, y + 6.05, z + 0.2), (2.05, 0.4, 2.05), (0, 0, s * -54), 0.1)
+
+
 # ---- itens de mão: pegada na origem, cabo em +Y, frente em +Z -------------------------------------
 
 def rolo(k):
@@ -643,6 +814,86 @@ def lanca(k):
     k.bl('red', 'root', (0.9, 9.0, 0), (1.5, 1.8, 0.3), (0, 0, -8), 0.08)
 
 
+def espada_2(k):
+    """Espada curta: lâmina em +Y, fio para os lados em Z."""
+    k.bl('leather', 'root', (0, 0, 0), (0.95, 2.7, 1.05), ch=0.2)
+    for y in (-0.8, 0.0, 0.8):
+        k.box('dark', 'root', (0, y, 0), (1.08, 0.24, 1.18))
+    k.bl('brass', 'root', (0, -1.75, 0), (1.35, 1.0, 1.35), ch=0.26)
+    k.bl('red', 'root', (0, -1.75, 0), (1.5, 0.45, 0.6), ch=0.12)
+    k.bl('brass', 'root', (0, 1.6, 0), (1.15, 0.8, 4.4), ch=0.2)
+    for s in (-1, 1):
+        k.bl('brass', 'root', (0, 1.85, s * 2.15), (1.25, 1.1, 0.8), ch=0.2)
+    k.bl('steel', 'root', (0, 2.4, 0), (0.95, 1.0, 1.7), ch=0.14)
+    k.bl('plate', 'root', (0, 5.6, 0), (0.5, 6.4, 1.9), ch=0.14)
+    k.bl('steel', 'root', (0, 5.2, 0), (0.72, 5.4, 0.62), ch=0.12)
+    k.bl('plate', 'root', (0, 9.2, 0), (0.48, 1.2, 1.4), ch=0.14)
+    k.bl('plate', 'root', (0, 10.1, 0), (0.44, 1.0, 0.8), ch=0.12)
+
+
+def machado_2(k):
+    """Machado de um fio: cabo enrolado em couro, cabeça de ferro e lâmina larga em degraus para +Z."""
+    k.bl('wood', 'root', (0, 2.3, 0), (0.95, 10.4, 0.95), ch=0.18)
+    k.bl('leather', 'root', (0, 0, 0), (1.2, 2.9, 1.2), ch=0.18)
+    for y in (-0.9, 0.0, 0.9):
+        k.box('dark', 'root', (0, y, 0), (1.3, 0.26, 1.3))
+    k.bl('iron', 'root', (0, -2.7, 0), (1.35, 0.9, 1.35), ch=0.2)
+    k.bl('iron', 'root', (0, 6.0, 0.1), (1.6, 2.5, 1.9), ch=0.2)
+    k.bl('brass', 'root', (0, 4.6, 0), (1.4, 0.5, 1.4), ch=0.12)
+    k.bl('iron', 'root', (0, 7.7, 0), (1.2, 0.7, 1.2), ch=0.18)
+    k.bl('iron', 'root', (0, 6.0, -1.5), (1.0, 1.3, 1.4), ch=0.18)
+    for zz, a, w in ((1.5, 2.5, 1.0), (2.5, 3.5, 0.85), (3.4, 4.9, 0.7)):
+        k.bl('plate', 'root', (0, 5.9, zz), (w, a, 1.2), ch=0.14)
+    k.bl('steel', 'root', (0, 5.8, 4.1), (0.5, 5.9, 0.7), ch=0.12)
+    for s in (-1, 1):
+        k.bl('steel', 'root', (0, 5.9 + s * 2.75, 3.6), (0.52, 1.0, 0.9), (s * -28, 0, 0), 0.12)
+        k.box('brass', 'root', (s * 0.82, 6.0, 0.1), (0.3, 0.8, 0.8))
+        k.box('iron', 'root', (s * 0.5, 5.9, 2.2), (0.24, 0.7, 1.5))
+
+
+def escudo_madeira_2(k):
+    """Broquel de tábuas: cinco tábuas em degraus, duas cintas de ferro com rebites e umbo. Frente em +Z, alça na origem."""
+    for i, (x, a, m) in enumerate(((-3.3, 5.2, 'wood'), (-1.68, 7.6, 'carvc'), (0, 8.4, 'wood'), (1.68, 7.8, 'carvc'), (3.3, 5.0, 'wood'))):
+        k.bl(m, 'root', (x, 0.1 * (-1) ** i, 1.75), (1.6, a, 0.95), ch=0.16)
+    k.bl('carv', 'root', (0, 0, 1.6), (7.6, 4.6, 0.7), ch=0.12)
+    for s in (-1, 1):
+        k.bl('iron', 'root', (0, s * 1.75, 2.25), (8.2, 0.85, 0.5), ch=0.12)
+        k.bl('iron', 'root', (s * 4.1, 0, 1.75), (0.5, 3.6, 1.2), ch=0.14)
+        for x in (-3.3, -1.68, 1.68, 3.3):
+            k.box('brass', 'root', (x, s * 1.75, 2.52), (0.5, 0.5, 0.3))
+        k.bl('leather', 'root', (0, s * 1.5, 0.9), (0.9, 0.9, 0.9), ch=0.14)
+    for w, a in ((3.2, 2.1), (2.1, 3.2)):
+        k.bl('steel', 'root', (0, 0, 2.5), (w, a, 0.7), ch=0.18)
+    k.bl('plate', 'root', (0, 0, 3.0), (1.7, 1.7, 0.8), ch=0.26)
+    k.box('carv', 'root', (1.0, 3.5, 2.2), (0.35, 1.3, 0.3), (0, 0, 24))           # lasca de golpe
+    k.box('carv', 'root', (-1.9, -3.2, 2.2), (0.35, 1.0, 0.3), (0, 0, -30))
+    k.bl('leather', 'root', (0, 0, 0.55), (0.9, 3.6, 0.45), ch=0.12)
+
+
+def escudo_aco_2(k):
+    """Escudo octogonal em degraus: vermelho com faixa clara em pé, aro de aço rebitado e umbo. Frente em +Z, alça na origem."""
+    for w, h in ((8.6, 5.0), (7.0, 7.0), (5.0, 8.6)):
+        k.bl('steel', 'root', (0, 0, 1.75), (w, h, 0.9), ch=0.2)
+    for w, h in ((7.4, 4.2), (5.9, 5.9), (4.2, 7.4)):
+        k.bl('oak', 'root', (0, 0, 1.45), (w, h, 0.7), ch=0.12)
+        k.bl('red', 'root', (0, 0, 2.05), (w, h, 0.75), ch=0.14)
+    for x, y, w, h in ((-2.2, 1.7, 1.5, 1.7), (2.1, -1.8, 1.7, 1.6)):         # remendos do couro
+        k.bl('vinho', 'root', (x, y, 2.42), (w, h, 0.22), ch=0.06)
+    k.bl('linen', 'root', (0, 0, 2.45), (2.0, 7.3, 0.4), ch=0.1)
+    for s in (-1, 1):
+        k.bl('vinho', 'root', (s * 1.2, 0, 2.42), (0.4, 7.2, 0.24), ch=0.05)
+    for w, h in ((3.0, 2.0), (2.0, 3.0)):
+        k.bl('brass', 'root', (0, 0, 2.8), (w, h, 0.8), ch=0.2)
+    k.bl('steel', 'root', (0, 0, 3.3), (1.4, 1.4, 0.7), ch=0.26)
+    for s in (-1, 1):
+        k.box('brass', 'root', (s * 3.95, 0, 2.25), (0.55, 0.55, 0.35))
+        k.box('brass', 'root', (0, s * 3.95, 2.25), (0.55, 0.55, 0.35))
+        for t in (-1, 1):
+            k.box('brass', 'root', (s * 3.05, t * 3.05, 2.25), (0.55, 0.55, 0.35))
+        k.bl('leather', 'root', (0, s * 1.5, 0.9), (0.9, 0.9, 0.9), ch=0.14)
+    k.bl('leather', 'root', (0, 0, 0.55), (0.9, 3.6, 0.45), ch=0.12)
+
+
 VARIANTES = dict(
     char_hamster_dourado_02=dourado, char_hamster_dourado_quatro_02=dourado_quatro, char_hamster_branco_01=branco,
     char_hamster_pretobranco_01=preto_branco, char_hamster_siames_01=siames, char_hamster_gordinho_01=gordinho,
@@ -651,7 +902,9 @@ VARIANTES = dict(
     char_hamster_mercador_01=mercador, char_hamster_vigia_01=vigia,
     prop_hamster_rolo_01=rolo, prop_hamster_pao_01=pao, prop_hamster_martelo_01=martelo, prop_hamster_alaude_01=alaude,
     prop_hamster_cajado_01=cajado, prop_hamster_arco_01=arco, prop_hamster_moeda_01=moeda,
-    prop_hamster_lanterna_01=lanterna, prop_hamster_lanca_01=lanca)
+    prop_hamster_lanterna_01=lanterna, prop_hamster_lanca_01=lanca,
+    char_hamster_cavaleiro_02=cavaleiro, prop_hamster_espada_02=espada_2, prop_hamster_escudo_aco_02=escudo_aco_2,
+    char_hamster_guerreiro_02=guerreiro_2, char_hamster_malhado_02=malhado_2, prop_hamster_machado_02=machado_2, prop_hamster_escudo_madeira_02=escudo_madeira_2)
 
 ESCALAS = dict(char_hamster_filhote_01=ESCALA * 0.74)
 

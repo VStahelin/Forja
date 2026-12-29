@@ -295,8 +295,56 @@ def ronda(q, x):
     q.olhos(J(x, 0.45, 0.465, 0.012) + J(x, 0.895, 0.91, 0.012))
 
 
+def duela(q, x):
+    """Cavaleiro: fecha a guarda com o escudo, desce a espada e faz a saudação com a lâmina em pé ao lado do rosto."""
+    guarda = J(x, 0.08, 0.56, 0.06)
+    arma = S(0.2, 0.36, x) * (1 - S(0.4, 0.45, x))
+    corte = S(0.4, 0.45, x) * (1 - S(0.52, 0.62, x))
+    saudacao = J(x, 0.72, 0.9, 0.06)
+    q.gira('Body', 4 * guarda - 9 * arma + 13 * corte - 3 * saudacao, 10 * arma - 12 * corte)
+    q.gira('Head', 2 * guarda + 5 * arma - 9 * corte + 7 * saudacao, -8 * arma + 9 * corte)
+    q.move('Pelvis', y=0.45 * arma - 0.1 * corte)
+    q.mao('L', (-1.4 * guarda, 1.0 * guarda, 1.2 * guarda), (0, -20 * guarda, 0))
+    q.mao('R', (-1.2 * arma + 1.4 * corte - 1.3 * saudacao, 5.4 * arma + 1.0 * corte + 1.9 * saudacao, -1.4 * arma + 2.2 * corte + 0.9 * saudacao),
+          (-52 * arma + 58 * corte - 24 * saudacao, 0, -24 * saudacao))
+    q.orelhas(-6 * arma - 14 * corte, 4 * saudacao)
+    q.olhos(J(x, 0.44, 0.46, 0.012) + J(x, 0.78, 0.88, 0.02))
+
+
+def viva(q, x):
+    """Cheer do cavaleiro: dois pulos com a espada apontada para o céu."""
+    vai = J(x, 0.16, 0.8, 0.1)
+    p = abs(sin(tau * 1.5 * (x - 0.2) / 0.6)) if 0.2 < x < 0.8 else 0.0
+    q.move('Pelvis', y=1.6 * p)
+    q.gira('Body', -5 * vai, -5 * vai)
+    q.gira('Head', -7 * vai, 0, 3 * vai * sin(tau * 2 * x))
+    q.mao('R', (-1.9 * vai, (5.0 + 0.7 * p) * vai, -2.0 * vai), (-22 * vai, 0, -16 * vai), 0.8 * vai)
+    q.mao('L', (0.6 * vai, 0.9 * vai, 0.2 * vai))
+    for l, _ in LADOS:
+        q.gira('Ankle_' + l, 20 * p)
+    q.orelhas(-14 * p, 6 * vai)
+    q.olhos(J(x, 0.34, 0.66, 0.03))
+
+
+def brado(q, x):
+    """Guerreiro: bate duas vezes o machado no escudo e solta o brado com o machado no alto."""
+    bate = J(x, 0.06, 0.5, 0.07)
+    golpe = max(J(x, 0.2, 0.23, 0.05), J(x, 0.36, 0.39, 0.05))
+    grito = J(x, 0.6, 0.86, 0.07)
+    treme = grito * sin(tau * 24 * x)
+    q.gira('Body', 3 * bate + 3 * golpe - 8 * grito, 6 * bate - 5 * golpe)
+    q.gira('Head', 3 * bate + 3 * golpe - 13 * grito, 6 * bate, 1.6 * treme)
+    q.move('Pelvis', y=0.35 * grito - 0.15 * golpe)
+    q.mao('L', (-2.2 * bate + 1.2 * grito, 0.6 * bate + 1.0 * grito, 1.2 * bate - 0.4 * golpe), (0, -14 * bate, 0))
+    q.mao('R', (1.6 * bate + 1.0 * golpe - 1.7 * grito, 0.4 * bate - 0.4 * golpe + 5.2 * grito, 2.6 * bate - 0.2 * golpe - 1.2 * grito),
+          (14 * bate - 6 * golpe - 34 * grito, 0, -50 * bate - 46 * golpe - 10 * grito), 0.9 * bate)
+    q.gira('Cape', 4 + 10 * grito + 3 * treme)
+    q.orelhas(-14 * golpe - 20 * grito, 5 * grito)
+    q.olhos(max(J(x, 0.215, 0.225, 0.02), J(x, 0.375, 0.385, 0.02), J(x, 0.64, 0.82, 0.03)))
+
+
 OFICIO = dict(padeiro=(3.6, assa), ferreiro=(2.4, forja_martelo), bardo=(3.2, toca), mago=(3.6, conjura), arqueiro=(3.0, atira),
-              mercador=(3.6, negocia), vigia=(4.8, ronda))
+              mercador=(3.6, negocia), vigia=(4.8, ronda), cavaleiro=(3.6, duela), guerreiro=(3.4, brado))
 
 
 # ---- de quatro -----------------------------------------------------------------------------------
@@ -409,8 +457,9 @@ def ciclos(ed, asset):
     if not asset.startswith('char_'):
         return
     tipo, ed = asset.split('_')[2], _Caderno(ed)
-    e = ESCALAS.get(asset, E) * (0.96 if 'quatro' in asset or tipo == 'pretobranco' else 1)
-    if 'quatro' in asset or tipo == 'pretobranco':
+    quatro = 'quatro' in asset or tipo in ('pretobranco', 'malhado')
+    e = ESCALAS.get(asset, E) * (0.96 if quatro else 1)
+    if quatro:
         ed.pula = ('Walk',) if 'quatro' in asset else ()
         de_quatro(ed)                       # Idle, Look, Walk
         ed.pula = ()
@@ -418,10 +467,14 @@ def ciclos(ed, asset):
             trote(ed)
         gestos = dict(Cheer=(1.5, pulo4), Scare=(2.0, susto4), Sleep=(4.0, sono4))
     else:
-        em_pe(ed, None if tipo in SEM_ITEM else 'item')   # Idle, Eat, Dig ou Idle, Cheer
+        ed.pula = ('Cheer',) if tipo in ('cavaleiro', 'guerreiro') else ()
+        em_pe(ed, None if tipo in SEM_ITEM else 'capa' if tipo == 'guerreiro' else 'item')   # Idle, Eat, Dig ou Idle, Cheer
+        ed.pula = ()
         bamboleio(ed)
         gestos = dict(Look=(3.0, espia), Scare=(2.0, susto), Sleep=(4.4, cochilo))
         gestos.update(dict(Cheer=(1.9, pulinho), Groom=(3.6, limpa)) if tipo in SEM_ITEM else dict(Work=OFICIO[tipo]))
+    if tipo in ('cavaleiro', 'guerreiro'):
+        gestos['Cheer'] = (2.0, viva)
     for nome, (D, f) in gestos.items():
         faz(ed, e, nome, D, f)
     _pisca(ed.clipes, e)
