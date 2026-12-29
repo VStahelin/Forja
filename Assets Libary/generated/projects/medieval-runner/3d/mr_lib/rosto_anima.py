@@ -12,7 +12,7 @@ from mr_lib.herois2 import ROSTO_QUEIXO, ROSTO_SOBRANCELHA
 SERIO = (0, .012, -5)
 FORCA = (.13, -.012, 3)       # dentes à mostra, de esforço
 CERRADO = (.17, -.02, 6)
-GRITO = (.31, -.03, 9)
+GRITO = (.35, -.035, 10)
 DOR = (.25, .045, -30)
 SUSTO = (.31, .065, -22)
 LEVE = (.15, .045, -15)
@@ -53,11 +53,11 @@ def guerreiro(editor):
     for nome in ('Fight_F', 'Fight_B', 'Fight_L', 'Fight_R'):
         ciclo(nome, FORCA, .03, .006)
     ciclo('Victory', LEVE, .06, .01, 2)
-    # Golpes: cerra os dentes ao armar, grita quando a lâmina entra (0,145) até sair (0,24) e volta. O jogo estica o clipe junto.
+    # Golpes: cerra os dentes ao armar, grita quando a lâmina entra (0,145), segura depois que ela sai (0,24), para dar tempo de ver, e volta. O jogo estica o clipe junto.
     for nome in ('Axe_Sweep_L', 'Axe_Sweep_R', 'Axe_Cross', 'Axe_Upper', 'Axe_Thrust', 'Shield_Bash'):
-        poe(nome, [(0, FORCA), (.09, (.03, -.03, 8)), (.13, (.05, -.03, 9)), (.165, _mais(GRITO, -.04)), (.25, _mais(GRITO, -.04)), (.36, CERRADO), (.5, FORCA)])
+        poe(nome, [(0, FORCA), (.09, (.03, -.03, 8)), (.13, (.05, -.03, 9)), (.155, _mais(GRITO, -.02)), (.38, _mais(GRITO, -.02)), (.46, CERRADO), (.5, FORCA)])
     for nome in ('Axe_Chop', 'Axe_Spin', 'Axe_Quake'):
-        poe(nome, [(0, FORCA), (.08, (.02, -.03, 9)), (.125, (.06, -.03, 9)), (.16, GRITO), (.31, GRITO), (.4, CERRADO), (.5, FORCA)])
+        poe(nome, [(0, FORCA), (.08, (.02, -.03, 9)), (.125, (.06, -.03, 9)), (.155, GRITO), (.4, GRITO), (.47, CERRADO), (.5, FORCA)])
     poe('Attack', [(0, FORCA), (.14, (.03, -.03, 8)), (.24, GRITO), (.34, GRITO), (.5, FORCA)])
     for nome in ('Throw_Axe_R', 'Throw_Axe_L'):
         poe(nome, [(0, FORCA), (.1, (.03, -.03, 8)), (.17, _mais(GRITO, -.05)), (.24, _mais(GRITO, -.05)), (.33, FORCA)])

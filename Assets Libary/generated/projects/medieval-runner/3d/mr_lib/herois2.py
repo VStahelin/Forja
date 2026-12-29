@@ -409,19 +409,19 @@ def rosto_guerreiro(k, head, cy, hs, hz):
         bloco('hairr', s * 0.265, 0.085, 0.40, 0.105, -0.04, 0.2, (0, 0, s * 15), brow[s])
         bloco('skin', s * 0.28, -0.15, 0.36, 0.07, -0.06, 0.05)
     # Boca: pele em volta e vão escuro, que descem por trás da barba para o grito não abrir um buraco.
-    bloco('skin', 0, -0.46, 0.68, 0.45, -0.08, 0.05)
-    bloco('dark', 0, -0.455, 0.48, 0.325, -0.048, 0.058)
+    bloco('skin', 0, -0.50, 0.68, 0.53, -0.08, 0.05)
+    bloco('dark', 0, -0.4925, 0.48, 0.40, -0.048, 0.058)
     for s in (-1, 1):
         bloco('dark', s * 0.225, -0.425, 0.10, 0.13, -0.058 - 0.004 * s, 0.071 + 0.004 * s, (0, 0, s * 16))
     for s in (-1, 1):
         bloco('pena', s * 0.11, -0.345, 0.225, 0.08, -0.036 - 0.004 * s, 0.099 + 0.004 * s, (0, 0, s * -7))
-    bloco('pena', 0, -0.425 + fecha, 0.39, 0.065, -0.025, 0.086, osso=jaw)
+    bloco('pena', 0, -0.425 + fecha, 0.39, 0.065, -0.025, 0.185, osso=jaw)
     # Barba: bigode e laterais na cabeça; mechas de baixo no queixo, mais salientes, por cima da gola de pele.
     for s in (-1, 1):
         bloco('hairr', s * 0.19, -0.232, 0.41, 0.115, -0.06, 0.19, (0, 0, s * -6))
         bloco('hairr', s * 0.405, -0.40, 0.165, 0.42, -0.3, 0.15)
-        bloco('hairr', s * 0.345, -0.63 + fecha, 0.22, 0.30, -0.3, 0.29, osso=jaw)
-    for x, y, w, h, frente in ((-0.165, -0.645, 0.18, 0.33, 0.34), (0.0, -0.66, 0.19, 0.40, 0.375), (0.165, -0.655, 0.18, 0.35, 0.35)):
+        bloco('hairr', s * 0.345, -0.63 + fecha, 0.22, 0.30, -0.3, 0.335, osso=jaw)
+    for x, y, w, h, frente in ((-0.165, -0.645, 0.18, 0.33, 0.38), (0.0, -0.66, 0.19, 0.40, 0.415), (0.165, -0.655, 0.18, 0.35, 0.39)):
         bloco('hairr', x, y + fecha, w, h, -0.3, frente, osso=jaw)
 
 
