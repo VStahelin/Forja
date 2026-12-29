@@ -29,4 +29,6 @@ if __name__ == '__main__':
     heroi(editor, _grupos(paths.model), 'guerreiro')  # Hurt e, no guerreiro, os golpes de perto
     from mr_lib.passos_luta import guerreiro
     guerreiro(editor, _grupos(paths.model))  # passos de luta da praça do chefe
+    from mr_lib.rosto_anima import guerreiro as rosto
+    rosto(editor)  # expressão do rosto em cada clipe
     editor.save()
