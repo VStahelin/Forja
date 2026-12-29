@@ -1,0 +1,41 @@
+{
+ "receita": "cortes.json",
+ "segundos": 118.1,
+ "lufs": -15.4,
+ "pico_db": -1.3,
+ "limitador_db": -0.0,
+ "faixas": [
+  {
+   "faixa": "ate_a_fanfarra",
+   "barramento": "musica",
+   "em": 0.0,
+   "fim": 27.8,
+   "pico_db": -2.1,
+   "cortada_no_fim": false
+  },
+  {
+   "faixa": "ate_a_vila",
+   "barramento": "musica",
+   "em": 30.98,
+   "fim": 74.4,
+   "pico_db": -1.3,
+   "cortada_no_fim": false
+  },
+  {
+   "faixa": "ate_o_letreiro",
+   "barramento": "musica",
+   "em": 76.98,
+   "fim": 109.0,
+   "pico_db": -1.3,
+   "cortada_no_fim": false
+  },
+  {
+   "faixa": "piada",
+   "barramento": "musica",
+   "em": 111.5,
+   "fim": 118.1,
+   "pico_db": -5.3,
+   "cortada_no_fim": false
+  }
+ ]
+}

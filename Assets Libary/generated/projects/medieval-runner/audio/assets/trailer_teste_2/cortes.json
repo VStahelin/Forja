@@ -1,0 +1,9 @@
+{
+  "segundos": 118.1,
+  "faixas": [
+    {"nome": "ate_a_fanfarra", "arquivo": "trailer_teste_2.ogg", "em": 0, "barramento": "musica", "edicao": {"cortar": [0, 27.8], "saida": 0.15}},
+    {"nome": "ate_a_vila", "arquivo": "trailer_teste_2.ogg", "em": 30.985, "barramento": "musica", "edicao": {"cortar": [30.985, 74.4], "saida": 0.1}},
+    {"nome": "ate_o_letreiro", "arquivo": "trailer_teste_2.ogg", "em": 76.985, "barramento": "musica", "edicao": {"cortar": [76.985, 109], "saida": 0.5}},
+    {"nome": "piada", "arquivo": "trailer_teste_2.ogg", "em": 111.5, "barramento": "musica", "edicao": {"cortar": [111.5, 118.1], "saida": 0.05}}
+  ]
+}

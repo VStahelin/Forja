@@ -1,0 +1,78 @@
+{
+ "titulo": "Trailer de teste 2 (rascunho)",
+ "tipo": "musica",
+ "tags": [
+  "rascunho",
+  "trailer",
+  "humor",
+  "ação",
+  "orquestral"
+ ],
+ "bpm": 120.0,
+ "compasso": "4/4",
+ "compassos": 59,
+ "tom": "d menor",
+ "segundos": 118.142,
+ "loop": false,
+ "camadas": [
+  "base"
+ ],
+ "instrumentos": [
+  "bigorna",
+  "bumbo",
+  "caixa_de_corda",
+  "contrabaixo",
+  "cordas_dedilhadas",
+  "fagote",
+  "flauta_doce_tenor",
+  "gongo",
+  "harpa",
+  "pandeiro",
+  "sinos",
+  "tamanco",
+  "tambor_gigante",
+  "timpanos",
+  "tons",
+  "trombone",
+  "trombone_marcado",
+  "trompa",
+  "trompete",
+  "tuba",
+  "violinos",
+  "violinos_pizz",
+  "violinos_tremolo",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "trailer_teste_2.ogg",
+   "falhas": [
+    "silêncio de 3.2 s"
+   ],
+   "medidas": {
+    "segundos": 118.142,
+    "lufs": -15.4,
+    "pico_db": -1.3,
+    "emenda": 0.0,
+    "mono": 0.65
+   }
+  }
+ ],
+ "avisos": [
+  "violoncelos: notas fora de d menor: c#",
+  "violoncelos_curto: notas fora de d menor: c#",
+  "violinos_tremolo: notas fora de d menor: c#, g#",
+  "violinos: notas fora de d menor: c#",
+  "fagote: notas fora de d menor: c#, g#",
+  "trompas: notas fora de d menor: c#, g#",
+  "trompete: notas fora de d menor: c#, f#, b",
+  "trombone: notas fora de d menor: c#",
+  "trombone_longo: notas fora de d menor: c#, g#",
+  "tuba: notas fora de d menor: c#",
+  "harpa: notas fora de d menor: c#, f#",
+  "flauta: notas fora de d menor: c#"
+ ],
+ "partitura_sha1": "933b1cbe56442d20a2e63958fc3a383b5b55669e"
+}

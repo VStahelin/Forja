@@ -1,0 +1,65 @@
+{
+ "titulo": "Trailer de teste",
+ "tipo": "musica",
+ "tags": [
+  "trailer",
+  "humor",
+  "ação",
+  "orquestral"
+ ],
+ "bpm": 120.0,
+ "compasso": "4/4",
+ "compassos": 48,
+ "tom": "d menor",
+ "segundos": 96.0,
+ "loop": true,
+ "camadas": [
+  "base"
+ ],
+ "instrumentos": [
+  "bumbo",
+  "caixa_de_corda",
+  "contrabaixo",
+  "fagote",
+  "flauta_doce_tenor",
+  "gongo",
+  "harpa",
+  "sinos",
+  "tamanco",
+  "tambor_gigante",
+  "timpanos",
+  "trombone_marcado",
+  "trompa",
+  "trompete",
+  "violinos",
+  "violinos_pizz",
+  "violinos_tremolo",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "trailer_teste.ogg",
+   "falhas": [
+    "silêncio de 3.0 s"
+   ],
+   "medidas": {
+    "segundos": 96.0,
+    "lufs": -16.6,
+    "pico_db": -1.2,
+    "emenda": 0.19,
+    "mono": 0.59
+   }
+  }
+ ],
+ "avisos": [
+  "violinos: notas fora de d menor: c#",
+  "fagote: notas fora de d menor: c#, g#",
+  "trompas: notas fora de d menor: c#",
+  "trompete: notas fora de d menor: c#",
+  "trombone: notas fora de d menor: c#",
+  "trompas: notas MIDI [65, 67, 69] longe da extensão de trompa (33 a 77), vão soar falsas"
+ ],
+ "partitura_sha1": "873843da1fd0f6ced36fd85865b069c63a2b6db4"
+}
