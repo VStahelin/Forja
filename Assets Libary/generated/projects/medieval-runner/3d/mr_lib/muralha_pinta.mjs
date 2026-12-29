@@ -24,6 +24,7 @@ function vnoise(x,y,k){const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,s
  const a=hash(ix,iy,k),b=hash(ix+1,iy,k),c=hash(ix,iy+1,k),d=hash(ix+1,iy+1,k);return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy}
 const interior=/_int_/.test(file)   // dentro de casa não nasce musgo
 const fixed={coal:[34,32,33],agua:[52,88,108],noite:[62,86,128],vidro:[112,176,204],folha:[86,108,58],carne:[126,68,42],caldo:[176,112,50],dobra:[68,46,33],ouro:[226,172,64],barro:[140,88,58],pao:[178,124,66],runa:[120,220,240],veneno:[126,190,62],plate:[154,160,160],magia:[176,140,236],navy:[44,58,92],pena:[230,224,207],mustard:[176,138,58],leather:[96,66,45],gut:[200,186,150],iron:[50,53,55],fire:[255,205,99],void:[19,23,27],steel:[133,137,135],red:[124,47,38],brass:[175,133,87],ochre:[155,122,62]}
+const forjado=/muralha_portao/.test(file)   // só o portão: ferro batido, com ferrugem
 const moss=[72,86,54]
 for (const e of model.elements){
  const [mat,num]=e.name.split('_'),seed=Number(num)*17
@@ -55,6 +56,12 @@ for (const e of model.elements){
     const ix=(Math.floor(X)&63)+quad[0], iy=(Math.floor(Y)&63)+quad[1]
     const sample=(iy*128+ix)*3,idx=(y*t.width+x)*4
     let col=fixed[mat]||Array.from(atlas.subarray(sample,sample+3)).map((c,j)=>c*amp*tint[j])
+    if(forjado&&mat==='iron'){
+      const g=vnoise(X/2.2,Y/2.2,21)*.65+hash(Math.floor(X),Math.floor(Y),22)*.35
+      const k=g<.36?.74:g<.62?1:1.3
+      col=fixed.iron.map(c=>c*k)
+      if(vnoise(X/3.5,Y/3.5,seed+23)>.68)col=col.map((c,j)=>c+([96,62,42][j]-c)*.55)
+    }
     if(!interior&&['block','base','trim'].includes(mat)&&xyz[1]<26){
       const hor=Math.abs(n[0])>.5?xyz[2]:xyz[0]
       const m=vnoise(hor/5,xyz[1]/3.5,7)*.7+vnoise(hor/2.5,xyz[1]/2,8)*.3

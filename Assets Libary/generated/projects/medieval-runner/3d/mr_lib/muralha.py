@@ -392,7 +392,7 @@ def gate(k: Kit):
     # Corpo central: massas laterais, massa sobre a abóbada.
     k.part = "Corpo"
     for s in (-1, 1):
-        k.aabb('core', s * (HW + 0.02), s * (BODY - 0.02), 0.0, TOP, -ZB + 0.02, ZB - 0.02)
+        k.aabb('core', s * (HW + 0.10), s * (BODY - 0.02), 0.0, TOP, -ZB + 0.02, ZB - 0.02)
     k.aabb('core', -HW, HW, SPRING + HW + 0.25, TOP, -ZB + 0.02, ZB - 0.02)
     y_top = 7.0
     for zsign in (1, -1):
@@ -421,7 +421,7 @@ def gate(k: Kit):
                 y, i = y1, i + 1
             face.block('trim', a - s * 0.10, b + s * 0.16, SPRING - 0.26, SPRING, -0.70, 0.14)
         k.part = "Corpo"
-    # Túnel: paredes internas, rasgo da grade e abóbada em dois anéis desencontrados.
+    # Túnel: paredes internas, rasgo da grade e abóbada.
     k.part = "Tunel"
     for s in (-1, 1):
         wall = Face(k, (s * HW, 0, 0), (0, 0, -s), (-s, 0, 0))
@@ -431,14 +431,23 @@ def gate(k: Kit):
         a, b = sorted(slot[:2])
         wall.block('void', a, b, 0.0, SPRING + 0.4, -0.40, -0.12)
         wall.block('trim', -z_in - 0.02, z_in + 0.02, SPRING - 0.22, SPRING, -0.40, 0.08)
-    for ring, (z0, z1, n) in enumerate(((-ZB + 0.65, 0.0, 11), (0.0, ZB - 0.65, 12))):
+    # Abóbada em quatro fiadas desencontradas. Na frente fica o rasgo escuro por onde a grade sobe.
+    rings = [(-1.35, -0.73, 11), (-0.73, -0.11, 12), (-0.11, 0.51, 11), (0.51, 1.13, 12)]
+    for ring, (z0, z1, n) in enumerate(rings + [(1.12, 1.36, 12)]):
+        rasgo = ring == len(rings)
+        r0 = HW + (0.22 if rasgo else 0.0)
+        folga = 0.0015 if rasgo else GAP / HW     # junta aberta entre pedras vizinhas
         for i in range(n):
-            a0 = math.pi * i / n
-            a1 = math.pi * (i + 1) / n
-            pts = [(HW * math.cos(a), SPRING + HW * math.sin(a)) for a in (a0, a1)]
-            pts += [((HW + 0.3) * math.cos(a), SPRING + (HW + 0.3) * math.sin(a)) for a in (a1, a0)]
-            base = [(x, y, z0 + GAP) for x, y in pts]
-            k.prism('block', base, (0, 0, z1 - z0 - 2 * GAP))
+            a0 = math.pi * i / n + folga
+            a1 = math.pi * (i + 1) / n - folga
+            ri = r0 + (0.0 if rasgo else 0.012 * ((i * 5 + ring * 3) % 4))
+            # Começa pelo lado de fora: a face f4 é a escondida (muralha_uv.HIDDEN) e fica lisa. A de
+            # dentro, que se vê ao passar pelo portão, precisa receber pedra.
+            pts = [((HW + 0.3) * math.cos(a), SPRING + (HW + 0.3) * math.sin(a)) for a in (a1, a0)]
+            pts += [(ri * math.cos(a), SPRING + ri * math.sin(a)) for a in (a0, a1)]
+            g = 0.0 if rasgo else GAP
+            base = [(x, y, z0 + g) for x, y in pts]
+            k.prism('void' if rasgo else 'block', base, (0, 0, z1 - z0 - 2 * g))
     # Grade erguida no rasgo: só a fileira de pontas fica abaixo da chave.
     k.part = "Grade"
     zg = 1.25
