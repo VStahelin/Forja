@@ -1,0 +1,10 @@
+{
+  "client_id": "https://vstahelin.github.io/Forja/oauth/elevenlabs.json",
+  "client_name": "Forja",
+  "application_type": "native",
+  "redirect_uris": ["http://127.0.0.1:8790/oauth/elevenlabs"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none",
+  "scope": "flows image_video_generation"
+}
