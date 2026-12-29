@@ -2,7 +2,7 @@
 
 A forja tem três geradores programáticos de assets para jogos e aplicativos: 2D, 3D e áudio. Use o [README](README.md) para abrir o painel e localizar a biblioteca central.
 
-> **Cobra por uso:** `npm run imagem`, a aba Imagens e `imagem_gerar` no MCP. Cada imagem é cobrada na conta do Google do Vitor, de US$ 0,038 a 0,064 em 1K e até US$ 0,370 em 8K. Antes de gerar, diga a ele quantas são e quanto devem custar. A estimativa é grátis, rodando o comando sem `--gerar`, ou com `imagem_estimar`.
+> **Cobra por uso:** `npm run imagem`, a aba Imagens e `imagem_gerar` no MCP. Cada imagem é cobrada na conta do Google do Vitor, de US$ 0,038 a 0,064 em 1K e até US$ 0,370 em 8K. Antes de gerar, diga a ele quantas são e quanto devem custar. A estimativa é grátis, rodando o comando sem `--gerar`, ou com `imagem_estimar`. Com a fonte ElevenLabs, a imagem gasta créditos do plano dele: use só se ele pedir, e diga antes quantos créditos são.
 
 ## O que a Forja tem
 
@@ -64,7 +64,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | Guardar áudio do Suno ou do ElevenLabs | `npm run forge -- audio registrar <jogo> <nome> <arquivo> <receita.json>` | Arquivo em `audio/assets/`, com pedido e licença |
 | Testar e medir a Forja Music | `npm run forge -- audio testar` e `audio bench` | Passou ou falhou, e o que mudou nas músicas de referência |
 | Gerar um som retrô | `npm run gerar-som -- <som.json> <saida.wav>`, ou um modelo como `pickupCoin`, `hitHurt` ou `explosion` no lugar do JSON | WAV. Com modelo, sai também o JSON para repetir o mesmo som |
-| Gerar ou editar [imagem por prompt](README.md#imagens-por-prompt) com o Nano Banana 3. **Pago por uso** | `npm run imagem -- <jogo> <pasta/nome> "<prompt>" --transparente --gerar`. Sem `--gerar` no fim, só simula. Prompt com mais de uma linha: `--prompt-arquivo <texto>`. No MCP `a-forja`: `imagem_estimar`, `imagem_gerar` e `imagem_listar` | PNG e receita em `2d/assets/ia/`, também na aba Imagens do painel |
+| Gerar ou editar [imagem por prompt](README.md#imagens-por-prompt) com o Nano Banana 3. **Pago por uso** | `npm run imagem -- <jogo> <pasta/nome> "<prompt>" --transparente --gerar`. Sem `--gerar` no fim, só simula. Prompt com mais de uma linha: `--prompt-arquivo <texto>`. No MCP `a-forja`: `imagem_estimar`, `imagem_gerar` e `imagem_listar`. Para usar o [ElevenLabs](README.md#fonte-elevenlabs), `--fonte elevenlabs` ou `fonte` no MCP, depois do login do Vitor pela aba Imagens | Imagem e receita em `2d/assets/ia/`, também na aba Imagens do painel |
 | Testar a geração de imagem, sem gastar crédito | `npm run imagem:testar` | Passou ou falhou |
 | [Montar um vídeo](forja-video/README.md) por arquivo de edição | `npm run video -- montar <edicao.mjs> --rascunho`. Também `som`, `quadro` e `falas` | MP4 com zoom, transições, legendas, textos e som misturado |
 | Conferir um vídeo | `npm run video -- conferir <video.mp4>` e `folha <video.mp4> <folha.jpg>` | Piscadas, telas pretas, imagem parada, volume e folha de quadros |
@@ -74,7 +74,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | Atualizar o índice que os agentes consultam, ou ver se ele está em dia | `npm run catalogo -- sincronizar`, `conferir` ou `estado`. No MCP `a-forja`: `projeto_listar`, `asset_listar`, `asset_buscar` e `asset_detalhar` | Revisão, contagens e pendências. As consultas não abrem o acervo |
 | Cadastrar, arquivar, restaurar ou vincular um projeto, ou ativar um motor nele | `npm run projeto -- listar`, `criar <jogo> --nome "Nome"`, `ativar <jogo> 3d --peca <id> --simular`. No MCP `a-forja`: `projeto_abrir`, `projeto_criar`, `projeto_alterar` e `projeto_ativar` | Registro do projeto, igual no painel e no MCP |
 | Testar os geradores e o painel | `npm test` | Passou ou falhou |
-| Testar em pasta temporária e [sem rede](docs/a-forja/testes/isolamento.md) | `node hub/runtime/suite.mjs <suíte>`, com `hub`, `quadro`, `quadro-ui`, `imagem`, `imagem-ui`, `audio`, `estudio`, `front`, `rede`, `isolamento`, `projetos`, `catalogo`, `motores`, `integracao`, `gerador-2d` ou `gerador-3d` | Passou ou falhou. Tentativa de sair para a rede reprova |
+| Testar em pasta temporária e [sem rede](docs/a-forja/testes/isolamento.md) | `node hub/runtime/suite.mjs <suíte>`, com `hub`, `quadro`, `quadro-ui`, `imagem`, `imagem-ui`, `imagem-elevenlabs`, `audio`, `estudio`, `front`, `rede`, `isolamento`, `projetos`, `catalogo`, `motores`, `integracao`, `gerador-2d` ou `gerador-3d` | Passou ou falhou. Tentativa de sair para a rede reprova |
 | [Atualizar uma Forja antiga](docs/a-forja/troca.md) sem perder arquivos nem quadros | `node hub/transicao/manifesto.mjs` e `node hub/transicao/quadros.mjs` | Fotografia com hashes, comparação e quadros copiados |
 | [Levantar o acervo da Forja original](docs/a-forja/testes/levantamento.md), só leitura | `node hub/levantamento/levantar.mjs "<Forja original>"` | Contagens, hashes e diferenças em `.dados/levantamento/` |
 

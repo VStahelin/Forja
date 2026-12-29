@@ -24,7 +24,7 @@
     "gerar-som": "node hub/ferramentas.mjs gerar-som",
     "video": "node forja-video/video.mjs",
     "imagem": "node hub/imagem.mjs",
-    "imagem:testar": "node --test hub/imagem.test.mjs && node hub/imagem-ui.test.mjs"
+    "imagem:testar": "node --test hub/imagem.test.mjs hub/elevenlabs.test.mjs && node hub/imagem-ui.test.mjs"
   },
   "devDependencies": {
     "@gltf-transform/cli": "4.5.1",

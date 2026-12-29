@@ -3,7 +3,7 @@
 Painel local para navegar pelo acervo e usar as forjas 2D, 3D e de áudio. As peças 3D e 2D, os efeitos e as músicas abrem na própria tela, com os comandos no inspetor à direita.
 
 > [!WARNING]
-> **Gerar imagens por prompt é pago por uso.** A aba Imagens, `npm run imagem` e a ferramenta `imagem_gerar` do MCP cobram cada imagem na conta do Google AI Studio do dono da chave. Veja os valores em [Imagens por prompt](#imagens-por-prompt).
+> **Gerar imagens por prompt é pago por uso.** A aba Imagens, `npm run imagem` e a ferramenta `imagem_gerar` do MCP cobram cada imagem na conta do Google AI Studio do dono da chave. Com a fonte ElevenLabs, gastam créditos do plano de quem entrou. Veja os valores em [Imagens por prompt](#imagens-por-prompt).
 
 ## Abrir o painel
 
@@ -124,6 +124,31 @@ Agentes usam `imagem_estimar`, `imagem_gerar` (paga) e `imagem_listar` no [MCP `
 O modelo é o Nano Banana 3 (`gemini-nano-banana-3`). As imagens saem com a marca invisível SynthID do Google.
 
 A chave do [Google AI Studio](https://aistudio.google.com/api-keys) fica em `.dados/google-ai-studio.env`, ignorado pelo Git, na linha `GEMINI_API_KEY=<chave>`. Para trocar, abra o arquivo, cole a nova e salve. Não precisa reiniciar o painel. Confira sem custo com `npm run imagem -- --conferir`.
+
+### Fonte ElevenLabs
+
+> [!NOTE]
+> **O login real ainda não foi testado.** Os testes usam um servidor falso. O ElevenLabs pode recusar o retorno em `127.0.0.1`.
+
+Na aba Imagens, escolha a fonte **Google** ou **ElevenLabs**. O Google é o padrão. No ElevenLabs, a Forja usa o servidor MCP oficial (`https://api.elevenlabs.io/v1/mcp-creative`) com o seu login, sem chave, e cada imagem gasta créditos do seu plano.
+
+1. Com o painel na porta 8790, escolha ElevenLabs e use **Entrar com ElevenLabs**. O site deles abre em outra aba.
+2. Escolha o modelo, o tamanho e a proporção. O custo em créditos vem do ElevenLabs, sem gastar.
+3. Confirme. Se as referências encarecerem o pedido, a Forja para e pede outra confirmação.
+
+```powershell
+npm run imagem -- meu-jogo icones/pocao "poção vermelha" --fonte elevenlabs --modelo flux-3-image
+npm run imagem -- meu-jogo icones/pocao "poção vermelha" --fonte elevenlabs --maximo-creditos 200 --gerar
+```
+
+O primeiro só simula. `--maximo-creditos` impede a geração se a estimativa passar do valor. No MCP, use `fonte: "elevenlabs"` em `imagem_estimar` e `imagem_gerar`, com `maximo_creditos`.
+
+- **Arquivo:** fica na mesma pasta, em PNG, JPG ou WebP, como o modelo devolver. A receita guarda a fonte, os créditos e o Flow.
+- **Sem resposta:** a Forja nunca repete a geração sozinha. O pedido fica pendente, com o link do Flow quando ele existe. Confira a conta e libere.
+- **Acesso:** fica em `.dados/elevenlabs.json`, fora do Git. Para sair, apague esse arquivo e revogue o acesso na conta do ElevenLabs.
+- **Documento de identificação:** o [JSON público](https://vstahelin.github.io/Forja/oauth/elevenlabs.json), sem segredo, com o retorno fixo `http://127.0.0.1:8790/oauth/elevenlabs`. O `client_id` dentro dele é o próprio endereço, repetido em `hub/elevenlabs.json`. Com esse campo vazio, a tela mostra **ElevenLabs ainda não ligado** e nada é conectado.
+
+Teste sem gastar com `npm run imagem:testar` ou `node hub/runtime/suite.mjs imagem-elevenlabs`.
 
 ## Projetos e Kanban local
 

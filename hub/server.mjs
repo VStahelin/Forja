@@ -16,7 +16,7 @@ import { rotaDoCatalogo } from './catalogo/http.mjs';
 import { createCatalog } from './catalogo/store.mjs';
 import { execute as kanban } from './kanban.mjs';
 import { audioState } from './audio.mjs';
-import { estadoDoPainel, gerarNoPainel, liberarOperacao, listarImagens } from './imagem.mjs';
+import { caminhoDoRetorno, entrar, estadoDoPainel, estimarNoPainel, gerarNoPainel, liberarOperacao, listarImagens, retorno } from './imagem.mjs';
 import { describePaths, getCategories, httpError, importFile, importPath, listLibrary, moveImport, readMetadata, serveMedia } from './library.mjs';
 import { forge3d, idPattern, launch, library, projects, raizUnica } from './workspace.mjs';
 
@@ -169,6 +169,14 @@ const server = createServer(async (request, response) => {
     if (method === 'POST' && url.pathname === '/api/images') {
       const input = await body(request, 60 * 1024 * 1024);
       return json(response, await operations.track({ project: input.jogo, engine: 'imagens', action: 'gerar', asset: input.nome }, () => generateImage(input)), 201);
+    }
+    if (method === 'POST' && url.pathname === '/api/images/estimate') return json(response, await estimarNoPainel(await body(request)));
+    if (method === 'POST' && url.pathname === '/api/images/login') { await body(request); return json(response, await entrar(port)); }
+    // O navegador volta do ElevenLabs para cá. O endereço é fixo, porque está no documento que identifica a Forja.
+    if (method === 'GET' && url.pathname === caminhoDoRetorno) {
+      const falha = await retorno(url.searchParams).then(() => '', error => error.message);
+      response.writeHead(falha ? 400 : 200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' });
+      return response.end(falha || 'Pronto, a Forja entrou no ElevenLabs. Pode fechar esta aba.');
     }
     if (method === 'POST' && url.pathname === '/api/images/release') return json(response, liberarOperacao((await body(request)).operationId));
     if (method === 'POST' && url.pathname === '/api/job') {

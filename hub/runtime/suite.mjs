@@ -13,6 +13,7 @@ const suites={
  'quadro-ui':['--test','hub/estudio/quadro.test.mjs'],
  imagem:['--test','hub/imagem.test.mjs'],
  'imagem-ui':['hub/imagem-ui.test.mjs'],
+ 'imagem-elevenlabs':['--test','hub/elevenlabs.test.mjs'],
  audio:['hub/cli.mjs','audio','testar'],
  estudio:['hub/estudio/estudio.test.mjs'],
  'gerador-2d':['hub/runtime/geradores.mjs','2d'],

@@ -1,0 +1,5 @@
+{
+  "client_id": "https://vstahelin.github.io/Forja/oauth/elevenlabs.json",
+  "mcp": "https://api.elevenlabs.io/v1/mcp-creative",
+  "escopos": "flows image_video_generation"
+}
