@@ -59,6 +59,9 @@ def _cobrador(editor, g):
     def dos_dois_lados(nome, quadros, fps):
         suave(editor, g, nome + '_L', quadros, fps)
         suave(editor, g, nome + '_R', [(k[0], _espelho(k[1]), *k[2:]) for k in quadros], fps)
+        # O chapéu fica de fora: no jogo ele salta da cabeça na hora da queda.
+        for lado_do_poste in '_L', '_R':
+            _assenta(editor, nome + lado_do_poste, {j: _pontos(editor, j) for j in CORPO}, fps)
 
     q = 5.0
     # Joelhos: o golpe dobra a barriga, ele cambaleia, cai de joelhos com o peso, oscila e tomba de lado sobre o ombro.
@@ -70,13 +73,13 @@ def _cobrador(editor, g):
                   Hip_L=(-10, 0, 10), Knee_L=(104, 0, 0), Ankle_L=(30, 0, 0), Hip_R=(-6, 0, -10), Knee_R=(102, 0, 0), Ankle_R=(30, 0, 0))
     ergue = dict(joelho, Pelvis=((-4, 4, -5), (-0.6, -2.9, -1.6)), Body=(4, 10, -8), Head=(-22, 24, -16), Shoulder_L=(2, 0, 22), Elbow_L=(-8, 0, 0))
     vai = dict(joelho, Pelvis=((10, 20, -38), (1.0, -3.6, -1.2)), Body=(16, 14, -14), Head=(4, 20, -26), Shoulder_L=(-40, 0, 60), Elbow_L=(-30, 0, 0), Knee_L=(88, 0, 0), Knee_R=(80, 0, 0))
-    lado = dict(Pelvis=((8, 26, -86), (2.4, -q + 0.35, -0.8)), Body=(18, 6, -4), Head=(12, 10, -14), Shoulder_L=(-92, 0, 10), Elbow_L=(-34, 0, 0), Shoulder_R=(-52, 0, 18), Elbow_R=(-50, 0, 0),
+    lado = dict(Pelvis=((4, 8, -80), (2.4, -q + 0.35, -0.8)), Body=(10, 2, 8), Head=(4, 6, 20), Shoulder_L=(-92, 0, -14), Elbow_L=(-34, 0, 0), Shoulder_R=(-52, 0, 18), Elbow_R=(-50, 0, 0),
                 Hip_L=(-46, 0, 4), Knee_L=(74, 0, 0), Hip_R=(-18, 0, -4), Knee_R=(52, 0, 0))
     # O poste fica do lado da alavanca: ele tomba para o outro.
     ergue, vai, lado = _espelho(ergue), _espelho(vai), _espelho(lado)
     dos_dois_lados('Toll_Death_Knee', [(0, dict(Body=(6, 0, 0))), (.07, leva, 'out'), (.13, leva), (.3, cambaleia, 'out'), (.46, joelho, 'in'), (.53, dict(joelho, Pelvis=((6, -6, 0), (-0.6, -3.35, -1.5)), Body=(50, -6, 4)), 'out'),
-                                         (.74, ergue), (.9, vai, 'in'), (1.02, lado, 'in'), (1.09, dict(lado, Pelvis=((8, -26, 80), (-2.5, -q + 0.9, -0.8)), Shoulder_L=(-70, 0, 0), Hip_L=(-30, 0, 14)), 'out'),
-                                         (1.18, lado, 'in'), (1.36, dict(lado, Head=(18, -14, 20), Shoulder_R=(-98, 0, -4), Knee_L=(40, 0, 0))), (1.6, dict(lado, Head=(18, -14, 20), Shoulder_R=(-98, 0, -4), Knee_L=(40, 0, 0)))], 60)
+                                         (.74, ergue), (.9, vai, 'in'), (1.02, lado, 'in'), (1.09, dict(lado, Pelvis=((4, -8, 74), (-2.5, -q + 0.9, -0.8)), Shoulder_L=(-70, 0, 0), Hip_L=(-30, 0, 14)), 'out'),
+                                         (1.18, lado, 'in'), (1.36, dict(lado, Head=(10, -10, -14), Shoulder_R=(-98, 0, -4), Knee_L=(40, 0, 0))), (1.6, dict(lado, Head=(10, -10, -14), Shoulder_R=(-98, 0, -4), Knee_L=(40, 0, 0)))], 60)
 
     # Giro: o golpe roda o corpo num pé só, as pernas se cruzam, ele senta com o peso e escorrega até deitar de costas, torto.
     torce = dict(Pelvis=((-4, 40, 12), (0.6, 0.3, -0.8)), Body=(-8, 44, 18), Head=(-14, 40, 20), Shoulder_L=(-50, 0, 84), Elbow_L=(-20, 0, 0), Shoulder_R=(-20, 0, -88), Elbow_R=(-16, 0, 0),
@@ -176,18 +179,26 @@ def _brutamonte(editor, g):
     _no_piso(editor, g, 'Drum_Death', [(0, dict(dois(MEIO), Pelvis=((0, 0, 0), (0, 0, 0)))), (.1, leva, 'out'), (.36, cai, 'in'), (.44, chao, 'in'), (.56, quica, 'out'), (.68, curva, 'in'), (.95, fim), (1.4, fim)])
 
 
+CORPO = ('Body', 'Head', 'Shoulder_L', 'Shoulder_R', 'Elbow_L', 'Elbow_R', 'Knee_L', 'Knee_R', 'Ankle_L', 'Ankle_R')
+
+
 def _no_piso(editor, g, nome, quadros, fps=60):
     """Como `suave`, mas a altura da bacia é a que faz o ponto mais baixo do corpo e do tambor encostar no chão."""
     suave(editor, g, nome, quadros, fps)
-    clip = editor._clips[nome]
     pontos = {}
-    for junta in ('Body', 'Head', 'Shoulder_L', 'Shoulder_R', 'Elbow_L', 'Elbow_R', 'Knee_L', 'Knee_R', 'Ankle_L', 'Ankle_R'):
+    for junta in CORPO:
         P = _pontos(editor, junta)
         a, b = P.min(0), P.max(0)
         pontos[junta] = np.array([(x, y, z) for x in (a[0], b[0]) for y in (a[1], b[1]) for z in (a[2], b[2])])
     n, v = np.array((0, cos(radians(34)), sin(radians(34)))), np.array((0, -sin(radians(34)), cos(radians(34))))
     aro = [np.array((0, 14.6, 14.2)) + n * h + 8.8 * (np.array((cos(a), 0, 0)) + v * sin(a)) for h in (-6.6, 7.6) for a in np.linspace(0, tau, 16, endpoint=False)]
     pontos['Body'] = np.vstack([pontos['Body'], aro])
+    _assenta(editor, nome, pontos, fps)
+
+
+def _assenta(editor, nome, pontos, fps=60):
+    """Sobe ou desce a bacia, quadro a quadro, até o ponto mais baixo de `pontos` (junta: vértices) encostar no chão."""
+    clip = editor._clips[nome]
     total = round(clip.duration * fps)
     alturas = []
     for t in [min(round(clip.duration * i / total, 4), clip.duration) for i in range(total + 1)]:
