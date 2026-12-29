@@ -6374,6 +6374,50 @@
         }
       },
       "default_variant": "default"
+    },
+    "prop_run_planta_raiz_de_ferro_01": {
+      "name": "prop_run_planta_raiz_de_ferro_01",
+      "model": "assets/prop_run_planta_raiz_de_ferro_01/model.bbmodel",
+      "scripts": "scripts/prop_run_planta_raiz_de_ferro_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_planta_raiz_de_ferro_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_planta_musgo_da_lua_01": {
+      "name": "prop_run_planta_musgo_da_lua_01",
+      "model": "assets/prop_run_planta_musgo_da_lua_01/model.bbmodel",
+      "scripts": "scripts/prop_run_planta_musgo_da_lua_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_planta_musgo_da_lua_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_planta_urtiga_brasa_01": {
+      "name": "prop_run_planta_urtiga_brasa_01",
+      "model": "assets/prop_run_planta_urtiga_brasa_01/model.bbmodel",
+      "scripts": "scripts/prop_run_planta_urtiga_brasa_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_planta_urtiga_brasa_01/texture.png"
+        }
+      },
+      "default_variant": "default"
+    },
+    "prop_run_planta_cicuta_mansa_01": {
+      "name": "prop_run_planta_cicuta_mansa_01",
+      "model": "assets/prop_run_planta_cicuta_mansa_01/model.bbmodel",
+      "scripts": "scripts/prop_run_planta_cicuta_mansa_01",
+      "variants": {
+        "default": {
+          "path": "assets/prop_run_planta_cicuta_mansa_01/texture.png"
+        }
+      },
+      "default_variant": "default"
     }
   }
 }

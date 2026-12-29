@@ -60,6 +60,10 @@ RAMPAS = {
     'couro':     ['3a1c14', '56291b', '733a24', '8c4c30'],
     'cera':      ['b89a68', 'd6bd8c', 'ead9b2', 'f7eccf'],
     'chama':     ['ff9a2a', 'ffc24a', 'ffe48a', 'fff6cc'],
+    'raizf':     ['1b1a1d', '34353a', '555a60', '7d5238', 'a8693f', '98a2a8'],
+    'musgo':     ['1f4a52', '2f6f74', '4d9a94', '7fc7b4', 'b9ecd2'],
+    'umbela':    ['7c8a72', 'a9b49a', 'd0d6c0', 'ecebdc', 'fbf8ee'],
+    'lua':       ['7fd0e8', 'b2ecf6', 'dcfbff', 'ffffff'],
     'pedra':     ['3b434a', '525c62', '6d777a', '8a9290'],
     'raio':      ['56683f', '74854f', '93a068'],
     'flor':      ['8a7c9c', 'b3a8bd', 'd6cfd8', 'eeeae6', 'fbf8ee'],
@@ -163,6 +167,15 @@ def pinta(mat, s, t, lado, m, dens):
         v = .40 + .25 * s + (hash2(np.floor(t * 7), np.zeros_like(gs), k) - .5) * .24 + fino * .1
     elif mat == 'flor':
         v = .30 + .62 * s + fino * .22
+    elif mat == 'raizf':                                      # ferro escuro, ferrugem em manchas e quina clara
+        v = .34 + mancha * 1.0 + fino * .10 + (hash2(np.floor(t * 6), np.zeros_like(gs), k) - .5) * .16
+        v = np.where((v < .5) & (hash2(gs, gt, k + 9) > .965), .95, v)
+    elif mat == 'musgo':                                      # felpa: mais claro em cima, com pontas soltas
+        v = .12 + .66 * s + mancha * .4 + (hash2(gs, gt, k) - .5) * .42
+    elif mat == 'umbela':                                     # florzinhas miúdas, com sombra verde entre elas
+        v = .22 + .50 * s + mancha * .35 + (hash2(gs, gt, k) - .5) * .55
+    elif mat == 'lua':
+        v = .55 + mancha * .5 + fino * .3
     elif mat in ('brasa', 'brasb', 'semente', 'pedra', 'botao', 'gema'):
         v = .15 + .80 * s + fino * .25
     idx = np.clip((np.clip(v, 0, .999) * len(ramp)).astype(int), 0, len(ramp) - 1)
@@ -205,6 +218,8 @@ def pinta(mat, s, t, lado, m, dens):
         emis = (np.clip(s - .55, 0, 1) * 1.1)[:, None] * np.array([190, 110, 40.])
     if mat == 'brasa':
         emis = cor * .60
+    if mat == 'lua':
+        emis = cor * .60
     if mat == 'brasb':
         emis = cor * .25
     return cor, emis
@@ -227,7 +242,7 @@ def main(arquivo):
             ks = f['vertices']
             uv = np.array([f['uv'][k] for k in ks], float)
             st = np.array([m['st'][k] for k in ks], float)
-            if m['st'] and mat.startswith(('haste', 'mio', 'sem', 'bra', 'raio', 'barro', 'corda', 'lav', 'dedal', 'noite', 'gema', 'botao', 'terra', 'liq', 'conserva', 'ferrob', 'cobre', 'latao', 'louca', 'linho', 'cera', 'rolha', 'madeirab', 'pocao', 'agua', 'vidrob', 'chama', 'pedra', 'folha')) and np.ptp(st[:, 1]) > .5:
+            if m['st'] and mat.startswith(('haste', 'mio', 'sem', 'bra', 'raio', 'barro', 'corda', 'lav', 'dedal', 'noite', 'gema', 'botao', 'terra', 'liq', 'conserva', 'ferrob', 'cobre', 'latao', 'louca', 'linho', 'cera', 'rolha', 'madeirab', 'pocao', 'agua', 'vidrob', 'chama', 'pedra', 'folha', 'raizf', 'musgo', 'umbela', 'lua')) and np.ptp(st[:, 1]) > .5:
                 st[st[:, 1] < .5, 1] += 1                     # emenda da volta do tubo
             lo = np.maximum(0, np.floor(uv.min(0))).astype(int)
             hi = np.minimum((W, H), np.ceil(uv.max(0))).astype(int)
