@@ -9,6 +9,7 @@ brutamonte: March (anda batendo de leve no tambor) e Drum (a batida forte, que p
 """
 from math import cos, sin, tau
 
+from mr_lib.arma_na_mao import aponta
 from mr_lib.batalha_anima import suave
 from mr_lib.run_piloto_anima import _chaves
 
@@ -103,9 +104,12 @@ def _esqueleto(editor, g):
     _laco(editor, g, 'March', 0.96, lambda p: dict(_passo(p), **escudo, Pelvis=((4, 0, 0), (0, -0.6 + 0.45 * abs(cos(p)), 0)), Body=(12, 3 * sin(p), 0), Head=(-8, 0, 3 * sin(p)),
                                                  Shoulder_R=(-6 + 3 * sin(2 * p), 0, -12), Elbow_R=(-74, 0, 0), Wrist_R=(130 - 3 * sin(2 * p), 0, 0)))
     base = dict(escudo, **lanca, Pelvis=((4, 0, 0), (0, -0.4, 0)), Body=(12, 0, 0), Head=(-8, 0, 0))
-    puxa = dict(base, Pelvis=((0, 0, 0), (0, -1.4, -1.4)), Body=(4, -26, 0), Head=(-2, 22, 0), Shoulder_R=(44, 0, -16), Elbow_R=(-96, 0, 0), Wrist_R=(142, 0, 0), Hip_L=(-30, 0, 4), Knee_L=(34, 0, 0), Hip_R=(16, 0, -4), Knee_R=(22, 0, 0))
-    fura = dict(base, Pelvis=((12, 0, 0), (0, -2.2, 3.4)), Body=(20, 26, 0), Head=(-22, -18, 0), Shoulder_R=(-74, 0, -4), Elbow_R=(-4, 0, 0), Wrist_R=(108, 0, 0), Hip_L=(-54, 0, 4), Knee_L=(48, 0, 0), Hip_R=(34, 0, -4), Knee_R=(12, 0, 0))
+    puxa = dict(base, Pelvis=((0, 0, 0), (0, -1.4, -1.4)), Body=(4, -26, 0), Head=(-2, 22, 0), Shoulder_L=(-40, 26, 12), Shoulder_R=(44, 0, -34), Elbow_R=(-96, 0, 0), Wrist_R=(142, 0, 0), Hip_L=(-30, 0, 4), Knee_L=(34, 0, 0), Hip_R=(16, 0, -4), Knee_R=(22, 0, 0))
+    fura = dict(base, Pelvis=((12, 0, 0), (0, -2.2, 3.4)), Body=(20, 26, 0), Head=(-22, -18, 0), Shoulder_R=(-74, -20, -14), Elbow_R=(-4, 0, 0), Shoulder_L=(-34, 0, 6), Wrist_R=(108, 0, 0), Hip_L=(-54, 0, 4), Knee_L=(48, 0, 0), Hip_R=(34, 0, -4), Knee_R=(12, 0, 0))
     suave(editor, g, 'Thrust', [(0, base), (.3, puxa, 'out'), (.5, puxa), (.6, fura, 'in'), (.78, fura), (1.0, base)])
+    # A lança vai deitada, reta para o herói, por fora do escudo; e o escudo fica em pé, de frente para ele (29/12/2026).
+    aponta(editor, 'Thrust', 'Wrist_R', [(0, 66), (.3, 88), (.5, 88), (.6, 91), (.78, 91), (1.0, 66)])
+    aponta(editor, 'Thrust', 'Wrist_L', 10)
 
 
 def _cultista(editor, g):
