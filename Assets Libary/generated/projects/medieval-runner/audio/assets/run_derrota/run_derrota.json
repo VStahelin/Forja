@@ -11,16 +11,18 @@
  "compasso": "4/4",
  "compassos": 2,
  "tom": "d menor",
- "segundos": 7.506,
+ "segundos": 8.91,
  "loop": false,
  "camadas": [
   "base"
  ],
  "instrumentos": [
-  "bumbo",
   "contrabaixo",
   "sinos",
+  "tambor_gigante",
   "trombone",
+  "violas",
+  "violino_solo",
   "violoncelos"
  ],
  "origem": "codigo",
@@ -30,14 +32,16 @@
    "arquivo": "run_derrota.ogg",
    "falhas": [],
    "medidas": {
-    "segundos": 7.506,
+    "segundos": 8.91,
     "lufs": -16.0,
-    "pico_db": -3.0,
+    "pico_db": -1.2,
     "emenda": 0.0,
-    "mono": 0.45
+    "mono": 0.36
    }
   }
  ],
- "avisos": [],
- "partitura_sha1": "5e614d0d6d4c7e0d136b2828fb40d2408969429c"
+ "avisos": [
+  "violoncelos: notas fora de d menor: c#"
+ ],
+ "partitura_sha1": "293a0bfe2eedb27bc7cec1d4c640982bde942b8b"
 }

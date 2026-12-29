@@ -10,15 +10,17 @@
  "compasso": "4/4",
  "compassos": 2,
  "tom": "d dorico",
- "segundos": 3.149,
+ "segundos": 3.603,
  "loop": false,
  "camadas": [
   "base"
  ],
  "instrumentos": [
-  "bumbo",
   "harpa",
+  "sinos",
+  "tambor_gigante",
   "trompa",
+  "violas",
   "violoncelos"
  ],
  "origem": "codigo",
@@ -28,14 +30,14 @@
    "arquivo": "jogo_inicio.ogg",
    "falhas": [],
    "medidas": {
-    "segundos": 3.149,
+    "segundos": 3.603,
     "lufs": -17.0,
-    "pico_db": -1.2,
+    "pico_db": -4.1,
     "emenda": 0.0,
-    "mono": 0.73
+    "mono": 0.65
    }
   }
  ],
  "avisos": [],
- "partitura_sha1": "2fd91d13d15a465ef6fa1cbad6b563cf8875221d"
+ "partitura_sha1": "b67522026eb184f8c57d97f509ed00ea7cb39228"
 }
