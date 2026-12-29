@@ -17,6 +17,7 @@ from mr_lib.aldeoes import Kit
 from mr_lib.corpo2 import corpo, pano, rebites
 from mr_lib.herois2 import HEROI, capa
 from mr_lib.muralha import Kit as Solido
+from mr_lib.rosto import Rosto, sem_feicoes
 
 X, Y, Z = (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)
 
@@ -26,22 +27,24 @@ def necromante(k):
              perna_w=2.1, braco_w=1.75, cabeca=4.2, corcunda=0.55, queixo=0.56, maos=1.22, pes=1.08, pele='palido',
              roupa='leather', peito='leather', cinto='dark', gola='osso', calca='lutoc', bota='dark', manga='luto',
              antebraco='luto', punho='leather', mao='leather', cabelo='hairg')
-    pelvis, body, head = corpo(k, c)
+    pelvis, body, head = sem_feicoes(k, corpo, c)
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     wy, sx, ay, ky = c['wy'], c['ombro_x'], c['ay'], c['ky']
     f = hz + hs * 0.47
 
     # ---- rosto: máscara veneziana de osso, da testa às maçãs; por baixo, um homem vivo, pálido e magro
+    # A sobrancelha da máscara, a brasa e a boca são ossos do rosto: a máscara reage como se fosse a cara dele.
     M = 'mascara'
+    rosto = Rosto(k, head, cy, hs, hz, olho_x=0.24, olho_y=0.04)
     k.box(M, head, (0, cy + hs * 0.31, f + 0.12), (hs * 0.98, hs * 0.26, 0.62), (-9, 0, 0))
     for s in (-1, 1):
-        k.box(M, head, (s * hs * 0.27, cy + hs * 0.2, f + 0.34), (hs * 0.44, hs * 0.13, 0.62), (-4, s * 10, s * 13))   # sobrancelha arqueada
+        k.box(M, rosto.osso['Brow', s], (s * hs * 0.27, cy + hs * 0.2, f + 0.34), (hs * 0.44, hs * 0.13, 0.62), (-4, s * 10, s * -3))   # sobrancelha arqueada
         k.box(M, head, (s * hs * 0.46, cy + hs * 0.06, f + 0.0), (hs * 0.17, hs * 0.42, 0.66), (0, s * 24, s * -5))    # têmpora
-        k.box(M, head, (s * hs * 0.3, cy - hs * 0.13, f + 0.2), (hs * 0.42, hs * 0.2, 0.62), (7, s * 14, s * 17))      # maçã em ponta
+        k.box(M, rosto.osso['Cheek', s], (s * hs * 0.3, cy - hs * 0.13, f + 0.2), (hs * 0.42, hs * 0.2, 0.62), (7, s * 14, s * 17))      # maçã em ponta
         k.box(M, head, (s * hs * 0.42, cy - hs * 0.27, f - 0.02), (hs * 0.17, hs * 0.2, 0.5), (7, s * 20, s * 24))
         k.box('piche', head, (s * hs * 0.24, cy + hs * 0.05, f + 0.1), (hs * 0.3, hs * 0.2, 0.42), (0, s * 8, s * 9))   # órbita
-        k.box('alma', head, (s * hs * 0.23, cy + hs * 0.04, f + 0.27), (hs * 0.1, hs * 0.09, 0.2), (0, 0, 45))           # brasa no olho
-        k.box('brass', head, (s * hs * 0.27, cy + hs * 0.29, f + 0.52), (hs * 0.42, 0.24, 0.3), (-4, s * 10, s * 13))
+        k.box('alma', rosto.osso['Eye', s], (s * hs * 0.24, cy + hs * 0.04, f + 0.27), (hs * 0.1, hs * 0.09, 0.2), (0, 0, 45))           # brasa no olho
+        k.box('brass', rosto.osso['Brow', s], (s * hs * 0.27, cy + hs * 0.275, f + 0.52), (hs * 0.42, 0.24, 0.3), (-4, s * 10, s * -3))
         k.box('palido', head, (s * hs * 0.27, cy - hs * 0.32, f - 0.12), (hs * 0.14, hs * 0.26, 0.4), (0, 0, s * -14))
     k.box(M, head, (0, cy + hs * 0.06, f + 0.62), (hs * 0.16, hs * 0.34, 0.95), (-14, 0, 0))                             # nariz comprido
     k.box(M, head, (0, cy - hs * 0.11, f + 0.98), (hs * 0.18, hs * 0.16, 1.1), (16, 0, 0))
@@ -51,12 +54,10 @@ def necromante(k):
         k.box('piche', head, (hs * x, cy + hs * y, f + (0.46, 0.62, 0.5)[i]), (0.17, 0.62, 0.2), (0, 12, r))
     k.box('dark', head, (0, cy + hs * 0.12, hz - 0.1), (hs * 1.06, 0.5, hs * 1.0))                                       # correia
     for s in (-1, 1):                                                                                                     # filete de latão sob os olhos
-        k.box('brass', head, (s * hs * 0.29, cy - hs * 0.055, f + 0.5), (hs * 0.4, 0.2, 0.3), (7, s * 14, s * 17))
-        k.box('brass', head, (s * hs * 0.3, cy - hs * 0.2, f + 0.46), (0.3, 0.62, 0.26), (7, s * 14, s * 17))
+        k.box('brass', rosto.osso['Cheek', s], (s * hs * 0.29, cy - hs * 0.055, f + 0.5), (hs * 0.4, 0.2, 0.3), (7, s * 14, s * 17))
+        k.box('brass', rosto.osso['Cheek', s], (s * hs * 0.3, cy - hs * 0.2, f + 0.46), (0.3, 0.62, 0.26), (7, s * 14, s * 17))
     # cavanhaque ralo e boca com um dente de latão
-    k.box('hairg', head, (0, cy - hs * 0.55, f - 0.12), (hs * 0.24, hs * 0.26, 0.62), (-8, 0, 0))
-    k.box('hairg', head, (0.1, cy - hs * 0.74, f - 0.02), (hs * 0.13, hs * 0.24, 0.42), (-14, 0, 6))
-    k.box('brass', head, (0.36, cy - hs * 0.26, f + 0.05), (0.28, 0.24, 0.2))
+    k.n += 3         # cavanhaque e dente antigos: agora mexem com a boca
 
     # ---- cabelo escorrido, grisalho, em mechas soltas
     k.box('hairg', head, (0, cy + hs * 0.34, hz - 0.2), (hs * 1.05, hs * 0.36, hs * 0.96))
@@ -192,6 +193,14 @@ def necromante(k):
         k.box('lutoc', 'Knee_' + side, (x, ky + 0.2, 1.25), (1.7, 1.7, 0.4), (4, 0, s * 4))
         k.box('terra', an, (x, 0.42, 0.75), (2.5, 0.72, 3.9))
         k.box('terra', an, (x + s * 0.5, 1.05, 1.9), (1.1, 0.7, 1.2), (12, 18, 0))
+
+
+    # ---- pálpebras no fundo escuro da máscara, que descem sobre a brasa, e a boca do homem por baixo dela
+    for s in (-1, 1):
+        rosto.bloco('piche', s * 0.24, 0.158, 0.2, 0.115, 0.0, 0.098, em=('Lid', s))
+    rosto.boca('palido', 0.40, None, 0.15, dente='brass')
+    rosto.bloco('hairg', 0, -0.53, 0.2, 0.19, -0.1, 0.085, (-8, 0, 0), 'Jaw')
+    rosto.bloco('hairg', 0.02, -0.69, 0.12, 0.2, -0.06, 0.08, (-14, 0, 6), 'Jaw')
 
 
 # ---------------------------------------------------------------- itens (metros)

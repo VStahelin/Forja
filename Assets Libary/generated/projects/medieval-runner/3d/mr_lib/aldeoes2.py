@@ -8,20 +8,9 @@ import math
 from mr_lib.aldeoes import Kit, HUMANO
 from mr_lib.corpo2 import corpo, pano, tiras, rebites
 from mr_lib.herois2 import cabelo, trancas
+from mr_lib.rosto import Rosto, barba_viva, sem_feicoes
 
 GENTE = dict(HUMANO, cabeca=4.2, pescoco_y=22.0, maos=1.1)
-
-
-def barba(k, head, c, mat, n=3, larg=0.7, passo=0.24):
-    """Barba em gomos que afinam, com bigode e costeletas."""
-    cy, hs, f = c['_cy'], c['cabeca'], c['_hz'] + c['cabeca'] * 0.48
-    for s in (-1, 1):
-        k.box(mat, head, (s * hs * 0.16, cy - hs * 0.2, f + hs * 0.09), (hs * 0.3, hs * 0.12, hs * 0.14), (0, 0, s * 12))
-        k.box(mat, head, (s * hs * 0.42, cy - hs * 0.22, f - hs * 0.2), (hs * 0.14, hs * 0.56, hs * 0.4), (0, 0, s * 4))
-    for i in range(n):
-        w = larg * (1 - 0.2 * i)
-        for d in (-1, 0, 1):
-            k.box(mat, head, (d * hs * w * 0.31, cy - hs * (0.44 + passo * i) - 0.18 * (d == 0), f + 0.04 * i), (hs * w * 0.36, hs * (passo + 0.1), hs * (0.27 - 0.03 * i)), (-5, 0, d * -7))
 
 
 def _gola_camisa(k, body, mat='linen'):
@@ -39,7 +28,7 @@ def mulher(k):
     c = dict(GENTE, hip_y=12.6, ombro_y=20.1, pescoco_y=21.2, hip_x=1.45, ombro_x=3.75, tronco_w=5.1, tronco_d=3.5, perna_w=2.1,
              braco_w=1.7, cabeca=4.1, roupa='green', peito='linen', cinto='leather', gola='linen', calca='wool', bota='leather',
              manga='linen', antebraco='skin', punho='linen', cabelo='hairr', queixo=0.6)
-    pelvis, body, head = corpo(k, c)
+    pelvis, body, head = sem_feicoes(k, corpo, c, fino=True)     # o rosto animado entra no fim
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     wy, sx = c['wy'], c['ombro_x']
     # Saia rodada em gomos sobre anágua clara, avental com bolso e barra bordada.
@@ -77,12 +66,16 @@ def mulher(k):
         k.box('white', head, (s * 0.7, cy - hs * 0.12, hz - hs * 0.7), (1.3, 0.8, 0.5), (0, 0, s * 26))
         k.box('brass', head, (s * hs * 0.55, cy - hs * 0.2, hz), (0.36, 0.6, 0.36))
     trancas(k, head, 'hairr', 0.0, cy - hs * 0.35, hz - hs * 0.62, 6, 1.35, 1.0, 'red', -0.1)
+    r = Rosto(k, head, cy, hs, hz, sobe=0.07, olho_x=0.215)
+    r.olhos('skin', 'hairr', 'leather', w=0.20, h=0.135, sob=(0.19, 0.036), cilio='dark')
+    r.nariz('skin', 0.115, 0.10)
+    r.boca_fina('skin', 'carne', 0.13)
 
 
 def homem(k):
     c = dict(GENTE, roupa='blue', peito='linen', cinto='leather', gola='linen', calca='wool', bota='leather', manga='linen',
              antebraco='skin', punho='linen', cabelo='hairb', barriga=0.35, queixo=0.8)
-    pelvis, body, head = corpo(k, c)
+    pelvis, body, head = sem_feicoes(k, corpo, c)     # o rosto animado entra no fim
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     wy, sx = c['wy'], c['ombro_x']
     # Colete aberto azul sobre camisa, suspensórios, remendos e joelheiras de pano.
@@ -116,7 +109,6 @@ def homem(k):
     k.box('steel', pelvis, (-3.5, 9.6, 0.9), (0.4, 0.9, 2.0), (30, 0, -8))
     # Chapéu de palha trançada de aba larga e gasta, com fita e raminho.
     cabelo(k, head, c, 'hairb', nuca=0.7)
-    barba(k, head, c, 'hairb', 2, 0.62, 0.16)
     for i in range(12):
         a = math.tau * i / 12
         cai = 0.5 * math.sin(a * 2 + 0.6)
@@ -126,13 +118,17 @@ def homem(k):
     k.box('mustard', head, (0, cy + hs * 0.94, hz - 0.1), (hs * 0.84, hs * 0.16, hs * 0.84))
     k.box('red', head, (0, cy + hs * 0.62, hz - 0.05), (hs * 1.1, hs * 0.13, hs * 1.1))
     k.box('green', head, (hs * 0.56, cy + hs * 0.8, hz + 0.3), (0.3, 1.9, 0.8), (-12, 0, -14))
+    r = Rosto(k, head, cy, hs, hz, sobe=0.05, olho_x=0.225)
+    r.olhos('skin', 'hairb', 'leather', w=0.20, h=0.125, sob=(0.24, 0.05))
+    r.nariz('skin', 0.165, 0.14)
+    barba_viva(k, r, c, 'hairb', 2, 0.62, 0.16)
 
 
 def ferreiro(k):
     c = dict(GENTE, tronco_w=7.4, tronco_d=4.6, ombro_x=5.1, braco_w=2.75, perna_w=2.7, hip_x=1.8, cabeca=4.4, barriga=0.45, roupa='wool',
              peito='wool', cinto='dark', gola='skin', calca='dark', bota='leather', manga='skin', antebraco='skin', punho='leather',
              mao='leather', cabelo='hairk', queixo=0.9, maos=1.2, corcunda=0.4)
-    pelvis, body, head = corpo(k, c)
+    pelvis, body, head = sem_feicoes(k, corpo, c)     # o rosto animado entra no fim
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     wy, ey, sx = c['wy'], c['ey'], c['ombro_x']
     # Avental de couro grosso, chamuscado, com bolsos, rebites e tiras cruzadas nas costas.
@@ -170,9 +166,12 @@ def ferreiro(k):
     k.box('red', head, (0, cy + hs * 0.33, hz), (hs * 1.05, hs * 0.18, hs * 1.03), (-4, 0, 0))
     k.box('red', head, (0.4, cy + hs * 0.2, hz - hs * 0.62), (0.8, 2.4, 0.5), (14, 0, 12))
     k.box('red', head, (-0.4, cy + hs * 0.22, hz - hs * 0.62), (0.7, 1.9, 0.5), (14, 0, -16))
-    barba(k, head, c, 'hairk', 4, 0.86, 0.25)
-    k.box('brass', head, (0, cy - hs * 1.24, hz + hs * 0.48), (hs * 0.3, hs * 0.13, hs * 0.26))
-    k.box('dark', head, (hs * 0.3, cy - hs * 0.03, hz + hs * 0.475), (hs * 0.18, hs * 0.08, 0.12), (0, 0, 18))
+    r = Rosto(k, head, cy, hs, hz, sobe=0.03, olho_x=0.225)
+    r.olhos('skin', 'hairk', 'leather', w=0.19, h=0.115, sob=(0.235, 0.062))
+    r.nariz('skin', 0.20, 0.15)
+    barba_viva(k, r, c, 'hairk', 4, 0.86, 0.25, 0.075)
+    k.box('brass', 'Jaw', (0, cy - hs * 1.24, hz + hs * 0.48), (hs * 0.3, hs * 0.13, hs * 0.26))
+    r.bloco('dark', 0.34, -0.17, 0.13, 0.05, -0.02, 0.035, (0, 0, 18))
 
 
 def cavaleiro(k):
@@ -241,7 +240,7 @@ def cavaleiro(k):
 def mago(k):
     c = dict(GENTE, hip_y=13.4, ombro_y=21.2, pescoco_y=22.3, corcunda=0.7, roupa='purple', peito='purple', cinto='brass', gola='purple',
              calca='purple', bota='dark', manga='purple', antebraco='linen', punho='brass', cabelo='hairg', queixo=0.62)
-    pelvis, body, head = corpo(k, c)
+    pelvis, body, head = sem_feicoes(k, corpo, c)     # o rosto animado entra no fim
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     f = hz + hs * 0.48
     wy, sx = c['wy'], c['ombro_x']
@@ -276,13 +275,8 @@ def mago(k):
     k.box('hairg', head, (0, cy + hs * 0.1, hz - hs * 0.46), (hs * 1.04, hs * 0.9, hs * 0.26))
     for i in range(5):
         k.box('hairg', head, ((i - 2) * 0.86, cy - hs * 0.62 - 0.5 * (i % 2), hz - hs * 0.52), (0.95, 3.4, 0.9), (8, 0, (i - 2) * 3))
-    barba(k, head, c, 'hairg', 7, 0.8, 0.3)
     for s in (-1, 1):
-        k.box('hairg', head, (s * hs * 0.24, cy + hs * 0.2, f + hs * 0.08), (hs * 0.36, hs * 0.12, hs * 0.16), (0, 0, s * 12))
         k.box('hairg', head, (s * hs * 0.4, cy - hs * 0.42, f + hs * 0.05), (hs * 0.1, hs * 0.62, hs * 0.12), (0, 0, s * 9))
-        k.box('brass', head, (s * hs * 0.2, cy - hs * 0.02, f + hs * 0.1), (hs * 0.26, hs * 0.14, 0.14))
-        k.box('gem', head, (s * hs * 0.2, cy - hs * 0.02, f + hs * 0.12), (hs * 0.18, hs * 0.08, 0.14))
-    k.box('brass', head, (0, cy + hs * 0.02, f + hs * 0.13), (hs * 0.16, hs * 0.04, 0.14))
     # Chapéu alto e amassado, com aba irregular, faixa, lua e remendo.
     for i in range(12):
         a = math.tau * i / 12
@@ -298,13 +292,22 @@ def mago(k):
     k.box('brass', head, (0, cy + hs * 1.02, hz + hs * 0.5), (1.5, 1.5, 0.3), (-6, 0, 45))
     k.box('purple', head, (0.45, cy + hs * 1.08, hz + hs * 0.52), (1.2, 1.2, 0.3), (-6, 0, 45))
     k.box('ochre', head, (-hs * 0.36, cy + hs * 0.86, hz + hs * 0.42), (1.2, 1.2, 0.3), (-6, -30, 12))
+    r = Rosto(k, head, cy, hs, hz, sobe=0.075, olho_x=0.215)
+    r.olhos('skin', 'hairg', 'blue', w=0.19, h=0.12, sob=(0.29, 0.075))
+    r.nariz('skin', 0.15, 0.15, comprido=0.03)
+    barba_viva(k, r, c, 'hairg', 7, 0.8, 0.3, 0.08)
+    # Óculos de meia-lua na ponta do nariz, abaixo dos olhos: assim eles não tapam o olhar.
+    for s in (-1, 1):
+        r.bloco('brass', s * 0.2, -0.125, 0.25, 0.10, 0.08, 0.115)
+        r.bloco('lente', s * 0.2, -0.118, 0.19, 0.06, 0.09, 0.128)
+    r.bloco('brass', 0, -0.10, 0.18, 0.035, 0.10, 0.175)
 
 
 def anao(k):
     c = dict(GENTE, hip_y=7.4, ombro_y=15.4, pescoco_y=16.2, hip_x=2.1, ombro_x=5.3, tronco_w=8.2, tronco_d=5.4, perna_w=3.0, braco_w=2.75,
              cabeca=4.9, barriga=0.65, roupa='leather', peito='green', cinto='dark', gola='pele', calca='wool', bota='leather',
              manga='green', antebraco='leather', punho='iron', cabelo='hairr', queixo=0.9, maos=1.25, pes=1.15)
-    pelvis, body, head = corpo(k, c)
+    pelvis, body, head = sem_feicoes(k, corpo, c)     # o rosto animado entra no fim
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     f = hz + hs * 0.48
     wy, ey, sx = c['wy'], c['ey'], c['ombro_x']
@@ -344,7 +347,7 @@ def anao(k):
     for i in range(3):
         k.box('linen', body, (1.8, 10.8, -4.1 - 0.42 * i), (3.2 - 0.4 * i, 3.2 - 0.4 * i, 0.42), (0, 0, 45))
     # Rosto: nariz grande e corado; elmo redondo com faixa rúnica e chifres curtos.
-    k.box('skinb', head, (0, cy - hs * 0.06, f + hs * 0.17), (hs * 0.3, hs * 0.24, hs * 0.26))
+    k.box('skinb', head, (0, cy - hs * 0.13, f + hs * 0.12), (hs * 0.23, hs * 0.18, hs * 0.2))
     k.box('steel', head, (0, cy + hs * 0.38, hz - 0.05), (hs * 1.14, hs * 0.4, hs * 1.14))
     k.box('steel', head, (0, cy + hs * 0.6, hz - 0.1), (hs * 0.92, hs * 0.18, hs * 0.92))
     k.box('steel', head, (0, cy + hs * 0.72, hz - 0.1), (hs * 0.56, hs * 0.12, hs * 0.56))
@@ -354,21 +357,21 @@ def anao(k):
     k.box('brass', head, (0, cy + hs * 0.46, hz), (hs * 0.15, hs * 0.6, hs * 1.22))
     k.box('brass', head, (0, cy + hs * 0.06, f + hs * 0.16), (hs * 0.14, hs * 0.28, 0.5), (-8, 0, 0))
     for s in (-1, 1):
-        k.box('hairr', head, (s * hs * 0.24, cy + hs * 0.14, f + hs * 0.08), (hs * 0.34, hs * 0.12, hs * 0.16), (0, 0, s * -10))
         for x, y, t, L, r in ((0.68, 0.36, 1.2, 1.4, -74), (0.9, 0.5, 0.95, 1.4, -38), (0.98, 0.76, 0.55, 1.3, -6)):
             k.box('osso', head, (s * hs * x, cy + hs * y, hz), (t, L, t), (0, 0, s * r))
         # Bigode e duas tranças com argolas.
-        k.box('hairr', head, (s * hs * 0.2, cy - hs * 0.22, f + hs * 0.17), (hs * 0.4, hs * 0.16, hs * 0.2), (0, 0, s * 16))
         k.box('hairr', head, (s * hs * 0.42, cy - hs * 0.36, f + hs * 0.1), (hs * 0.16, hs * 0.34, hs * 0.16), (0, 0, s * 14))
         trancas(k, head, 'hairr', s * hs * 0.3, cy - hs * 0.78, f + hs * 0.16, 4, 1.35, 1.05, 'brass', 0.05)
-    barba(k, head, c, 'hairr', 5, 0.98, 0.24)
     k.box('hairr', head, (0, cy - hs * 0.1, hz - hs * 0.5), (hs * 1.06, hs * 0.7, hs * 0.26))
+    r = Rosto(k, head, cy, hs, hz, sobe=-0.015, olho_x=0.245)
+    r.olhos('skin', 'hairr', 'moss', w=0.20, h=0.12, sob=(0.27, 0.07))
+    barba_viva(k, r, c, 'hairr', 5, 0.98, 0.24, 0.10)
 
 
 def viajante(k):
     c = dict(GENTE, corcunda=0.8, roupa='wool', peito='wool', cinto='leather', gola='dark', calca='dark', bota='leather', manga='wool',
              antebraco='linen', punho='leather', mao='leather', cabelo='hairk', orelhas=False)
-    pelvis, body, head = corpo(k, c)
+    pelvis, body, head = sem_feicoes(k, corpo, c)     # o rosto animado entra no fim
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     f = hz + hs * 0.48
     wy, ey, sx = c['wy'], c['ey'], c['ombro_x']
@@ -400,7 +403,6 @@ def viajante(k):
     k.box('dark', head, (0, cy + hs * 0.55, hz - hs * 0.58), (hs * 0.74, hs * 0.46, hs * 0.5), (-26, 0, 0))
     k.box('dark', head, (0, cy + hs * 0.38, hz - hs * 0.94), (hs * 0.4, hs * 0.34, hs * 0.5), (-50, 0, 0))
     k.box('hairk', head, (hs * 0.1, cy + hs * 0.33, f + 0.2), (hs * 0.62, hs * 0.18, hs * 0.13), (0, 0, -8))
-    barba(k, head, c, 'hairk', 2, 0.66, 0.15)
     # Mochila alta: saco, rolo de dormir, panela, mapa, lampião apagado e bolsos laterais.
     k.box('leather', body, (0, 16.8, -5.3), (5.4, 6.8, 3.4))
     k.box('leather', body, (0, 20.6, -5.2), (5.0, 1.5, 3.7), (6, 0, 0))
@@ -424,6 +426,10 @@ def viajante(k):
     _bolso(k, body, 3.0, 12.6, 1.4)
     k.box('leather', pelvis, (-3.3, 10.8, 0.6), (0.8, 4.4, 1.1), (10, 0, -4))
     k.box('osso', pelvis, (-3.3, 13.6, 1.1), (0.55, 1.6, 0.55), (10, 0, -4))
+    r = Rosto(k, head, cy, hs, hz, sobe=0.05, olho_x=0.215)
+    r.olhos('skin', 'hairk', 'leather', w=0.185, h=0.115, sob=(0.21, 0.045))
+    r.nariz('skin', 0.14, 0.14)
+    barba_viva(k, r, c, 'hairk', 2, 0.66, 0.15, 0.05)
 
 
 VARIANTES = dict(mulher=mulher, homem=homem, ferreiro=ferreiro, cavaleiro=cavaleiro, mago=mago, anao=anao, viajante=viajante)

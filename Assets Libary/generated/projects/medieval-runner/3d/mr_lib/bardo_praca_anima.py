@@ -1,7 +1,7 @@
 """Ciclos da apresentação do bardo, em graus, nas juntas do herói.
 
 - Sing_Banjo (2,4 s, quatro batidas): o corpo balança de um lado para o outro com os pés no chão, a mão
-  direita dedilha a pele do banjo, a esquerda anda pelo braço e a boca abre nas sílabas.
+  direita dedilha a pele do banjo, a esquerda anda pelo braço.
 - Sit_Watch (4,8 s) e Sit_Clap (2,4 s): sentado no banco, balançando no mesmo compasso.
 
 As mãos são levadas ao alvo por cinemática inversa no espaço do tronco. O banjo é preso ao nó Body no Godot
@@ -75,7 +75,6 @@ def _canta(editor, c):
     D, N = 2.4, 97      # primo: nenhuma chave cai em cima das amostras do exportador
     clip = editor.animation('Sing_Banjo', duration=D, loop=True)
     # Sílabas: (início, fim) em fração do ciclo, com pausas para respirar.
-    silabas = [(0.02, 0.11), (0.14, 0.21), (0.25, 0.42), (0.52, 0.60), (0.63, 0.70), (0.74, 0.93)]
     notas = [0.44, 0.50, 0.40, 0.33]                         # casa do braço em cada batida
     for f in range(N + 1):
         u = f / N
@@ -118,12 +117,7 @@ def _canta(editor, c):
         turn('Shoulder_L', *omb)
         turn('Elbow_L', cot)
         turn('Wrist_L', -10 + 5 * sin(4 * p))
-        # Boca, capa e barra da capa.
-        abre = 0.0
-        for a, z in silabas:
-            if a < u < z:
-                abre = max(abre, min(1.0, 3.2 * sin(pi * (u - a) / (z - a))))
-        clip.group('Boca').key(t, position=(0, 0, 1.0 * abre))
+        # Capa e barra da capa.
         turn('Cape', 5 + 2 * pulso, 0, 5 * sin(p - 0.8))
         turn('Hem', 4 + 3 * sin(2 * p - 1), 0, 6 * sin(p - 1.3))
 

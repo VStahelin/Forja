@@ -16,6 +16,8 @@ from mr_lib.carroca_guerra import Em, eixo, estrado, lanterna, roda, saco, varai
 from mr_lib.cavalo import Kit
 from mr_lib.corpo2 import corpo, pano, rebites, tiras
 from mr_lib.herois2 import cabelo
+from mr_lib.rosto import MASCULINO, Rosto, degrau_do_rosto, sem_feicoes
+from mr_lib.aldeoes2 import cavaleiro
 
 aldeoes.PALETA.update(ameixa="4b2f45", ameixac="6a4560", prata="a9a7a0", tezv="b58a6c", labiov="85523f",
                       escama="33241f", escamac="523a2c", escamae="1f1614", ventre="7a5c3e", goela="6a1f16",
@@ -35,16 +37,48 @@ def vara(b, mat, p, q, w, d=None, giro=0.0, sobra=0.0):
     b(mat, c, (w, n + sobra, d or w), (degrees(asin(max(-1, min(1, v[2])))), 0, degrees(atan2(-v[0], v[1])) + giro))
 
 
+# ---------------------------------------------------------------- soldado do comboio
+def soldado(k):
+    """O soldado que fala com o Guerreiro: a farda do guarda da vila (aldeoes2.cavaleiro) com o elmo aberto, para dar para ver
+    o rosto. É novo e ainda sem barba. O guarda da vila continua com a grade."""
+    c = dict(cy=GENTE['pescoco_y'] + 0.9 + GENTE['cabeca'] * 0.52, hs=GENTE['cabeca'], hz=0.25)
+    cy, hs, hz = c['cy'], c['hs'], c['hz']
+    pele = []
+
+    class SemGrade:
+        """Repassa tudo ao Kit, menos a frente do elmo. O número dos blocos trocados continua contado."""
+        def joint(self, *a, **q):
+            return k.joint(*a, **q)
+
+        def box(self, mat, g, centro, tam, rot=(0, 0, 0)):
+            if g == 'Head' and (mat in ('dark', 'eye') or (mat == 'iron' and tam[0] < hs * 1.2)):
+                k.n += 1
+            elif g == 'Head' and mat == 'skin' and len(pele) < 4:      # pescoço, crânio, meio do rosto e mandíbula
+                pele.append(1)
+                if len(pele) > 2:
+                    centro, tam = degrau_do_rosto(MASCULINO['meio' if len(pele) == 3 else 'mandibula'], cy, hs, hz)
+                k.box(mat, g, centro, tam, rot)
+            elif g == 'Head' and mat == 'steel' and tam[0] > hs * 1.12:      # calota: sobe até a aba, para não tapar a testa
+                k.box(mat, g, (0, cy + hs * 0.4, centro[2]), (tam[0], hs * 0.44, tam[2]), rot)
+            else:
+                k.box(mat, g, centro, tam, rot)
+    cavaleiro(SemGrade())
+    r = Rosto(k, 'Head', cy, hs, hz, olho_x=0.22)
+    r.olhos('skin', 'hairb', 'hairb', w=0.20, h=0.13, sob=(0.2, 0.04))
+    r.nariz('skin', 0.13, 0.105)
+    r.boca_lisa('skin', 0.15)
+    for s in (-1, 1):
+        r.bloco('hairb', s * 0.435, 0.04, 0.10, 0.2, -0.2, 0.03)
+        r.bloco('leather', s * 0.44, -0.30, 0.07, 0.42, -0.3, 0.02)      # correia do elmo
+
+
 # ---------------------------------------------------------------- Eulália
 def eulalia(k):
     """Guardiã do livro de Corvalto: velha de costas curvas, coque grisalho, óculos, casaco ameixa, xale e molho de chaves."""
     c = dict(GENTE, hip_y=12.0, ombro_y=19.2, pescoco_y=20.2, hip_x=1.5, ombro_x=3.7, tronco_w=5.3, tronco_d=3.8, perna_w=2.1,
              braco_w=1.75, cabeca=4.1, roupa='ameixa', peito='ameixa', cinto='leather', gola='linen', calca='wool', bota='leather',
              manga='ameixa', antebraco='ameixa', punho='linen', cabelo='prata', queixo=0.62, corcunda=0.75, barriga=0.15, pele='tezv')
-    caixa = k.box
-    k.box = lambda mat, g, *a, **q: caixa('labiov' if mat == 'dark' and g == 'Head' else mat, g, *a, **q)     # boca clara
-    pelvis, body, head = corpo(k, c)
-    k.box = caixa
+    pelvis, body, head = sem_feicoes(k, corpo, c, fino=True)     # o rosto animado entra no fim
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     sx, ey, wy = c['ombro_x'], c['ey'], c['wy']
     # Vestido até o chão, casaco comprido aberto na frente com debrum.
@@ -99,6 +133,11 @@ def eulalia(k):
         k.box('brass', head, (s * hs * 0.55, cy - hs * 0.2, hz), (0.3, 0.7, 0.3))
         k.box('prata', head, (s * hs * 0.5, cy - hs * 0.1, hz + hs * 0.28), (0.3, 1.7, 0.4), (0, 0, s * 8))
     k.box('brass', head, (0, cy + hs * 0.03, f + 0.14), (0.42, 0.17, 0.18))
+    # Rosto: olhos por trás dos óculos, sobrancelha grisalha por cima do aro, boca fina.
+    r = Rosto(k, head, cy, hs, hz, olho_x=0.215, olho_y=0.018, sob_y=0.205)
+    r.olhos('tezv', 'prata', 'iris', w=0.19, h=0.115, sob=(0.23, 0.042))
+    r.nariz('tezv', 0.13, 0.135, comprido=0.05)
+    r.boca_fina('tezv', 'labiov', 0.12)
 
 
 def livro(k):
@@ -701,7 +740,7 @@ def arvore_seca(k):
         _galhos(t, r, (pts[3] if i % 2 else (.6, 36, 0)), (.75 * cos(a), .55, .75 * sin(a)), 17, 3.7, 2, m)
 
 
-PECAS = dict(char_eulalia_01=eulalia, prop_abertura_livro_01=livro, prop_abertura_mao_rei_01=mao_rei,
+PECAS = dict(char_soldado_01=soldado, char_eulalia_01=eulalia, prop_abertura_livro_01=livro, prop_abertura_mao_rei_01=mao_rei,
              prop_abertura_tinteiro_01=tinteiro, prop_abertura_contrato_01=contrato, prop_abertura_coroa_01=coroa,
              char_credor_olho_01=olho_credor, char_credor_pata_01=pata_credor, char_credor_focinho_01=focinho_credor, char_credor_corpo_01=corpo_credor,
              prop_carroca_trigo_01=carroca_trigo, prop_trigo_01=trigo, env_arvore_01=arvore, env_arvore_seca_01=arvore_seca)
@@ -714,6 +753,6 @@ def build(asset: str):
 
 
 def ciclos(editor, asset):
-    """Só a Eulália leva os clipes comuns dos aldeões; os da abertura ficam na biblioteca do jogo."""
+    """Só a Eulália e o soldado levam os clipes comuns dos aldeões; os da abertura ficam na biblioteca do jogo."""
     from mr_lib.aldeoes_anima import ciclos as comuns
     comuns(editor)

@@ -12,6 +12,7 @@ from lib import MeshDraft
 from mr_lib.aldeoes import Kit
 from mr_lib.aldeoes2 import GENTE
 from mr_lib.corpo2 import corpo, pano, rebites
+from mr_lib.rosto import Rosto, sem_feicoes
 
 
 class KitCheio(Kit):
@@ -31,7 +32,7 @@ class KitCheio(Kit):
         return p
 
     def box(self, mat, grupo, centro, tam, rot=(0, 0, 0)):
-        if self.folga and grupo != 'Head':
+        if self.folga and grupo.split('_')[0] not in ('Head', 'Face', 'Jaw', 'Brow', 'Lid', 'Eye', 'Cheek', 'Mouth'):      # rosto não é roupa
             fx, fz = (self.BRACO,) * 2 if grupo[:5] in ('Shoul', 'Elbow') else (self.LARGO, self.FUNDO)
             tam = (tam[0] * (fx if tam[0] >= 0.6 else 1), tam[1], tam[2] * (fz if tam[2] >= 0.6 else 1))
         super().box(mat, grupo, self.ajusta(grupo, centro), tam, rot)
@@ -108,23 +109,16 @@ def dona(k):
     c = dict(GENTE, hip_y=12.7, ombro_y=20.2, pescoco_y=21.4, hip_x=1.8, ombro_x=4.95, tronco_w=6.8, tronco_d=4.7, perna_w=2.7,
              braco_w=2.25, cabeca=4.3, barriga=0.5, pele='tez', roupa='moss', peito='linen', cinto='leather', gola='linen', calca='wool',
              bota='leather', manga='linen', antebraco='tez', punho='leather', mao='leather', cabelo='hairk', queixo=0.76, maos=0.95)
-    pelvis, body, head = corpo(k, c)
+    pelvis, body, head = sem_feicoes(k, corpo, c, fino=True)     # o rosto animado entra no fim
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     f = hz + hs * 0.47
     ey, wy, sx = c['ey'], c['wy'], c['ombro_x']
     k.ombro_x, k.folga = sx, True
-    # Rosto redondo: bochechas cheias e papada.
+    # Bochechas cheias e altas; mandíbula e papada ficam atrás do queixo fino, para não alargar o rosto nem tapar a boca.
     for s in (-1, 1):
-        k.box('tez', head, (s * hs * 0.27, cy - hs * 0.18, hz + hs * 0.24), (hs * 0.34, hs * 0.22, hs * 0.48), (0, s * 12, 0))
-        k.box('tez', head, (s * hs * 0.2, cy - hs * 0.36, hz + hs * 0.15), (hs * 0.36, hs * 0.22, hs * 0.58), (0, s * 8, s * 10))
-    k.box('tez', head, (0, cy - hs * 0.52, hz + hs * 0.12), (hs * 0.54, hs * 0.1, hs * 0.5))
-    # Boca e olhos mais vivos sobre a pele morena; bochecha com terra.
-    k.box('labio', head, (0, cy - hs * 0.27, f + 0.08), (hs * 0.3, hs * 0.07, hs * 0.05))
-    for s in (-1, 1):
-        k.box('labio', head, (s * hs * 0.17, cy - hs * 0.235, f + 0.1), (hs * 0.09, hs * 0.065, hs * 0.06), (0, 0, s * 30))
-        k.box('white', head, (s * hs * 0.21, cy + hs * 0.05, f - 0.03), (hs * 0.2, hs * 0.14, hs * 0.05))
-        k.box('iris', head, (s * hs * 0.2, cy + hs * 0.05, f + 0.09), (hs * 0.1, hs * 0.115, hs * 0.04))
-    k.box('leather', head, (hs * 0.3, cy - hs * 0.12, f + 0.25), (hs * 0.13, hs * 0.045, 0.1), (0, 0, 22))
+        k.box('tez', head, (s * hs * 0.29, cy - hs * 0.12, hz + hs * 0.215), (hs * 0.28, hs * 0.16, hs * 0.50), (0, s * 12, 0))
+        k.box('tez', head, (s * hs * 0.17, cy - hs * 0.29, hz + hs * 0.06), (hs * 0.27, hs * 0.13, hs * 0.58), (0, s * 8, s * 16))
+    k.box('tez', head, (0, cy - hs * 0.455, hz + hs * 0.02), (hs * 0.26, hs * 0.08, hs * 0.5))
     # Saia comprida em gomos, anágua clara e barra bordada.
     pano(k, pelvis, 13.6, 1.8, 5.6, 4.1, 'moss', 7, abre=0.125, barra='mustard')
     pano(k, pelvis, 5.0, 0.9, 6.9, 5.4, 'linen', 6, abre=0.05)
@@ -287,6 +281,11 @@ def dona(k):
         d = _uni(_soma(top, base, -1))
         for j in range(4):
             k.box('lilas', body, _soma(top, d, -0.55 * j), (0.62 - 0.05 * (3 - j) - 0.1 * (j == 0),) * 3, (0, 45 * (j % 2), 0))
+    r = Rosto(k, head, cy, hs, hz, sobe=0.085, olho_x=0.22)
+    r.olhos('tez', 'hairk', 'iris', w=0.21, h=0.145, sob=(0.21, 0.042), cilio='dark')
+    r.nariz('tez', 0.14, 0.115)
+    r.boca_fina('tez', 'labio', 0.14)
+    r.bloco('leather', 0.34, -0.17, 0.12, 0.045, -0.02, 0.045, (0, 0, 22))      # terra na bochecha
 
 
 def build(asset: str):

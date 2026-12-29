@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from math import cos, sin, radians, tau
 
+from mr_lib.rosto import Rosto, sem_feicoes
 from mr_lib import aldeoes
 from mr_lib.aldeoes import HUMANO
 from mr_lib.ato_cancela import aro, fatia
@@ -508,8 +509,9 @@ def breu(k):
     """Mestre de obras coberto de piche: avental de couro, barba escorrendo, panela de ferro com velas na cabeça, óculos
     de vidro, balde de piche no cinto e uma marreta de cabo comprido."""
     c = dict(BREU)
-    pelvis, body, head = corpo(k, c)
+    pelvis, body, head = sem_feicoes(k, corpo, c)
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
+    cara = Rosto(k, head, cy, hs, hz, sobe=0.125, olho_x=0.23, sob_y=0.155)      # a barba é o queixo, o bigode é o canto da boca
     hy, sy, wy, ey, sx = c['hip_y'], c['ombro_y'], c['wy'], c['ey'], c['ombro_x']
     f = hz + hs * 0.5
     # avental em duas partes, com escorridos e remendo
@@ -526,10 +528,10 @@ def breu(k):
     for i in range(7):
         a = i / 6 - 0.5
         L = 6.6 - 5.5 * abs(a) + 0.8 * (i % 2)
-        k.box('piche', head, (a * hs * 1.02, cy - hs * 0.34 - L / 2, f + 0.5 - 2.6 * abs(a)), (hs * 0.22, L, 1.6), (-10, a * 60, a * 22))
-        k.box('dark', head, (a * hs * 0.96, cy - hs * 0.36 - L * 0.94, f + 0.9 - 2.6 * abs(a)), (hs * 0.11, 1.6, 0.9), (-10, a * 60, a * 22))
+        k.box('piche', 'Jaw', (a * hs * 1.02, cy - hs * 0.34 - L / 2, f + 0.5 - 2.6 * abs(a)), (hs * 0.22, L, 1.6), (-10, a * 60, a * 22))
+        k.box('dark', 'Jaw', (a * hs * 0.96, cy - hs * 0.36 - L * 0.94, f + 0.9 - 2.6 * abs(a)), (hs * 0.11, 1.6, 0.9), (-10, a * 60, a * 22))
     for s in (-1, 1):
-        k.box('piche', head, (s * hs * 0.2, cy - hs * 0.22, f + hs * 0.13), (hs * 0.4, hs * 0.14, hs * 0.14), (0, 0, s * -16))
+        k.box('piche', cara.osso['Mouth', s], (s * hs * 0.2, cy - hs * 0.22, f + hs * 0.13), (hs * 0.4, hs * 0.14, hs * 0.14), (0, 0, s * -16))
         k.box('piche', head, (s * hs * 0.5, cy - hs * 0.1, hz + 0.2), (hs * 0.13, hs * 0.72, hs * 0.5))
         # óculos: aro de latão e vidro aceso pela fornalha
         for g in OITO:
@@ -587,6 +589,15 @@ def breu(k):
             b('brass', (-sx, m + s * 5.6, 26.0), fatia((10.0, 1.1, 10.0), 1), (0, g, 0))
     b('steel', (-sx, m, 31.4), (3.6, 3.6, 2.4), (0, 0, 45))
     b('piche', (-sx + 1.0, m + 4.0, 30.8), (3.6, 7.0, 0.8))
+    # rosto (mr_lib/rosto.py): sobrancelha por cima do aro, tampa de latão que desce no vidro, pupila atrás do vidro aceso
+    for s in (-1, 1):
+        cara.bloco('piche', s * 0.24, 0.225, 0.34, 0.07, -0.03, 0.285, (0, 0, 0), ('Brow', s))
+        cara.bloco('couroc', s * 0.23, 0.255, 0.31, 0.18, -0.02, 0.238, (0, 0, 0), ('Lid', s))
+        cara.bloco('dark', s * 0.225, 0.06, 0.085, 0.125, 0.0, 0.224, (0, 0, 0), ('Eye', s))
+        cara.bloco('skin', s * 0.30, -0.175, 0.24, 0.09, -0.06, 0.09, (0, 0, 0), ('Cheek', s))
+    cara.bloco('dark', 0, -0.40, 0.34, 0.22, -0.06, 0.026)
+    cara.bloco('pena', 0, -0.335, 0.22, 0.045, -0.03, 0.040)
+    cara.bloco('skin', 0, -0.395, 0.44, 0.21, -0.2, 0.066, (0, 0, 0), 'Jaw')
 
 
 def anima_breu(editor):

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from mr_lib.aldeoes import Kit, HUMANO
 from mr_lib.corpo2 import corpo, pano, tiras, rebites
+from mr_lib.rosto import Rosto, sem_feicoes
 
 HEROI = dict(HUMANO, hip_x=1.72, hip_y=12.6, ombro_y=20.9, pescoco_y=22.1, cabeca=4.5, tronco_w=6.4, tronco_d=4.0,
              perna_w=2.6, braco_w=2.15, maos=1.12)
@@ -59,7 +60,7 @@ def maga(k):
     c = dict(HEROI, hip_y=12.8, ombro_y=20.4, pescoco_y=21.6, ombro_x=3.95, hip_x=1.5, tronco_w=5.3, tronco_d=3.7,
              perna_w=2.3, braco_w=1.8, cabeca=4.4, roupa='navy', peito='navy', cinto='leather', gola='navy', calca='navy',
              bota='leather', manga='navy', antebraco='dark', punho='leather', cabelo='hairk', queixo=0.62)
-    pelvis, body, head = corpo(k, c)
+    pelvis, body, head = sem_feicoes(k, corpo, c, fino=True)
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     wy, sx = c['wy'], c['ombro_x']
     # Manto em sino, aberto na frente sobre túnica clara, com barra queimada e brasa.
@@ -137,13 +138,21 @@ def maga(k):
     k.box('brass', head, (x + 0.1, y + 0.1, zz - 0.2), (0.95, 0.95, 0.95), (45, 0, 45))
     for px, py, pz in ((-1.7, 3.6, 1.55), (1.2, 2.5, 2.2), (-0.7, 5.4, 0.85)):
         k.box('brass', head, (px, cy + hs * 0.5 + py, hz + pz), (0.6, 0.6, 0.3), (-10, 0, 45))
+    # Jovem e confiante: olho grande violeta, cílio, sobrancelha fina, nariz e queixo pequenos.
+    r = Rosto(k, head, cy, hs, hz, sobe=0.055, olho_x=0.215)
+    r.olhos('skin', 'hairk', 'purple', w=0.215, h=0.17, sob=(0.18, 0.03), cilio='eye')
+    r.nariz('skin', 0.10, 0.09)
+    r.boca_fina('skin', 'carne', 0.135)
+    for s in (-1, 1):        # mechas que emolduram e afinam o rosto
+        r.bloco('hairk', s * 0.435, -0.06, 0.13, 0.62, -0.2, 0.05, (0, 0, s * 3))
+        r.bloco('hairk', s * 0.40, -0.40, 0.10, 0.22, -0.2, 0.035, (0, 0, s * -8))
 
 
 def patrulheira(k):
     c = dict(HEROI, hip_y=13.2, ombro_y=20.6, pescoco_y=21.8, ombro_x=3.9, hip_x=1.52, tronco_w=5.2, tronco_d=3.6,
              perna_w=2.25, braco_w=1.75, cabeca=4.2, roupa='leather', peito='leather', cinto='dark', gola='moss',
              calca='wool', bota='leather', manga='moss', antebraco='moss', punho='dark', cabelo='hairr', queixo=0.6)
-    pelvis, body, head = corpo(k, c)
+    pelvis, body, head = sem_feicoes(k, corpo, c, fino=True)
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     wy, sx = c['wy'], c['ombro_x']
     # Gibão de couro em placas costuradas, com cadarço na frente e saiote em pétalas.
@@ -208,9 +217,19 @@ def patrulheira(k):
     k.box('moss', head, (0, cy + hs * 0.55, hz - hs * 0.55), (hs * 0.78, hs * 0.44, hs * 0.5), (-26, 0, 0))
     k.box('moss', head, (0, cy + hs * 0.46, hz - hs * 0.92), (hs * 0.46, hs * 0.34, hs * 0.5), (-46, 0, 0))
     k.box('moss', head, (0.1, cy + hs * 0.22, hz - hs * 1.14), (hs * 0.24, hs * 0.46, hs * 0.24), (-14, 0, 5))
-    for x, y in ((-0.3, -0.03), (-0.24, -0.1), (0.28, -0.04), (0.33, -0.1)):
-        k.box('skinb', head, (hs * x, cy + hs * y, hz + hs * 0.5), (0.16, 0.16, 0.12))
+    k.n += 4         # sardas antigas: agora ficam na bochecha
     trancas(k, body, 'hairr', 1.5, 20.6, -3.75, 7, 1.25, 1.05, 'leather', -0.06, -0.05)
+    # Seca e atenta: olho verde estreito, sardas, sobrancelha ruiva reta e boca pequena.
+    r = Rosto(k, head, cy, hs, hz, sobe=0.07, olho_x=0.205)
+    r.olhos('skin', 'hairr', 'green', w=0.18, h=0.12, sob=(0.18, 0.038), cilio='dark')
+    r.nariz('skin', 0.125, 0.12)
+    r.boca_fina('skin', 'carne', 0.13)
+    r.bloco('hairr', 0, 0.40, 0.92, 0.2, -0.1, 0.04)      # cabelo entre a franja e o capuz, onde sobrava testa
+    for sx, dy in ((0.15, -0.012), (0.205, 0.012), (0.25, -0.014)):
+        for s in (-1, 1):
+            r.bloco('skinb', s * sx, r.ey - 0.096 + dy, 0.03, 0.026, 0.0, 0.062, em=('Cheek', s))
+    for x, y in ((-0.02, -0.075), (0.03, -0.055)):
+        r.bloco('skinb', x, r.ey + y, 0.028, 0.026, 0.0, 0.108)
 
 
 def paladino(k):
@@ -278,30 +297,49 @@ def paladino(k):
     for s in (-1, 1):
         k.box('brass', body, (s * 3.0, 21.7, 2.4), (1.3, 1.3, 0.5), (0, 0, 45))
     # Elmo fechado: calota em degraus, viseira em quilha com fendas, respiros, asas de latão e pluma cheia.
-    k.box('plate', head, (0, cy + hs * 0.1, hz - 0.1), (hs * 1.12, hs * 1.16, hs * 1.14))
+    # A frente é aberta e a viseira levanta no osso Visor (dobradiça na faixa de latão): na corrida fica fechada, e na vila
+    # e nas falas mostra o rosto. O número dos blocos trocados continua contado.
+    visor = k.joint('Visor', head, (0, cy + hs * 0.25, hz + hs * 0.36))
+    k.n += 1         # casco inteiriço antigo: virou nuca, lados e testa, no fim
     k.box('plate', head, (0, cy + hs * 0.67, hz - 0.15), (hs * 0.92, hs * 0.18, hs * 0.96))
-    k.box('steel', head, (0, cy + hs * 0.42, hz - 0.05), (hs * 0.2, hs * 0.82, hs * 1.26))
+    k.box('steel', head, (0, cy + hs * 0.55, hz - 0.05), (hs * 0.2, hs * 0.56, hs * 1.26))
     for s in (-1, 1):
-        k.box('plate', head, (s * hs * 0.28, cy - hs * 0.16, f + hs * 0.1), (hs * 0.58, hs * 0.66, hs * 0.24), (0, s * 24, 0))
-        k.box('dark', head, (s * hs * 0.28, cy + hs * 0.12, f + hs * 0.17), (hs * 0.42, hs * 0.1, 0.4), (0, s * 24, 0))
+        k.box('plate', visor, (s * hs * 0.28, cy - hs * 0.16, f + hs * 0.13), (hs * 0.58, hs * 0.66, hs * 0.12), (0, s * 20, 0))
+        k.box('dark', visor, (s * hs * 0.28, cy + hs * 0.03, f + hs * 0.17), (hs * 0.42, hs * 0.07, 0.3), (0, s * 20, 0))
         for i in range(4):
-            k.box('dark', head, (s * hs * (0.2 + 0.09 * (i % 2)), cy - hs * (0.1 + 0.09 * i), f + hs * 0.23), (hs * 0.05, hs * 0.05, 0.3), (0, s * 24, 0))
+            k.box('dark', visor, (s * hs * (0.2 + 0.09 * (i % 2)), cy - hs * (0.14 + 0.09 * i), f + hs * 0.18), (hs * 0.05, hs * 0.05, 0.3), (0, s * 20, 0))
         k.box('brass', head, (s * hs * 0.6, cy + hs * 0.1, hz), (0.5, 1.5, 1.5), (45, 0, 0))
         for i in range(3):
             k.box('brass', head, (s * hs * (0.66 + 0.04 * i), cy + hs * (0.34 + 0.15 * i), hz - 0.4 - 0.75 * i), (0.35, 2.4 - 0.5 * i, 0.75), (-34 - 12 * i, 0, s * -8))
     k.box('brass', head, (0, cy + hs * 0.23, hz), (hs * 1.18, 0.4, hs * 1.2))
-    k.box('brass', head, (0, cy - hs * 0.48, hz + 0.05), (hs * 1.16, 0.42, hs * 1.2))
-    k.box('steel', head, (0, cy - hs * 0.14, f + hs * 0.27), (0.45, hs * 0.72, 0.5))
+    k.box('brass', head, (0, cy - hs * 0.53, hz + 0.05), (hs * 1.16, 0.42, hs * 1.16))
+    k.box('steel', visor, (0, cy - hs * 0.14, f + hs * 0.24), (0.45, hs * 0.68, 0.5))
     for i in range(8):
         a = i / 7
         k.box('red', head, (0.12 * (-1) ** i, cy + hs * (0.98 + 0.42 * math.sin(math.pi * min(1, a * 1.35))) - 2.6 * max(0, a - 0.55) ** 1.2 * 2, hz + 1.8 - 6.4 * a),
               (0.95 - 0.06 * i, 2.5 - 0.1 * i, 1.35), (34 - 96 * a, 0, 5 * (-1) ** i))
+    k.box('plate', head, (0, cy + hs * 0.44, hz - 0.1), (hs * 1.12, hs * 0.46, hs * 1.14))
+    k.box('plate', head, (0, cy - hs * 0.14, hz - hs * 0.34), (hs * 1.12, hs * 0.72, hs * 0.46))
+    for s in (-1, 1):
+        k.box('plate', head, (s * hs * 0.51, cy - hs * 0.14, hz + hs * 0.12), (hs * 0.1, hs * 0.72, hs * 0.86))
+    # Veterano sereno: olho azul, sobrancelha grisalha cheia, bigode e barba curta aparada.
+    r = Rosto(k, head, cy, hs, hz, sobe=0.045, olho_x=0.215)
+    r.olhos('skin', 'hairg', 'blue', w=0.19, h=0.125, sob=(0.215, 0.05))
+    r.nariz('skin', 0.15, 0.125)
+
+    def bigode(s):
+        r.bloco('hairg', s * 0.105, -0.258, 0.215, 0.07, -0.03, 0.115, (0, 0, s * -2), ('Mouth', s))
+        r.bloco('hairg', s * 0.225, -0.268, 0.07, 0.085, -0.03, 0.10, (0, 0, s * 6), ('Mouth', s))
+    r.boca('skin', 0.44, None, 0.14, bigode, fundo_queixo=-0.487)
+    r.bloco('hairg', 0, -0.436, 0.50, 0.102, -0.1, 0.085, em='Jaw')     # curta: aberta, não passa por baixo do aro do elmo
+    for s in (-1, 1):
+        r.bloco('hairg', s * 0.40, -0.30, 0.13, 0.42, -0.25, 0.03)
 
 
 def bardo(k):
     c = dict(HEROI, hip_x=1.72, roupa='red', peito='red', cinto='leather', gola='linen', calca='red', bota='leather',
              manga='linen', antebraco='mustard', punho='linen', cabelo='hairb', queixo=0.68)
-    pelvis, body, head = corpo(k, c)
+    pelvis, body, head = sem_feicoes(k, corpo, c)
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']
     f = hz + hs * 0.48
     wy, sx = c['wy'], c['ombro_x']
@@ -357,10 +395,7 @@ def bardo(k):
     cabelo(k, head, c, 'hairb', nuca=0.9)
     for i in range(4):
         k.box('hairb', head, ((i - 1.5) * 1.05, cy - hs * 0.42, hz - hs * 0.5), (1.1, 1.7, 0.9), (10 * (-1) ** i, 0, 8 * (-1) ** i))
-    for s in (-1, 1):
-        k.box('hairb', head, (s * hs * 0.13, cy - hs * 0.2, f + hs * 0.08), (hs * 0.24, hs * 0.08, hs * 0.1), (0, 0, s * 10))
-        k.box('hairb', head, (s * hs * 0.28, cy - hs * 0.17, f + hs * 0.05), (hs * 0.1, hs * 0.15, hs * 0.08), (0, 0, s * -16))
-    k.box('hairb', head, (0, cy - hs * 0.47, f + hs * 0.05), (hs * 0.14, hs * 0.24, hs * 0.12), (-8, 0, 0))
+    k.n += 5         # bigode e cavanhaque antigos: agora mexem com a boca
     k.box('brass', head, (hs * 0.55, cy - hs * 0.13, hz), (0.4, 0.7, 0.4))
     # Chapéu de aba larga dobrada de um lado, fita e pena gigante com barbas.
     for i in range(12):
@@ -383,46 +418,60 @@ def bardo(k):
         k.box('osso', head, (px, py, pz), (0.34, L * 1.1, 0.34), (ang, 0, 6))
         for s in (-1, 1):
             k.box('pena' if (i + (s > 0)) % 4 else 'mustard', head, (px + s * larg * 0.3, py + 0.1, pz), (larg * 0.6, L * 0.92, 0.22), (ang, 0, 6 + s * -20))
+    # Falastrão simpático: olho castanho grande, nariz redondo, bigode de pontas viradas e cavanhaque no queixo.
+    r = Rosto(k, head, cy, hs, hz, sobe=0.075, olho_x=0.225)
+    r.olhos('skin', 'hairb', 'leather', w=0.20, h=0.135, sob=(0.215, 0.05))
+    r.nariz('skin', 0.17, 0.15)
+
+    def bigode(s):
+        r.bloco('hairb', s * 0.105, -0.262, 0.21, 0.062, -0.03, 0.125, (0, 0, s * -7), ('Mouth', s))
+        r.bloco('hairb', s * 0.225, -0.262, 0.075, 0.062, -0.03, 0.115, (0, 0, s * 18), ('Mouth', s))
+        r.bloco('hairb', s * 0.262, -0.222, 0.05, 0.085, -0.03, 0.105, (0, 0, s * -10), ('Mouth', s))
+    r.boca('skin', 0.44, None, 0.15, bigode)
+    r.bloco('hairb', 0, -0.385, 0.075, 0.05, 0.0, 0.085, em='Jaw')
+    r.bloco('hairb', 0, -0.505, 0.15, 0.17, -0.05, 0.10, (-6, 0, 0), 'Jaw')
 
 
-# Distância, em cabeças, da frente do rosto ao pivô do queixo e ao das sobrancelhas.
-ROSTO_QUEIXO, ROSTO_SOBRANCELHA = 2.0, 0.8
+# Distância, em cabeças, da frente do rosto ao pivô do queixo e ao das outras peças.
+ROSTO_QUEIXO, ROSTO_PIVO = 2.0, 0.8
 
 
 def rosto_guerreiro(k, head, cy, hs, hz):
-    """Rosto bravo do Guerreiro: olho com branco e pupila junto do nariz, sobrancelha caída para o nariz,
-    barba em blocos e dentes cerrados. Medidas em fração da cabeça.
-    Ossos próprios: Brow_L, Brow_R e Jaw (dentes de baixo e barba de baixo). Só giram, porque o combate do jogo copia
-    só o giro dos clipes; o pivô fica bem atrás da cabeça, então a peça sobe e desce quase sem inclinar.
-    Parado no zero, o rosto é de boca fechada. As expressões ficam em rosto_anima.py."""
+    """Rosto do Guerreiro. No zero ele é neutro: sobrancelha reta, olho aberto, boca fechada. Medidas em fração da cabeça.
+    Só há peças e ossos aqui; as expressões são do jogo (godot/dados/rosto/guerreiro.tres e scripts/rosto_heroi.gd).
+    Ossos: Jaw (lábio e barba de baixo), Brow (sobrancelha), Lid (pálpebra), Eye (pupila), Cheek (bochecha) e Mouth (canto da boca
+    e bigode), com _L e _R. Só giram, porque o combate do jogo copia só o giro dos clipes. O pivô fica atrás
+    da cabeça: girar em X sobe e desce a peça; em Z, inclina."""
     f = hz + hs * 0.47     # frente da pele
-    jaw = k.joint('Jaw', head, (0, cy - hs * 0.45, f - hs * ROSTO_QUEIXO))
-    brow = {s: k.joint('Brow_' + ('L' if s > 0 else 'R'), head, (s * hs * 0.265, cy + hs * 0.085, f - hs * ROSTO_SOBRANCELHA)) for s in (-1, 1)}
-    fecha = 0.195          # quanto a barba de baixo sobe para encontrar o bigode
+    osso = {'Jaw': k.joint('Jaw', head, (0, cy - hs * 0.45, f - hs * ROSTO_QUEIXO))}
+    for nome, x, y in (('Brow', 0.25, 0.05), ('Lid', 0.25, -0.055), ('Eye', 0.25, -0.055), ('Mouth', 0.075, -0.32), ('Cheek', 0.28, -0.15)):
+        for lado, s in (('L', 1), ('R', -1)):
+            osso[nome, s] = k.joint(nome + '_' + lado, head, (s * hs * x, cy + hs * y, f - hs * ROSTO_PIVO))
 
-    def bloco(mat, x, y, w, h, fundo, frente, rot=(0, 0, 0), osso=None):
-        k.box(mat, osso or head, (hs * x, cy + hs * y, f + hs * (fundo + frente) / 2), (hs * w, hs * h, hs * (frente - fundo)), rot)
+    def bloco(mat, x, y, w, h, fundo, frente, rot=(0, 0, 0), em=None):
+        k.box(mat, osso[em] if em else head, (hs * x, cy + hs * y, f + hs * (fundo + frente) / 2), (hs * w, hs * h, hs * (frente - fundo)), rot)
 
     for s in (-1, 1):
-        bloco('pena', s * 0.255, -0.035, 0.29, 0.16, -0.04, 0.035)
-        bloco('eye', s * 0.185, -0.035, 0.14, 0.165, -0.03, 0.05)
-        bloco('hairr', s * 0.265, 0.085, 0.40, 0.105, -0.04, 0.2, (0, 0, s * 15), brow[s])
-        bloco('skin', s * 0.28, -0.15, 0.36, 0.07, -0.06, 0.05)
-    # Boca: pele em volta e vão escuro, que descem por trás da barba para o grito não abrir um buraco.
-    bloco('skin', 0, -0.50, 0.68, 0.53, -0.08, 0.05)
-    bloco('dark', 0, -0.4925, 0.48, 0.40, -0.048, 0.058)
+        bloco('pena', s * 0.25, -0.055, 0.22, 0.12, -0.04, 0.024)
+        bloco('eye', s * 0.235, -0.057, 0.10, 0.112, -0.03, 0.036, em=('Eye', s))
+        bloco('skin', s * 0.25, 0.063, 0.25, 0.13, -0.05, 0.068, em=('Lid', s))
+        bloco('hairr', s * 0.25, 0.05, 0.225, 0.048, -0.03, 0.095, em=('Brow', s))
+        bloco('skin', s * 0.28, -0.15, 0.32, 0.07, -0.06, 0.063, em=('Cheek', s))
+    # Boca: pele em volta, vão escuro e dentes de cima. O lábio de baixo sobe com o queixo e tapa o vão quando ela fecha.
+    bloco('skin', 0, -0.45, 0.68, 0.63, -0.08, 0.04)
+    bloco('dark', 0, -0.44, 0.26, 0.25, -0.048, 0.05)
+    bloco('pena', 0, -0.342, 0.20, 0.036, -0.036, 0.058)
+    bloco('skin', 0, -0.385, 0.36, 0.115, -0.06, 0.075, em='Jaw')
+    bloco('dark', 0, -0.322, 0.17, 0.024, -0.03, 0.085)
     for s in (-1, 1):
-        bloco('dark', s * 0.225, -0.425, 0.10, 0.13, -0.058 - 0.004 * s, 0.071 + 0.004 * s, (0, 0, s * 16))
+        bloco('dark', s * 0.12, -0.322, 0.10, 0.0242, -0.032, 0.087, em=('Mouth', s))
+        bloco('hairr', s * 0.125, -0.257, 0.25, 0.072, -0.06, 0.15, (0, 0, s * -3), ('Mouth', s))
+    # Barba: laterais na cabeça; mechas de baixo no queixo, mais salientes, por cima da gola de pele.
     for s in (-1, 1):
-        bloco('pena', s * 0.11, -0.345, 0.225, 0.08, -0.036 - 0.004 * s, 0.099 + 0.004 * s, (0, 0, s * -7))
-    bloco('pena', 0, -0.425 + fecha, 0.39, 0.065, -0.025, 0.185, osso=jaw)
-    # Barba: bigode e laterais na cabeça; mechas de baixo no queixo, mais salientes, por cima da gola de pele.
-    for s in (-1, 1):
-        bloco('hairr', s * 0.19, -0.232, 0.41, 0.115, -0.06, 0.19, (0, 0, s * -6))
-        bloco('hairr', s * 0.405, -0.40, 0.165, 0.42, -0.3, 0.15)
-        bloco('hairr', s * 0.345, -0.63 + fecha, 0.22, 0.30, -0.3, 0.335, osso=jaw)
-    for x, y, w, h, frente in ((-0.165, -0.645, 0.18, 0.33, 0.38), (0.0, -0.66, 0.19, 0.40, 0.415), (0.165, -0.655, 0.18, 0.35, 0.39)):
-        bloco('hairr', x, y + fecha, w, h, -0.3, frente, osso=jaw)
+        bloco('hairr', s * 0.405, -0.40, 0.165, 0.42, -0.3, 0.13)
+        bloco('hairr', s * 0.335, -0.51, 0.22, 0.23, -0.3, 0.30, em='Jaw')
+    for x, y, w, h, frente in ((-0.165, -0.535, 0.18, 0.25, 0.35), (0.0, -0.555, 0.19, 0.27, 0.38), (0.165, -0.54, 0.18, 0.26, 0.36)):
+        bloco('hairr', x, y, w, h, -0.3, frente, em='Jaw')
 
 
 def guerreiro(k):
@@ -431,12 +480,12 @@ def guerreiro(k):
              antebraco='skin', punho='leather', cabelo='hairr', queixo=0.86, maos=1.2)
     # As feições do corpo-base saem e o rosto próprio entra no fim. O número de cada bloco tirado continua
     # contado: a pintura e a troca de elmo do jogo (modelo_heroi.gd) dependem da numeração dos outros.
-    def sem_feicoes(mat, grupo, centro, *resto):
+    def sem_rosto(mat, grupo, centro, *resto):
         if grupo == 'Head' and centro[2] > 0.25 + c['cabeca'] * 0.3:
             k.n += 1
         else:
             Kit.box(k, mat, grupo, centro, *resto)
-    k.box = sem_feicoes
+    k.box = sem_rosto
     pelvis, body, head = corpo(k, c)
     del k.box
     cy, hs, hz = c['_cy'], c['cabeca'], c['_hz']

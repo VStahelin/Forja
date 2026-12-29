@@ -306,6 +306,10 @@ class _Chao:
             visita(raiz, None)
         # Pano dobra no chão: capa e barra não seguram o corpo no alto.
         self.pano = {self.nomes.get('Cape'), self.nomes.get('Hem')}
+        # O rosto tem muitos blocos pequenos e puxaria o centro do corpo para a frente: ele inteiro pesa como as 14
+        # peças fixas (8 pontos cada) que substituiu, para a esquiva não mudar quando o rosto muda.
+        self.rosto = {u for n, u in self.nomes.items() if n.split('_')[0] in ('Face', 'Jaw', 'Brow', 'Lid', 'Eye', 'Cheek', 'Mouth')}
+        self.peso = 14 * 8 / max(1, sum(len(v) for u, v in self.pontos.items() if u in self.rosto))
 
     def medir(self, pose):
         """(altura do ponto mais baixo, centro x, centro z) com a bacia no lugar de repouso."""
@@ -315,9 +319,10 @@ class _Chao:
             if uid in self.pano:
                 continue
             q = frames[uid].compose(self.I, self.scale(self.rig.nodes[uid].origin, -1.0))
+            peso = self.peso if uid in self.rosto else 1
             for v in pts:
                 w = self.add(q.origin, self.mv(q.linear, v))
-                baixo = min(baixo, w[1]); somas[0] += w[0]; somas[1] += w[2]; n += 1
+                baixo = min(baixo, w[1]); somas[0] += w[0] * peso; somas[1] += w[2] * peso; n += peso
         return baixo, somas[0] / n, somas[1] / n
 
 

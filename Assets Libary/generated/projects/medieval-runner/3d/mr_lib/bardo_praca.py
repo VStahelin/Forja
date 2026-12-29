@@ -4,7 +4,7 @@ O banjo usa o kit de sólidos da muralha (metros, origem no centro da caixa, bra
 As pessoas são variantes dos modelos v2 (herois2 e aldeoes2), com as mesmas juntas:
 
 - prop_praca_banjo_01: banjo de cinco cordas, com aro de latão, cravelha curta no meio do braço e fita.
-- char_praca_bardo_01: o Bardo com correia para o banjo e boca que abre (junta Boca).
+- char_praca_bardo_01: o Bardo com correia para o banjo; o rosto é o do herói, e quem abre a boca é o jogo (cantor.gd).
 - char_praca_mulher_sentada_01, char_praca_moca_sentada_01: a aldeã com a saia dobrada sobre o colo.
 - char_praca_homem_sentado_01: o aldeão sem o saco das costas, para encostar no banco.
 - char_praca_anao_sentado_01: o anão sem a picareta e sem o saiote.
@@ -96,18 +96,11 @@ class Variante(Kit):
 def bardo(asset):
     k = Variante(asset)
     herois2.bardo(k)
-    c = dict(herois2.HEROI)
     # Correia do banjo: cruza o peito do ombro esquerdo ao quadril direito e volta pelas costas.
     for z, r in ((2.95, 3), (-2.75, -3)):
         k.box('leather', 'Body', (0.1, 17.4, z), (0.95, 9.4, 0.4), (r * -1, 0, -34))
     k.box('leather', 'Body', (2.75, 21.3, 0.1), (1.0, 0.5, 5.4), (0, 0, -20))
     k.box('brass', 'Body', (1.3, 19.2, 3.2), (1.3, 1.0, 0.3), (0, 0, -34))
-    # Boca aberta: fica escondida dentro do rosto e avança nas sílabas.
-    hs = c['cabeca']
-    cy, hz = c['pescoco_y'] + 0.9 + hs * 0.52, 0.25
-    k.joint('Boca', 'Head', (0, cy - hs * 0.3, hz))
-    k.box('dark', 'Boca', (0, cy - hs * 0.325, hz + hs * 0.29), (hs * 0.31, hs * 0.20, hs * 0.2))
-    k.box('red', 'Boca', (0, cy - hs * 0.385, hz + hs * 0.30), (hs * 0.21, hs * 0.06, hs * 0.2))
     return k.b
 
 
