@@ -649,8 +649,25 @@ def anima_breu(editor):
     agacha = dict(Pelvis=((10, 0, 0), (0, -5.0, -1.0)), Body=(30, -10, 0), Head=(-28, 8, 0), Shoulder_R=(16, 0, -20), Elbow_R=(-60, 0, 0), Wrist_R=(30, 0, 0), Shoulder_L=(20, 0, 20), Elbow_L=(-50, 0, 0),
                   Hip_L=(-74, 0, 12), Knee_L=(96, 0, 0), Ankle_L=(-26, 0, 0), Hip_R=(-74, 0, -12), Knee_R=(96, 0, 0), Ankle_R=(-26, 0, 0))
     voa = dict(arma, Pelvis=((-12, 0, 0), (0, 1.0, 0)), Body=(-34, 0, 0), Hip_L=(-50, 0, 10), Knee_L=(84, 0, 0), Hip_R=(10, 0, -10), Knee_R=(70, 0, 0), Ankle_R=(20, 0, 0))
-    crava = dict(solta, Pelvis=((18, 6, 0), (0, -5.6, 3.0)), Hip_L=(-88, 0, 10), Knee_L=(88, 0, 0), Hip_R=(-8, 0, -8), Knee_R=(84, 0, 0), Ankle_R=(10, 0, 0))
+    crava = dict(solta, Pelvis=((10, 6, 0), (0, -4.8, 3.0)), Body=(36, 8, 0), Head=(-26, -8, 0), Shoulder_R=(-76, 0, 4), Shoulder_L=(-68, 0, -10), Hip_L=(-88, 0, 10), Knee_L=(88, 0, 0), Hip_R=(-8, 0, -8), Knee_R=(84, 0, 0), Ankle_R=(10, 0, 0))
     suave(editor, g, 'Leap', [(0, base), (.4, agacha, 'out'), (.5, agacha), (.62, voa, 'out'), (.92, dict(voa, Body=(-38, 0, 0)), 'lin'), (1.0, crava, 'in'), (1.4, crava), (1.8, base)], 60)
+    # Investida: baixa a cabeça com a marreta atravessada, corre (de 0,8 a 1,4 s é um laço de duas passadas) e se esborracha.
+    bufa = dict(guarda, Pelvis=((10, -14, 0), (0, -4.2, -3.0)), Body=(30, -16, 0), Head=(-26, 22, 0), Hip_L=(-66, 0, 8), Knee_L=(74, 0, 0), Ankle_L=(-18, 0, 0), Hip_R=(16, 0, -8), Knee_R=(44, 0, 0), Ankle_R=(-40, 0, 0))
+    def corre(u):
+        p = tau * u
+        return dict(guarda, Pelvis=((16, 9 * sin(p), 3 * sin(p)), (0.6 * sin(p), -2.4 + 1.8 * abs(cos(p)), 0)), Body=(30, -16 * sin(p), 0), Head=(-34, 6 * sin(p), 0),
+                    Hip_L=(-20 - 46 * sin(p), 0, 4), Knee_L=(24 + 58 * max(0, cos(p)), 0, 0), Ankle_L=(-8, 0, 0), Hip_R=(-20 + 46 * sin(p), 0, -4), Knee_R=(24 + 58 * max(0, -cos(p)), 0, 0), Ankle_R=(-8, 0, 0))
+    esborracha = dict(abre, Pelvis=((-20, -6, 0), (0, -2.4, -4.0)), Body=(-20, -10, -6), Head=(-26, 12, -8))
+    suave(editor, g, 'Charge', [(0, base), (.3, bufa, 'out'), (.5, dict(bufa, Pelvis=((12, -18, 0), (0, -4.8, -4.0)), Body=(34, -20, 0))), (.68, bufa)]
+          + [(.8 + .05 * i, corre(i / 12), 'lin') for i in range(13)]
+          + [(1.48, dict(guarda, Pelvis=((20, 0, 0), (0, -3.0, 2.6)), Body=(24, 0, 0), Head=(10, 0, 0)), 'in'), (1.62, esborracha, 'out'), (1.86, dict(curva, Body=(30, 10, 0))), (2.1, dict(curva))], 60)
+    # Giro: enrola para a direita dele e roda com a marreta esticada (de 0,9 a 1,5 s é um laço de uma volta). Termina tonto.
+    abre_perna = dict(Hip_L=(-30, 0, 20), Knee_L=(46, 0, 0), Ankle_L=(-16, 0, 0), Hip_R=(-30, 0, -20), Knee_R=(46, 0, 0), Ankle_R=(-16, 0, 0))
+    roda = lambda a: dict(abre_perna, Pelvis=((4, a, 0), (0, -2.8 + .5 * sin(radians(2 * a)), 0)), Body=(10, 26, 0), Head=(-10, 22, 0), Shoulder_R=(-80, 22, 0), Elbow_R=(-6, 0, 0), Wrist_R=(74, 0, 0),
+                          Shoulder_L=(-64, 14, 10), Elbow_L=(-44, 0, 0))
+    suave(editor, g, 'Spin', [(0, base), (.3, lado, 'out'), (.66, dict(lado, Body=(8, -70, 0), Pelvis=((0, -40, 0), (0, -2.6, -1.0)))), (.9, roda(0), 'in')]
+          + [(.9 + .05 * i, roda(30 * i), 'lin') for i in range(1, 13)]
+          + [(1.75, dict(curva, Pelvis=((6, 400, 5), (2.0, -3.2, 0)), Body=(26, 20, 8)), 'out'), (2.1, dict(curva, Pelvis=((6, 360, 0), (0, -3.4, -1.6))))], 60)
     # Balde de piche: busca atrás e despeja à frente, com a esquerda.
     pega = dict(Body=(-10, 44, 0), Head=(8, -34, 0), Shoulder_L=(58, 0, 20), Elbow_L=(-30, 0, 0), Shoulder_R=(-18, 0, -20), Elbow_R=(-116, 0, 0), Wrist_R=(-18, 0, 0))
     joga = dict(pega, Body=(30, -34, 0), Head=(-20, 26, 0), Shoulder_L=(-118, 0, 6), Elbow_L=(-4, 0, 0))
@@ -686,5 +703,8 @@ def build(asset: str):
 
 def ciclos(editor, asset):
     from mr_lib.arma_na_mao import assenta
+    from mr_lib.maos_no_chao import maos, mede
     anima_breu(editor)
+    maos(editor)
+    mede(editor)
     assenta(editor)     # a cabeça da marreta para no chão, em vez de sumir embaixo dele

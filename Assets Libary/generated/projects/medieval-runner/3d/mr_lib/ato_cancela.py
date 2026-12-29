@@ -720,6 +720,45 @@ def anima_cocheiro(editor):
                 Hip_L=(-20, 0, 16), Knee_L=(34, 0, 0), Hip_R=(-8, 0, -14), Knee_R=(16, 0, 0), **fio(-20, 4, 14))
     suave(editor, g, 'Death', [(0, base), (.1, dict(chao, Pelvis=((-20, 0, 0), (0, .8, -1))), 'out'), (.42, chao, 'in'), (.52, dict(chao, Pelvis=((-84, 0, 5), (0, -q + 1.8, 0))), 'out'), (.64, chao, 'in'), (1.0, chao)])
 
+    # ---- golpes da luta no pátio (29/12/2026). O instante do estalo está em cocheiro.gd, BATE.
+    from mr_lib.chicote import desenha, no_chao
+    E = lambda b: dict(Hip_L=(-30 - b, 0, 10), Knee_L=(40 + b, 0, 0), Ankle_L=(-10, 0, 0), Hip_R=(22, 0, -10), Knee_R=(22, 0, 0), Ankle_R=(-38, 0, 0))
+    D = lambda b: dict(Hip_R=(-30 - b, 0, -10), Knee_R=(40 + b, 0, 0), Ankle_R=(-10, 0, 0), Hip_L=(22, 0, 10), Knee_L=(22, 0, 0), Ankle_L=(-38, 0, 0))
+    # Chicotada aberta: torce o corpo todo para a direita dele, passa o peso para o pé da frente e varre até a esquerda.
+    junta = dict(D(0), Pelvis=((0, -18, 0), (-1.0, -1.6, -1.2)), Body=(4, -34, 6), Head=(2, 40, 0), Shoulder_R=(-62, 0, -74), Elbow_R=(-46, 0, 0), Shoulder_L=(-58, 0, 6), Elbow_L=(-60, 0, 0))
+    torce = dict(junta, Pelvis=((-2, -30, 0), (-1.6, -2.4, -2.0)), Body=(-4, -52, 9), Head=(4, 62, 0), Shoulder_R=(-70, 0, -92), Elbow_R=(-30, 0, 0), Shoulder_L=(-74, 0, -6))
+    vara = dict(E(6), Pelvis=((6, 6, 0), (.6, -2.6, 3.0)), Body=(20, 2, 0), Head=(-14, -6, 0), Shoulder_R=(-84, 0, -30), Elbow_R=(-6, 0, 0), Shoulder_L=(4, 0, 40), Elbow_L=(-50, 0, 0))
+    segue = dict(E(12), Pelvis=((8, 30, 3), (1.6, -3.0, 4.2)), Body=(18, 46, -6), Head=(-10, -54, 0), Shoulder_R=(-76, 0, 34), Elbow_R=(-14, 0, 0), Shoulder_L=(40, 0, 44), Elbow_L=(-44, 0, 0))
+    suave(editor, g, 'Lash', [(0, base), (.26, junta), (.62, torce, 'out'), (.76, vara, 'in'), (.88, segue, 'out'), (1.02, dict(segue, Body=(16, 50, -7))), (1.35, base)], 60)
+    desenha(editor, 'Lash', CHICOTE, ELO, [(0, 0, 0, 0, 46), (.26, -110, 20, -14, 8), (.62, -165, -8, -10, 4), (.7, -96, 2, -24, 1), (.76, -4, 6, -11, 1), (.84, 66, 8, -6, 1, 'lin'),
+                                           (.96, 104, 14, 12, 4), (1.12, 96, 40, 8, 6), (1.35, 0, 0, 0, 46)])
+    # Volta de revés, no embalo da primeira: começa onde a outra terminou.
+    puxa = dict(E(8), Pelvis=((2, 34, 0), (1.8, -2.6, 1.0)), Body=(0, 56, -8), Head=(2, -64, 0), Shoulder_R=(-92, 0, 56), Elbow_R=(-70, 0, 0), Shoulder_L=(28, 0, 40), Elbow_L=(-60, 0, 0))
+    vara2 = dict(D(8), Pelvis=((6, 0, 0), (-.6, -2.6, 3.4)), Body=(20, 4, 0), Head=(-14, -4, 0), Shoulder_R=(-82, 0, -6), Elbow_R=(-8, 0, 0), Shoulder_L=(-30, 0, 30), Elbow_L=(-50, 0, 0))
+    segue2 = dict(D(12), Pelvis=((8, -28, -3), (-1.6, -2.8, 3.6)), Body=(14, -40, 6), Head=(-8, 48, 0), Shoulder_R=(-64, 0, -84), Elbow_R=(-8, 0, 0), Shoulder_L=(-66, 0, 10), Elbow_L=(-50, 0, 0))
+    suave(editor, g, 'Lash_Back', [(0, base), (.2, segue), (.42, puxa, 'out'), (.56, vara2, 'in'), (.68, segue2, 'out'), (.84, dict(segue2, Body=(12, -44, 7))), (1.15, base)], 60)
+    desenha(editor, 'Lash_Back', CHICOTE, ELO, [(0, 0, 0, 0, 46), (.2, 96, 18, 12, 6), (.42, 160, -10, 10, 4), (.5, 92, 2, 24, 1), (.56, 2, 6, 11, 1), (.64, -68, 8, 6, 1, 'lin'),
+                                                (.76, -104, 14, -12, 4), (.92, -90, 40, -8, 6), (1.15, 0, 0, 0, 46)])
+    # Roda o chicote por cima da cabeça, abaixa e gira o corpo inteiro com ele deitado: o anel.
+    ergue = dict(pe, Pelvis=((0, 0, 0), (0, -.6, 0)), Body=(-8, -10, 0), Head=(-12, 8, 0), Shoulder_R=(-164, 0, -16), Elbow_R=(-18, 0, 0), Shoulder_L=(-40, 0, 40), Elbow_L=(-50, 0, 0))
+    baixa = lambda a: dict(Pelvis=((4, a, 0), (0, -3.6, 0)), Body=(12, -16, 4), Head=(-8, 14, 0), Shoulder_R=(-46, 0, -88), Elbow_R=(-4, 0, 0), Shoulder_L=(-20, 0, 74), Elbow_L=(-20, 0, 0),
+                           Hip_L=(-42, 0, 14), Knee_L=(62, 0, 0), Ankle_L=(-20, 0, 0), Hip_R=(-42, 0, -14), Knee_R=(62, 0, 0), Ankle_R=(-20, 0, 0))
+    suave(editor, g, 'Ring', [(0, base), (.24, ergue, 'out'), (.72, dict(ergue, Body=(-12, 10, 0), Shoulder_R=(-170, 0, -8))), (.86, baixa(-50), 'out'), (1.16, baixa(330), 'io'), (1.3, baixa(360), 'out'),
+                              (1.65, dict(base, Pelvis=((0, 360, 0), (0, 0, 0))))], 60)
+    desenha(editor, 'Ring', CHICOTE, ELO, [(0, 0, 0, 0, 46), (.2, -40, 0, -12, 4), (.72, 680, -6, -16, 4, 'lin'), (.86, 924, 4, -14, 1), (1.16, 1304, 6, -16, 1), (1.3, 1334, 12, -4, 2), (1.65, 1440, 0, 0, 46)])
+    # Enche a mão na bolsa do pedágio e joga o ouro para o alto.
+    cata = dict(pe, Pelvis=((0, 8, 0), (0, -1.8, -.6)), Body=(16, 22, 4), Head=(6, -10, 0), Shoulder_L=(6, 0, -14), Elbow_L=(-74, 0, 0), Shoulder_R=(-20, 0, -30), Elbow_R=(-44, 0, 0))
+    joga = dict(E(0), Pelvis=((-4, -10, 0), (0, .8, 1.6)), Body=(-16, -22, -4), Head=(-26, 12, 0), Shoulder_L=(-172, 0, 18), Elbow_L=(-6, 0, 0), Shoulder_R=(16, 0, -34), Elbow_R=(-40, 0, 0))
+    suave(editor, g, 'Toss', [(0, base), (.3, cata), (.44, dict(cata, Body=(20, 26, 4))), (.6, joga, 'in'), (.8, dict(joga, Body=(-12, -20, -4)), 'out'), (1.15, base)], 60)
+    desenha(editor, 'Toss', CHICOTE, ELO, [(0, 0, 0, 0, 46), (.6, -20, 70, -10, 6), (1.15, 0, 0, 0, 46)])
+    # Assobia com os dedos na boca e o peito cheio, e aponta por onde o cavalo vem.
+    enche = dict(pe, Pelvis=((0, 0, 0), (0, .2, -1.0)), Body=(-14, 0, 0), Head=(-8, 0, 0), Shoulder_L=(-104, 0, -34), Elbow_L=(-112, 0, 0), Shoulder_R=(-10, 0, -40), Elbow_R=(-40, 0, 0))
+    sopra = dict(enche, Pelvis=((4, 0, 0), (0, -1.4, .8)), Body=(20, 0, 0), Head=(-4, 0, 0), Shoulder_L=(-88, 0, -34), Elbow_L=(-116, 0, 0))
+    suave(editor, g, 'Whistle', [(0, base), (.32, enche, 'out'), (.5, sopra, 'in'), (.8, dict(sopra, Body=(16, 0, 0))), (.96, dict(sopra, Shoulder_L=(-90, 0, 8), Elbow_L=(0, 0, 0))), (1.3, base)], 60)
+    desenha(editor, 'Whistle', CHICOTE, ELO, [(0, 0, 0, 0, 46), (.5, -16, 72, -8, 5), (1.3, 0, 0, 0, 46)])
+    for nome in ('Idle', 'Walk', 'Stunned', 'Windup', 'Strike', 'Shoot', 'Death'):
+        no_chao(editor, nome, CHICOTE, ELO)
+
 
 def anima_tombada(editor):
     """Break (1,1 s): da carroça em pé à tombada. Open (0,9 s): a porta do cofre escancara, com ela já caída."""

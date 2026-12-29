@@ -226,11 +226,13 @@ def chaves(P):
     alto = m(pel=(-9, -7, 0), off=(-.6, 1.2, -3), chest=(-13, -8, 0), jaw=20, R=(-5, 72, -1), C=(.05, .5, -.86), duas=1, L=(3, 66, 8), poloR=ALTO_R, poloL=ALTO_L)
     alto2 = muda(alto, pel=(-11, -4, 0), off=(-.2, 1.7, -3.6), chest=(-17, -5, 0), jaw=26, R=(-4, 72, -4), C=(.05, .2, -.98))
     cai = m(pel=(6, 2, 0), off=(.3, -1.5, 3), chest=(8, 1, 0), jaw=28, R=(-3, 58, 37), C=(0, .9, .43), duas=1, L=(2, 54, 34), poloR=ALTO_R, poloL=ALTO_L)
+    # Meio da descida: o peito espera a clava passar da frente do rosto, para o pomo não entrar na cabeça.
+    desvia = m(pel=(8, 3, 0), off=(.3, -3, 4), chest=(13, 2, 0), jaw=26, R=(-3, 39, 44), C=(.01, .45, .89), duas=1, L=(2, 37, 36), poloR=ALTO_R, poloL=ALTO_L)
     bate = m(pel=(17, 4, 0), off=(.4, -6.6, 6), chest=(37, 3, 0), jaw=16, R=(-2.5, 16.5, 33), C=(.02, -.5, .87), duas=1, L=(2, 20, 28), poloR=(-.95, .1, -.3), poloL=(.95, .1, -.3))
     quica = muda(bate, pel=(14, 4, 0), off=(.4, -5.6, 5.6), chest=(33, 3, 0), R=(-2.5, 20, 33), C=(.02, -.38, .93), jaw=12)
     presa = muda(bate, pel=(16, 3, 0), off=(.3, -6.2, 5.6), chest=(36, 2, 0), jaw=8)
     puxa = m(pel=(8, -8, -2), off=(-1, -3.4, 1), chest=(20, -8, -2), jaw=6, R=(-15, 24, 19), C=(-.2, -.35, .92), L=(12, 24, 14), duas=.15)
-    C['Slam'] = [(0, I), (.24, baixo), (.46, sobe), (.68, alto), (.82, alto2), (.91, cai), (1, bate, 'bate'), (1.09, quica), (1.2, presa), (1.42, muda(presa, off=(.1, -5.6, 5), jaw=5)), (1.62, puxa), (1.95, I)]
+    C['Slam'] = [(0, I), (.24, baixo), (.46, sobe), (.68, alto), (.82, alto2), (.91, cai), (.96, desvia), (1, bate, 'bate'), (1.09, quica), (1.2, presa), (1.42, muda(presa, off=(.1, -5.6, 5), jaw=5)), (1.62, puxa), (1.95, I)]
     # --- Varrida: enrola para a direita dele, pisa à frente e varre o chão com o braço esticado.
     enrola = m(pel=(5, -26, -5), off=(-2.6, -2, -1.5), chest=(10, -26, -7), jaw=6, R=(-27, 34, -9), C=(-.62, .1, -.78), L=(6, 34, 20), poloR=(-.5, .2, -.8))
     enrola2 = muda(enrola, pel=(6, -33, -6), off=(-3, -2.8, -2), chest=(11, -34, -8), jaw=12, R=(-26, 36, -15), C=(-.4, .12, -.91), L=(4, 35, 21))
@@ -246,23 +248,23 @@ def chaves(P):
     reves2 = m(pel=(8, -24, -5), off=(-2.8, -3.6, 2), chest=(14, -26, -6), jaw=10, R=(-30, 30, 9), C=(-.92, .12, -.37), L=(12, 32, 16), poloR=(-.4, .3, -.8))
     gira = m(pel=(1, -26, -4), off=(-2.4, -1.4, -.5), chest=(4, -24, -6), jaw=12, R=(-27, 48, -4), C=(-.4, .5, -.77), L=(4, 40, 16), poloR=(-.8, -.4, -.3))
     C['Combo'] = C['Sweep'][:6] + [(1.1, passa), (1.3, muda(segura, R=(17, 33, 21), C=(.93, .22, .05))), (1.52, recolhe), (1.64, muda(passa, chest=(17, 24, 4), R=(12, 25, 28), C=(.8, -.1, .58), jaw=24)), (1.72, reves, 'passa'),
-        (1.84, reves2), (2.05, gira), (2.3, alto), (2.5, alto2), (2.59, cai), (2.68, bate, 'bate'), (2.77, quica), (2.9, presa), (3.15, muda(presa, off=(.1, -5.6, 5), jaw=5)), (3.35, puxa), (3.7, I)]
+        (1.84, reves2), (2.05, gira), (2.3, alto), (2.5, alto2), (2.59, cai), (2.64, desvia), (2.68, bate, 'bate'), (2.77, quica), (2.9, presa), (3.15, muda(presa, off=(.1, -5.6, 5), jaw=5)), (3.35, puxa), (3.7, I)]
     # --- Rachadura: duas pancadas de cima, sem descansar entre elas. A segunda sai do ricochete da primeira.
     arranca = m(pel=(2, 10, 2), off=(1, -2, 1), chest=(10, 12, 3), jaw=12, R=(10, 40, 24), C=(.55, .2, .81), duas=1, L=(6, 38, 20), poloR=(-.7, -.6, .1), poloL=(.9, -.3, -.2))
     roda = m(pel=(-4, 12, 2), off=(1.2, .2, -2), chest=(-4, 14, 4), jaw=16, R=(11, 60, 5), C=(.5, .55, -.67), duas=1, L=(8, 56, 10), poloR=(-.6, .3, .6), poloL=ALTO_L)
-    C['Crush'] = C['Slam'][:9] + [(1.38, arranca), (1.6, roda), (1.8, muda(alto2, off=(.2, 2.4, -4), chest=(-19, 3, 0), pel=(-12, 3, 0))), (1.91, cai), (2, muda(bate, off=(.4, -8, 6), chest=(41, 2, 0)), 'bate'),
+    C['Crush'] = C['Slam'][:10] + [(1.38, arranca), (1.6, roda), (1.8, muda(alto2, off=(.2, 2.4, -4), chest=(-19, 3, 0), pel=(-12, 3, 0))), (1.91, cai), (1.96, muda(desvia, chest=(9, 2, 0), R=(-3, 40, 46))), (2, muda(bate, off=(.4, -8, 6), chest=(37, 2, 0)), 'bate'),
         (2.1, muda(quica, off=(.4, -7, 5.6))), (2.22, muda(presa, off=(.3, -7.6, 5.6), chest=(40, 2, 0))), (2.5, muda(presa, off=(.1, -6.6, 5), jaw=5))]
     # --- Tacada: gira por baixo e a clava sobe para o outro ombro.
-    tee = m(pel=(12, -24, -4), off=(-2.4, -4.6, 0), chest=(20, -22, -5), jaw=6, R=(-15, 24, 2), C=(-.6, -.45, -.66), duas=1, L=(-8, 26, 8), poloR=(-.8, .1, -.6), poloL=(.6, -.5, .4))
-    tee2 = muda(tee, pel=(13, -31, -5), off=(-3, -5.4, -1), chest=(21, -31, -6), jaw=10, R=(-19, 31, -7), C=(-.5, .1, -.86), L=(-14, 30, 2))
-    pega = m(pel=(13, 6, 1), off=(.8, -5.8, 3), chest=(26, 2, 0), jaw=26, R=(-3, 20.5, 23), C=(-.12, -.66, .74), duas=1, L=(-2, 24, 18), poloR=(-.9, .1, -.4), poloL=(.9, -.2, -.3))
-    passa_ = m(pel=(13, -12, -1), off=(-.6, -5.8, 2), chest=(25, -14, -2), jaw=20, R=(-17, 20, 16), C=(-.62, -.66, .42), duas=1, L=(-13, 24, 13), poloR=(-.85, .1, -.5), poloL=(.8, -.3, .1))
+    tee = m(pel=(12, -24, -4), off=(-2.4, -4.6, 0), chest=(20, -22, -5), jaw=6, R=(-21, 24, 0), C=(-.45, -.45, -.77), duas=1, L=(-8, 26, 8), poloR=(-.8, .1, -.6), poloL=(.6, -.5, .4))
+    tee2 = muda(tee, pel=(13, -31, -5), off=(-3, -5.4, -1), chest=(21, -31, -6), jaw=10, R=(-24, 31, -9), C=(-.32, .1, -.94), L=(-14, 30, 2))
+    pega = m(pel=(13, 6, 1), off=(.8, -5.8, 3), chest=(26, 2, 0), jaw=26, R=(-3, 20.5, 27), C=(-.12, -.6, .79), duas=1, L=(-2, 24, 18), poloR=(-.9, .1, -.4), poloL=(.9, -.2, -.3))
+    passa_ = m(pel=(13, -12, -1), off=(-.6, -5.8, 2), chest=(25, -14, -2), jaw=20, R=(-18, 20, 19), C=(-.62, -.66, .42), duas=1, L=(-13, 24, 13), poloR=(-.85, .1, -.5), poloL=(.8, -.3, .1))
     sobe2 = m(pel=(1, 28, 4), off=(2.6, -1, 2), chest=(4, 30, 5), jaw=18, R=(13, 44, 25), C=(.6, .72, .35), duas=1, L=(8, 40, 22), poloR=(-.6, -.7, .3), poloL=(.8, -.5, -.3))
     ombro = m(pel=(-2, 36, 5), off=(3, .2, .5), chest=(-2, 40, 6), jaw=10, R=(17, 57, 12), C=(.45, .5, -.74), duas=1, L=(12, 54, 14), poloR=(-.4, -.6, .7), poloL=(.9, -.4, 0))
-    C['Golf'] = [(0, I), (.34, tee), (.62, muda(tee, R=(-17, 27, -2), C=(-.6, -.2, -.77))), (.84, tee2), (.94, passa_), (1, pega, 'passa'), (1.12, sobe2), (1.26, ombro), (1.42, muda(ombro, chest=(-3, 42, 6))), (1.62, volta), (1.9, I)]
+    C['Golf'] = [(0, I), (.17, m(pel=(6, -11, -2), off=(-1.2, -2.6, 0), chest=(13, -11, -2), jaw=4, R=(-23, 23, 4), C=(-.88, -.42, .12), duas=.25, L=(4, 24, 14))), (.34, tee), (.62, muda(tee, R=(-22, 27, -4), C=(-.4, -.2, -.89))), (.84, tee2), (.94, passa_), (1, pega, 'passa'), (1.12, sobe2), (1.26, ombro), (1.42, muda(ombro, chest=(-3, 42, 6))), (1.62, volta), (1.9, I)]
     # --- Arremesso: apanha uma pedra do alforje e joga por cima, três vezes no mesmo embalo.
     apanha = m(pel=(8, 16, 4), off=(1.6, -3.4, -1), chest=(20, 18, 7), jaw=4, L=(20, 24, -10), R=(-20, 28, 14), C=(-.4, -.3, .87), poloL=(.8, .2, -.5))
-    arma = m(pel=(-5, 24, 3), off=(1.4, 0, -3), chest=(-8, 26, 6), jaw=12, L=(21, 63, -9), R=(-17, 32, 19), C=(-.35, .1, .93), poloL=(.8, -.3, .3))
+    arma = m(pel=(-5, 24, 3), off=(1.4, 0, -3), chest=(-8, 26, 6), jaw=12, L=(21, 63, -9), R=(-20, 32, 19), C=(-.35, .1, .93), poloL=(.8, -.3, .3))
     joga = m(pel=(6, -10, -2), off=(-.6, -2, 3.4), chest=(18, -14, -4), jaw=26, L=(8, 58, 25), R=(-22, 30, 2), C=(-.6, -.2, .3), poloL=(.9, .1, .1))
     solta = m(pel=(10, -20, -4), off=(-1.4, -3.4, 3.6), chest=(26, -26, -6), jaw=12, L=(-3, 28, 27), R=(-24, 28, -4), C=(-.7, -.1, -.1), poloL=(.9, .1, .1))
     C['Throw'] = [(0, I)]
@@ -300,7 +302,7 @@ def chaves(P):
     crava = muda(bate, pel=(20, 2, 0), off=(.3, -9.5, 5), chest=(43, 2, 0), jaw=20, R=(-2.5, 15.5, 36), C=(.02, -.42, .91), L=(2, 16, 30),
                  hipR=(-80, 0, -4), kneeR=110, ankR=-50, hipL=(-80, 0, 4), kneeL=110, ankL=-50)
     crava2 = muda(crava, off=(.3, -8.2, 5), chest=(38, 2, 0), R=(-2.5, 17.5, 36), jaw=12)
-    C['Leap'] = [(0, I), (.34, encolhe), (.66, encolhe2), (.88, sai), (1.08, ar), (1.22, desce), (1.31, muda(cai, off=(0, -1, 2))), (1.4, crava, 'bate'), (1.5, crava2), (1.64, crava), (1.86, muda(crava2, jaw=6)), (2.05, puxa), (2.35, I)]
+    C['Leap'] = [(0, I), (.34, encolhe), (.66, encolhe2), (.88, sai), (1.08, ar), (1.22, desce), (1.31, muda(cai, off=(0, -1, 2))), (1.365, muda(desvia, off=(0, -4.5, 2), pel=(7, 1, 0), chest=(6, 2, 0), R=(-3, 36, 46), C=(.01, .3, .95))), (1.4, crava, 'bate'), (1.5, crava2), (1.64, crava), (1.86, muda(crava2, jaw=6)), (2.05, puxa), (2.35, I)]
     pousa = muda(q, hipR=(-80, 0, -4), kneeR=110, ankR=-44, hipL=(-80, 0, 4), kneeL=110, ankL=-44,
                  pel=(14, 0, 0), off=(0, -9.5, 0), chest=(30, 0, 0), jaw=10, R=(-24, 24, 14), C=(-.4, -.25, .88), L=(24, 25, 14))
     C['JumpBack'] = [(0, I), (.22, encolhe), (.35, encolhe2), (.52, sai), (.76, muda(sq(P['air']), chest=(10, 4, 3))), (.97, sq(P['reach'])), (1.05, pousa, 'bate'), (1.16, muda(pousa, off=(0, -8.2, 0), chest=(26, 0, 0))), (1.28, pousa), (1.6, I)]
