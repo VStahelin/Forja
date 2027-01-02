@@ -41,9 +41,9 @@
      "fade": 0.05
     },
     {
-     "em": 14.2,
+     "em": 14.5,
      "clima": "clima_ameaca",
-     "fade": 0.3,
+     "fade": 0.2,
      "sem": [
       "percussao"
      ]
@@ -66,9 +66,9 @@
      "fade": 0.1
     },
     {
-     "em": 21,
+     "em": 21.5,
      "clima": "clima_solene",
-     "fade": 0.5
+     "fade": 0.3
     },
     {
      "em": 25.4,
