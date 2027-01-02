@@ -65,6 +65,44 @@ class Trilha:
     graves: float | None
     humano: float
     eventos: list[Evento] = field(default_factory=list)
+    curva: list[tuple[float, float]] = field(default_factory=list)  # (segundo, dB), somado ao volume
+
+    def em(self, segundo: float, texto: str, forca: float = 0.7, passo: float = 1, tom: int = 0) -> "Trilha":
+        """Toca a partir de um segundo exato, para casar com a imagem. Sem barras de compasso.
+
+        passo multiplica todas as durações, e tom sobe ou desce em semitons: o mesmo tema anda mais devagar ou mais grave.
+        """
+        batida = self.musica.bpm / 60
+        t, dur = segundo * batida, 1.0
+        for p in re.findall(r"\[[^\]]+\]\S*|\S+", texto):
+            m = PEDACO.match(p)
+            if not m:
+                raise ErroDePartitura(f"{self.nome}: não entendi {p!r}")
+            corpo, d, marcas = m.groups()
+            dur = float(d) if d else dur
+            if dur <= 0:
+                raise ErroDePartitura(f"{self.nome}: duração zero em {p!r}")
+            if corpo.lower() != "r":
+                f = min(1.0, max(0.05, forca + 0.2 * marcas.count("!") - 0.25 * marcas.count("?")))
+                for n in corpo.strip("[]").split():
+                    self.eventos.append(Evento(t, dur * passo, nota(n) + tom, f, ligada="~" in marcas))
+            t += dur * passo
+        return self
+
+    def golpe(self, segundo: float, golpe: str, forca: float = 0.8) -> "Trilha":
+        """Uma batida de percussão num segundo exato."""
+        self.eventos.append(Evento(segundo * self.musica.bpm / 60, 1, None, forca, golpe=golpe))
+        return self
+
+    def dinamica(self, *pontos: tuple[float, float]) -> "Trilha":
+        """Volume que muda durante a música: pares (segundo, dB). Entre dois pontos, sobe ou desce em linha reta.
+
+        Dois pontos quase no mesmo segundo fazem um corte seco. Serve para crescer, sumir e calar de repente.
+        """
+        if any(b[0] < a[0] for a, b in zip(pontos, pontos[1:])):
+            raise ErroDePartitura(f"{self.nome}: os segundos da dinâmica precisam vir em ordem")
+        self.curva = list(pontos)
+        return self
 
     def toca(self, compasso: float, texto: str, forca: float = 0.7, oitava: int = 0, vezes: int = 1) -> "Trilha":
         """Escreve uma melodia a partir de um compasso (o primeiro é o 1).

@@ -1,0 +1,95 @@
+{
+ "titulo": "Abertura: O Portão",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "cutscene",
+  "vila",
+  "alívio",
+  "triste"
+ ],
+ "bpm": 60.0,
+ "compasso": "1/4",
+ "compassos": 32,
+ "tom": "d menor",
+ "segundos": 33.303,
+ "loop": false,
+ "camadas": [
+  "golpes",
+  "base",
+  "tema",
+  "volto"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "fagote",
+  "harpa",
+  "tambor_gigante",
+  "violas",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "cena_portao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 33.303,
+    "lufs": -21.0,
+    "pico_db": -6.1,
+    "emenda": 0.0,
+    "mono": 0.69
+   }
+  },
+  {
+   "arquivo": "cena_portao__golpes.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 33.303,
+    "lufs": -26.4,
+    "pico_db": -6.2,
+    "emenda": 0.0,
+    "mono": 0.46
+   }
+  },
+  {
+   "arquivo": "cena_portao__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 33.303,
+    "lufs": -23.2,
+    "pico_db": -6.6,
+    "emenda": 0.0,
+    "mono": 0.78
+   }
+  },
+  {
+   "arquivo": "cena_portao__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 33.303,
+    "lufs": -23.9,
+    "pico_db": -11.6,
+    "emenda": 0.0,
+    "mono": 0.39
+   }
+  },
+  {
+   "arquivo": "cena_portao__volto.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 33.303,
+    "lufs": -20.9,
+    "pico_db": -11.8,
+    "emenda": 0.0,
+    "mono": 0.69
+   }
+  }
+ ],
+ "avisos": [
+  "violas: notas fora de d menor: f#, b",
+  "fagote: notas fora de d menor: f#"
+ ],
+ "partitura_sha1": "99ad7b070c14ec169414c5e083c02ab24683ee85"
+}

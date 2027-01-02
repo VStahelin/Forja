@@ -1,0 +1,110 @@
+{
+ "titulo": "Abertura: A Corrida",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "cutscene",
+  "corrida",
+  "heroica",
+  "rápida"
+ ],
+ "bpm": 60.0,
+ "compasso": "1/4",
+ "compassos": 64,
+ "tom": "d menor",
+ "segundos": 64.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "percussao",
+  "tema",
+  "cordas",
+  "dragao"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante",
+  "trompete",
+  "tronco",
+  "tuba",
+  "violinos",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "cena_corrida.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 64.0,
+    "lufs": -16.0,
+    "pico_db": -2.4,
+    "emenda": 0.21,
+    "mono": 0.48
+   }
+  },
+  {
+   "arquivo": "cena_corrida__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 64.0,
+    "lufs": -19.7,
+    "pico_db": -4.5,
+    "emenda": 0.07,
+    "mono": 0.51
+   }
+  },
+  {
+   "arquivo": "cena_corrida__percussao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 64.0,
+    "lufs": -26.2,
+    "pico_db": -4.1,
+    "emenda": 0.01,
+    "mono": 0.65
+   }
+  },
+  {
+   "arquivo": "cena_corrida__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 64.0,
+    "lufs": -19.4,
+    "pico_db": -4.0,
+    "emenda": 0.23,
+    "mono": 0.56
+   }
+  },
+  {
+   "arquivo": "cena_corrida__cordas.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 64.0,
+    "lufs": -25.8,
+    "pico_db": -7.5,
+    "emenda": 0.1,
+    "mono": 0.21
+   }
+  },
+  {
+   "arquivo": "cena_corrida__dragao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 64.0,
+    "lufs": -22.4,
+    "pico_db": -10.2,
+    "emenda": 0.0,
+    "mono": 0.65
+   }
+  }
+ ],
+ "avisos": [
+  "violoncelos_curtos: notas fora de d menor: d#",
+  "contrabaixo: notas fora de d menor: d#",
+  "violinos: notas fora de d menor: c#, d#, g#",
+  "tuba: notas fora de d menor: d#, g#"
+ ],
+ "partitura_sha1": "b3c15777e33cd1d4e3da8fb365c7a106b2fbef0b"
+}

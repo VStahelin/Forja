@@ -34,6 +34,16 @@ for i, nome in enumerate(["Dm", "C"] * 8):
 - `soa(compasso, notas, duracao, forca, tempo, arrasto)` toca números de nota (dó central = 60). `arrasto` espalha o acorde como a mão no alaúde.
 - `bate(compasso, golpe, "X..x..o.", passo=.25, vezes=1)` é percussão: `X` forte, `x` média, `o` fraca, `.` nada.
 
+## Música que reage à cena
+
+Para cutscene, use `bpm=60`: 1 tempo vale 1 segundo, e cada acento cai no segundo do acontecimento. Anote os tempos num dicionário no topo da partitura. Se a cena mudar, só ele muda.
+
+- `em(segundo, texto, forca, passo=1, tom=0)` toca a partir de um segundo exato, sem barras. `passo=.5` anda no dobro da velocidade, e `tom` transpõe em semitons: o mesmo tema serve para momentos diferentes.
+- `golpe(segundo, golpe, forca)` é uma batida só.
+- `dinamica((0, -12), (4, 0), (4.1, -60))` muda o volume da trilha entre pares de segundo e dB: cresce, some ou corta seco.
+
+Som de uma vez só pede `loop=False`. Deixe silêncio antes do golpe mais forte e confira se o volume realmente varia de um momento para o outro. Exemplo: `cena_cobranca.py`, no Medieval Runner.
+
 ## Escolhas da música
 
 - `tom`: nota e modo, como `d dorico`. O comando avisa quando uma nota sai da escala. Sair de propósito é permitido.

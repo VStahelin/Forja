@@ -1,0 +1,103 @@
+{
+ "titulo": "Abertura: A Cobrança",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "cutscene",
+  "dragão",
+  "perda",
+  "sombria"
+ ],
+ "bpm": 60.0,
+ "compasso": "1/4",
+ "compassos": 20,
+ "tom": "d menor",
+ "segundos": 20.933,
+ "loop": false,
+ "camadas": [
+  "dragao",
+  "golpes",
+  "perda",
+  "luz"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "gongo",
+  "harpa",
+  "tambor_gigante",
+  "trombone",
+  "tuba",
+  "violino_solo",
+  "violinos",
+  "violinos_tremolo"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "cena_cobranca.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 20.933,
+    "lufs": -17.0,
+    "pico_db": -1.2,
+    "emenda": 0.0,
+    "mono": 0.53
+   }
+  },
+  {
+   "arquivo": "cena_cobranca__dragao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 20.933,
+    "lufs": -16.2,
+    "pico_db": -4.9,
+    "emenda": 0.0,
+    "mono": 0.61
+   }
+  },
+  {
+   "arquivo": "cena_cobranca__golpes.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 20.933,
+    "lufs": -22.1,
+    "pico_db": -2.5,
+    "emenda": 0.0,
+    "mono": 0.3
+   }
+  },
+  {
+   "arquivo": "cena_cobranca__perda.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 20.933,
+    "lufs": -24.9,
+    "pico_db": -11.6,
+    "emenda": 0.0,
+    "mono": 0.02
+   }
+  },
+  {
+   "arquivo": "cena_cobranca__luz.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 20.933,
+    "lufs": -22.3,
+    "pico_db": -9.6,
+    "emenda": 0.0,
+    "mono": 0.41
+   }
+  }
+ ],
+ "avisos": [
+  "trombone: notas fora de d menor: d#, g#",
+  "tuba: notas fora de d menor: d#, g#",
+  "contrabaixo: notas fora de d menor: g#",
+  "violinos: notas fora de d menor: d#, g#",
+  "violinos_tremolo: notas fora de d menor: g#",
+  "violino_solo: notas fora de d menor: f#",
+  "harpa: notas fora de d menor: f#"
+ ],
+ "partitura_sha1": "7b2da351c7c405f5ef4eaff1d2ae33a8bb02cbb7"
+}

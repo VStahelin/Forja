@@ -1,0 +1,87 @@
+{
+ "titulo": "Abertura: O Rei e o Trato",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "cutscene",
+  "rei",
+  "dragão",
+  "tensão"
+ ],
+ "bpm": 60.0,
+ "compasso": "1/4",
+ "compassos": 16,
+ "tom": "d menor",
+ "segundos": 17.199,
+ "loop": false,
+ "camadas": [
+  "rei",
+  "golpes",
+  "dragao"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante",
+  "timpanos",
+  "trompete",
+  "tuba",
+  "violas_tremolo",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "cena_rei.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 17.199,
+    "lufs": -18.0,
+    "pico_db": -3.0,
+    "emenda": 0.0,
+    "mono": 0.57
+   }
+  },
+  {
+   "arquivo": "cena_rei__rei.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 17.199,
+    "lufs": -17.5,
+    "pico_db": -5.5,
+    "emenda": 0.0,
+    "mono": 0.56
+   }
+  },
+  {
+   "arquivo": "cena_rei__golpes.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 17.199,
+    "lufs": -25.4,
+    "pico_db": -2.9,
+    "emenda": 0.0,
+    "mono": 0.42
+   }
+  },
+  {
+   "arquivo": "cena_rei__dragao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 17.199,
+    "lufs": -18.9,
+    "pico_db": -4.4,
+    "emenda": 0.0,
+    "mono": 0.6
+   }
+  }
+ ],
+ "avisos": [
+  "trompetes: notas fora de d menor: f#",
+  "violoncelos: notas fora de d menor: c#, f#, b",
+  "tuba: notas fora de d menor: d#",
+  "contrabaixo: notas fora de d menor: d#",
+  "violas_tremolo: notas fora de d menor: d#, g#, b"
+ ],
+ "partitura_sha1": "74eb0e16c5f7150f80453ba30967c08b75c06aef"
+}

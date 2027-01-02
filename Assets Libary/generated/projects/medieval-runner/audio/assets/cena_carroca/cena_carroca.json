@@ -1,0 +1,78 @@
+{
+ "titulo": "Abertura: A Carroça",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "cutscene",
+  "noite",
+  "calor",
+  "conversa"
+ ],
+ "bpm": 60.0,
+ "compasso": "1/4",
+ "compassos": 16,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "tema",
+  "filha"
+ ],
+ "instrumentos": [
+  "harpa",
+  "violas",
+  "violino_solo",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "cena_carroca.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -21.0,
+    "pico_db": -9.0,
+    "emenda": 0.12,
+    "mono": 0.67
+   }
+  },
+  {
+   "arquivo": "cena_carroca__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -21.6,
+    "pico_db": -9.3,
+    "emenda": 0.12,
+    "mono": 0.71
+   }
+  },
+  {
+   "arquivo": "cena_carroca__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -26.9,
+    "pico_db": -16.3,
+    "emenda": 0.0,
+    "mono": 0.29
+   }
+  },
+  {
+   "arquivo": "cena_carroca__filha.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -29.5,
+    "pico_db": -17.6,
+    "emenda": 0.3,
+    "mono": 0.66
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "cffe51efb1458805225d6593571657a8f89f1795"
+}

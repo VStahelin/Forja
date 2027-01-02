@@ -1,0 +1,45 @@
+{
+ "titulo": "Acento: Queda para o Silêncio",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "cutscene",
+  "acento",
+  "queda",
+  "silêncio"
+ ],
+ "bpm": 60.0,
+ "compasso": "1/4",
+ "compassos": 4,
+ "tom": "d menor",
+ "segundos": 3.949,
+ "loop": false,
+ "camadas": [
+  "base"
+ ],
+ "instrumentos": [
+  "tambor_gigante",
+  "violas",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "acento_queda.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 3.949,
+    "lufs": -19.0,
+    "pico_db": -1.1,
+    "emenda": 0.0,
+    "mono": 0.39
+   }
+  }
+ ],
+ "avisos": [
+  "violoncelos: notas fora de d menor: d#, g#",
+  "violas: notas fora de d menor: c#, d#"
+ ],
+ "partitura_sha1": "7e6cf2dd77507a29c7cc5a2efd4bdb8b006da0e4"
+}

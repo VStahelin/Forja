@@ -108,6 +108,9 @@ def toca_trilha(m: Musica, t, banco: Banco, n: int, avisos: list[str]) -> np.nda
         saida = sosfilt(butter(2, t.graves, "high", fs=TAXA, output="sos"), saida, axis=0)
     if t.agudos:
         saida = sosfilt(butter(2, t.agudos, "low", fs=TAXA, output="sos"), saida, axis=0)
+    if t.curva:
+        quando, quanto = zip(*t.curva)
+        saida = saida * db(np.interp(np.arange(n) / TAXA, quando, quanto))[:, None]
     ang = (np.clip(t.pan, -1, 1) + 1) * np.pi / 4
     return saida * np.array([np.cos(ang), np.sin(ang)]) * np.sqrt(2) * db(t.volume)
 
