@@ -41,15 +41,15 @@
      "fade": 0.05
     },
     {
-     "em": 14.5,
+     "em": 14.2,
      "clima": "clima_ameaca",
-     "fade": 0.2,
+     "fade": 0.3,
      "sem": [
       "percussao"
      ]
     },
     {
-     "em": 16.7,
+     "em": 16.6,
      "clima": "clima_orgulho",
      "fade": 0.5,
      "sem": [
@@ -67,18 +67,18 @@
     },
     {
      "em": 21,
-     "clima": "clima_lamento",
+     "clima": "clima_solene",
      "fade": 0.5
     },
     {
-     "em": 25,
+     "em": 25.4,
      "clima": "clima_ameaca",
-     "fade": 0.4
+     "fade": 0.15
     },
     {
      "em": 26,
-     "clima": "clima_orgulho",
-     "fade": 0.3
+     "clima": "clima_lamento",
+     "fade": 0.4
     }
    ]
   },
