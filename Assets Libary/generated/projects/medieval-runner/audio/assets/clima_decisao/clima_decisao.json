@@ -1,0 +1,78 @@
+{
+ "titulo": "Clima: Decisão",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "decisão",
+  "virada"
+ ],
+ "bpm": 120.0,
+ "compasso": "4/4",
+ "compassos": 8,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "tema",
+  "percussao"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante",
+  "trompete",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_decisao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -20.0,
+    "pico_db": -7.6,
+    "emenda": 0.05,
+    "mono": 0.65
+   }
+  },
+  {
+   "arquivo": "clima_decisao__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -22.0,
+    "pico_db": -8.1,
+    "emenda": 0.02,
+    "mono": 0.69
+   }
+  },
+  {
+   "arquivo": "clima_decisao__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -25.5,
+    "pico_db": -14.3,
+    "emenda": 0.23,
+    "mono": 0.67
+   }
+  },
+  {
+   "arquivo": "clima_decisao__percussao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -30.5,
+    "pico_db": -15.2,
+    "emenda": 0.11,
+    "mono": 0.57
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "b6460062e683f56b9bcded6790c1cf8442a48e44"
+}

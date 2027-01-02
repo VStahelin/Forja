@@ -1,0 +1,98 @@
+{
+ "titulo": "Clima: Cobrança",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "dragão",
+  "perda"
+ ],
+ "bpm": 120.0,
+ "compasso": "4/4",
+ "compassos": 8,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "tema",
+  "perda",
+  "percussao"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante",
+  "trombone",
+  "tuba",
+  "violinos",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_cobranca.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -16.0,
+    "pico_db": -1.7,
+    "emenda": 0.1,
+    "mono": 0.59
+   }
+  },
+  {
+   "arquivo": "clima_cobranca__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -18.6,
+    "pico_db": -3.8,
+    "emenda": 0.11,
+    "mono": 0.53
+   }
+  },
+  {
+   "arquivo": "clima_cobranca__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -20.6,
+    "pico_db": -8.5,
+    "emenda": 0.25,
+    "mono": 0.78
+   }
+  },
+  {
+   "arquivo": "clima_cobranca__perda.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -29.7,
+    "pico_db": -16.6,
+    "emenda": 0.18,
+    "mono": 0.2
+   }
+  },
+  {
+   "arquivo": "clima_cobranca__percussao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -25.9,
+    "pico_db": -6.8,
+    "emenda": 0.04,
+    "mono": 0.46
+   }
+  }
+ ],
+ "avisos": [
+  "violoncelos_curtos: notas fora de d menor: d#, g#, b",
+  "contrabaixo: notas fora de d menor: g#",
+  "tuba: notas fora de d menor: d#, g#, b",
+  "trombone: notas fora de d menor: d#, g#, b",
+  "violinos: notas fora de d menor: g#, b"
+ ],
+ "partitura_sha1": "b222b75893f9dceba96dee6c7c239c2f361df349"
+}

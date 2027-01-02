@@ -1,0 +1,98 @@
+{
+ "titulo": "Clima: Esplendor",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "estrada",
+  "esperança"
+ ],
+ "bpm": 120.0,
+ "compasso": "4/4",
+ "compassos": 8,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "tema",
+  "cordas",
+  "base",
+  "percussao"
+ ],
+ "instrumentos": [
+  "adufe",
+  "contrabaixo",
+  "trompete",
+  "violas",
+  "violinos",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_esplendor.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -17.0,
+    "pico_db": -4.9,
+    "emenda": 0.1,
+    "mono": 0.56
+   }
+  },
+  {
+   "arquivo": "clima_esplendor__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -19.2,
+    "pico_db": -5.8,
+    "emenda": 0.09,
+    "mono": 0.61
+   }
+  },
+  {
+   "arquivo": "clima_esplendor__cordas.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -28.1,
+    "pico_db": -14.6,
+    "emenda": 0.43,
+    "mono": 0.23
+   }
+  },
+  {
+   "arquivo": "clima_esplendor__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -22.2,
+    "pico_db": -7.4,
+    "emenda": 0.08,
+    "mono": 0.56
+   }
+  },
+  {
+   "arquivo": "clima_esplendor__percussao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -32.8,
+    "pico_db": -14.3,
+    "emenda": 0.05,
+    "mono": 0.91
+   }
+  }
+ ],
+ "avisos": [
+  "trompetes: notas fora de d menor: c#, f#, b",
+  "violinos: notas fora de d menor: f#, b",
+  "violas: notas fora de d menor: f#, b",
+  "violoncelos_curtos: notas fora de d menor: f#, b",
+  "contrabaixo: notas fora de d menor: b"
+ ],
+ "partitura_sha1": "a09d9c80f9972909337ed48c326b30beab7b079e"
+}

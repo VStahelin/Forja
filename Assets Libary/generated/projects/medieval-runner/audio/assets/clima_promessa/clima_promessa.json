@@ -1,0 +1,82 @@
+{
+ "titulo": "Clima: Promessa",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "promessa",
+  "virada"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 4,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "tema",
+  "base",
+  "percussao"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "fagote",
+  "timpanos",
+  "violas"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_promessa.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -21.0,
+    "pico_db": -10.1,
+    "emenda": 0.27,
+    "mono": 0.65
+   }
+  },
+  {
+   "arquivo": "clima_promessa__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -25.4,
+    "pico_db": -16.5,
+    "emenda": 0.16,
+    "mono": 0.63
+   }
+  },
+  {
+   "arquivo": "clima_promessa__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -23.1,
+    "pico_db": -11.4,
+    "emenda": 0.27,
+    "mono": 0.67
+   }
+  },
+  {
+   "arquivo": "clima_promessa__percussao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -41.7,
+    "pico_db": -22.4,
+    "emenda": 0.0,
+    "mono": 0.73
+   }
+  }
+ ],
+ "avisos": [
+  "fagote: notas fora de d menor: c#, b",
+  "violas: notas fora de d menor: f#",
+  "contrabaixo: notas fora de d menor: c#, b"
+ ],
+ "partitura_sha1": "b6156d459aedb6f6ad6280d567c66a11424e5a23"
+}

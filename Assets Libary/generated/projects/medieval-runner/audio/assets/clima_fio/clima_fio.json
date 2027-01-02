@@ -1,0 +1,64 @@
+{
+ "titulo": "Clima: Um Fio",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "silêncio",
+  "noite"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 4,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "tema",
+  "base"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "violino_solo"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_fio.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -31.9,
+    "pico_db": -20.4,
+    "emenda": 0.26,
+    "mono": 0.7
+   }
+  },
+  {
+   "arquivo": "clima_fio__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -32.2,
+    "pico_db": -21.3,
+    "emenda": 0.29,
+    "mono": 0.68
+   }
+  },
+  {
+   "arquivo": "clima_fio__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -44.9,
+    "pico_db": -35.4,
+    "emenda": 0.68,
+    "mono": 0.96
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "bb93f8ef4ba21e3713fcfd862b63a5bf4d511bd9"
+}

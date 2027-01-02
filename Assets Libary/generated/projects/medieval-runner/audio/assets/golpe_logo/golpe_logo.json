@@ -1,0 +1,81 @@
+{
+ "titulo": "Golpe: O Logo",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "golpe"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 2,
+ "tom": "d menor",
+ "segundos": 8.202,
+ "loop": false,
+ "camadas": [
+  "golpes",
+  "tema",
+  "base"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante",
+  "trombone",
+  "trompete",
+  "violas",
+  "violinos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "golpe_logo.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 8.202,
+    "lufs": -15.0,
+    "pico_db": -2.9,
+    "emenda": 0.0,
+    "mono": 0.47
+   }
+  },
+  {
+   "arquivo": "golpe_logo__golpes.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 8.202,
+    "lufs": -27.3,
+    "pico_db": -7.8,
+    "emenda": 0.0,
+    "mono": 0.47
+   }
+  },
+  {
+   "arquivo": "golpe_logo__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 8.202,
+    "lufs": -16.6,
+    "pico_db": -4.4,
+    "emenda": 0.0,
+    "mono": 0.42
+   }
+  },
+  {
+   "arquivo": "golpe_logo__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 8.202,
+    "lufs": -20.5,
+    "pico_db": -8.9,
+    "emenda": 0.0,
+    "mono": 0.62
+   }
+  }
+ ],
+ "avisos": [
+  "trombone: notas fora de d menor: f#",
+  "violas: notas fora de d menor: f#"
+ ],
+ "partitura_sha1": "3ce916e21337097b0b301253910203eb79a90b9f"
+}

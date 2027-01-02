@@ -1,0 +1,431 @@
+{
+ "titulo": "Abertura: trilha por gatilhos",
+ "andamento": "60 e 120 bpm, 4/4: 1 compasso de 60 vale 4 s, de 120 vale 2 s",
+ "cenas": [
+  {
+   "cena": "1 O rei",
+   "segundos": 29.5,
+   "gatilhos": [
+    {
+     "em": 0,
+     "clima": "clima_solene",
+     "fade": 0.05
+    },
+    {
+     "em": 7,
+     "clima": "clima_orgulho",
+     "fade": 0.4,
+     "sem": [
+      "aviso"
+     ]
+    },
+    {
+     "em": 11.5,
+     "golpe": "golpe_selo"
+    },
+    {
+     "em": 12,
+     "clima": "clima_ameaca",
+     "fade": 0.15,
+     "sem": [
+      "tremor"
+     ]
+    },
+    {
+     "em": 12.1,
+     "golpe": "passagem_subida_1"
+    },
+    {
+     "em": 13.1,
+     "calar": true,
+     "fade": 0.05
+    },
+    {
+     "em": 14.5,
+     "clima": "clima_ameaca",
+     "fade": 0.2,
+     "sem": [
+      "percussao"
+     ]
+    },
+    {
+     "em": 16.7,
+     "clima": "clima_orgulho",
+     "fade": 0.5,
+     "sem": [
+      "tema"
+     ]
+    },
+    {
+     "em": 19,
+     "golpe": "golpe_garra"
+    },
+    {
+     "em": 19,
+     "clima": "clima_ameaca",
+     "fade": 0.1
+    },
+    {
+     "em": 21,
+     "clima": "clima_lamento",
+     "fade": 0.5
+    },
+    {
+     "em": 25,
+     "clima": "clima_ameaca",
+     "fade": 0.4
+    },
+    {
+     "em": 26,
+     "clima": "clima_orgulho",
+     "fade": 0.3
+    }
+   ]
+  },
+  {
+   "cena": "2 A estrada e a cobrança",
+   "segundos": 26,
+   "gatilhos": [
+    {
+     "em": 0,
+     "clima": "clima_esplendor",
+     "fade": 0.3
+    },
+    {
+     "em": 5,
+     "clima": "clima_ameaca",
+     "fade": 0.8
+    },
+    {
+     "em": 6,
+     "golpe": "passagem_subida_1"
+    },
+    {
+     "em": 7,
+     "golpe": "golpe_pouso"
+    },
+    {
+     "em": 9,
+     "golpe": "golpe_garra"
+    },
+    {
+     "em": 10,
+     "clima": "clima_cobranca",
+     "fade": 0.15
+    },
+    {
+     "em": 10.6,
+     "golpe": "golpe_fogo"
+    },
+    {
+     "em": 11,
+     "golpe": "golpe_torre_1"
+    },
+    {
+     "em": 11.3,
+     "golpe": "golpe_torre_2"
+    },
+    {
+     "em": 11.65,
+     "golpe": "golpe_torre_3"
+    },
+    {
+     "em": 13,
+     "golpe": "golpe_fogo"
+    },
+    {
+     "em": 16,
+     "golpe": "golpe_fogo"
+    },
+    {
+     "em": 17,
+     "golpe": "passagem_subida_1"
+    },
+    {
+     "em": 18,
+     "calar": true,
+     "fade": 0.04
+    },
+    {
+     "em": 19,
+     "golpe": "golpe_sol"
+    },
+    {
+     "em": 19.3,
+     "clima": "clima_fio",
+     "fade": 1.5
+    },
+    {
+     "em": 21.8,
+     "clima": "clima_luz",
+     "fade": 1
+    },
+    {
+     "em": 24.5,
+     "clima": "clima_fio",
+     "fade": 0.9
+    },
+    {
+     "em": 25.4,
+     "calar": true,
+     "fade": 0.5
+    }
+   ]
+  },
+  {
+   "cena": "3 A cancela",
+   "segundos": 9.5,
+   "gatilhos": [
+    {
+     "em": 0,
+     "clima": "clima_resignacao",
+     "fade": 0.1,
+     "sem": [
+      "povo"
+     ]
+    },
+    {
+     "em": 2.95,
+     "liga": "povo",
+     "fade": 0.6
+    },
+    {
+     "em": 6.5,
+     "golpe": "golpe_cancela"
+    },
+    {
+     "em": 8.8,
+     "calar": true,
+     "fade": 0.7
+    }
+   ]
+  },
+  {
+   "cena": "4 A carroça",
+   "segundos": 16,
+   "gatilhos": [
+    {
+     "em": 0.15,
+     "clima": "clima_ternura",
+     "fade": 0.3,
+     "sem": [
+      "filha"
+     ]
+    },
+    {
+     "em": 8,
+     "liga": "filha",
+     "fade": 0.4
+    },
+    {
+     "em": 12.2,
+     "desliga": "filha",
+     "fade": 1.2
+    },
+    {
+     "em": 14.4,
+     "clima": "clima_fio",
+     "fade": 1.5,
+     "sem": [
+      "tema"
+     ]
+    }
+   ]
+  },
+  {
+   "cena": "5 A emboscada",
+   "segundos": 42.5,
+   "gatilhos": [
+    {
+     "em": 0.6,
+     "clima": "clima_tensao",
+     "fade": 0.4,
+     "sem": [
+      "tema"
+     ]
+    },
+    {
+     "em": 4.5,
+     "liga": "tema",
+     "fade": 0.5
+    },
+    {
+     "em": 14.8,
+     "calar": true,
+     "fade": 0.05
+    },
+    {
+     "em": 15,
+     "golpe": "golpe_flecha"
+    },
+    {
+     "em": 15.3,
+     "clima": "clima_tensao",
+     "fade": 0.5,
+     "sem": [
+      "tema"
+     ]
+    },
+    {
+     "em": 16.4,
+     "clima": "clima_luta",
+     "fade": 0.1,
+     "sem": [
+      "percussao",
+      "metais",
+      "ogro"
+     ]
+    },
+    {
+     "em": 17.25,
+     "golpe": "passagem_subida_1"
+    },
+    {
+     "em": 17.5,
+     "golpe": "golpe_flecha"
+    },
+    {
+     "em": 18.25,
+     "clima": "clima_luta",
+     "fade": 0.05,
+     "sem": [
+      "ogro"
+     ]
+    },
+    {
+     "em": 19.5,
+     "golpe": "golpe_acerto"
+    },
+    {
+     "em": 20.1,
+     "golpe": "golpe_acerto"
+    },
+    {
+     "em": 20.5,
+     "liga": "ogro",
+     "fade": 0.1
+    },
+    {
+     "em": 21.5,
+     "golpe": "golpe_acerto"
+    },
+    {
+     "em": 22.5,
+     "golpe": "golpe_acerto"
+    },
+    {
+     "em": 23.6,
+     "golpe": "golpe_acerto"
+    },
+    {
+     "em": 24.4,
+     "golpe": "golpe_ogro"
+    },
+    {
+     "em": 26.4,
+     "golpe": "golpe_desastre"
+    },
+    {
+     "em": 26.4,
+     "calar": true,
+     "fade": 0.25
+    },
+    {
+     "em": 34,
+     "golpe": "golpe_mao"
+    },
+    {
+     "em": 34.6,
+     "clima": "clima_decisao",
+     "fade": 0.3,
+     "sem": [
+      "percussao"
+     ]
+    },
+    {
+     "em": 35.8,
+     "liga": "percussao",
+     "fade": 0.1
+    },
+    {
+     "em": 36,
+     "golpe": "passagem_subida_1"
+    },
+    {
+     "em": 37,
+     "clima": "cena_corrida",
+     "fade": 0.05
+    }
+   ]
+  },
+  {
+   "cena": "6 O portão e o logo",
+   "segundos": 37,
+   "gatilhos": [
+    {
+     "em": 0,
+     "clima": "cena_corrida",
+     "fade": 0.05
+    },
+    {
+     "em": 2.5,
+     "golpe": "golpe_grade"
+    },
+    {
+     "em": 2.5,
+     "calar": true,
+     "fade": 0.2
+    },
+    {
+     "em": 3.6,
+     "clima": "clima_chegada",
+     "fade": 1.5
+    },
+    {
+     "em": 13.1,
+     "calar": true,
+     "fade": 0.3
+    },
+    {
+     "em": 14,
+     "clima": "clima_chegada",
+     "fade": 0.6
+    },
+    {
+     "em": 19.6,
+     "clima": "clima_luz",
+     "fade": 0.8,
+     "sem": [
+      "tema"
+     ]
+    },
+    {
+     "em": 24,
+     "clima": "clima_promessa",
+     "fade": 0.6,
+     "sem": [
+      "percussao"
+     ]
+    },
+    {
+     "em": 28,
+     "liga": "percussao",
+     "fade": 0.2
+    },
+    {
+     "em": 29,
+     "golpe": "passagem_subida_1"
+    },
+    {
+     "em": 30,
+     "golpe": "golpe_logo"
+    },
+    {
+     "em": 30,
+     "calar": true,
+     "fade": 0.05
+    }
+   ]
+  }
+ ]
+}

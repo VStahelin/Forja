@@ -1,0 +1,64 @@
+{
+ "titulo": "Clima: Luto",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "luto",
+  "perda"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 4,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "tema",
+  "base"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_luto.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -28.0,
+    "pico_db": -16.1,
+    "emenda": 0.3,
+    "mono": 0.39
+   }
+  },
+  {
+   "arquivo": "clima_luto__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -28.5,
+    "pico_db": -17.0,
+    "emenda": 0.04,
+    "mono": 0.28
+   }
+  },
+  {
+   "arquivo": "clima_luto__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -37.1,
+    "pico_db": -28.5,
+    "emenda": 0.62,
+    "mono": 0.94
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "31fda3cb94174300d1deefb7e4f47533558c0dfb"
+}

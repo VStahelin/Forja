@@ -1,0 +1,92 @@
+{
+ "titulo": "Clima: Ternura",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "noite",
+  "calor",
+  "conversa"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 4,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "cordas",
+  "tema",
+  "filha"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "harpa",
+  "violas",
+  "violino_solo",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_ternura.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -22.0,
+    "pico_db": -10.2,
+    "emenda": 0.08,
+    "mono": 0.58
+   }
+  },
+  {
+   "arquivo": "clima_ternura__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -24.4,
+    "pico_db": -12.3,
+    "emenda": 0.43,
+    "mono": 0.79
+   }
+  },
+  {
+   "arquivo": "clima_ternura__cordas.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -30.7,
+    "pico_db": -18.8,
+    "emenda": 0.1,
+    "mono": 0.22
+   }
+  },
+  {
+   "arquivo": "clima_ternura__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -29.1,
+    "pico_db": -16.9,
+    "emenda": 0.19,
+    "mono": 0.39
+   }
+  },
+  {
+   "arquivo": "clima_ternura__filha.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -30.7,
+    "pico_db": -20.8,
+    "emenda": 0.2,
+    "mono": 0.47
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "0abe54052015d43ae6e7c0bf8513491e57411ff3"
+}

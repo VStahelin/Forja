@@ -1,0 +1,63 @@
+{
+ "titulo": "Golpe: Torre 2",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "golpe"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 1,
+ "tom": "d menor",
+ "segundos": 1.915,
+ "loop": false,
+ "camadas": [
+  "golpes",
+  "base"
+ ],
+ "instrumentos": [
+  "tambor_gigante",
+  "tuba",
+  "violinos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "golpe_torre_2.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 1.915,
+    "lufs": -16.1,
+    "pico_db": -1.1,
+    "emenda": 0.0,
+    "mono": 0.59
+   }
+  },
+  {
+   "arquivo": "golpe_torre_2__golpes.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 1.915,
+    "lufs": -21.6,
+    "pico_db": -1.2,
+    "emenda": 0.0,
+    "mono": 0.47
+   }
+  },
+  {
+   "arquivo": "golpe_torre_2__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 1.915,
+    "lufs": -17.8,
+    "pico_db": -2.5,
+    "emenda": 0.0,
+    "mono": 0.69
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "0f28d514e88f9284547707d3e2468b4a1962f590"
+}

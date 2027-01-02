@@ -1,0 +1,93 @@
+{
+ "titulo": "Clima: Ameaça",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "dragão"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 4,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "tema",
+  "tremor",
+  "percussao"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante",
+  "tuba",
+  "violas_tremolo"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_ameaca.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -20.0,
+    "pico_db": -8.3,
+    "emenda": 0.17,
+    "mono": 0.7
+   }
+  },
+  {
+   "arquivo": "clima_ameaca__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -28.9,
+    "pico_db": -17.2,
+    "emenda": 0.11,
+    "mono": 0.92
+   }
+  },
+  {
+   "arquivo": "clima_ameaca__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -21.6,
+    "pico_db": -10.2,
+    "emenda": 0.11,
+    "mono": 0.76
+   }
+  },
+  {
+   "arquivo": "clima_ameaca__tremor.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -27.1,
+    "pico_db": -14.2,
+    "emenda": 0.21,
+    "mono": 0.26
+   }
+  },
+  {
+   "arquivo": "clima_ameaca__percussao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -36.8,
+    "pico_db": -16.0,
+    "emenda": 0.0,
+    "mono": 0.5
+   }
+  }
+ ],
+ "avisos": [
+  "contrabaixo: notas fora de d menor: d#",
+  "tuba: notas fora de d menor: d#, g#",
+  "violas_tremolo: notas fora de d menor: d#, g#"
+ ],
+ "partitura_sha1": "3cde3493f4fc5584dcb1fd7d3b93c9bddfc239d4"
+}

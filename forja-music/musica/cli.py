@@ -201,6 +201,8 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--pedido")
     c = s.add_parser("mesa", help="mistura vozes, efeitos, ambiente e música de uma cena, por uma receita .json")
     c.add_argument("receita", type=Path); c.add_argument("saida", type=Path); c.add_argument("--forcar", action="store_true")
+    c = s.add_parser("gatilhos", help="simula a música por gatilhos de uma cutscene, por uma tabela .json do projeto")
+    c.add_argument("tabela", type=Path); c.add_argument("saida", type=Path); c.add_argument("--forcar", action="store_true")
     c = s.add_parser("falar", help="fala um texto ou uma ficha .json de direção com a IA local e guarda a receita")
     c.add_argument("texto"); c.add_argument("saida", type=Path)
     c.add_argument("--personagem"); c.add_argument("--voz"); c.add_argument("--idioma"); c.add_argument("--velocidade", type=float)
@@ -306,6 +308,11 @@ def _executar(a, andamento) -> int:
         elif a.acao == "mesa":
             from .mesa import misturar
             misturar(a.receita, a.saida, a.forcar)
+        elif a.acao == "gatilhos":
+            from .gatilhos import simular
+            if permitido(a.saida).exists() and not a.forcar:
+                raise ValueError(f"já existe {a.saida}. Use --forcar para gravar por cima")
+            print(f"OK     {a.saida.name} · segundos {simular(a.tabela, a.tabela.resolve().parents[1] / 'assets', a.saida):.1f}")
         elif a.acao == "falar":
             from .editar import gravar
             from .voz import falar_ia

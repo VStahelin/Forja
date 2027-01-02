@@ -1,0 +1,64 @@
+{
+ "titulo": "Golpe: O Ogro Cai",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "golpe"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 1,
+ "tom": "d menor",
+ "segundos": 2.123,
+ "loop": false,
+ "camadas": [
+  "golpes",
+  "base"
+ ],
+ "instrumentos": [
+  "tambor_gigante",
+  "tuba"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "golpe_ogro.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 2.123,
+    "lufs": -15.0,
+    "pico_db": -1.1,
+    "emenda": 0.0,
+    "mono": 0.67
+   }
+  },
+  {
+   "arquivo": "golpe_ogro__golpes.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 2.123,
+    "lufs": -20.3,
+    "pico_db": -1.2,
+    "emenda": 0.0,
+    "mono": 0.51
+   }
+  },
+  {
+   "arquivo": "golpe_ogro__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 2.123,
+    "lufs": -15.7,
+    "pico_db": -3.9,
+    "emenda": 0.0,
+    "mono": 0.75
+   }
+  }
+ ],
+ "avisos": [
+  "tuba: notas fora de d menor: g#"
+ ],
+ "partitura_sha1": "852f4340a294422a6b991e0af4cb44cb07d61890"
+}

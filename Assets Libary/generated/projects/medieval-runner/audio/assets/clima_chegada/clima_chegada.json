@@ -1,0 +1,79 @@
+{
+ "titulo": "Clima: Chegada",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "vila",
+  "alívio",
+  "conversa"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 4,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "tema",
+  "cordas"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "harpa",
+  "violas",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_chegada.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -24.0,
+    "pico_db": -12.2,
+    "emenda": 0.15,
+    "mono": 0.36
+   }
+  },
+  {
+   "arquivo": "clima_chegada__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -26.7,
+    "pico_db": -13.4,
+    "emenda": 0.1,
+    "mono": 0.45
+   }
+  },
+  {
+   "arquivo": "clima_chegada__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -28.4,
+    "pico_db": -17.3,
+    "emenda": 0.06,
+    "mono": 0.21
+   }
+  },
+  {
+   "arquivo": "clima_chegada__cordas.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -32.0,
+    "pico_db": -18.9,
+    "emenda": 0.12,
+    "mono": 0.3
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "1d26da9bf97df018471ccb9a613b025f4cb1cf27"
+}

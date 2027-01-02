@@ -1,0 +1,81 @@
+{
+ "titulo": "Clima: Orgulho",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "rei",
+  "pressa"
+ ],
+ "bpm": 120.0,
+ "compasso": "4/4",
+ "compassos": 8,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "tema",
+  "aviso"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "fagote",
+  "trompete",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_orgulho.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -19.0,
+    "pico_db": -5.1,
+    "emenda": 0.17,
+    "mono": 0.52
+   }
+  },
+  {
+   "arquivo": "clima_orgulho__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -20.1,
+    "pico_db": -4.9,
+    "emenda": 0.07,
+    "mono": 0.55
+   }
+  },
+  {
+   "arquivo": "clima_orgulho__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -26.1,
+    "pico_db": -13.5,
+    "emenda": 0.1,
+    "mono": 0.53
+   }
+  },
+  {
+   "arquivo": "clima_orgulho__aviso.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -27.9,
+    "pico_db": -21.5,
+    "emenda": 0.3,
+    "mono": 0.37
+   }
+  }
+ ],
+ "avisos": [
+  "trompetes: notas fora de d menor: c#, f#, b",
+  "fagote: notas fora de d menor: d#"
+ ],
+ "partitura_sha1": "4c5728d28ece3a4aaf757ad112da96acba8135c9"
+}

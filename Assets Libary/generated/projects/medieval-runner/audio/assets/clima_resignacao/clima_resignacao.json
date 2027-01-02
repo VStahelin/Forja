@@ -1,0 +1,95 @@
+{
+ "titulo": "Clima: Resignação",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "cancela",
+  "opressão"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 4,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "percussao",
+  "tema",
+  "povo"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "fagote",
+  "orgao_pedal",
+  "tambor_gigante",
+  "violas"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_resignacao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -20.0,
+    "pico_db": -8.1,
+    "emenda": 0.14,
+    "mono": 0.69
+   }
+  },
+  {
+   "arquivo": "clima_resignacao__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -22.6,
+    "pico_db": -9.5,
+    "emenda": 0.28,
+    "mono": 0.85
+   }
+  },
+  {
+   "arquivo": "clima_resignacao__percussao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -35.4,
+    "pico_db": -14.8,
+    "emenda": 0.0,
+    "mono": 0.54
+   }
+  },
+  {
+   "arquivo": "clima_resignacao__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -25.4,
+    "pico_db": -14.9,
+    "emenda": 0.6,
+    "mono": 0.53
+   }
+  },
+  {
+   "arquivo": "clima_resignacao__povo.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -25.9,
+    "pico_db": -12.0,
+    "emenda": 0.45,
+    "mono": 0.44
+   }
+  }
+ ],
+ "avisos": [
+  "orgao_pedal: notas fora de d menor: d#",
+  "contrabaixo_pizz: notas fora de d menor: d#",
+  "fagote: notas fora de d menor: d#, g#"
+ ],
+ "partitura_sha1": "4298fb053bb09ce5061dc536493bc157f3fa4944"
+}

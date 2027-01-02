@@ -1,0 +1,97 @@
+{
+ "titulo": "Clima: Luta",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "luta",
+  "rápida"
+ ],
+ "bpm": 120.0,
+ "compasso": "4/4",
+ "compassos": 8,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "percussao",
+  "metais",
+  "ogro"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante",
+  "trombone_marcado",
+  "tronco",
+  "tuba",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_luta.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -17.1,
+    "pico_db": -1.3,
+    "emenda": 0.28,
+    "mono": 0.55
+   }
+  },
+  {
+   "arquivo": "clima_luta__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -19.7,
+    "pico_db": -5.1,
+    "emenda": 0.14,
+    "mono": 0.5
+   }
+  },
+  {
+   "arquivo": "clima_luta__percussao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -23.2,
+    "pico_db": -4.6,
+    "emenda": 0.04,
+    "mono": 0.63
+   }
+  },
+  {
+   "arquivo": "clima_luta__metais.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -23.6,
+    "pico_db": -3.0,
+    "emenda": 0.22,
+    "mono": 0.86
+   }
+  },
+  {
+   "arquivo": "clima_luta__ogro.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -26.6,
+    "pico_db": -13.4,
+    "emenda": 0.02,
+    "mono": 0.86
+   }
+  }
+ ],
+ "avisos": [
+  "violoncelos_curtos: notas fora de d menor: c#, d#, g#",
+  "contrabaixo: notas fora de d menor: d#, g#",
+  "trombone_marcado: notas fora de d menor: d#, g#",
+  "tuba: notas fora de d menor: d#, g#"
+ ],
+ "partitura_sha1": "73361f8542f41d8884b557fb39a2f87b35d56e71"
+}

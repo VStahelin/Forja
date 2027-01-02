@@ -59,6 +59,7 @@ Abra o `SKILL.md` antes de começar o trabalho.
 | [Criar efeito local com earshot](forja-music/docs/criar-efeitos.md) | `npm run forge -- audio criar "book slamming shut" livro.wav` ou `audio criar --procurar "book"` | Efeito com receita ou resultados do catálogo |
 | [Sonoplastia com gravações e earshot](forja-music/docs/sonoplastia.md) | `npm run forge -- audio editar cavalo.wav mix.wav --earshot horse/trot -5 0.1` | Edição por camadas. Também há `construir`, `remodelar`, `comparar` e `analisar` |
 | [Misturar uma cena na mesa](forja-music/docs/mesa.md) | `npm run forge -- audio mesa cena.json cena.ogg` | Mistura, barramentos, cama para dublagem e ficha |
+| [Música por gatilhos](forja-music/docs/musica.md#música-por-gatilhos) de uma cutscene | `npm run forge -- audio gatilhos <tabela.json> previa.ogg` | Simulação do que o jogo toca em cada segundo |
 | [Modificar um áudio](forja-music/docs/editar.md) ou fazer variações | `npm run forge -- audio editar <entrada> <saida> --tom -3 --variacoes 4` | Áudio novo e a receita. O original fica igual |
 | [Dirigir](forja-music/docs/direcao-de-voz.md) e fazer uma [voz de teste](forja-music/docs/vozes.md) | `npm run forge -- audio direcao "texto" --salvar <ficha.json>` e `audio atuar <lote.json> <pasta>` (inglês, placa de vídeo) ou `audio falar` (rascunho) | Como cada frase é dita, texto para o ElevenLabs, áudio e receita |
 | Guardar áudio do Suno ou do ElevenLabs | `npm run forge -- audio registrar <jogo> <nome> <arquivo> <receita.json>` | Arquivo em `audio/assets/`, com pedido e licença |

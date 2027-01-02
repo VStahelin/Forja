@@ -1,0 +1,45 @@
+{
+ "titulo": "Passagem: Subida de 2 s",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "passagem"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 1,
+ "tom": "d menor",
+ "segundos": 1.974,
+ "loop": false,
+ "camadas": [
+  "base"
+ ],
+ "instrumentos": [
+  "timpanos",
+  "trombone",
+  "violas_tremolo",
+  "violinos_tremolo"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "passagem_subida_2.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 1.974,
+    "lufs": -18.0,
+    "pico_db": -3.2,
+    "emenda": 0.0,
+    "mono": 0.49
+   }
+  }
+ ],
+ "avisos": [
+  "violas_tremolo: notas fora de d menor: d#, b",
+  "violinos_tremolo: notas fora de d menor: d#, b",
+  "trombone: notas fora de d menor: d#"
+ ],
+ "partitura_sha1": "29765b8d79b0f20e36c025b2d3bbe652fddf7ded"
+}

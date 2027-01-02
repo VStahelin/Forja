@@ -1,0 +1,43 @@
+{
+ "titulo": "Passagem: Para a Sombra",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "passagem"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 1,
+ "tom": "d menor",
+ "segundos": 5.52,
+ "loop": false,
+ "camadas": [
+  "base"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "violas",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "passagem_para_menor.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 5.52,
+    "lufs": -22.0,
+    "pico_db": -10.6,
+    "emenda": 0.0,
+    "mono": 0.59
+   }
+  }
+ ],
+ "avisos": [
+  "violas: notas fora de d menor: d#, f#",
+  "contrabaixo: notas fora de d menor: d#"
+ ],
+ "partitura_sha1": "da25622cd1037738729abf58a4d87b8fa49cb22d"
+}

@@ -1,0 +1,38 @@
+{
+ "titulo": "Golpe: A Mão Cai",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "golpe"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 1,
+ "tom": "d menor",
+ "segundos": 4.02,
+ "loop": false,
+ "camadas": [
+  "base"
+ ],
+ "instrumentos": [
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "golpe_mao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 4.02,
+    "lufs": -26.0,
+    "pico_db": -15.6,
+    "emenda": 0.0,
+    "mono": 0.55
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "e25a32207dda70ef7d48375244c6d8db6181f223"
+}

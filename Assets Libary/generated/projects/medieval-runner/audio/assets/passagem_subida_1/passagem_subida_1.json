@@ -1,0 +1,45 @@
+{
+ "titulo": "Passagem: Subida de 1 s",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "passagem"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 1,
+ "tom": "d menor",
+ "segundos": 0.974,
+ "loop": false,
+ "camadas": [
+  "base"
+ ],
+ "instrumentos": [
+  "timpanos",
+  "trombone",
+  "violas_tremolo",
+  "violinos_tremolo"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "passagem_subida_1.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 0.974,
+    "lufs": -18.0,
+    "pico_db": -1.3,
+    "emenda": 0.0,
+    "mono": 0.45
+   }
+  }
+ ],
+ "avisos": [
+  "violas_tremolo: notas fora de d menor: d#, b",
+  "violinos_tremolo: notas fora de d menor: d#, b",
+  "trombone: notas fora de d menor: d#"
+ ],
+ "partitura_sha1": "1c399459a7d8c4e709641a989da9dd993ce89798"
+}

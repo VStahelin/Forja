@@ -1,0 +1,67 @@
+{
+ "titulo": "Clima: Solene",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "rei"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 4,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "tema"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "trombone",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_solene.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -22.0,
+    "pico_db": -11.8,
+    "emenda": 0.19,
+    "mono": 0.6
+   }
+  },
+  {
+   "arquivo": "clima_solene__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -25.2,
+    "pico_db": -12.5,
+    "emenda": 0.09,
+    "mono": 0.68
+   }
+  },
+  {
+   "arquivo": "clima_solene__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -24.8,
+    "pico_db": -16.1,
+    "emenda": 0.26,
+    "mono": 0.69
+   }
+  }
+ ],
+ "avisos": [
+  "violoncelos: notas fora de d menor: c#, f#, b",
+  "trombone: notas fora de d menor: c#, b"
+ ],
+ "partitura_sha1": "60c548a01234e52fe0f0d34d7afb9bb067637e75"
+}

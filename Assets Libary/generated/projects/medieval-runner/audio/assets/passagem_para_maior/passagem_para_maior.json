@@ -1,0 +1,42 @@
+{
+ "titulo": "Passagem: Para a Luz",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "passagem"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 1,
+ "tom": "d menor",
+ "segundos": 5.291,
+ "loop": false,
+ "camadas": [
+  "base"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "violas",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "passagem_para_maior.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 5.291,
+    "lufs": -22.0,
+    "pico_db": -10.1,
+    "emenda": 0.0,
+    "mono": 0.59
+   }
+  }
+ ],
+ "avisos": [
+  "violoncelo: notas fora de d menor: c#"
+ ],
+ "partitura_sha1": "e67a1da69320060290b902bd61cba3cb85338de0"
+}

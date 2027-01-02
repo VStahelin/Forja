@@ -163,6 +163,9 @@ def renderizar(m: Musica, banco: Banco) -> Resultado:
                 camadas[c] += y * (1 - .35 * t.sala)
                 envio += y * t.sala
         camadas[c] += fftconvolve(envio, ir, axes=0)[:n + cauda]
+        if m.curva:
+            quando, quanto = zip(*m.curva)
+            camadas[c] *= db(np.interp(np.arange(n + cauda) / TAXA, quando, quanto))[:, None]
     if m.loop:
         # A cauda do fim volta para o começo: na repetição, o eco continua sem buraco.
         for c, x in camadas.items():

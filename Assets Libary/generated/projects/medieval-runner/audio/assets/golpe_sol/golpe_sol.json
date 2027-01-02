@@ -1,0 +1,64 @@
+{
+ "titulo": "Golpe: O Sol Apaga",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "golpe"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 1,
+ "tom": "d menor",
+ "segundos": 2.107,
+ "loop": false,
+ "camadas": [
+  "golpes",
+  "base"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante",
+  "trombone",
+  "tuba"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "golpe_sol.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 2.107,
+    "lufs": -13.0,
+    "pico_db": -1.1,
+    "emenda": 0.0,
+    "mono": 0.69
+   }
+  },
+  {
+   "arquivo": "golpe_sol__golpes.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 2.107,
+    "lufs": -18.7,
+    "pico_db": -1.1,
+    "emenda": 0.0,
+    "mono": 0.56
+   }
+  },
+  {
+   "arquivo": "golpe_sol__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 2.107,
+    "lufs": -13.8,
+    "pico_db": -1.8,
+    "emenda": 0.0,
+    "mono": 0.76
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "e1940712e30cd08466acff175bc06eac1f5a01bc"
+}

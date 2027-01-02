@@ -1,0 +1,64 @@
+{
+ "titulo": "Golpe: Flecha",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "golpe"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 1,
+ "tom": "d menor",
+ "segundos": 1.285,
+ "loop": false,
+ "camadas": [
+  "golpes",
+  "base"
+ ],
+ "instrumentos": [
+  "tambor_gigante",
+  "violas_tremolo"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "golpe_flecha.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 1.285,
+    "lufs": -17.0,
+    "pico_db": -4.6,
+    "emenda": 0.0,
+    "mono": 0.37
+   }
+  },
+  {
+   "arquivo": "golpe_flecha__golpes.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 1.285,
+    "lufs": -31.2,
+    "pico_db": -10.4,
+    "emenda": 0.0,
+    "mono": 0.49
+   }
+  },
+  {
+   "arquivo": "golpe_flecha__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 1.285,
+    "lufs": -17.1,
+    "pico_db": -4.7,
+    "emenda": 0.0,
+    "mono": 0.37
+   }
+  }
+ ],
+ "avisos": [
+  "violas_tremolo: notas fora de d menor: d#, g#"
+ ],
+ "partitura_sha1": "954cf8e64d59cac397b5c36fd29f915022e506ce"
+}

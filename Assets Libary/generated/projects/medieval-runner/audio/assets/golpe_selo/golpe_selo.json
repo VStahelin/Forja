@@ -1,0 +1,63 @@
+{
+ "titulo": "Golpe: Selo",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "golpe"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 1,
+ "tom": "d menor",
+ "segundos": 2.066,
+ "loop": false,
+ "camadas": [
+  "golpes",
+  "base"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante",
+  "trombone"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "golpe_selo.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 2.066,
+    "lufs": -19.0,
+    "pico_db": -7.2,
+    "emenda": 0.0,
+    "mono": 0.83
+   }
+  },
+  {
+   "arquivo": "golpe_selo__golpes.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 2.066,
+    "lufs": -29.8,
+    "pico_db": -7.3,
+    "emenda": 0.0,
+    "mono": 0.48
+   }
+  },
+  {
+   "arquivo": "golpe_selo__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 2.066,
+    "lufs": -19.7,
+    "pico_db": -9.9,
+    "emenda": 0.0,
+    "mono": 0.87
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "e2a9e94691b88a5023a222420e68410664997230"
+}

@@ -1,0 +1,81 @@
+{
+ "titulo": "Clima: Uma Hora de Luz",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "luz",
+  "esperança"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 4,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "tema",
+  "base",
+  "cordas"
+ ],
+ "instrumentos": [
+  "harpa",
+  "violas",
+  "violino_solo"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_luz.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -22.0,
+    "pico_db": -10.1,
+    "emenda": 0.67,
+    "mono": 0.44
+   }
+  },
+  {
+   "arquivo": "clima_luz__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -25.6,
+    "pico_db": -12.2,
+    "emenda": 0.7,
+    "mono": 0.48
+   }
+  },
+  {
+   "arquivo": "clima_luz__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -25.1,
+    "pico_db": -11.3,
+    "emenda": 0.06,
+    "mono": 0.44
+   }
+  },
+  {
+   "arquivo": "clima_luz__cordas.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -30.5,
+    "pico_db": -17.7,
+    "emenda": 0.25,
+    "mono": 0.25
+   }
+  }
+ ],
+ "avisos": [
+  "violino_solo: notas fora de d menor: f#, b",
+  "harpa: notas fora de d menor: c#, f#, b",
+  "violas: notas fora de d menor: f#, b"
+ ],
+ "partitura_sha1": "2758aa5a4e9b80e59a7ec8a9a46e75d09b8a3543"
+}

@@ -1,0 +1,93 @@
+{
+ "titulo": "Clima: Tensão Fria",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "cobrador",
+  "tensão"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 4,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "base",
+  "tremor",
+  "tema",
+  "pulso"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "fagote",
+  "violas_tremolo"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_tensao.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -22.0,
+    "pico_db": -8.7,
+    "emenda": 0.23,
+    "mono": 0.66
+   }
+  },
+  {
+   "arquivo": "clima_tensao__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -30.1,
+    "pico_db": -18.9,
+    "emenda": 0.12,
+    "mono": 0.91
+   }
+  },
+  {
+   "arquivo": "clima_tensao__tremor.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -25.2,
+    "pico_db": -10.5,
+    "emenda": 0.06,
+    "mono": 0.36
+   }
+  },
+  {
+   "arquivo": "clima_tensao__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -26.8,
+    "pico_db": -16.5,
+    "emenda": 0.09,
+    "mono": 0.81
+   }
+  },
+  {
+   "arquivo": "clima_tensao__pulso.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -29.7,
+    "pico_db": -20.9,
+    "emenda": 0.26,
+    "mono": 1.0
+   }
+  }
+ ],
+ "avisos": [
+  "contrabaixo: notas fora de d menor: d#",
+  "violas_tremolo: notas fora de d menor: d#, g#",
+  "fagote: notas fora de d menor: d#, g#"
+ ],
+ "partitura_sha1": "6aebdab4f9e0423b74282b996a37a1fab46fe6ae"
+}

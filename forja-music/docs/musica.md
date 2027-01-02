@@ -42,7 +42,24 @@ Para cutscene, use `bpm=60`: 1 tempo vale 1 segundo, e cada acento cai no segund
 - `golpe(segundo, golpe, forca)` é uma batida só.
 - `dinamica((0, -12), (4, 0), (4.1, -60))` muda o volume da trilha entre pares de segundo e dB: cresce, some ou corta seco.
 
-Som de uma vez só pede `loop=False`. Deixe silêncio antes do golpe mais forte e confira se o volume realmente varia de um momento para o outro. Exemplo: `cena_cobranca.py`, no Medieval Runner.
+- `m.silencios((18, 19), (27, 31))` cala a música inteira nesses trechos, até o eco. `m.dinamica(...)` faz o mesmo com volume livre.
+
+Para durar meio segundo certo, use `compasso="1/8"`: cada compasso vale 0,5 s.
+
+Som de uma vez só pede `loop=False`. Deixe silêncio antes do golpe mais forte e confira se o volume realmente varia de um momento para o outro. Exemplo: `golpe_sol.py`, no Medieval Runner.
+
+## Música por gatilhos
+
+Melhor que uma faixa inteira quando a cena ainda muda ou espera o jogador: o jogo troca de trecho na hora do acontecimento, e mudar um tempo não pede música nova.
+
+- **Climas**: trechos em laço, um por emoção, todos no mesmo tom e em 60 ou 120 bpm. Cada um tem camadas que entram e saem.
+- **Golpes**: uma batida curta com o acontecimento no instante zero. Tocam por cima do clima.
+- **Passagens**: subidas que cortam seco no acontecimento, e um compasso que leva do menor ao maior.
+- **Silêncio** também é gatilho. Use antes do golpe mais forte.
+
+A tabela fica em `audio/gatilhos/<cutscene>.json`, com `clima`, `liga`, `desliga`, `calar` e `golpe` por segundo. Para ouvir antes de ligar no jogo: `npm run forge -- audio gatilhos <tabela.json> <saida.ogg>`. Exemplo: `abertura.json`, no Medieval Runner.
+
+No Godot, use um `AudioStreamPlayer` com `AudioStreamInteractive` para os climas, com um `AudioStreamSynchronized` por clip quando as camadas mudam, e outro tocador com `AudioStreamPolyphonic` para os golpes.
 
 ## Escolhas da música
 

@@ -1,0 +1,65 @@
+{
+ "titulo": "Clima: Lamento",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "clima",
+  "perda",
+  "sol"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 4,
+ "tom": "d menor",
+ "segundos": 16.0,
+ "loop": true,
+ "camadas": [
+  "tema",
+  "base"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "violinos",
+  "violoncelos"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "clima_lamento.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -21.0,
+    "pico_db": -8.5,
+    "emenda": 0.1,
+    "mono": 0.48
+   }
+  },
+  {
+   "arquivo": "clima_lamento__tema.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -27.2,
+    "pico_db": -13.4,
+    "emenda": 0.09,
+    "mono": 0.05
+   }
+  },
+  {
+   "arquivo": "clima_lamento__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 16.0,
+    "lufs": -22.2,
+    "pico_db": -10.3,
+    "emenda": 0.55,
+    "mono": 0.63
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "a3d1a991ce18aed1d6d9bc6e1a0ea670e0043e69"
+}

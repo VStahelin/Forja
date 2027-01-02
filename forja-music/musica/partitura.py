@@ -169,6 +169,18 @@ class Musica:
             raise ErroDePartitura(f"Escala desconhecida: {modo}. Use {', '.join(ESCALAS)}.")
         self.escala = {(nota(raiz + "0") + i) % 12 for i in ESCALAS[modo]}
         self.trilhas: list[Trilha] = []
+        self.curva: list[tuple[float, float]] = []
+
+    def dinamica(self, *pontos: tuple[float, float]) -> "Musica":
+        """Como a dinâmica da trilha, mas na música inteira e depois do eco: é o que faz silêncio de verdade."""
+        if any(b[0] < a[0] for a, b in zip(pontos, pontos[1:])):
+            raise ErroDePartitura("Os segundos da dinâmica precisam vir em ordem")
+        self.curva = list(pontos)
+        return self
+
+    def silencios(self, *trechos: tuple[float, float]) -> "Musica":
+        """Cala tudo, até o eco, entre pares de segundos."""
+        return self.dinamica(*[p for a, b in trechos for p in ((a - .12, 0), (a, -90), (b - .01, -90), (b, 0))])
 
     @property
     def segundos(self) -> float:

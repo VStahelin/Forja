@@ -1,0 +1,62 @@
+{
+ "titulo": "Golpe: A Grade Bate",
+ "tipo": "musica",
+ "tags": [
+  "abertura",
+  "gatilho",
+  "golpe"
+ ],
+ "bpm": 60.0,
+ "compasso": "4/4",
+ "compassos": 1,
+ "tom": "d menor",
+ "segundos": 3.437,
+ "loop": false,
+ "camadas": [
+  "golpes",
+  "base"
+ ],
+ "instrumentos": [
+  "contrabaixo",
+  "tambor_gigante"
+ ],
+ "origem": "codigo",
+ "licenca": "Composição do projeto; instrumentos Versilian CC0-1.0",
+ "conferencia": [
+  {
+   "arquivo": "golpe_grade.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 3.437,
+    "lufs": -15.0,
+    "pico_db": -1.2,
+    "emenda": 0.0,
+    "mono": 0.91
+   }
+  },
+  {
+   "arquivo": "golpe_grade__golpes.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 3.437,
+    "lufs": -21.5,
+    "pico_db": -1.2,
+    "emenda": 0.0,
+    "mono": 0.48
+   }
+  },
+  {
+   "arquivo": "golpe_grade__base.ogg",
+   "falhas": [],
+   "medidas": {
+    "segundos": 3.437,
+    "lufs": -15.2,
+    "pico_db": -8.2,
+    "emenda": 0.0,
+    "mono": 0.97
+   }
+  }
+ ],
+ "avisos": [],
+ "partitura_sha1": "1f3a1123cde8907677b4d6b1d96a598a50c8730e"
+}
